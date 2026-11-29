@@ -1656,19 +1656,100 @@
   confidence: medium
   cover: "http://i2.hdslb.com/bfs/archive/3205dde2e27bf5f76d05dc0cca31784224fe18bf.jpg"
   sources:
-    - url: "https://www.bilibili.com/video/BV1xxySzyEs2"
+    - url: "https://www.bilibili.com/video/BV1xxySzyEs2?p=1"
       kind: replay
       account: bili-fan-clean-replay
       status: alive
-    - url: "https://www.bilibili.com/video/BV1bjySzDEaQ"
+      cover_unreliable: true
+      label: "P1–P2 是这场（纯净版）"
+      part_details:
+        - page: 1
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_12_53_19_女流66"
+          duration_sec: 3601
+        - page: 2
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_13_53_18_女流66"
+          duration_sec: 3037
+    - url: "https://www.bilibili.com/video/BV1bjySzDEaQ?p=1"
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      cover_unreliable: true
+      label: "P1–P2 是这场（弹幕版）"
+      part_details:
+        - page: 1
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_12_53_19_女流66_弹幕版"
+          duration_sec: 3601
+        - page: 2
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_13_53_18_女流66_弹幕版"
+          duration_sec: 3037
     - url: "https://www.bilibili.com/video/BV1nXyUzTEDh"
       kind: replay
       account: bili-fan-kid-replay
       status: alive
-  note: "依据录播来源复核收录。"
+  note: "依据录播来源复核收录。巴拉蹦吧之后把同日 20:53 起的晚场追加进同一投稿（P3 起），晚场是 2026-11-26-live-02。"
+  contributed_by: collection-review
+
+- id: 2026-11-26-live-02
+  type: live
+  date: "2026-11-26"
+  title: "20亿美元开发的游戏 GTA6他来了"
+  platform: douyin
+  duration_min: 272
+  games:
+    - grand-theft-auto-vi
+  confidence: medium
+  cover: "http://i1.hdslb.com/bfs/archive/ec5db737ee65bf13ad1caa5de18004e7cd9a01a5.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1Jd1nzsEwS"
+      kind: replay
+      account: bili-fan-kid-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1xxySzyEs2?p=3"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      cover_unreliable: true
+      label: "P3–P6 是这场前段（纯净版）"
+      part_details:
+        - page: 3
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_20_53_53_女流66"
+          duration_sec: 30
+        - page: 4
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_20_57_15_女流66"
+          duration_sec: 3601
+        - page: 5
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_21_57_13_女流66"
+          duration_sec: 3602
+        - page: 6
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_22_57_14_女流66"
+          duration_sec: 3601
+    - url: "https://www.bilibili.com/video/BV15w1JzkEPn"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: "23:57 起的后段（纯净版）"
+    - url: "https://www.bilibili.com/video/BV1bjySzDEaQ?p=3"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      cover_unreliable: true
+      label: "P3–P5 是这场前段（弹幕版）"
+      part_details:
+        - page: 3
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_20_53_53_女流66_弹幕版"
+          duration_sec: 30
+        - page: 4
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_20_57_15_女流66_弹幕版"
+          duration_sec: 3601
+        - page: 5
+          title: "20亿美元开发的游戏，GTA6他来了_2026-11-26_21_57_13_女流66_弹幕版"
+          duration_sec: 3602
+    - url: "https://www.bilibili.com/video/BV1sn1Jz8EQq"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: "22:57 起的后段（弹幕版）"
+  note: "第二场判定：这天 20:53 开播、次日 01:25 下播（本站开播观测 272 分钟）；同日 12:53 起的那场是 2026-11-26-live-01。采集时晚场分 P 追加在下午那场的投稿里，被误并成下午那条的新来源，2026-11-29 手工补回。怪盗基德 BV1Jd1nzsEwS 整场 5 P 共 272 分钟。"
   contributed_by: collection-review
 
 - id: 2026-11-27-live-01
