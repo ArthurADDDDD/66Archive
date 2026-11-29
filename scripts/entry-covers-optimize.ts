@@ -24,6 +24,7 @@
  */
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
 const ROOT = process.cwd()
@@ -34,14 +35,14 @@ const COVERS_DIR = path.join(ROOT, 'public/images/covers')
  * 消费方同是 `lib/entry-covers.ts` 的 `entryCoverSources`。
  */
 const ANNIV_DIR = path.join(ROOT, 'public/gallery')
-const WIDTHS = [360, 720] as const
+export const WIDTHS = [360, 720] as const
 
 type Format = {
   extension: 'avif' | 'webp'
   encode: (image: sharp.Sharp) => sharp.Sharp
 }
 
-const FORMATS: Format[] = [
+export const FORMATS: Format[] = [
   { extension: 'avif', encode: (image) => image.avif({ quality: 50, effort: 4 }) },
   { extension: 'webp', encode: (image) => image.webp({ quality: 74, effort: 4 }) },
 ]
@@ -94,7 +95,27 @@ async function main() {
   console.log(`现代格式派生文件：${generated.length} 个，共 ${(bytes / 1024 / 1024).toFixed(2)} MiB`)
 }
 
-main().catch((error) => {
-  console.error(error)
-  process.exitCode = 1
-})
+/**
+ * 只为一张封面生成四个派生文件（不按 mtime 判断，直接写）。
+ * 给 `scripts/collection-followups.ts` 用：CI 刚检出的仓库里所有文件 mtime 相同，
+ * 跑整套 main() 可能把已有派生文件重编码一遍，改动就越出了那一步允许的范围。
+ */
+export async function buildCoverVariants(source: string): Promise<string[]> {
+  const stem = source.replace(/\.(jpg|png)$/i, '')
+  const written: string[] = []
+  for (const width of WIDTHS) {
+    for (const format of FORMATS) {
+      const destination = `${stem}.w${width}.${format.extension}`
+      await format.encode(sharp(source).rotate().resize({ width, withoutEnlargement: true })).toFile(destination)
+      written.push(destination)
+    }
+  }
+  return written
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(error)
+    process.exitCode = 1
+  })
+}

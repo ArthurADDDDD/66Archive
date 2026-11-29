@@ -2,25 +2,34 @@
  * 采集落盘后的两项自动补全（后台 archive-edit 工作流在条目提交之后调用，尽力而为）：
  *
  * 1. 封面：来源是「一个投稿里的几 P」（url 带 `?p=N`，cover_unreliable）的条目，后台不借整个
- *    投稿的封面——那可能是另一场。这里改用这一场自己首 P 的首帧（B 站 pagelist 的 first_frame），
- *    它一定拍的是这一场。
+ *    投稿的封面——那可能是另一场。这里取这一场自己的画面：在这一段分 P 里挑中间那一 P，用
+ *    yt-dlp `--download-sections` 只下它中点前后几秒，ffmpeg 截一帧，存成
+ *    `public/images/covers/<id>.jpg`（连同 w360/w720 的 avif/webp 派生文件）。
+ *    首帧（pagelist 的 first_frame）多半是开播时的主机桌面或游戏标题菜单，只在截不到中间帧
+ *    （没装 yt-dlp/ffmpeg、下载被拒、几处都是黑屏）时退回用它；之前写进去的首帧封面，
+ *    下次跑到时会换成中间帧。
  * 2. 游戏时间轴：多游戏场次没有时间轴时，游戏厅只能显示「尚未定位」。如果基准录像每个分 P 的
  *    标题都恰好点名条目里的一款游戏（如「燕云支持dlss5啦_…」「gta6来啦_…」），就按分 P 写一条
  *    `precision: part` + `evidence: part_title` 的时间轴。任何一个分 P 认不出或认出两款，
  *    整场放弃，留给人工——宁可缺，不可错。口径见 docs/game-time.md §2「自动时间轴」。
  *
  * 只处理后台采集新建（contributed_by: collection-review）、近 RECENT_DAYS 天内的条目；
- * 只追加，不改已有的封面或时间轴。
+ * 只追加，不改已有的封面或时间轴——唯一的例外是把首帧封面换成中间帧。
+ *
+ *   npx tsx scripts/collection-followups.ts --entry=2026-11-28-live-02  # 只截这一条的中间帧（不论已有什么封面、不限近 30 天）
  *
  *   npx tsx scripts/collection-followups.ts            # 写入
  *   npx tsx scripts/collection-followups.ts --dry-run  # 只打印
  */
+import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import yaml from 'js-yaml'
 import { EntriesFile, GamesFile, GameTimeline, GameTimelinesFile, type Entry } from '../src/lib/schema'
 import { visibleGameIds } from '../src/lib/games'
+import { buildCoverVariants } from './entry-covers-optimize'
 
 export const RECENT_DAYS = 30
 /** 两款游戏之间、或分 P 之间的录像空档超过它，就不能说基准录像覆盖整场（docs/game-time.md §1）。 */
@@ -89,6 +98,110 @@ export function insertCover(text: string, entryId: string, url: string): string 
   throw new Error(`条目 ${entryId} 没有 sources 段`)
 }
 
+// ---------------------------------------------------------------- 封面：中间帧
+
+/** 太短的分 P 多半是断线重连留下的几十秒碎片，不拿来截封面。 */
+export const MIN_COVER_PART_SEC = 600
+/** 下中点前后各这么多秒，截正中那一帧。 */
+export const CLIP_HALF_SEC = 3
+/** 中点是黑屏/转场时依次换这几处。 */
+export const FRAME_FRACTIONS = [0.5, 0.35, 0.65] as const
+
+/** 首帧封面的地址形状（B 站 storyff 的 `*_firsti.jpg`）。 */
+export function isFirstFrameCover(cover: string | undefined): boolean {
+  return !!cover && /\/bfs\/storyff\/[^/]+_firsti\.jpg$/i.test(cover)
+}
+
+/**
+ * 这一段分 P 里截哪一 P：去掉太短的碎片后取中间那一 P；全是碎片就取最长的。
+ * `slice` 是这一场在投稿里占的页码（来源的 part_details，或只有 `?p=N` 那一页）。
+ */
+export function pickCoverPage(pages: PageInfo[], slice: number[]): PageInfo | null {
+  const inSlice = slice.map((n) => pages.find((p) => p.page === n)).filter((p): p is PageInfo => !!p)
+  if (inSlice.length === 0) return null
+  const long = inSlice.filter((p) => p.duration >= MIN_COVER_PART_SEC)
+  if (long.length === 0) return [...inSlice].sort((a, b) => b.duration - a.duration)[0]
+  return long[Math.floor((long.length - 1) / 2)]
+}
+
+/** 依次尝试的下载区间（秒）：中点、35%、65% 前后各 CLIP_HALF_SEC 秒，夹在分 P 时长之内、去重。 */
+export function clipWindows(durationSec: number): [number, number][] {
+  const out: [number, number][] = []
+  for (const fraction of FRAME_FRACTIONS) {
+    const mid = Math.round(durationSec * fraction)
+    const start = Math.max(0, Math.min(mid - CLIP_HALF_SEC, durationSec - 2 * CLIP_HALF_SEC))
+    if (!out.some(([s]) => s === start)) out.push([start, start + 2 * CLIP_HALF_SEC])
+  }
+  return out
+}
+
+/** 32×18 灰度像素的标准差太小，就是黑屏/纯色转场。 */
+export function isFlatFrame(gray: Uint8Array, threshold = 12): boolean {
+  if (gray.length === 0) return true
+  let sum = 0
+  for (const v of gray) sum += v
+  const mean = sum / gray.length
+  let sq = 0
+  for (const v of gray) sq += (v - mean) ** 2
+  return Math.sqrt(sq / gray.length) < threshold
+}
+
+/** 把条目已有的 cover 一行换掉，其余文本原样保留。 */
+export function replaceCover(text: string, entryId: string, url: string): string {
+  const lines = text.split('\n')
+  const start = lines.findIndex((line) => new RegExp(`^\\s*- id: ${entryId.replace(/[-]/g, '\\-')}\\s*$`).test(line))
+  if (start < 0) throw new Error(`找不到条目 ${entryId}`)
+  const indent = ' '.repeat(lines[start].length - lines[start].trimStart().length + 2)
+  for (let i = start + 1; i < lines.length; i++) {
+    if (/^\s*- id: /.test(lines[i]) && lines[i].length - lines[i].trimStart().length < indent.length) break
+    if (lines[i].startsWith(`${indent}cover:`)) {
+      lines[i] = `${indent}cover: "${url}"`
+      return lines.join('\n')
+    }
+  }
+  throw new Error(`条目 ${entryId} 没有 cover 行`)
+}
+
+function toolAvailable(command: string, args: string[]): boolean {
+  const result = spawnSync(command, args, { stdio: 'ignore' })
+  return result.status === 0
+}
+
+/**
+ * 截这一 P 中间的一帧写到 `outFile`（960 宽 jpg）。几处都失败或都是黑屏时返回 null，不抛。
+ * yt-dlp 只下 CLIP_HALF_SEC×2 秒（720p 约 200 KB），整场录像不落地。
+ */
+export function captureMidFrame(bvid: string, page: PageInfo, outFile: string): { at: number } | null {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cover-'))
+  try {
+    for (const [start, end] of clipWindows(page.duration)) {
+      for (const name of fs.readdirSync(dir)) fs.rmSync(path.join(dir, name), { force: true })
+      const dl = spawnSync('yt-dlp', [
+        '-q', '--no-warnings', '--no-playlist', '--no-part',
+        '-f', 'bv*[height<=720][vcodec^=avc]/bv*[height<=720]/bv*',
+        '--download-sections', `*${start}-${end}`,
+        '-o', path.join(dir, 'clip.%(ext)s'),
+        `https://www.bilibili.com/video/${bvid}?p=${page.page}`,
+      ], { encoding: 'utf8', timeout: 120_000 })
+      const clip = fs.readdirSync(dir).find((name) => name.startsWith('clip.'))
+      if (dl.status !== 0 || !clip) {
+        console.warn(`  ${bvid} P${page.page} ${start}s 下载失败：${(dl.stderr || dl.error?.message || '').trim().split('\n').at(-1) ?? ''}`)
+        continue
+      }
+      const input = path.join(dir, clip)
+      const gray = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(CLIP_HALF_SEC), '-i', input, '-frames:v', '1',
+        '-vf', 'scale=32:18,format=gray', '-f', 'rawvideo', '-'], { timeout: 60_000 })
+      if (gray.status !== 0 || isFlatFrame(new Uint8Array(gray.stdout))) continue
+      const shot = spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(CLIP_HALF_SEC), '-i', input, '-frames:v', '1',
+        '-vf', 'scale=960:-2', '-q:v', '3', outFile], { timeout: 60_000 })
+      if (shot.status === 0 && fs.existsSync(outFile)) return { at: start + CLIP_HALF_SEC }
+    }
+    return null
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+}
+
 export function timelineYaml(t: GameTimeline): string {
   const out = [
     `- entry: ${t.entry}`,
@@ -128,7 +241,11 @@ function bilibiliSource(url: string): { bvid: string; page: number | null } | nu
 
 async function main() {
   const dryRun = process.argv.includes('--dry-run')
+  const only = process.argv.find((arg) => arg.startsWith('--entry='))?.slice('--entry='.length) || null
   const root = process.cwd()
+  const coverDir = path.join(root, 'public', 'images', 'covers')
+  const canCapture = toolAvailable('yt-dlp', ['--version']) && toolAvailable('ffmpeg', ['-version'])
+  if (!canCapture) console.warn('没有 yt-dlp 或 ffmpeg：封面只能退回首帧')
   const data = path.join(root, 'data')
   const entryDir = path.join(data, 'entries')
   const games = GamesFile.parse(yaml.load(fs.readFileSync(path.join(data, 'games.yaml'), 'utf8')))
@@ -157,26 +274,50 @@ async function main() {
     const entries: Entry[] = EntriesFile.parse(yaml.load(text) ?? [])
     let changed = false
     for (const entry of entries) {
-      if (entry.contributed_by !== 'collection-review' || entry.type !== 'live' || entry.date < since) continue
+      if (only ? entry.id !== only : entry.contributed_by !== 'collection-review' || entry.type !== 'live' || entry.date < since) continue
       const replays = entry.sources.filter((s) => s.kind === 'replay' && s.status === 'alive' && bilibiliSource(s.url))
 
-      // ---- 封面：只补投稿分段来源，取这一场首 P 的首帧
-      if (!entry.cover) {
-        const segment = replays.map((s) => ({ s, b: bilibiliSource(s.url)! })).find(({ b }) => b.page !== null)
-        if (segment) {
-          try {
-            const page = (await pages(segment.b.bvid)).find((p) => p.page === segment.b.page)
-            if (page?.first_frame) {
-              text = insertCover(text, entry.id, page.first_frame.replace(/^https:/, 'http:'))
+      // ---- 封面：只补投稿分段来源。先截这一段中间那一 P 的中间帧；截不到、又没有封面时退回首帧。
+      const wantsCover = only !== null || !entry.cover || isFirstFrameCover(entry.cover)
+      const segment = replays
+        .map((s) => ({ s, b: bilibiliSource(s.url)! }))
+        .find(({ b }) => b.page !== null)
+      if (wantsCover && segment) {
+        try {
+          const list = await pages(segment.b.bvid)
+          const slice = segment.s.part_details?.map((part) => part.page) ?? [segment.b.page!]
+          let done = false
+          const chosen = canCapture ? pickCoverPage(list, slice) : null
+          if (chosen) {
+            const local = `/images/covers/${entry.id}.jpg`
+            const outFile = path.join(coverDir, `${entry.id}.jpg`)
+            const shot = dryRun ? null : captureMidFrame(segment.b.bvid, chosen, outFile)
+            if (shot) {
+              const variants = await buildCoverVariants(outFile)
+              text = entry.cover ? replaceCover(text, entry.id, local) : insertCover(text, entry.id, local)
               changed = true
               covers += 1
-              console.log(`封面 ${entry.id} ← ${segment.b.bvid} P${page.page} 首帧`)
+              done = true
+              console.log(`封面 ${entry.id} ← ${segment.b.bvid} P${chosen.page} ${shot.at}s 中间帧（${variants.length} 个派生文件）`)
+            } else if (dryRun) {
+              console.log(`[dry-run] 封面 ${entry.id} 会截 ${segment.b.bvid} P${chosen.page} 的中间帧`)
+              done = true
             }
-          } catch (err) {
-            console.warn(`封面 ${entry.id} 跳过：${(err as Error).message}`)
           }
+          if (!done && !entry.cover) {
+            const first = list.find((p) => p.page === segment.b.page)
+            if (first?.first_frame) {
+              text = insertCover(text, entry.id, first.first_frame.replace(/^https:/, 'http:'))
+              changed = true
+              covers += 1
+              console.log(`封面 ${entry.id} ← ${segment.b.bvid} P${first.page} 首帧（没截到中间帧）`)
+            }
+          }
+        } catch (err) {
+          console.warn(`封面 ${entry.id} 跳过：${(err as Error).message}`)
         }
       }
+      if (only) continue
 
       // ---- 时间轴：多游戏、还没有时间轴、整投稿来源的分 P 标题逐个点名游戏
       const visible = visibleGameIds(entry.games)
