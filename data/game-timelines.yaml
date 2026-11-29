@@ -7168,3 +7168,35 @@
     game: grand-theft-auto-vi
     precision: part
     evidence: part_title
+- entry: 2026-11-28-live-02
+  basis: https://www.bilibili.com/video/BV1hH1NzYE5f?p=4
+  coverage: partial
+  reviewed: '2026-11-29'
+  note: 分 P 标题写明各段游戏（P4–P6 燕云支持dlss5啦，P7–P8 GTA6来啦）；P6 与 P7 之间是 22:10 断线约 10 分钟；P8 录到 00:20，下播 00:30，末尾约 10 分钟不在这份录像里。
+  parts:
+  - page: 4
+    id: 43999495527
+    duration_sec: 3601
+  - page: 5
+    id: 44001002127
+    duration_sec: 3601
+  - page: 6
+    id: 44001202046
+    duration_sec: 246
+  - page: 7
+    id: 44002772486
+    duration_sec: 3601
+  - page: 8
+    id: 44004215659
+    duration_sec: 3600
+  spans:
+  - page: 4
+    at: 00:00:00
+    game: where-winds-meet
+    precision: part
+    evidence: part_title
+  - page: 7
+    at: 00:00:00
+    game: grand-theft-auto-vi
+    precision: part
+    evidence: part_title
