@@ -1830,3 +1830,72 @@
       status: alive
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-11-28-live-02
+  type: live
+  date: "2026-11-28"
+  title: "燕云支持dlss5啦"
+  platform: douyin
+  duration_min: 263
+  games:
+    - where-winds-meet
+    - grand-theft-auto-vi
+  confidence: medium
+  cover: "http://i1.hdslb.com/bfs/archive/d00a5c623d7de7643db6e682a7833f51ac7f606a.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1Gm1MzGEvw"
+      kind: replay
+      account: bili-fan-kid-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1nb1MzsEvY"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1hH1NzYE5f?p=4"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      cover_unreliable: true
+      part_details:
+        - page: 4
+          title: "燕云支持dlss5啦_2026-11-28_20_06_28_女流66"
+          duration_sec: 3601
+        - page: 5
+          title: "燕云支持dlss5啦_2026-11-28_21_06_27_女流66"
+          duration_sec: 3601
+        - page: 6
+          title: "燕云支持dlss5啦_2026-11-28_22_06_27_女流66"
+          duration_sec: 246
+        - page: 7
+          title: "20亿美元开发的游戏，GTA6来啦_2026-11-28_22_20_05_女流66"
+          duration_sec: 3601
+        - page: 8
+          title: "20亿美元开发的游戏，GTA6来啦_2026-11-28_23_20_05_女流66"
+          duration_sec: 3600
+      label: P4–P8 是这场（纯净版）
+    - url: "https://www.bilibili.com/video/BV1dG1NzBEw6?p=4"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      cover_unreliable: true
+      part_details:
+        - page: 4
+          title: "燕云支持dlss5啦_2026-11-28_20_06_28_女流66_弹幕版"
+          duration_sec: 3601
+        - page: 5
+          title: "燕云支持dlss5啦_2026-11-28_21_06_27_女流66_弹幕版"
+          duration_sec: 3601
+        - page: 6
+          title: "燕云支持dlss5啦_2026-11-28_22_06_27_女流66_弹幕版"
+          duration_sec: 246
+        - page: 7
+          title: "20亿美元开发的游戏，GTA6来啦_2026-11-28_22_20_05_女流66_弹幕版"
+          duration_sec: 3601
+      label: P4–P7 是这场前半（弹幕版）
+    - url: "https://www.bilibili.com/video/BV1oH13zdE3x"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: 这场的后半（弹幕版）
+  note: "第二场判定：这天 20:07 开播、次日 00:30 下播（22:10 断线约 10 分钟后重连，前段燕云十六声、后段 GTA6）；同日 13:13 起的那场是 2026-11-28-live-01。 依据录播来源复核收录。"
+  contributed_by: collection-review
