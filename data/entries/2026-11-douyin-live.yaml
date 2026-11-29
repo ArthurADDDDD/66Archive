@@ -1515,7 +1515,7 @@
   tags:
     - 弹幕版
   confidence: medium
-  cover: "http://i2.hdslb.com/bfs/storyff/_00002c1m2wuo3v4oh2izqmc9uqm1a8b_firsti.jpg"
+  cover: "/images/covers/2026-11-25-live-01.jpg"
   sources:
     - url: "https://www.bilibili.com/video/BV1S5yBzpEXP?p=1"
       kind: replay
@@ -1790,7 +1790,7 @@
   games:
     - grand-theft-auto-vi
   confidence: medium
-  cover: "http://i0.hdslb.com/bfs/storyff/_00002zobhid480i0w2qyajb40q5udnb_firsti.jpg"
+  cover: "/images/covers/2026-11-28-live-01.jpg"
   sources:
     - url: "https://www.bilibili.com/video/BV1hH1NzYE5f?p=1"
       kind: replay
