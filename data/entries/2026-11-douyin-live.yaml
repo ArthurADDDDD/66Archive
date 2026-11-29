@@ -1899,3 +1899,27 @@
       label: 这场的后半（弹幕版）
   note: "第二场判定：这天 20:07 开播、次日 00:30 下播（22:10 断线约 10 分钟后重连，前段燕云十六声、后段 GTA6）；同日 13:13 起的那场是 2026-11-28-live-01。 依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-11-29-live-01
+  type: live
+  date: "2026-11-29"
+  title: "20亿美元开发的游戏 GTA6来啦"
+  platform: douyin
+  duration_min: 180
+  games:
+    - grand-theft-auto-vi
+  tags:
+    - 弹幕版
+  confidence: medium
+  cover: "http://i2.hdslb.com/bfs/archive/74f95ec2b017a6da6e4bddbbadbac6834495677a.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1Wb1yzcEzx"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1ph1yzfEDo"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
