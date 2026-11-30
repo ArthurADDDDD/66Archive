@@ -728,6 +728,10 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+      - url: "https://www.bilibili.com/video/BV1MKKiz2Eyf"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
     contributed_by: data-agent
 
     duration_min: 277

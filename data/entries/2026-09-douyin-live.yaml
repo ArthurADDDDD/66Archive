@@ -17,6 +17,10 @@
       kind: replay
       status: alive
       account: bili-fan-heiji
+    - url: "https://www.bilibili.com/video/BV1ZttV6BEVe"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
   note: "自动采集候选经人工审批新建（组 88e905c3-6c4a-4c72-82f1-962f4838d71e）。"
   contributed_by: collection-review
 
@@ -228,6 +232,16 @@
       kind: replay
       status: alive
       account: bili-fan-heiji
+    - url: "https://www.bilibili.com/video/BV1p8YE63EGr"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
+      label: "只有《轨道双子星》那段"
+    - url: "https://www.bilibili.com/video/BV1SoYE6QEAo"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
+      label: "只有看直面会那段"
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
@@ -299,6 +313,10 @@
       kind: replay
       status: alive
       account: bili-fan-heiji
+    - url: "https://www.bilibili.com/video/BV1zjeA6ZEj1"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
@@ -318,6 +336,16 @@
       kind: replay
       status: alive
       account: bili-fan-heiji
+    - url: "https://www.bilibili.com/video/BV1Wjer6GEWs"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
+      label: "只有《教妹妹开车》那段"
+    - url: "https://www.bilibili.com/video/BV1afe669EV1"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
+      label: "只有《深空当铺》那段"
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
