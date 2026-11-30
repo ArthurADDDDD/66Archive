@@ -1913,7 +1913,7 @@
   date: "2026-11-29"
   title: "20亿美元开发的游戏 GTA6来啦"
   platform: douyin
-  duration_min: 180
+  duration_min: 249
   games:
     - grand-theft-auto-vi
   tags:
@@ -1929,7 +1929,7 @@
       kind: replay
       account: bili-fan-bulanbot
       status: alive
-  note: "依据录播来源复核收录。"
+  note: "依据录播来源复核收录。2026-11-30：时长由 180 改为 249 分钟（直播回放巴拉蹦吧那份 5P 从 20:28 连到次日约 00:37，共 14964 秒）；原值是采集落盘时最后几段还没传完。"
   contributed_by: collection-review
 
 - id: 2026-11-30-live-01
