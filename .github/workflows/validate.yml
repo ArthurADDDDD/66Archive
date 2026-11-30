@@ -110,6 +110,9 @@ jobs:
       - name: Verify the home page uses the Beijing date
         run: npm run test:beijing-date
 
+      - name: Verify the home page on-this-day window
+        run: npm run test:today-history
+
       # 读者看到的每一句页面文字都要在 SITE_COPY.texts 里登记，否则后台改不到它。
       # 漏登记不会让构建失败，只会让那句话在后台永远改不动——必须由测试挡住。
       - name: Verify site text registry

@@ -19,8 +19,9 @@ import { HomeStats } from '@/components/HomeStats'
 import { GameCard } from '@/components/GameCard'
 import type { GameCardData } from '@/lib/games'
 import { RandomMemory, type MemoryCandidate } from '@/components/RandomMemory'
-import { TodayInHistoryList, type TodayHistoryRow } from '@/components/TodayInHistoryList'
-import { Eyebrow, SiteFooter } from '@/components/primitives'
+import { TodayInHistoryCard } from '@/components/TodayInHistoryCard'
+import { todayHistoryWindow } from '@/lib/today-history'
+import { SiteFooter } from '@/components/primitives'
 import { LiveRooms, LiveSectionGate, LiveSectionHeading } from '@/components/LiveSection'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
 import { allGameIds, getGameProfile, resolveHomepage, STORY_ACTS } from '@/lib/narrative'
@@ -69,47 +70,10 @@ export default async function HomePage() {
     .filter((_, i) => i % step === 0)
     .map((e) => ({ id: e.id, date: e.date, title: e.title }))
 
-  // 历史上的今天：与构建日「同月同日」的记录，一年一条，从最早的一年数到去年。
-  // 不做 ±N 天的模糊匹配——那一年的这天没有录像，就该留个空，空也是记录。
-  // 「今天」按北京时间算，不按构建机器的时区（见 beijing-date.ts）。
-  const { md: todayMd, year: currentYear } = beijingToday()
-
-  const sameDay = new Map<number, (typeof timeline)[number][]>()
-  for (const e of timeline) {
-    if (e.date.slice(5) !== todayMd) continue
-    const y = Number(e.date.slice(0, 4))
-    // 今年不算——「历史上的今天」看的是过去
-    if (!y || y >= currentYear) continue
-    sameDay.set(y, [...(sameDay.get(y) ?? []), e])
-  }
-
-  const firstYear = timeline.reduce((min, e) => {
-    const y = Number(e.date.slice(0, 4))
-    return y && y < min ? y : min
-  }, currentYear)
-
-  const todayRows: TodayHistoryRow[] = []
-  for (let year = firstYear; year < currentYear; year += 1) {
-    const found = sameDay.get(year) ?? []
-    // 同一天有多条时，优先挑有画面/有游戏的那条，再按开播时间取最早的
-    const picked = [...found].sort((a, b) => {
-      const rich = (e: (typeof timeline)[number]) => (e.cover || e.games.length > 0 ? 0 : 1)
-      return rich(a) - rich(b) || (a.time ?? '').localeCompare(b.time ?? '')
-    })[0]
-    todayRows.push({
-      year,
-      yearsAgo: currentYear - year,
-      item: picked
-        ? {
-            id: picked.id,
-            date: picked.date,
-            title: picked.title,
-            games: picked.games.map((g) => g.name),
-            extra: found.length - 1,
-          }
-        : null,
-    })
-  }
+  // 历史上的今天：同月同日、一年一条。「今天」按北京时间算（见 beijing-date.ts），
+  // 并且从构建那天起往后备一周，浏览器按访问当天挑（见 today-history.ts）。
+  const today = beijingToday()
+  const todayByDate = todayHistoryWindow(timeline)
 
   // 游戏预告：有场次的游戏按场次取前 8。
   // 不按时长排：多游戏直播大量未拆分之前，按时长排出来的只是「已知录像」的名次（docs/game-time.md §4）。
@@ -243,7 +207,7 @@ export default async function HomePage() {
             <LiveSectionHeading sectionId="home-memory" />
             <div className="memory-cards mt-6 grid items-start gap-5 lg:grid-cols-2">
               <RandomMemory pool={memoryPool} total={meaningful.length} />
-              <TodayInHistory rows={todayRows} />
+              <TodayInHistoryCard byDate={todayByDate} buildDate={`${today.year}-${today.md}`} />
             </div>
           </div>
         </section>
@@ -291,22 +255,6 @@ export default async function HomePage() {
         </main>
       </LiveNarrativeSeed>
     </LiveCopySeed>
-  )
-}
-
-/** 历史上的今天：同月同日、一年一条，构建期派生（静态站以构建日为「今天」）。 */
-function TodayInHistory({ rows }: { rows: TodayHistoryRow[] }) {
-  // 标题说清楚这一天最早能回到哪一年——比「N 年前」更有信息量，也随日期自己变。
-  const earliest = rows.find((r) => r.item)?.year ?? null
-  return (
-    <div className="flex flex-col rounded-2xl border border-line/80 bg-surface/25 p-6 sm:p-8 lg:min-h-[var(--memory-card-h)]">
-      <Eyebrow><SiteText id="home-today-eyebrow" /></Eyebrow>
-      {/* 卡片内标题：比节标题低一级，不和「回到过去，只需要一晚。」抢主次 */}
-      <h3 className="mt-3 text-h3 font-semibold text-ink">
-        {earliest ? <SiteText id="home-today-title" vars={{ year: earliest }} /> : <SiteText id="home-today-empty" />}
-      </h3>
-      <TodayInHistoryList rows={rows} />
-    </div>
   )
 }
 
