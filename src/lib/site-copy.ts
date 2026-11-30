@@ -515,6 +515,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'archive-tags-title-search', group: '录播室', label: '标签筛选 · 标题（搜索结果）', text: '这批结果里都有什么' },
     { id: 'archive-tags-hint', group: '录播室', label: '标签筛选 · 操作提示', text: '点一下只看它，再点一下取消，可以多选' },
     { id: 'archive-empty', group: '录播室', label: '没有符合条件的条目时', text: '这里暂时没有符合条件的条目。' },
+    { id: 'archive-empty-search-hint', group: '录播室', label: '搜索没有结果时 · 换个写法的提示', text: '换个叫法试试：游戏的中英文名和常用简称都能搜，日期可以写成 2019.7.9 或 7月9日。' },
     { id: 'archive-tags-empty', group: '录播室', label: '标签筛完一条不剩时', text: '这一批里没有同时满足所选标签的记录。' },
     { id: 'archive-search-limit', group: '录播室', label: '搜索结果太多时', vars: ['count'], text: '仅显示前 {count} 条，请增加关键词继续缩小范围。' },
     { id: 'archive-load-failed-title', group: '录播室', label: '档案加载失败 · 标题', text: '档案数据暂时没有加载成功' },

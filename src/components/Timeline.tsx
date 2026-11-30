@@ -606,6 +606,7 @@ export function Timeline({
           {visible.length === 0 ? (
             <div className="rounded-xl border border-dashed border-line py-20 text-center">
               <p className="text-body text-muted"><SiteText id="archive-empty" /></p>
+              {searching && <p className="measure-note mx-auto mt-2 px-4 text-meta text-faint"><SiteText id="archive-empty-search-hint" /></p>}
               <button onClick={() => set(EMPTY_FILTERS)} className="mt-3 text-meta text-live underline underline-offset-4">清除搜索与筛选</button>
             </div>
           ) : (
