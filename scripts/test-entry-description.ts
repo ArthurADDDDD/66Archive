@@ -19,7 +19,8 @@ for (const entry of ds.entries) {
   if (platform) assert.ok(text.includes(platform), `${entry.id} 摘要应写出平台`)
   if (names.length > 0) assert.ok(text.includes(names[0]), `${entry.id} 摘要应带上游戏名`)
   if (entry.no_public_replay) assert.ok(text.includes('暂无公开录像'), `${entry.id} 没有公开录像应直说`)
-  assert.ok(!/undefined|null|NaN/.test(text), `${entry.id} 摘要里不应出现占位值：${text}`)
+  // 按整词查：游戏名里可能本来就有这几个字母（如 Terminull Brigade）。
+  assert.ok(!/\b(undefined|null|NaN)\b/.test(text), `${entry.id} 摘要里不应出现占位值：${text}`)
   longest = Math.max(longest, text.length)
 }
 assert.ok(longest <= 120, `摘要最长 ${longest} 字，超出搜索结果能显示的范围`)
@@ -32,6 +33,6 @@ assert.ok(gameDescription({ name: 'Brotato', aliases: ['土豆兄弟'], sessions
 assert.ok(!gameDescription({ name: 'Hades', aliases: [], sessions: 4 }).includes('（'), '没有别名时不写括号')
 for (const game of ds.games.values()) {
   const text = gameDescription({ name: game.name, aliases: game.aliases, sessions: 1 })
-  assert.ok(text.length <= 120 && !/undefined|null/.test(text), `${game.id} 游戏页摘要异常：${text}`)
+  assert.ok(text.length <= 120 && !/\b(undefined|null|NaN)\b/.test(text), `${game.id} 游戏页摘要异常：${text}`)
 }
 console.log(`entry descriptions ok: ${ds.entries.length} 条，最长 ${longest} 字`)
