@@ -18,6 +18,11 @@
         kind: replay
         status: alive
         account: bili-fan-bulanbot
+      - url: "https://www.bilibili.com/video/BV1hUpyetEJs"
+        kind: replay
+        status: alive
+        account: bili-fan-threecats
+        label: "只有黑神话开箱和永劫无间手游那段"
     contributed_by: data-agent
     duration_min: 327
 
