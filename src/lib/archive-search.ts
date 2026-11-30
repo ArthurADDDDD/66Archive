@@ -76,22 +76,34 @@ export type EntrySearchIndex = {
   fields: string[]
   /** 原样小写拼起来的文本：查询归一化后为空（只打了标点）时退回旧的子串匹配。 */
   raw: string
-  year: number
-  month: number
-  day: number
+  /** 日期可能不全（画廊里有只知道年份或年月的照片）；缺的那一级，查询一问到就不算命中。 */
+  year?: number
+  month?: number
+  day?: number
+}
+
+/**
+ * 任意几段文字加一个可能不全的日期（「2019」「2019-07」「2019-07-09」）建索引。
+ * 录播室的条目和画廊的照片共用这一套匹配规则。
+ */
+export function buildTextSearchIndex(texts: ReadonlyArray<string | null | undefined>, date: string | null | undefined): EntrySearchIndex {
+  const present = texts.filter((text): text is string => typeof text === 'string' && text !== '')
+  const fields = [...new Set(present.map(normalizeSearchText).filter(Boolean))]
+  const [year, month, day] = (date ?? '').split('-').map((part) => (/^\d+$/.test(part) ? Number(part) : undefined))
+  return { fields, raw: present.join('\n').toLowerCase(), year, month, day }
 }
 
 export function buildEntrySearchIndex(entry: SearchableEntry, aliases: GameAliasMap): EntrySearchIndex {
-  const texts = [
-    entry.title,
-    ...entry.sources.map((source) => source.entryTitle),
-    ...entry.games.flatMap((game) => [game.name, ...(aliases[game.id] ?? [])]),
-    ...entry.tags,
-    entry.seriesName ?? '',
-  ]
-  const fields = [...new Set(texts.map(normalizeSearchText).filter(Boolean))]
-  const [year, month, day] = entry.date.split('-').map(Number)
-  return { fields, raw: texts.join('\n').toLowerCase(), year, month, day }
+  return buildTextSearchIndex(
+    [
+      entry.title,
+      ...entry.sources.map((source) => source.entryTitle),
+      ...entry.games.flatMap((game) => [game.name, ...(aliases[game.id] ?? [])]),
+      ...entry.tags,
+      entry.seriesName,
+    ],
+    entry.date,
+  )
 }
 
 export type SearchQuery = {

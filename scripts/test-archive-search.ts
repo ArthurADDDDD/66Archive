@@ -15,6 +15,7 @@ import { archivePayload } from '../src/lib/archive-data-url'
 import { decodeArchivePayload } from '../src/lib/archive-payload'
 import {
   buildEntrySearchIndex,
+  buildTextSearchIndex,
   matchesSearch,
   parseDateWord,
   parseSearchQuery,
@@ -131,6 +132,16 @@ assert.equal(matchesSearch(fakeIndex, parseSearchQuery('alpha beta')!), true, '�
 // 查询只有标点时退回旧的原样子串匹配，而不是什么都搜不到。
 const punct = buildEntrySearchIndex({ ...fake, title: '？？？' }, {})
 assert.equal(matchesSearch(punct, parseSearchQuery('？？')!), true)
+
+// 画廊照片走同一套规则，日期可能不全。
+const photo = buildTextSearchIndex(['黑神话：悟空 发布会', null, '现场', '2024-08-20', '20:00'], '2024-08-20')
+for (const q of ['黑神话悟空', '2024.8.20', '2024年8月', '8月20日', '2024-08', '现场 2024']) {
+  assert.equal(matchesSearch(photo, parseSearchQuery(q)!), true, `照片应当被「${q}」搜到`)
+}
+const yearOnly = buildTextSearchIndex(['周年合影', '2016'], '2016')
+assert.equal(matchesSearch(yearOnly, parseSearchQuery('2016年')!), true, '只知道年份的照片应当被「2016年」搜到')
+assert.equal(matchesSearch(yearOnly, parseSearchQuery('2016年4月')!), false, '只知道年份的照片不应被具体月份搜到')
+assert.equal(matchesSearch(yearOnly, parseSearchQuery('2016')!), true, '旧规则下年份文字就在被搜文本里，「2016」照样能搜到')
 
 // 别名裁剪：被显示名或更长别名覆盖的不带。
 assert.deepEqual(searchAliasesFor('黑神话：悟空', ['Black Myth: Wukong', '黑神话悟空']), ['Black Myth: Wukong'])

@@ -7,6 +7,7 @@ import { bucketOf, galleryFullSource, type GalleryPhoto, type GalleryQuality, ga
 import { fetchGalleryLikes, toggleGalleryLike as toggleGalleryLikeApi } from '@/lib/gallery-likes-api'
 import { gallerySourceHref } from '@/lib/gallery-href'
 import { yearColor } from '@/lib/ui'
+import { buildTextSearchIndex, matchesSearch, parseSearchQuery } from '@/lib/archive-search'
 import { SearchField } from './SearchField'
 import { TimelineRail, type TimelineRailMark } from './TimelineRail'
 import { SiteText } from './SiteText'
@@ -300,14 +301,22 @@ export function GalleryBoard({
     }
   }, [isLive])
 
+  // 和录播室「搜索全部记录」同一套规则：全半角、大小写、空格和标点不影响；写成日期样子的词按拍摄日期比
+  //（「2019.7.9」「2019年7月」「7月9日」）。每张照片的索引只算一次。
+  const searchIndex = useMemo(
+    () => new Map(photos.map((p) => [p, buildTextSearchIndex([p.title, p.caption, ...(p.tags ?? []), p.date ?? p.year ?? UNDATED_LABEL, p.time], p.date ?? p.year)])),
+    [photos],
+  )
+  const searchQuery = useMemo(() => parseSearchQuery(q), [q])
+
   const visible = useMemo(() => {
     const tagged = tag ? photos.filter((photo) => photo.tags?.includes(tag)) : photos
-    const needle = q.trim().toLowerCase()
-    if (!needle) return tagged
-    return tagged.filter((p) =>
-      `${p.title ?? ''} ${p.caption ?? ''} ${(p.tags ?? []).join(' ')} ${p.date ?? p.year ?? UNDATED_LABEL} ${p.time ?? ''}`.toLowerCase().includes(needle),
-    )
-  }, [photos, q, tag])
+    if (!searchQuery) return tagged
+    return tagged.filter((p) => {
+      const index = searchIndex.get(p)
+      return index ? matchesSearch(index, searchQuery) : false
+    })
+  }, [photos, searchIndex, searchQuery, tag])
 
   const sections = useMemo(() => {
     const map = new Map<string, GalleryPhoto[]>()
