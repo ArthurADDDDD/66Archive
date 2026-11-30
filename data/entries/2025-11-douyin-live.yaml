@@ -53,6 +53,10 @@
         kind: replay
         status: alive
         account: bili-fan-bobi-replay
+      - url: "https://www.bilibili.com/video/BV1ZfCdBaE8Q"
+        kind: replay
+        status: alive
+        account: bili-fan-benxueren
     contributed_by: data-agent
 
     duration_min: 107

@@ -162,7 +162,11 @@
       kind: replay
       status: alive
       account: bili-fan-bulanbot
-  note: "B站「不懒bot」（合集《66弹幕录像屋》）《【女流66】《沉星之序》正式版，吹哥新作推箱子烧脑解谜游戏实况 10.11完整直播录像弹幕版》，4P 共 2:31:25：开播聊天 21:09、沉星之序 21:22 / 22:09 / 23:09。与 2026-10-13 那场《沉星之序》（怪盗基德KID、服部平次的录像都是 20:31 开播）开播时刻不同，是另一场。档案此前缺这一天。标题按录像内容取，不是当天抖音直播间的原题。"
+    - url: "https://www.bilibili.com/video/BV1Pbpp6wEBQ"
+      kind: replay
+      status: alive
+      account: bili-fan-benxueren
+  note: "B站「不懒bot」（合集《66弹幕录像屋》）《【女流66】《沉星之序》正式版，吹哥新作推箱子烧脑解谜游戏实况 10.11完整直播录像弹幕版》，4P 共 2:31:25：开播聊天 21:09、沉星之序 21:22 / 22:09 / 23:09。与 2026-10-13 那场《沉星之序》（怪盗基德KID、服部平次的录像都是 20:31 开播）开播时刻不同，是另一场。档案此前缺这一天：这场是在小号播的——「笨蛋雪人像素头」那份自动录制的文件名是「石小悦_小号播会沉星之序_2026-10-11_21-08-58」，所以主直播间的开播观测没有记到。标题按录像内容取，不是当天抖音直播间的原题。"
   contributed_by: data-agent
 
 - id: 2026-10-12-live-01
@@ -461,6 +465,10 @@
       kind: replay
       account: bili-fan-kid-replay
       status: alive
+    - url: "https://www.bilibili.com/video/BV1BZnr6TE5R"
+      kind: replay
+      status: alive
+      account: bili-fan-benxueren
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
@@ -506,6 +514,11 @@
       kind: replay
       account: bili-fan-kid-replay
       status: alive
+    - url: "https://www.bilibili.com/video/BV1WrxK6fEQJ"
+      kind: replay
+      status: alive
+      account: bili-fan-benxueren
+      label: "一直录到同日第二段结束"
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
@@ -755,5 +768,9 @@
         - page: 13
           title: "2026-10-31 21点场"
           duration_sec: 10545
+    - url: "https://www.bilibili.com/video/BV1cZxH6PEN5"
+      kind: replay
+      status: alive
+      account: bili-fan-benxueren
   note: "晚场（20:06 开播，跨午夜到 00:12）；同日 10:55 起的中午场是 2026-10-31-live-01。时长按本站开播观测记，官方录像 P12–P13 约 238 分钟。 依据录播来源复核收录。"
   contributed_by: collection-review
