@@ -21,6 +21,7 @@ import type { TimelineEntry } from './data'
  * 4. **日期**：只有写成日期样子的词才按日期比，支持 2016-04-08、2016.4.8、20160408、
  *    2016年4月8日、2016年4月、2016年、4月8日。光写数字（「2016」「6」「1.12」）不当日期，
  *    以免一个年份或版本号就把整年的档案捞出来，也不影响「足球经理2024」这类带年份的游戏名。
+ *    例外：和别的词一起写、单独成词的四位年份（「黑神话 2024」）按年份比，也照样按文字比。
  */
 
 /** 游戏 id → 搜索用别名。录播室载荷顶层的可选表，缺了就当空表。 */
@@ -40,7 +41,7 @@ const GENERIC_WORDS = new Set(
 type DateQuery = { year?: number; month?: number; day?: number }
 
 function validDate(year: number | undefined, month: number | undefined, day: number | undefined): DateQuery | null {
-  if (year !== undefined && (year < 2008 || year > 2099)) return null
+  if (year !== undefined && (year < 2008 || year > 2040)) return null
   if (month !== undefined && (month < 1 || month > 12)) return null
   if (day !== undefined && (day < 1 || day > 31)) return null
   return { year, month, day }
@@ -60,6 +61,12 @@ export function parseDateWord(word: string): DateQuery | null {
   m = text.match(/^(\d{1,2})月(\d{1,2})[日号]?$/)
   if (m) return validDate(undefined, Number(m[1]), Number(m[2]))
   return null
+}
+
+/** 多个词里单独写的四位年份（「黑神话 2024」）。只有一个词时不这样认，免得「2016」捞出整年。 */
+function parseYearWord(word: string): DateQuery | null {
+  const m = word.normalize('NFKC').trim().match(/^(\d{4})$/)
+  return m ? validDate(Number(m[1]), undefined, undefined) : null
 }
 
 export type SearchableEntry = Pick<TimelineEntry, 'title' | 'date' | 'games' | 'tags' | 'seriesName' | 'sources'>
@@ -102,7 +109,7 @@ export function parseSearchQuery(query: string): SearchQuery | null {
   if (!raw) return null
   const parts = query.normalize('NFKC').trim().split(/\s+/).filter(Boolean)
   const words = parts
-    .map((part) => ({ text: normalizeSearchText(part), date: parseDateWord(part) }))
+    .map((part) => ({ text: normalizeSearchText(part), date: parseDateWord(part) ?? (parts.length > 1 ? parseYearWord(part) : null) }))
     .filter((word) => word.text !== '' || word.date !== null)
   const specific = words.filter((word) => !GENERIC_WORDS.has(word.text))
   return {
