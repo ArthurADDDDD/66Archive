@@ -69,10 +69,22 @@
     cover: "https://i1.hdslb.com/bfs/archive/a1653093878606710a732b7cee9f51664e2d936c.jpg"
     confidence: medium
     games: [seeing-stars]
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿"
+    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿。2026-11-30 补挂两份：「服部平次」那份是整场，分P 按内容切开——开播聊天 18:05、看《影之刃零》实机 19:32、看《穿越火线：虹》实机 19:55、往左一点 20:00（147 分钟）；「不懒bot」那份只有 20:00 以后的往左一点（标题写《A Little to the Left》，分P 名「20:00 A Little to the Left」到「22:05」），结束时刻与「安乐冈花火w」这份（18:04、19:00、21:00 三段，到约 22:27）一致，三份的 videoshot 都是同一身条纹上衣。20:00 那段是本体还是「看星星」扩展，只凭标题分不清，维持原来的 seeing-stars。"
     sources:
       - url: "https://www.bilibili.com/video/BV1dEbKzvEvc"
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1TgbGzKEVr
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
+        label: "整场，分P 按聊天和游戏分开"
+        note: "B站「服部平次」（合集《女流66》）《【女流66】开播聊天、看《影之刃零》&《穿越火线：虹》实机、和炮炮玩《A Little to the Left》直播录像弹幕版~》，2025-08-11 09:49 投稿，4P 共 262 分钟：1.开播聊天 18:05、2.影之刃零 19:32、3.穿越火线：虹 19:55、4.往左一点 20:00。"
+      - url: https://www.bilibili.com/video/BV1CHtQzTESG
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "只有 20:00 以后的往左一点"
+        note: "B站「不懒bot」（合集《66弹幕录像屋》）《【女流66】跟YJJ玩《A Little to the Left》直播录像弹幕版》，2025-08-12 04:15 投稿，6P 共 2:27:05。"
     contributed_by: data-agent
     duration_min: 263
