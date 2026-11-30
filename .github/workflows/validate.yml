@@ -104,6 +104,9 @@ jobs:
       - name: Verify gallery photos link to archive entries of the same day
         run: npm run test:gallery-day-entries
 
+      - name: Verify entry page descriptions
+        run: npm run test:entry-description
+
       # 读者看到的每一句页面文字都要在 SITE_COPY.texts 里登记，否则后台改不到它。
       # 漏登记不会让构建失败，只会让那句话在后台永远改不动——必须由测试挡住。
       - name: Verify site text registry

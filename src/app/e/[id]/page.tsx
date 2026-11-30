@@ -7,11 +7,12 @@ import { notFound } from 'next/navigation'
 import { buildSourceGroups, getPublicDataset } from '@/lib/data'
 import { visibleGameIds } from '@/lib/games'
 import { PLATFORM_META } from '@/lib/platforms'
-import { formatClock, formatDuration, gameColor } from '@/lib/ui'
+import { formatClock, gameColor } from '@/lib/ui'
 import { actColorForDate } from '@/lib/narrative'
 import { toSeconds, type Platform } from '@/lib/schema'
 import { buildEntryRails } from '@/lib/relations'
 import { photosOnDate } from '@/lib/gallery-day-entries'
+import { entryDescription } from '@/lib/entry-description'
 import { galleryThumbSources } from '@/lib/gallery-photos'
 import { pageMetadata, SITE_DESCRIPTION } from '@/lib/page-metadata'
 import { coverShareImage } from '@/lib/share-image'
@@ -55,7 +56,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const entry = getPublicDataset().entries.find((e) => e.id === id)
+  const ds = getPublicDataset()
+  const entry = ds.entries.find((e) => e.id === id)
   // 站名由根 layout 的 title template 补，这里只给这一场自己的名字。
   return pageMetadata({
     // 这一场自己的封面：只有站内托管、尺寸够大的那批会被采用，其余回落到全站默认图。
@@ -64,7 +66,11 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     path: `/e/${id}/`,
     title: entry ? `${entry.date} ${entry.title}` : '记录',
     description: entry
-      ? `${entry.date}${entry.time ? ` ${entry.time}` : ''} · ${formatDuration(entry.duration_min)} · 只索引，不搬运。`
+      ? entryDescription(
+          entry,
+          visibleGameIds(entry.games).map((g) => ds.games.get(g)?.name ?? g),
+          PLATFORM_META[entry.platform as Platform]?.name,
+        )
       : SITE_DESCRIPTION,
   })
 }
