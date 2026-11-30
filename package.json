@@ -23,6 +23,7 @@
     "test:archive-search": "tsx scripts/test-archive-search.ts",
     "test:gallery-day-entries": "tsx scripts/test-gallery-day-entries.ts",
     "test:entry-description": "tsx scripts/test-entry-description.ts",
+    "test:beijing-date": "tsx scripts/test-beijing-date.ts",
     "test:analytics": "tsx scripts/test-site-analytics.ts",
     "test:site-texts": "tsx scripts/test-site-texts.ts",
     "test:collection-log": "node --import tsx scripts/test-collection-log.ts",
