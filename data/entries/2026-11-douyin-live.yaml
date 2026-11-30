@@ -1923,3 +1923,33 @@
       status: alive
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-11-30-live-01
+  type: live
+  date: "2026-11-30"
+  title: "20亿美元开发的游戏 GTA6来啦"
+  platform: douyin
+  duration_min: 213
+  games:
+    - grand-theft-auto-vi
+  confidence: medium
+  cover: "http://i1.hdslb.com/bfs/archive/923bd96cbea5902cf6a53cd8f85da8dc7037f1a8.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV16M1Xz2EcE"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1z31XzyEaR"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1BV1XzVEZk"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1Ef1RznEa1"
+      kind: replay
+      account: bili-fan-kid-replay
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
