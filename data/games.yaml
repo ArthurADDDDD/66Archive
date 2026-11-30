@@ -4713,6 +4713,7 @@
     aliases:
       - Liar's Bar
       - Liars Bar
+      - 骗子酒吧
     genres:
       - party
       - card
@@ -4733,6 +4734,8 @@
 
   - id: lockdown-protocol
     name: LOCKDOWN Protocol
+    aliases:
+      - 封锁协议
     genres:
       - party
 
@@ -4756,6 +4759,7 @@
     name: Luma Island
     aliases:
       - 卢玛岛
+      - 露玛岛
     genres:
       - simulation
       - adventure
