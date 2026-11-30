@@ -34,6 +34,10 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1Z9iXYVEpr"
+        kind: replay
+        status: alive
+        account: bili-fan-benxueren
     contributed_by: data-agent
 
     duration_min: 95
@@ -53,6 +57,10 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1e4i1YUEJ7"
+        kind: replay
+        status: alive
+        account: bili-fan-benxueren
     contributed_by: data-agent
 
     duration_min: 180
@@ -71,6 +79,10 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1EPqpYFEQU"
+        kind: replay
+        status: alive
+        account: bili-fan-benxueren
     contributed_by: data-agent
 
     duration_min: 185
@@ -89,6 +101,10 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1AwqPYUE8X"
+        kind: replay
+        status: alive
+        account: bili-fan-benxueren
     contributed_by: data-agent
 
     duration_min: 133
@@ -107,6 +123,10 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1tTqGY7E6A"
+        kind: replay
+        status: alive
+        account: bili-fan-benxueren
     contributed_by: data-agent
 
     duration_min: 134
