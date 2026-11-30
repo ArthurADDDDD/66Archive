@@ -197,6 +197,10 @@
       kind: replay
       account: bili-fan-heiji
       status: alive
+    - url: "https://www.bilibili.com/video/BV1PG4z6QEZv"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
@@ -293,6 +297,10 @@
       kind: replay
       account: bili-fan-heiji
       status: alive
+    - url: "https://www.bilibili.com/video/BV1gmW163ED6"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 

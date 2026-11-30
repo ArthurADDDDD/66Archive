@@ -12,6 +12,11 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1oYzmYPEhE"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "无弹幕和弹幕版各一套"
     contributed_by: data-agent
 
     duration_min: 183

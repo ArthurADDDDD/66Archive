@@ -17,6 +17,11 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1E4SRYmENz"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "无弹幕和弹幕版各一套"
     contributed_by: data-agent
 
     duration_min: 207
@@ -34,6 +39,11 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV18VSBYpEkh"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "无弹幕和弹幕版各一套"
     contributed_by: data-agent
 
     duration_min: 138
@@ -51,6 +61,11 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1AnzPYWExU"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "无弹幕和弹幕版各一套"
     contributed_by: data-agent
 
     duration_min: 257
@@ -99,6 +114,11 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1ijB9YLE1u"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "无弹幕和弹幕版各一套"
     contributed_by: data-agent
 
     duration_min: 157

@@ -566,6 +566,14 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1vi8t67E81"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+      - url: "https://www.bilibili.com/video/BV1K58t6aEuP"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
     note: "自动采集候选经人工审批新建（组 0147360e-8b5b-4333-afa9-eb01cea44816）。"
     contributed_by: collection-review
     games: [lord-of-mysteries]
@@ -575,7 +583,7 @@
     date: "2026-08-24"
     title: "how to fish渔力全开"
     platform: douyin
-    duration_min: 240
+    duration_min: 279
     confidence: medium
     cover: "http://i1.hdslb.com/bfs/archive/64bc053e22af7620401cc70bb135c63536635248.jpg"
     sources:
@@ -583,7 +591,15 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
-    note: "自动采集候选经人工审批新建（组 e1863c71-1598-4f6a-b621-ebee2bc1cc46）。"
+      - url: "https://www.bilibili.com/video/BV1dyhK6sEag"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+      - url: "https://www.bilibili.com/video/BV1GghK6UEYk"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
+    note: "自动采集候选经人工审批新建（组 e1863c71-1598-4f6a-b621-ebee2bc1cc46）。2026-11-30：时长由 240 改为 279 分钟。三份录像（怪盗基德KID、不懒bot、服部平次）都是 4:39 左右，20:30 开播到次日约 01:09；怪盗基德KID 那份 5P 是 4×60 分钟加最后 39 分钟，原值少算了最后一段。"
     contributed_by: collection-review
     games: [how-to-fish]
     tags: [弹幕版]
@@ -605,6 +621,15 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV13R8o6oEBp"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "只有《度假咖啡厅模拟器》那段"
+      - url: "https://www.bilibili.com/video/BV12XhF6REKf"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
     note: "自动采集候选经人工审批新建（组 3f6ea491-b1bf-40f3-9c66-25b92ef92d4f）。"
     contributed_by: collection-review
 
@@ -650,6 +675,10 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
+      - url: "https://www.bilibili.com/video/BV1REtN6kEg3"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
     note: "自动采集候选经人工审批新建（组 c18e87ef-3116-4b16-801d-657681b8c56c）。"
     contributed_by: collection-review
 
@@ -671,5 +700,9 @@
         kind: replay
         status: alive
         account: bili-fan-heiji
+      - url: "https://www.bilibili.com/video/BV1x2ta6uEFv"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
     note: "自动采集候选经人工审批新建（组 d0b88360-4523-456b-8e63-1e21ba4f0546）。"
     contributed_by: collection-review

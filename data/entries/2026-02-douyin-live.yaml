@@ -13,6 +13,10 @@
         kind: replay
         status: alive
         account: bili-fan-bulanbot
+      - url: "https://www.bilibili.com/video/BV1gXFWzNEiy"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
     contributed_by: data-agent
 
     duration_min: 231
