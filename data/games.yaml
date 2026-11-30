@@ -73,6 +73,8 @@
       - puzzle
   - id: a-perfect-day
     name: 完美的一天
+    aliases:
+      - A Perfect Day
     genres:
       - adventure
 
@@ -128,6 +130,8 @@
 
   - id: amazing-cultivation-simulator
     name: 了不起的修仙模拟器
+    aliases:
+      - Amazing Cultivation Simulator
     genres:
       - simulation
 
@@ -216,7 +220,8 @@
 
   - id: auction-king
     name: 竞拍之王
-    aliases: []
+    aliases:
+      - BidKing
     genres:
       - strategy
       - party
@@ -241,6 +246,8 @@
 
   - id: back-4-blood
     name: Back 4 Blood
+    aliases:
+      - 喋血复仇
     genres:
       - shooter
 
@@ -417,7 +424,8 @@
 
   - id: changan-stone-dance
     name: 长安石之舞
-    aliases: []
+    aliases:
+      - Sin and Love
     genres:
       - roguelike
       - action
@@ -580,7 +588,8 @@
 
   - id: daodao-wizard
     name: 叨叨巫师
-    aliases: []
+    aliases:
+      - Chant Wizard
     genres:
       - card
       - strategy
@@ -708,7 +717,8 @@
 
   - id: dig-for-dog
     name: 掘地求狗
-    aliases: []
+    aliases:
+      - Pratfall
     genres:
       - action
       - adventure
@@ -721,6 +731,8 @@
 
   - id: dinkum
     name: Dinkum
+    aliases:
+      - 金垦小镇
     genres:
       - simulation
       - survival
@@ -1039,6 +1051,8 @@
 
   - id: fling-to-the-finish
     name: Fling to the Finish
+    aliases:
+      - 终极拉扯
     genres:
       - party
       - racing
@@ -1097,13 +1111,16 @@
 
   - id: gangui-shilu
     name: 港诡实录
+    aliases:
+      - ParanormalHK
     genres:
       - horror
       - adventure
 
   - id: gaodian-zhanji
     name: 高殿战记
-    aliases: []
+    aliases:
+      - Gordian Quest
     genres:
       - card
       - rpg
@@ -1158,6 +1175,8 @@
 
   - id: golf-with-your-friends
     name: Golf with your friends
+    aliases:
+      - 友尽高尔夫
     genres:
       - sports
       - party
@@ -1200,6 +1219,8 @@
       - action
   - id: green-hell
     name: Green Hell
+    aliases:
+      - 绿色地狱
     genres:
       - survival
 
@@ -1225,13 +1246,16 @@
 
   - id: guigu-bahuang
     name: 鬼谷八荒
+    aliases:
+      - Tale of Immortal
     genres:
       - rpg
       - sandbox
 
   - id: guijia-yitu-2
     name: 归家异途2
-    aliases: []
+    aliases:
+      - Home Behind 2
     genres:
       - strategy
       - rpg
@@ -1308,6 +1332,8 @@
 
   - id: hardcore-mecha
     name: HARDCORE MECHA
+    aliases:
+      - 硬核机甲
     genres:
       - action
       - platformer
@@ -1331,6 +1357,8 @@
 
   - id: heiyang
     name: 黑羊
+    aliases:
+      - Black Sheep
     genres:
       - horror
       - adventure
@@ -1447,6 +1475,8 @@
 
   - id: hougong-sanqianren
     name: 后宫三千人
+    aliases:
+      - Harem Of Three Thousand
     genres:
       - chengguang
 
@@ -1497,6 +1527,8 @@
 
   - id: icarus
     name: ICARUS
+    aliases:
+      - 翼星求生
     genres:
       - survival
 
@@ -1566,6 +1598,8 @@
 
   - id: it-takes-two
     name: It Takes Two
+    aliases:
+      - 双人成行
     genres:
       - adventure
       - platformer
@@ -1599,7 +1633,8 @@
 
   - id: jiangshan-beiwang
     name: 江山北望
-    aliases: []
+    aliases:
+      - Mandate Of Heaven
     genres:
       - visual-novel
   - id: juicy-realm
@@ -1718,6 +1753,8 @@
 
   - id: little-cat-and-the-sea
     name: The Little Cat and the Sea
+    aliases:
+      - 小猫与海
     genres:
       - adventure
       - casual
@@ -1837,6 +1874,8 @@
 
   - id: luori-shanqiu
     name: 落日山丘
+    aliases:
+      - Sunset Hills
     genres:
       - rpg
       - adventure
@@ -1932,7 +1971,8 @@
       - action
   - id: mechanical-carnival
     name: 机械狂欢
-    aliases: []
+    aliases:
+      - Machine Party
     genres:
       - party
       - horror
@@ -2057,6 +2097,8 @@
 
   - id: moying-xiazong
     name: 墨影侠踪
+    aliases:
+      - "Mohism: Battle of Words"
     genres:
       - visual-novel
       - puzzle
@@ -2071,6 +2113,8 @@
 
   - id: my-friend-pedro
     name: My Friend Pedro
+    aliases:
+      - 我的朋友佩德罗
     genres:
       - shooter
       - action
@@ -2101,6 +2145,8 @@
       - action
   - id: necesse
     name: Necesse
+    aliases:
+      - 奈斯启示录
     genres:
       - survival
 
@@ -2158,7 +2204,8 @@
 
   - id: nvdiao
     name: 女吊
-    aliases: []
+    aliases:
+      - Scarlet Idol
     genres:
       - horror
       - puzzle
@@ -2330,12 +2377,15 @@
 
   - id: phasmophobia
     name: Phasmophobia
+    aliases:
+      - 恐鬼症
     genres:
       - horror
 
   - id: phonopolis
     name: Phonopolis
-    aliases: []
+    aliases:
+      - 喇叭之城
     genres:
       - adventure
   - id: pico-park
@@ -2385,6 +2435,8 @@
       - puzzle
   - id: powerwash-simulator
     name: PowerWash Simulator
+    aliases:
+      - 冲就完事模拟器
     genres:
       - simulation
       - casual
@@ -2552,7 +2604,8 @@
 
   - id: repair-story
     name: 维修物语
-    aliases: []
+    aliases:
+      - "ReStory: Chill Electronics Repairs"
     genres:
       - simulation
   - id: resident-evil-2
@@ -2692,6 +2745,8 @@
       - open-world
   - id: rubber-bandits
     name: Rubber Bandits
+    aliases:
+      - 橡胶强盗
     genres:
       - party
 
@@ -2765,6 +2820,8 @@
 
   - id: sanfu
     name: 三伏
+    aliases:
+      - Sanfu
     genres:
       - puzzle
       - adventure
@@ -2798,13 +2855,16 @@
 
   - id: shady-part-of-me
     name: Shady Part of Me
-    aliases: []
+    aliases:
+      - 我的阴暗面
     genres:
       - puzzle
       - platformer
 
   - id: shanhai-lvren
     name: 山海旅人
+    aliases:
+      - The Rewinder
     genres:
       - puzzle
       - adventure
@@ -3356,11 +3416,15 @@
 
   - id: two-point-campus
     name: Two Point Campus
+    aliases:
+      - 双点校园
     genres:
       - simulation
 
   - id: two-point-hospital
     name: Two Point Hospital
+    aliases:
+      - 双点医院
     genres:
       - simulation
 
@@ -3461,6 +3525,8 @@
 
   - id: volcanos-daughter
     name: 火山的女儿
+    aliases:
+      - Volcano Princess
     genres:
       - roguelike
       - action
@@ -3637,12 +3703,15 @@
       - open-world
   - id: wuzhu-xingyuan
     name: 无主星渊
-    aliases: []
+    aliases:
+      - Wildgate
     genres:
       - shooter
       - action
   - id: xi
     name: 汐
+    aliases:
+      - Shio
     genres:
       - platformer
       - action
@@ -3655,11 +3724,15 @@
 
   - id: xianjian-kezhan-2
     name: 仙剑客栈2
+    aliases:
+      - Sword and Fairy Inn 2
     genres:
       - simulation
 
   - id: xiaobai-tu-dianshang
     name: 小白兔电商
+    aliases:
+      - Bunny e-Shop
     genres:
       - visual-novel
       - simulation
@@ -3688,6 +3761,8 @@
 
   - id: yifang-lingtian
     name: 一方灵田
+    aliases:
+      - Immortal Life
     genres:
       - simulation
       - rpg
@@ -3760,6 +3835,8 @@
 
   - id: zhanyao-xing
     name: 斩妖行
+    aliases:
+      - Eastern Exorcist
     genres:
       - action
       - arpg
@@ -3774,6 +3851,8 @@
 
   - id: zhi-jiayi
     name: 纸嫁衣
+    aliases:
+      - Paper Bride
     genres:
       - horror
       - puzzle
@@ -3793,6 +3872,8 @@
 
   - id: chixiang
     name: 吃香
+    aliases:
+      - Ghost Feed
     genres:
       - puzzle
       - horror
@@ -3813,12 +3894,16 @@
 
   - id: death-cathedral
     name: 死亡教堂
+    aliases:
+      - Corpse Keeper
     genres:
       - arpg
       - soulslike
 
   - id: diaoyu-tiantang
     name: 钓鱼天堂
+    aliases:
+      - Fishing Paradiso
     genres:
       - simulation
 
@@ -3847,6 +3932,8 @@
 
   - id: huang-laobing
     name: 黄老饼梦游惊奇
+    aliases:
+      - Bing in Wonderland
     genres:
       - platformer
       - casual
@@ -3858,6 +3945,8 @@
 
   - id: jiyi-bianjing
     name: 记忆边境
+    aliases:
+      - Thymesia
     genres:
       - soulslike
       - action
@@ -3906,12 +3995,16 @@
 
   - id: maoxian-gongshe
     name: 冒险公社
+    aliases:
+      - Journey of Greed
     genres:
       - strategy
       - card
 
   - id: migong-dazhentan
     name: 迷宫大侦探
+    aliases:
+      - "Labyrinth City: Pierre the Maze Detective"
     genres:
       - puzzle
       - casual
@@ -3989,6 +4082,8 @@
 
   - id: taoyi-dashi
     name: 陶艺大师
+    aliases:
+      - Master Of Pottery
     genres:
       - simulation
       - casual
@@ -4040,12 +4135,16 @@
 
   - id: yinmi-de-jiaoluo
     name: 隐秘的角落
+    aliases:
+      - The Bad Kids
     genres:
       - puzzle
       - adventure
 
   - id: zhanjiang-duwo
     name: 战匠杜沃
+    aliases:
+      - Dwerve
     genres:
       - tower-defense
       - arpg
@@ -4787,6 +4886,8 @@
 
   - id: matrix-zero-day-crisis
     name: 矩阵：零日危机
+    aliases:
+      - Terminull Brigade
     genres:
       - roguelike
       - shooter
@@ -5038,6 +5139,8 @@
 
   - id: techtonica
     name: Techtonica
+    aliases:
+      - 星核工厂
     genres:
       - simulation
 
@@ -5346,6 +5449,8 @@
 
   - id: superliminal
     name: Superliminal
+    aliases:
+      - 超阈限空间
     genres:
       - puzzle
 
@@ -5439,12 +5544,16 @@
 
   - id: jiaomeimeikaiche
     name: 教妹妹开车
+    aliases:
+      - Teach My Little Sister How To Drive
     genres:
       - simulation
       - casual
 
   - id: kongzhigongzhen
     name: 控制：共振
+    aliases:
+      - CONTROL Resonant
     genres:
       - action
       - arpg
@@ -5906,6 +6015,8 @@
 
   - id: chenxingzhixu
     name: 沉星之序
+    aliases:
+      - Order of the Sinking Star
 
   - id: duet
     name: Duet
@@ -5938,6 +6049,8 @@
 
   - id: planet-zoo-2
     name: 动物园之星2
+    aliases:
+      - Planet Zoo 2
     genres:
       - simulation
       - strategy
