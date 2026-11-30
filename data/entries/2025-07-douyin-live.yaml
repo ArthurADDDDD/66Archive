@@ -402,6 +402,11 @@
           - page: 10
             title: 7月24日 20点05场 P10
             duration_sec: 3601
+      - url: "https://www.bilibili.com/video/BV1pj8TzSEkM"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "当天三场合录：P12–P17 是这场"
     contributed_by: data-agent
 
     duration_min: 181
@@ -430,6 +435,11 @@
         kind: replay
         status: alive
         account: bili-fan-bobi-replay
+      - url: "https://www.bilibili.com/video/BV1pj8TzSEkM"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "当天三场合录：P1–P11 是这场"
     contributed_by: data-agent
 
     duration_min: 315
@@ -458,6 +468,11 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+      - url: "https://www.bilibili.com/video/BV1pj8TzSEkM"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "当天三场合录：P18–P21 是这场"
     contributed_by: data-agent
 
     duration_min: 87

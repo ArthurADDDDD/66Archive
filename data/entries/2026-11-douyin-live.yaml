@@ -518,6 +518,11 @@
           title: "19:21"
           duration_sec: 1007
       label: "P1–P3 是这场（弹幕版）"
+    - url: "https://www.bilibili.com/video/BV1sdsS6LE4b"
+      kind: replay
+      status: alive
+      account: bili-fan-heiji
+      label: "当天两场合录：P1–P3 是这场"
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
   games: [grand-theft-auto-vi]
@@ -588,6 +593,11 @@
           title: "20亿美元开发的游戏，GTA6他来了_2026-11-19_01_17_14_女流66_弹幕版"
           duration_sec: 2714
       label: "P2–P4 是这场（弹幕版）"
+    - url: "https://www.bilibili.com/video/BV1sdsS6LE4b"
+      kind: replay
+      status: alive
+      account: bili-fan-heiji
+      label: "当天两场合录：P4–P7 是这场"
   note: "第二场判定：这天 23:18 开播、02:02 下播，录像分 P 从 23:18 开始；同日 18:20 起的那场是 2026-11-18-live-01。 依据录播来源复核收录。"
   contributed_by: collection-review
   games: [grand-theft-auto-vi]
