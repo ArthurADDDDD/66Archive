@@ -11,6 +11,8 @@ import { formatClock, formatDuration, gameColor } from '@/lib/ui'
 import { actColorForDate } from '@/lib/narrative'
 import { toSeconds, type Platform } from '@/lib/schema'
 import { buildEntryRails } from '@/lib/relations'
+import { photosOnDate } from '@/lib/gallery-day-entries'
+import { galleryThumbSources } from '@/lib/gallery-photos'
 import { pageMetadata, SITE_DESCRIPTION } from '@/lib/page-metadata'
 import { coverShareImage } from '@/lib/share-image'
 import { InlineTagCalibration } from '@/components/InlineTagCalibration'
@@ -143,6 +145,8 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
   const games = visibleGameIds(entry.games).map((g) => ({ id: g, name: ds.games.get(g)?.name ?? g, known: ds.games.has(g) }))
   const seriesDef = entry.series ? ds.series.get(entry.series) : undefined
   const rails = buildEntryRails(entry, ds)
+  // 画廊里画面日期就是这一天的照片（纪念版在前），最多摆六张，点进去在画廊里打开那一张。
+  const dayPhotos = photosOnDate(entry.date).slice(0, 6)
 
   // 两千多个条目页共用同一份：只带条目页自己的固定文字（`entry-`），几百字节。
   const bakedCopy = await fetchBakedPageCopy([], { texts: ['entry-'] })
@@ -294,6 +298,42 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
         <NeighborLink entry={older} direction="prev" />
         <NeighborLink entry={newer} direction="next" />
       </nav>
+
+      {dayPhotos.length > 0 && (
+        <section aria-labelledby="entry-day-photos" className="border-t border-line py-12 sm:py-16">
+          <div className="site-container px-page">
+            <Eyebrow>Gallery · 画廊</Eyebrow>
+            <h2 id="entry-day-photos" className="mt-2 text-h3 font-semibold text-ink">
+              <SiteText id="entry-day-photos-title" />
+            </h2>
+            <div className="mt-6 grid grid-cols-3 gap-1.5 sm:grid-cols-6">
+              {dayPhotos.map((photo) => {
+                const sources = galleryThumbSources(photo.thumb)
+                return (
+                  <Link
+                    key={photo.id}
+                    prefetch={false}
+                    href={`/gallery/?photo=${encodeURIComponent(photo.id)}`}
+                    className="ui-press block aspect-square overflow-hidden rounded-[4px] bg-raised"
+                  >
+                    <picture className="block h-full w-full">
+                      {sources ? <source type="image/avif" srcSet={sources.avif} sizes="(min-width: 640px) 160px, 33vw" /> : null}
+                      {sources ? <source type="image/webp" srcSet={sources.webp} sizes="(min-width: 640px) 160px, 33vw" /> : null}
+                      <img
+                        src={photo.thumb}
+                        alt={photo.title ?? photo.caption ?? `${entry.date} 的照片`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </picture>
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       <RelatedRail rails={rails} />
 

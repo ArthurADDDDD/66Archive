@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { withDayEntries } from './gallery-day-entries'
 import { getGalleryCollections } from './gallery-photos-manifest'
 
 /**
@@ -17,7 +18,7 @@ let cached: { body: string; url: string } | null = null
 
 function build(): { body: string; url: string } {
   if (cached) return cached
-  const body = JSON.stringify(getGalleryCollections().all)
+  const body = JSON.stringify(withDayEntries(getGalleryCollections().all))
   const version = createHash('sha256').update(body).digest('hex').slice(0, 12)
   cached = { body, url: `/gallery/all-photos.json?v=${version}` }
   return cached

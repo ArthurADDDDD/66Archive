@@ -33,6 +33,11 @@ export type GalleryPhoto = {
    * 老照片的清单里没有这个键，所以是可选的——`undefined` 与 `null` 都表示「没有署名」。
    */
   credit?: string | null
+  /**
+   * 构建期派生（见 gallery-day-entries.ts）：档案里与这张照片同一天的公开条目 id。
+   * 灯箱据此给出「这一天的直播」入口。只有日期精确到天才会有；旧版全量 JSON 没有这个键，按没有处理。
+   */
+  entries?: string[]
   /** 后台隐藏开关：已收录但暂不展示（重复、待复核等），不是「删除」。 */
   hidden: boolean
   /**
