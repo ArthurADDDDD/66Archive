@@ -101,6 +101,10 @@
       status: alive
       account: bili-fan-heiji
       cover: "http://i1.hdslb.com/bfs/archive/8ce419b288fdd904ddf379c4b1cda77b20e7ef35.jpg"
+    - url: "https://www.bilibili.com/video/BV1EKtZ6aEEd"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
   note: "前一场（18:00 开播），依据录播来源复核收录。采集审批时与同日鬼武者场撞号被覆盖，2026-10-16 补回；编号晚于鬼武者场是为不改已发布链接。"
   contributed_by: collection-review
 
@@ -443,6 +447,10 @@
       kind: replay
       status: alive
       account: bili-fan-heiji
+    - url: "https://www.bilibili.com/video/BV1zzh76tEPU"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
@@ -464,6 +472,10 @@
       kind: replay
       status: alive
       account: bili-fan-heiji
+    - url: "https://www.bilibili.com/video/BV14Shn6EE5H"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
   note: "第二场判定：晚上又开播了 依据录播来源复核收录。"
   contributed_by: collection-review
 

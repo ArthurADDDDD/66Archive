@@ -121,6 +121,10 @@
       - url: "https://www.bilibili.com/video/BV1FV7ezWEhJ"
         kind: replay
         status: alive
+      - url: "https://www.bilibili.com/video/BV1g27hzPEhi"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
     contributed_by: data-agent
 
     duration_min: 197
@@ -651,6 +655,10 @@
       - url: "https://www.bilibili.com/video/BV1wRKozeEUd"
         kind: replay
         status: alive
+      - url: "https://www.bilibili.com/video/BV1ixKRz1ELK"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
     contributed_by: data-agent
 
     duration_min: 305
@@ -694,6 +702,10 @@
         kind: replay
         status: alive
         account: bili-fan-bobi-replay
+      - url: "https://www.bilibili.com/video/BV14XKfzCE5e"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
     segments:
       - at: 00:00:00
         label: 异人之下二测
