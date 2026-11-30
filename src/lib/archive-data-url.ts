@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { getPublicDataset, toTimelineEntries } from './data'
 import { encodeArchivePayload, type EncodedArchivePayload } from './archive-payload'
+import { searchAliasesFor } from './archive-search'
 
 /**
  * 录播室载荷的**构建期身份**。
@@ -56,10 +57,17 @@ function build(): { payload: EncodedArchivePayload; url: string } {
 
   // 只收录播室里真的出现过、且已有类型的游戏。
   const gameGenres: Record<string, string[]> = {}
+  // 别名同理只收出现过的游戏，并且只带显示名覆盖不到的那几条（见 searchAliasesFor）。
+  const gameAliases: Record<string, string[]> = {}
   for (const entry of entries) {
     for (const game of entry.games) {
-      const genres = ds.games.get(game.id)?.genres
+      const known = ds.games.get(game.id)
+      const genres = known?.genres
       if (genres && genres.length > 0) gameGenres[game.id] = genres
+      if (known && !(game.id in gameAliases)) {
+        const aliases = searchAliasesFor(game.name, known.aliases)
+        if (aliases.length > 0) gameAliases[game.id] = aliases
+      }
     }
   }
 
@@ -68,6 +76,7 @@ function build(): { payload: EncodedArchivePayload; url: string } {
     isDemo: ds.isDemo,
     hiddenUnreviewed: allEntries.length - entries.length,
     gameGenres,
+    gameAliases,
   })
 
   // 与 route handler 实际发出去的字节一致：`Response.json` 用的就是 JSON.stringify。

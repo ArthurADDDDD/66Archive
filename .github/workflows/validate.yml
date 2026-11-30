@@ -97,6 +97,10 @@ jobs:
       - name: Verify archive payload encoding
         run: npm run test:archive-payload
 
+      # 搜索错了不报错，只会「明明有那一场，就是搜不到」：拿真实载荷测别名、写法、日期和只加不减。
+      - name: Verify archive search matching
+        run: npm run test:archive-search
+
       # 读者看到的每一句页面文字都要在 SITE_COPY.texts 里登记，否则后台改不到它。
       # 漏登记不会让构建失败，只会让那句话在后台永远改不动——必须由测试挡住。
       - name: Verify site text registry

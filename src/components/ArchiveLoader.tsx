@@ -49,6 +49,7 @@ function ArchiveVersion({ nav, dataUrl }: { nav: ArchiveNav; dataUrl: string }) 
           entries={payload.entries}
           isDemo={payload.isDemo}
           hiddenUnreviewed={payload.hiddenUnreviewed}
+          gameAliases={payload.gameAliases}
           extra={<ArchiveBreadcrumb />}
         />
       </GameGenresProvider>
