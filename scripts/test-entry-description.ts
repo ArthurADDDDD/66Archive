@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict'
 import { getPublicDataset } from '../src/lib/data'
-import { entryDescription } from '../src/lib/entry-description'
+import { entryDescription, gameDescription } from '../src/lib/entry-description'
 import { visibleGameIds } from '../src/lib/games'
 import { PLATFORM_META } from '../src/lib/platforms'
 import type { Platform } from '../src/lib/schema'
@@ -25,4 +25,13 @@ for (const entry of ds.entries) {
 assert.ok(longest <= 120, `摘要最长 ${longest} 字，超出搜索结果能显示的范围`)
 const sample = ds.entries.find((entry) => entry.id === '2015-02-04-live-01')
 if (sample) console.log(entryDescription(sample, visibleGameIds(sample.games).map((g) => ds.games.get(g)?.name ?? g), PLATFORM_META[sample.platform as Platform]?.name))
+// 游戏页：带她的名字和另一种文字的叫法（有的话）。
+const stardew = gameDescription({ name: '星露谷物语', aliases: ['Stardew Valley'], sessions: 42, firstDate: '2016-03-01', lastDate: '2024-01-01' })
+assert.equal(stardew, '女流66 玩《星露谷物语》（Stardew Valley）的录像：档案收录 42 场，2016-03-01 至 2024-01-01。只索引，不搬运。')
+assert.ok(gameDescription({ name: 'Brotato', aliases: ['土豆兄弟'], sessions: 18 }).includes('（土豆兄弟）'))
+assert.ok(!gameDescription({ name: 'Hades', aliases: [], sessions: 4 }).includes('（'), '没有别名时不写括号')
+for (const game of ds.games.values()) {
+  const text = gameDescription({ name: game.name, aliases: game.aliases, sessions: 1 })
+  assert.ok(text.length <= 120 && !/undefined|null/.test(text), `${game.id} 游戏页摘要异常：${text}`)
+}
 console.log(`entry descriptions ok: ${ds.entries.length} 条，最长 ${longest} 字`)

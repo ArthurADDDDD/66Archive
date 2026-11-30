@@ -14,12 +14,13 @@ import { fetchBakedPageCopy } from '@/lib/baked-content'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
 import { pageMetadata, SITE_DESCRIPTION } from '@/lib/page-metadata'
 import { proxyImageSrcSet } from '@/lib/platforms'
-import { actColorForDate, allGameIds, getGameProfile, type GameProfile } from '@/lib/narrative'
+import { actColorForDate, allGameIds, getGameProfile } from '@/lib/narrative'
 import { buildGameRails } from '@/lib/relations'
 import { coverShareImage } from '@/lib/share-image'
 import { recordingsForGame } from '@/lib/game-recordings'
 import { gameFootageEntry } from '@/lib/game-footage'
 import { sharedSourceIds } from '@/lib/source-scope'
+import { gameDescription } from '@/lib/entry-description'
 
 /**
  * 游戏详情（Slice B 核心）。
@@ -39,17 +40,6 @@ export function generateStaticParams() {
  * 不提时长：时长只能以「相关录像」区间加覆盖说明的形式出现（docs/game-time.md §4），
  * 社交卡片放不下那些说明，单写一个小时数会被读成游玩时长。
  */
-function gameShareDescription(profile: GameProfile): string {
-  const span =
-    profile.firstDate && profile.lastDate
-      ? profile.firstDate === profile.lastDate
-        ? `${profile.firstDate}`
-        : `${profile.firstDate} 至 ${profile.lastDate}`
-      : null
-  const counted = `档案收录 ${profile.sessions} 场`
-  return `${profile.name}：${span ? `${counted}，${span}` : counted}。只索引，不搬运。`
-}
-
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const profileId = id === 'maplestory-classic' ? 'maplestory' : id
@@ -62,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     path: `/games/${profileId}/`,
     // 站名由根 layout 的 title template 补，这里只给这一款自己的名字。
     title: profile ? `${profile.name} · 游戏收藏架` : '游戏',
-    description: profile ? gameShareDescription(profile) : SITE_DESCRIPTION,
+    description: profile ? gameDescription(profile) : SITE_DESCRIPTION,
   })
 }
 
