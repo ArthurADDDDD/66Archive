@@ -111,6 +111,9 @@ assertCovers(`${y}年${m}月`, entries.filter((entry) => entry.date.startsWith(`
 const year2016 = entries.filter((entry) => entry.date.startsWith('2016-'))
 assertCovers('2016年', year2016, '2016 年')
 assertCovers('黑神话 2024年', withGame('black-myth-wukong').filter((entry) => entry.date.startsWith('2024-')), '2024 年的黑神话')
+// 和别的词一起写的四位年份按年份比；单独一个「2016」仍只按文字搜（见下）。
+assertCovers('黑神话 2024', withGame('black-myth-wukong').filter((entry) => entry.date.startsWith('2024-')), '2024 年的黑神话')
+assertCovers('fall guys 2021', withGame('fall-guys').filter((entry) => entry.date.startsWith('2021-')), '2021 年的糖豆人')
 // 光写数字不当日期：「2016」只搜文字，不该把 2016 年整年都捞出来；版本号也一样。
 assert.ok(search('2016').length < year2016.length, '「2016」不应按年份匹配整年档案')
 assert.equal(parseDateWord('2016'), null)
