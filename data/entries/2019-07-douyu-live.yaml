@@ -418,6 +418,11 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV1wt411u7Dq
+        kind: replay
+        status: alive
+        label: "比赛帮电竞小报的录像"
+        note: "B站「比赛帮电竞小报」（uid 285355169）《第二季天下第一斗歌大会淘汰赛DAY3 王师傅VS女流66 7.29》，2019-08-02 投稿，单P 6581 秒；标题自带日期与对阵，与 2019-07-09 那期（BV1vt41137Jc）同一投稿号。2026-11-30 从 archive.org 上 saveweb 的 B站备份合集（bilibili_videos）索引里比对出来，B站原视频仍可播放。"
     contributed_by: data-agent
 
   - id: 2019-07-30-live-01
