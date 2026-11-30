@@ -2782,6 +2782,9 @@
       - 锈湖系列
       - 绣湖系列
       - 生锈小湖
+      - 兔子先生的魔术秀
+      - 湖之仆从
+      - Servant of the Lake
     genres:
       - puzzle
   - id: sakuna
@@ -4618,6 +4621,7 @@
     name: 家族崛起
     aliases:
       - House of Legacy
+      - 吾今有世家
     genres:
       - simulation
 
@@ -5138,6 +5142,8 @@
 
   - id: supermarket-chaos
     name: 混乱超市
+    aliases:
+      - Supermarket Chaos
     genres:
       - puzzle
       - casual
