@@ -379,6 +379,39 @@ export function GalleryBoard({
     }
   }, [liveWall])
 
+  // 条目页「这一天的照片」点进来：`?photo=<id>`。纪念版里有就直接打开；没有就切到全量版，取到后再打开。
+  // 和合集参数一样只在挂载后认一次。参数在关掉灯箱时才从地址里拿掉（见 closeLightbox）：
+  // 挂载时就改地址，会被路由水合时写回的初始地址盖掉。
+  const pendingPhoto = useRef<string | null>(null)
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('photo')
+    if (!id) return
+    if (featuredPhotos.some((photo) => photo.id === id)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setOpenId(id)
+      return
+    }
+    pendingPhoto.current = id
+    setCollection('all')
+    onWantAll?.()
+    // 一次性的地址恢复：只在挂载时认，之后列表变化不该再触发。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useEffect(() => {
+    const id = pendingPhoto.current
+    if (!id || !allPhotos) return
+    pendingPhoto.current = null
+    if (allPhotos.some((photo) => photo.id === id)) setOpenId(id)
+  }, [allPhotos])
+
+  const closeLightbox = useCallback(() => {
+    setOpenId(null)
+    const url = new URL(window.location.href)
+    if (!url.searchParams.has('photo')) return
+    url.searchParams.delete('photo')
+    window.history.replaceState(null, '', url)
+  }, [])
+
   const chooseCollection = (next: CollectionMode) => {
     if (next === 'all') onWantAll?.()
     if (next === collection) return
@@ -653,7 +686,7 @@ export function GalleryBoard({
       {openIndex >= 0 &&
         typeof document !== 'undefined' &&
         createPortal(
-          <Lightbox photo={visible[openIndex]} index={openIndex} total={visible.length} visible={visible} onClose={() => setOpenId(null)} onStep={step} />,
+          <Lightbox photo={visible[openIndex]} index={openIndex} total={visible.length} visible={visible} onClose={closeLightbox} onStep={step} />,
           document.body,
         )}
       </>
@@ -1478,6 +1511,20 @@ function Lightbox({
           {/* 访客投稿的署名。和 source 同一档字重（text-meta text-faint），
               不给链接不给颜色——写出来但不抢眼是这一行的全部设计意图。 */}
           {photo.credit && <span className="shrink-0 text-meta text-faint">{photo.credit}</span>}
+          {/* 档案里同一天有直播：只有一场直达条目页，几场就进录播室按这一天搜。 */}
+          {photo.entries && photo.entries.length > 0 && (
+            <Link
+              prefetch={false}
+              href={photo.entries.length === 1 ? `/e/${photo.entries[0]}/` : `/archive/?q=${photo.date ?? ''}`}
+              className="ui-press shrink-0 text-meta text-live underline decoration-live/40 underline-offset-4 hover:text-ink"
+            >
+              {photo.entries.length === 1 ? (
+                <SiteText id="gallery-lightbox-day-entry" />
+              ) : (
+                <SiteText id="gallery-lightbox-day-entries" vars={{ count: photo.entries.length }} />
+              )}
+            </Link>
+          )}
         </div>
       </div>
     </div>

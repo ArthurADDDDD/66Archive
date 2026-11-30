@@ -13,6 +13,7 @@ import { GalleryFeatureVideo } from '@/components/GalleryFeatureVideo'
 import { getGalleryCollections } from '@/lib/gallery-photos-manifest'
 import { getLiveWallSummary } from '@/lib/gallery-live-wall'
 import { galleryAllPhotosUrl } from '@/lib/gallery-all-data'
+import { withDayEntries } from '@/lib/gallery-day-entries'
 
 /** 标题、简介、canonical 与社交卡片都由 `pageMetadata()` 一次给齐（见该文件注释）。 */
 export const metadata: Metadata = pageMetadata({
@@ -75,7 +76,7 @@ export default async function GalleryPage() {
         {collections.all.length > 0 && (
           <section className="site-container-wide px-page pb-20">
             <GalleryLiveBoard
-              featuredPhotos={collections.featured}
+              featuredPhotos={withDayEntries(collections.featured)}
               allSource={{ url: galleryAllPhotosUrl(), count: collections.all.length }}
               liveWall={liveWall}
             />
