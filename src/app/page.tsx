@@ -1,6 +1,7 @@
 import { LiveCopySeed } from '@/components/LiveCopySeed'
 import { SiteText } from '@/components/SiteText'
 import type { Metadata } from 'next'
+import { beijingToday } from '@/lib/beijing-date'
 import { pageMetadata, SITE_DESCRIPTION } from '@/lib/page-metadata'
 import Link from 'next/link'
 import { SiteNav } from '@/components/SiteNav'
@@ -70,9 +71,8 @@ export default async function HomePage() {
 
   // 历史上的今天：与构建日「同月同日」的记录，一年一条，从最早的一年数到去年。
   // 不做 ±N 天的模糊匹配——那一年的这天没有录像，就该留个空，空也是记录。
-  const today = new Date()
-  const todayMd = `${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`
-  const currentYear = today.getFullYear()
+  // 「今天」按北京时间算，不按构建机器的时区（见 beijing-date.ts）。
+  const { md: todayMd, year: currentYear } = beijingToday()
 
   const sameDay = new Map<number, (typeof timeline)[number][]>()
   for (const e of timeline) {
