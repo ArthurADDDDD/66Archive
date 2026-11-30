@@ -145,12 +145,13 @@ export function Timeline({
     // 范围一变，挂在旧范围上的月内标签筛选就没有意义了——清掉，别让上一批的标签压着新结果。
     setTagSelection(EMPTY_TAG_SELECTION)
     setGridExpandedId(null)
-    setFilters((prev) => {
-      const next = { ...prev, ...patch }
-      writeUrl(next, activeYear, activeMonth)
-      return next
-    })
-  }, [activeMonth, activeYear, writeUrl])
+    // 地址在事件里写，不写进 setFilters 的更新函数：更新函数在渲染阶段执行，而 history.replaceState
+    // 会让 Next 的路由跟着更新，React 因此报「渲染 Timeline 时更新了 Router」。
+    // 调用方都按当前 filters 算补丁、每次事件只调一次，所以直接在当前值上合并。
+    const next = { ...filters, ...patch }
+    setFilters(next)
+    writeUrl(next, activeYear, activeMonth)
+  }, [activeMonth, activeYear, filters, writeUrl])
 
   const selectYear = useCallback((year: number) => {
     const nextFilters = filters.q ? { ...filters, q: '' } : filters
