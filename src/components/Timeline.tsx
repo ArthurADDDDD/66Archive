@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type MouseEve
 import { useSearchParams } from 'next/navigation'
 import { readArchiveQuery, writeArchiveQuery } from '@/lib/archive-query'
 import type { TimelineEntry } from '@/lib/data'
+import { buildEntrySearchIndex, matchesSearch, parseSearchQuery, type EntrySearchIndex, type GameAliasMap } from '@/lib/archive-search'
 import { MONTH_CN } from '@/lib/ui'
 import { EntryGrid } from './EntryGrid'
 import { EntryRow } from './EntryRow'
@@ -51,14 +52,20 @@ function formatHoursTag(minutes: number): string {
   return `${Math.round(minutes / 60)} 小时`
 }
 
+/** 载荷没带别名表（边缘上的上一版）时用的空表；放在模块里，免得每次渲染都换一个对象、让索引白算。 */
+const NO_ALIASES: GameAliasMap = {}
+
 export function Timeline({
   entries,
   isDemo,
+  gameAliases,
   extra,
 }: {
   entries: TimelineEntry[]
   isDemo: boolean
   hiddenUnreviewed?: number
+  /** 游戏 id → 搜索用别名（载荷顶层的可选表）。没有时搜索只认显示名。 */
+  gameAliases?: GameAliasMap
   /** 录播室页头右侧插槽（面包屑 / 回编年史入口） */
   extra?: React.ReactNode
 }) {
@@ -190,19 +197,26 @@ export function Timeline({
     if (candidates[0] !== undefined) selectYear(candidates[0])
   }, [selectYear, years])
 
+  const aliases = gameAliases ?? NO_ALIASES
+  // 归一化后的字段每条只算一次；每敲一个字只解析一次查询，再逐条比对。
+  const searchIndex = useMemo(() => {
+    const index = new Map<TimelineEntry, EntrySearchIndex>()
+    for (const entry of entries) index.set(entry, buildEntrySearchIndex(entry, aliases))
+    return index
+  }, [entries, aliases])
+  const searchQuery = useMemo(() => parseSearchQuery(filters.q), [filters.q])
+
   const matchesFilters = useCallback((entry: TimelineEntry, includeSearch = true) => {
     if (filters.types.length && !filters.types.includes(entry.type)) return false
     if (filters.platforms.length && !filters.platforms.includes(entry.platform)) return false
     if (filters.games.length && !entry.games.some((game) => filters.games.includes(game.id))) return false
     if (filters.onlyAlive && entry.aliveCount === 0) return false
-    const q = filters.q.trim().toLowerCase()
-    if (includeSearch && q) {
-      const sourceTitles = entry.sources.map((source) => source.entryTitle).join(' ')
-      const haystack = `${entry.title} ${sourceTitles} ${entry.games.map((game) => game.name).join(' ')} ${entry.tags.join(' ')} ${entry.seriesName ?? ''}`
-      if (!haystack.toLowerCase().includes(q)) return false
+    if (includeSearch && searchQuery) {
+      const index = searchIndex.get(entry)
+      if (!index || !matchesSearch(index, searchQuery)) return false
     }
     return true
-  }, [filters])
+  }, [filters, searchIndex, searchQuery])
 
   const filtered = useMemo(() => entries.filter((entry) => matchesFilters(entry)), [entries, matchesFilters])
   const filterOnly = useMemo(() => entries.filter((entry) => matchesFilters(entry, false)), [entries, matchesFilters])
@@ -744,7 +758,7 @@ export function Timeline({
               </div>
               <button type="button" onClick={() => setSheetOpen(false)} className="ui-press rounded px-2 py-2 text-meta text-live hover:bg-live/10 sm:py-1">完成</button>
             </div>
-            <FilterRail filters={filters} set={set} platformCounts={platformCounts} gameCounts={gameCounts} total={entries.length} matched={filtered.length} />
+            <FilterRail filters={filters} set={set} platformCounts={platformCounts} gameCounts={gameCounts} gameAliases={aliases} total={entries.length} matched={filtered.length} />
           </div>
         </dialog>
       )}

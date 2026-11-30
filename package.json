@@ -20,6 +20,7 @@
     "test:archive-query": "node --import tsx scripts/test-archive-query.ts",
     "test:archive-loader": "node --import tsx scripts/test-archive-loader.ts",
     "test:archive-payload": "tsx scripts/test-archive-payload.ts",
+    "test:archive-search": "tsx scripts/test-archive-search.ts",
     "test:analytics": "tsx scripts/test-site-analytics.ts",
     "test:site-texts": "tsx scripts/test-site-texts.ts",
     "test:collection-log": "node --import tsx scripts/test-collection-log.ts",

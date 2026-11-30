@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from 'react'
 import { filterGameList } from '@/lib/game-list-filter'
+import type { GameAliasMap } from '@/lib/archive-search'
 import { PLATFORM_META } from '@/lib/platforms'
 import { gameColor } from '@/lib/ui'
 import type { Platform } from '@/lib/schema'
@@ -21,6 +22,8 @@ type Props = {
   set: (f: Partial<Filters>) => void
   platformCounts: [string, number][]
   gameCounts: { id: string; name: string; count: number }[]
+  /** 游戏 id → 搜索用别名；列表查找也认别名（「PUBG」找到《绝地求生》）。 */
+  gameAliases?: GameAliasMap
   total: number
   matched: number
 }
@@ -29,12 +32,12 @@ function toggle(list: string[], v: string) {
   return list.includes(v) ? list.filter((x) => x !== v) : [...list, v]
 }
 
-export function FilterRail({ filters, set, platformCounts, gameCounts, total, matched }: Props) {
+export function FilterRail({ filters, set, platformCounts, gameCounts, gameAliases, total, matched }: Props) {
   const gamePeak = Math.max(1, ...gameCounts.map((game) => game.count))
   // 列表查找词只活在这块面板里：不进 filters、不写 URL，关掉面板就清空。
   const [gameKeyword, setGameKeyword] = useState('')
   const gameListId = useId()
-  const shownGames = useMemo(() => filterGameList(gameCounts, gameKeyword), [gameCounts, gameKeyword])
+  const shownGames = useMemo(() => filterGameList(gameCounts, gameKeyword, gameAliases), [gameCounts, gameKeyword, gameAliases])
   // 已选的游戏单独列在查找框上面：查找词一变，被选中的那几行可能从列表里滤掉，
   // 但选择本身还在——这里始终看得见、点得掉。
   const selectedGames = useMemo(

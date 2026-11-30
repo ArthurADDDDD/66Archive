@@ -54,11 +54,21 @@ export type EncodedEntry = Omit<
  */
 export type GameGenreMap = Record<string, string[]>
 
+/**
+ * 游戏 id → 搜索用别名，供「搜索全部记录」和「在游戏列表中查找」使用（见 archive-search.ts）。
+ *
+ * 和 `gameGenres` 一样放在顶层、只写一次，也是**可选字段**：边缘上的上一版载荷没有它时，
+ * 搜索退回只认显示名，不会出错；旧 JS 拿到新载荷则直接忽略这个键。
+ * 只收被显示名或其他别名覆盖不到的那几条，所以比 games.yaml 里的别名少。
+ */
+export type ArchiveGameAliasMap = Record<string, string[]>
+
 export type ArchivePayload = {
   entries: TimelineEntry[]
   isDemo: boolean
   hiddenUnreviewed: number
   gameGenres?: GameGenreMap
+  gameAliases?: ArchiveGameAliasMap
 }
 
 export type EncodedArchivePayload = {
@@ -66,6 +76,7 @@ export type EncodedArchivePayload = {
   isDemo: boolean
   hiddenUnreviewed: number
   gameGenres?: GameGenreMap
+  gameAliases?: ArchiveGameAliasMap
 }
 
 /**
