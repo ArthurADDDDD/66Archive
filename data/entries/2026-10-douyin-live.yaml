@@ -145,6 +145,26 @@
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
+- id: 2026-10-11-live-01
+  type: live
+  date: "2026-10-11"
+  title: "沉星之序"
+  platform: douyin
+  duration_min: 151
+  games:
+    - chenxingzhixu
+  tags:
+    - 弹幕版
+  confidence: medium
+  cover: "http://i0.hdslb.com/bfs/archive/885c8c5e8b7fa6709de648b152060fbd86f66344.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1Nxpn6xEFz"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
+  note: "B站「不懒bot」（合集《66弹幕录像屋》）《【女流66】《沉星之序》正式版，吹哥新作推箱子烧脑解谜游戏实况 10.11完整直播录像弹幕版》，4P 共 2:31:25：开播聊天 21:09、沉星之序 21:22 / 22:09 / 23:09。与 2026-10-13 那场《沉星之序》（怪盗基德KID、服部平次的录像都是 20:31 开播）开播时刻不同，是另一场。档案此前缺这一天。标题按录像内容取，不是当天抖音直播间的原题。"
+  contributed_by: data-agent
+
 - id: 2026-10-12-live-01
   type: live
   date: "2026-10-12"
