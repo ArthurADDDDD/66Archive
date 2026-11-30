@@ -503,6 +503,11 @@
       cover: "http://i1.hdslb.com/bfs/archive/c3bf56ef99dcdad675c52f04b6573717f3470133.jpg"
       label: "当天两场合录：P1–P4 是这场"
       note: "服部平次把 09-23 中午（12:28 起）和晚上（21:03 起）两场录进同一个稿件：P1–P4 是中午场，P5–P9 是晚场。"
+    - url: "https://www.bilibili.com/video/BV12Bhx6cEyF"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
+      label: "当天两场合录：P1–P4 是这场"
   note: "中午场（12:28 开播），依据录播来源复核收录。当天晚上 21:03 还有一场，见 2026-09-23-live-02。"
   contributed_by: collection-review
 
@@ -530,6 +535,11 @@
       cover: "http://i1.hdslb.com/bfs/archive/c3bf56ef99dcdad675c52f04b6573717f3470133.jpg"
       label: "当天两场合录：P5–P9 是这场"
       note: "服部平次把 09-23 中午（12:28 起）和晚上（21:03 起）两场录进同一个稿件：P1–P4 是中午场，P5–P9 是晚场。"
+    - url: "https://www.bilibili.com/video/BV12Bhx6cEyF"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
+      label: "当天两场合录：P5–P9 是这场"
   note: "晚场（21:03 开播，跨午夜到 00:29）。录播总标题写的是下播日 09-24，分 P 时间与开播探测都确认是 09-23 晚场；当初被当成日期冲突忽略，2026-10-16 补回。"
   contributed_by: collection-review
 

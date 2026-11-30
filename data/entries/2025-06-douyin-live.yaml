@@ -495,6 +495,11 @@
           - page: 5
             title: 2025-06-24 15时场 P5
             duration_sec: 2455
+      - url: "https://www.bilibili.com/video/BV1Y8KuzLER8"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
+        label: "当天两场合录：P1–P10 是这场"
     contributed_by: data-agent
 
     duration_min: 279
@@ -540,6 +545,11 @@
           - page: 8
             title: 2025-06-24 21时场 P8
             duration_sec: 269
+      - url: "https://www.bilibili.com/video/BV1Y8KuzLER8"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
+        label: "当天两场合录：P11–P15 是这场"
     contributed_by: data-agent
 
     duration_min: 123

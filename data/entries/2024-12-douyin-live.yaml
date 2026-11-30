@@ -214,6 +214,11 @@
           - page: 10
             title: 2024-12-11 15:13
             duration_sec: 2762
+      - url: "https://www.bilibili.com/video/BV1SUq2YjEA7"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
+        label: "当天两场合录：P1–P4 是这场"
     contributed_by: data-agent
 
     duration_min: 230
@@ -259,6 +264,11 @@
           - page: 16
             title: 2024-12-12 00:00
             duration_sec: 633
+      - url: "https://www.bilibili.com/video/BV1SUq2YjEA7"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
+        label: "当天两场合录：P5–P9 是这场"
     segments:
       - at: 00:00:00
         label: 女流66-2024年12月11日20点09分
@@ -506,6 +516,11 @@
       - url: "https://www.bilibili.com/video/BV1sZChY2En2"
         kind: replay
         status: alive
+      - url: "https://www.bilibili.com/video/BV1NqC8YGE4c"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
+        label: "当天两场合录：P1–P11 是这场"
     contributed_by: data-agent
 
     duration_min: 310
@@ -539,6 +554,11 @@
       - url: "https://www.bilibili.com/video/BV11H6WY7E74"
         kind: replay
         status: alive
+      - url: "https://www.bilibili.com/video/BV1NqC8YGE4c"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
+        label: "当天两场合录：P12–P16 是这场"
     contributed_by: data-agent
 
     duration_min: 142
