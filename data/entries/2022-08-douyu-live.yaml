@@ -47,6 +47,7 @@
     platform: douyu
     confidence: medium
     duration_min: 293
+    missing_footage: "中间约一个半小时"
     cover: "/images/covers/2022-08-03-live-01.jpg"
     games: []
     tags: [聊天]

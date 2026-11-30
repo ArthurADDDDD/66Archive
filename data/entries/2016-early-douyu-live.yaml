@@ -1744,6 +1744,7 @@
     title: "上海户外"
     platform: douyu
     confidence: high
+    missing_footage: "几分钟片段以外的整场"
     cover: "https://i2.hdslb.com/bfs/archive/ac4907f5be1e982aac40e8b15b90c110686d8892.jpg"
     games: []
     sources:

@@ -700,6 +700,7 @@
     title: "造完飞机去找狗"
     platform: douyu
     confidence: medium
+    missing_footage: "几分钟片段以外的整场"
     games: [besiege, minecraft]
     sources:
       - url: https://www.acfun.cn/v/ac2010055
