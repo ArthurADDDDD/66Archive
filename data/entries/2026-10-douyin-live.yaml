@@ -295,6 +295,10 @@
       status: alive
       account: bili-fan-heiji
       cover: "http://i0.hdslb.com/bfs/archive/0699f2ed156ff94ed99a659ec7eaf572fc557c09.jpg"
+    - url: "https://www.bilibili.com/video/BV1q5Jk6aEyC"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
   note: "中午场（13:07 开播），依据录播来源复核收录。采集时与同日晚场撞号被覆盖，2026-10-16 补回；编号晚于晚场是为不改已发布链接。"
   contributed_by: collection-review
 
@@ -435,6 +439,10 @@
       kind: replay
       account: bili-fan-heiji
       status: alive
+    - url: "https://www.bilibili.com/video/BV1vsnr6fEhi"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
