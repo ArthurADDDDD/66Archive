@@ -520,7 +520,8 @@
     confidence: high
     games:
       - mecha-break
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿 同场直播两个标题搬运（19:26 主源 217min 与 19:34 源 208min），合并，时长以较长主源计。"
+      - seeing-stars
+    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿 同场直播两个标题搬运（19:26 主源 217min 与 19:34 源 208min），合并，时长以较长主源计。 2026-11-30：补上《往左一点》——「不懒bot」那份的分P 是「19:25 A Little to the Left」（36 分钟）和「22:06 A Little to the Left」（57 分钟），都在本场 19:25～23:02 之内，也就是开头和结尾玩的往左一点、中间玩解限机；服部平次把这两段称作「Day3」，Day1 是 2025-07-15（档案标的是「看星星」扩展），这里沿用同一个游戏。"
     sources:
       - url: "https://www.bilibili.com/video/BV1wQ8GzwEJe"
         kind: replay
@@ -533,6 +534,11 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+      - url: "https://www.bilibili.com/video/BV1VE87zFEEM"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+        label: "只有往左一点那两段（19:25、22:06 起）"
     contributed_by: data-agent
     duration_min: 217
     tags:
