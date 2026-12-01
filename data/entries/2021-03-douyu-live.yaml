@@ -182,6 +182,7 @@
         game: alt-f4
     sources:
       - url: https://www.bilibili.com/video/BV1sz4y117Bb
+        label: "当天两场合录：P1–P3 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -212,6 +213,7 @@
         label: "节奏医生"
     sources:
       - url: https://www.bilibili.com/video/BV1sz4y117Bb
+        label: "当天两场合录：P4–P7 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -674,6 +676,7 @@
         label: "战意"
     sources:
       - url: https://www.bilibili.com/video/BV1av411a7Tf
+        label: "当天两场合录：P7–P8 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -706,6 +709,7 @@
         label: "绝地求生"
     sources:
       - url: https://www.bilibili.com/video/BV1av411a7Tf
+        label: "当天两场合录：P1–P6 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -910,6 +914,7 @@
         label: "P7-怪物猎人 崛起"
     sources:
       - url: https://www.bilibili.com/video/BV1Ty4y1b7TL
+        label: "当天两场合录：P1–P7 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -949,6 +954,7 @@
         game: guardian-tales
     sources:
       - url: https://www.bilibili.com/video/BV1Ty4y1b7TL
+        label: "当天两场合录：P8–P11 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
