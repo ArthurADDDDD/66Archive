@@ -73,6 +73,7 @@
         status: alive
         account: bili-fan-clean-replay
       - url: https://www.bilibili.com/video/BV1wjEd6yE4t
+        label: "官方全程录像：P1–P3 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -121,6 +122,7 @@
         status: alive
         account: bili-fan-bobi-replay
       - url: https://www.bilibili.com/video/BV1wjEd6yE4t
+        label: "官方全程录像：P4–P6 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -167,6 +169,7 @@
         status: alive
         account: bili-fan-bobi-replay
       - url: https://www.bilibili.com/video/BV1wjEd6yE4t
+        label: "官方全程录像：P7–P9 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -209,6 +212,7 @@
         status: alive
         account: bili-fan-clean-replay
       - url: https://www.bilibili.com/video/BV1wjEd6yE4t
+        label: "官方全程录像：P10–P11 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -252,6 +256,7 @@
         status: alive
         account: bili-fan-clean-replay
       - url: https://www.bilibili.com/video/BV1wjEd6yE4t
+        label: "官方全程录像：P12–P14 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -385,6 +390,7 @@
         status: alive
         account: bili-fan-clean-replay
       - url: https://www.bilibili.com/video/BV1R9jH6YEfr
+        label: "官方全程录像：P1–P5 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -449,6 +455,7 @@
         status: alive
         account: bili-fan-clean-replay
       - url: https://www.bilibili.com/video/BV1R9jH6YEfr
+        label: "官方全程录像：P6–P7 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -506,6 +513,7 @@
         status: alive
         account: bili-fan-clean-replay
       - url: https://www.bilibili.com/video/BV1R9jH6YEfr
+        label: "官方全程录像：P8–P10 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -560,6 +568,7 @@
         status: alive
         account: bili-fan-clean-replay
       - url: https://www.bilibili.com/video/BV1R9jH6YEfr
+        label: "官方全程录像：P11 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -670,6 +679,7 @@
         label: 鸣潮3.4下半剧情+抽卡提希娅 22:51
     sources:
       - url: "https://www.bilibili.com/video/BV1zWT66eEsy"
+        label: "两天合录：P1–P2 是这场"
         kind: replay
         status: alive
         part_details:
