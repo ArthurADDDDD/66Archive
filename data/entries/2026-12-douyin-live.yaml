@@ -12,7 +12,63 @@
   sources:
     - url: "https://www.bilibili.com/video/BV1K11ezzEEs"
       kind: replay
+      status: alive
+      account: bili-fan-clean-replay
+    - url: "https://www.bilibili.com/video/BV1gB1ez5EEe"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
+      cover: "http://i2.hdslb.com/bfs/archive/ffecddb316ef90f0dada459d37b35d8ceaac1286.jpg"
+      parts: 5
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
+
+- id: 2026-12-01-live-02
+  type: live
+  date: "2026-12-01"
+  title: "弧光猎人 和YJJ壮壮一起探索地表"
+  platform: douyin
+  duration_min: 172
+  games:
+    - grand-theft-auto-vi
+    - thehunter
+  confidence: medium
+  sources:
+    - url: "https://www.bilibili.com/video/BV1K11ezzEEs?p=4"
+      kind: replay
       account: bili-fan-clean-replay
       status: alive
-  note: "依据录播来源复核收录。"
+      cover_unreliable: true
+      part_details:
+        - page: 4
+          title: "20亿美金开发的游戏，GTA6来啦_2026-12-01_20_56_16_女流66"
+          duration_sec: 3601
+        - page: 5
+          title: "20亿美金开发的游戏，GTA6来啦_2026-12-01_21_56_15_女流66"
+          duration_sec: 3602
+        - page: 6
+          title: "20亿美金开发的游戏，GTA6来啦_2026-12-01_22_56_16_女流66"
+          duration_sec: 3129
+      label: P4–P6 是这场（纯净版）
+    - url: "https://www.bilibili.com/video/BV18z1ezCE7Y?p=4"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      cover_unreliable: true
+      part_details:
+        - page: 4
+          title: "20亿美金开发的游戏，GTA6来啦_2026-12-01_20_56_16_女流66_弹幕版"
+          duration_sec: 3601
+        - page: 5
+          title: "20亿美金开发的游戏，GTA6来啦_2026-12-01_21_56_15_女流66_弹幕版"
+          duration_sec: 3602
+        - page: 6
+          title: "20亿美金开发的游戏，GTA6来啦_2026-12-01_22_56_16_女流66_弹幕版"
+          duration_sec: 3129
+      label: P4–P6 是这场（弹幕版）
+    - url: "https://www.bilibili.com/video/BV1KU1izLE9i"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+  note: "第二场判定：这天 20:56 开播、23:48 下播，录像分 P 从 20:56 开始；同日 17:50 起的那场是 2026-12-01-live-01。 依据录播来源复核收录。"
   contributed_by: collection-review
