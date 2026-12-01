@@ -843,6 +843,7 @@
     games: [puyo-puyo-tetris-2]
     sources:
       - url: https://www.bilibili.com/video/BV1fK4y127wn
+        label: "当天两场合录：P7 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -877,6 +878,7 @@
         label: "察言观色3部曲"
     sources:
       - url: https://www.bilibili.com/video/BV1fK4y127wn
+        label: "当天两场合录：P1–P6 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
