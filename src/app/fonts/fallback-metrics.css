@@ -1,0 +1,27 @@
+/*
+ * 两套自带字体的「度量回退」字面，供 layout.tsx 里 localFont 的 `fallback` 引用。
+ *
+ * 数值照抄原先 next/font/google 生成的结果（它用的是整套字体的度量，而不是 latin 子集文件）。
+ * 不能交给 next/font/local 自动算：它按子集文件算出来的 size-adjust 偏大约 4%。
+ *
+ * 这不只影响字体到达前的那一瞬间。← → 等字符不在 latin 的 unicode-range 里，
+ * 一直是经由这里的 Arial 画出来的（例如「更早一场 ←」「更晚一场 →」），
+ * 数值一变，这些箭头就会永久变大或变小。
+ */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial');
+  ascent-override: 88.96%;
+  descent-override: 21.28%;
+  line-gap-override: 0%;
+  size-adjust: 98.7%;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono Fallback';
+  src: local('Arial');
+  ascent-override: 76.16%;
+  descent-override: 20.43%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
