@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {
-  clipWindows, coverageOf, deriveSpans, insertCover, isFirstFrameCover, isFlatFrame, pickCoverPage, replaceCover, type PageInfo,
+  clipWindows, coverageOf, deriveSpans, firstFrameIsFallback, insertCover, isFirstFrameCover, isFlatFrame, pickCoverPage, replaceCover, type PageInfo,
 } from './collection-followups'
 
 const games = [
@@ -86,6 +86,10 @@ assert.equal(isFirstFrameCover('http://i0.hdslb.com/bfs/storyff/_00002zobhid480i
 assert.equal(isFirstFrameCover('http://i1.hdslb.com/bfs/archive/d00a5c623d7de7643db6e682a7833f51ac7f606a.jpg'), false)
 assert.equal(isFirstFrameCover('/images/covers/2026-11-28-live-01.jpg'), false)
 assert.equal(isFirstFrameCover(undefined), false)
+// 只有分段来源时，首帧是兜底，可以换成中间帧；挂着整份投稿时，首帧是正式封面，不换。
+assert.equal(firstFrameIsFallback(['https://www.bilibili.com/video/BV1Goy6zaE4N?p=3']), true)
+assert.equal(firstFrameIsFallback(['https://www.bilibili.com/video/BV1Goy6zaE4N?p=3', 'https://www.bilibili.com/video/BV1D1yCziELW']), false)
+assert.equal(firstFrameIsFallback([]), true)
 
 {
   const replaced = replaceCover(yamlText, '2026-11-25-live-02', '/images/covers/2026-11-25-live-02.jpg').split('\n')

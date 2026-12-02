@@ -113,6 +113,18 @@ export function isFirstFrameCover(cover: string | undefined): boolean {
 }
 
 /**
+ * 首帧封面什么时候可以换成中间帧：只有它是「分段来源截不到中间帧时的兜底」才换。
+ * 条目挂着整份投稿（不带 `?p=`）的 B 站录像时，首帧是「单场多 P 用这一场第一 P 首帧」
+ * 的正式封面，不要被同一条目里别家搬运的分段来源换掉。
+ */
+export function firstFrameIsFallback(sourceUrls: string[]): boolean {
+  return !sourceUrls.some((url) => {
+    const b = bilibiliSource(url)
+    return b !== null && b.page === null
+  })
+}
+
+/**
  * 这一段分 P 里截哪一 P：去掉太短的碎片后取中间那一 P；全是碎片就取最长的。
  * `slice` 是这一场在投稿里占的页码（来源的 part_details，或只有 `?p=N` 那一页）。
  */
@@ -278,7 +290,9 @@ async function main() {
       const replays = entry.sources.filter((s) => s.kind === 'replay' && s.status === 'alive' && bilibiliSource(s.url))
 
       // ---- 封面：只补投稿分段来源。先截这一段中间那一 P 的中间帧；截不到、又没有封面时退回首帧。
-      const wantsCover = only !== null || !entry.cover || isFirstFrameCover(entry.cover)
+      // 整份投稿来源给的首帧封面是正式封面，不在这里换（firstFrameIsFallback）。
+      const wantsCover = only !== null || !entry.cover
+        || (isFirstFrameCover(entry.cover) && firstFrameIsFallback(replays.map((s) => s.url)))
       const segment = replays
         .map((s) => ({ s, b: bilibiliSource(s.url)! }))
         .find(({ b }) => b.page !== null)

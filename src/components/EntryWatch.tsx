@@ -286,6 +286,7 @@ export function EntryWatch({
         <EntryCover
           source={source}
           entryCover={entryCover}
+          preferEntryCover={sourceIndex === defaultIndex}
           entryTitle={entryTitle}
           accent={accent}
           placeholder={{
@@ -404,21 +405,28 @@ function SectionTitle({ title, hint }: { title: string; hint?: string }) {
 /**
  * 封面卡：跟着选中的来源换，点击直接打开那个来源——它不是装饰图，是这个来源的入口。
  * 取图优先级：来源自己的封面 → 来源分 P 里第一段的封面 → B 站元数据兜底（客户端异步）→ 条目级封面。
+ * 例外：默认选中的那个来源先用条目级封面再查元数据，与档案卡片（EntryDetail）一致——
+ * 条目级封面常是这一场第一 P 的首帧，比整份投稿封面更贴这一场，不该被元数据盖掉。
  */
 function EntryCover({
   source,
   entryCover,
+  preferEntryCover,
   entryTitle,
   accent,
   placeholder,
 }: {
   source: WatchSource | undefined
   entryCover: string | null
+  preferEntryCover: boolean
   entryTitle: string
   accent: string
   placeholder: ArchiveCoverEntry
 }) {
-  const sourceCover = proxyImage(source?.cover ?? source?.partDetails?.[0]?.cover, 960)
+  const sourceCover = proxyImage(
+    source?.cover ?? source?.partDetails?.[0]?.cover ?? (preferEntryCover ? entryCover ?? undefined : undefined),
+    960,
+  )
   const coverUnreliable = Boolean(source?.coverUnreliable)
   const [fallback, setFallback] = useState<{ url: string; cover: string | null } | null>(null)
   const sourceUrl = source?.url
