@@ -79,3 +79,29 @@
       parts: 3
   note: "第二场判定：这天 20:56 开播、23:48 下播，录像分 P 从 20:56 开始；同日 17:50 起的那场是 2026-12-01-live-01。 依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-02-live-01
+  type: live
+  date: "2026-12-02"
+  title: "和YJJ壮壮弧光猎人同频测试"
+  platform: douyin
+  duration_min: 129
+  games:
+    - thehunter
+  confidence: medium
+  cover: "http://i1.hdslb.com/bfs/archive/5787a1fe2a05c255b9a89ce9644fa2fdc511cc9c.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1Hx1kzsERC"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1bZkvzzEY9"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1TZkvzzEQX"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
