@@ -6082,3 +6082,11 @@
 
   - id: zhujiannagong-forgetax
     name: 铸剑纳贡ForgeTax
+
+  - id: arc-raiders
+    name: 弧光猎人
+    aliases:
+      - ARC Raiders
+    genres:
+      - shooter
+      - survival
