@@ -93,15 +93,83 @@
   sources:
     - url: "https://www.bilibili.com/video/BV1Hx1kzsERC"
       kind: replay
+      status: alive
+      account: bili-fan-clean-replay
+    - url: "https://www.bilibili.com/video/BV1bZkvzzEY9"
+      kind: replay
+      status: alive
+      account: bili-fan-bulanbot
+    - url: "https://www.bilibili.com/video/BV1TZkvzzEQX"
+      kind: replay
+      status: alive
+      account: bili-fan-clean-replay
+    - url: "https://www.bilibili.com/video/BV1xKkizPEqa"
+      kind: replay
+      status: alive
+      account: bili-fan-kid-replay
+      cover: "http://i0.hdslb.com/bfs/archive/da2e0b0e64edcf490090947de841395e9bd67e28.jpg"
+      parts: 3
+    - url: "https://www.bilibili.com/video/BV1SRkvz6EQB"
+      kind: replay
+      status: alive
+      account: bili-fan-heiji
+      cover: "http://i1.hdslb.com/bfs/archive/6e59a8a25f0ae7f765e517cf49a48b3faa78c012.jpg"
+      parts: 3
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
+
+- id: 2026-12-02-live-02
+  type: live
+  date: "2026-12-02"
+  title: "和YJJ壮壮弧光猎人同频测试"
+  platform: douyin
+  duration_min: 237
+  games:
+    - grand-theft-auto-vi
+    - thehunter
+  confidence: medium
+  sources:
+    - url: "https://www.bilibili.com/video/BV1Hx1kzsERC?p=4"
+      kind: replay
       account: bili-fan-clean-replay
       status: alive
-    - url: "https://www.bilibili.com/video/BV1bZkvzzEY9"
+      cover_unreliable: true
+      part_details:
+        - page: 4
+          title: "20亿美金开发的游戏，GTA6他来了！_2026-12-02_21_25_46_女流66"
+          duration_sec: 3602
+        - page: 5
+          title: "20亿美金开发的游戏，GTA6他来了！_2026-12-02_22_25_45_女流66"
+          duration_sec: 3599
+        - page: 6
+          title: "20亿美金开发的游戏，GTA6他来了！_2026-12-02_23_25_44_女流66"
+          duration_sec: 3601
+        - page: 7
+          title: "20亿美金开发的游戏，GTA6他来了！_2026-12-03_00_25_45_女流66"
+          duration_sec: 3458
+      label: P4–P7 是这场（纯净版）
+    - url: "https://www.bilibili.com/video/BV1TZkvzzEQX?p=4"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      cover_unreliable: true
+      part_details:
+        - page: 4
+          title: "20亿美金开发的游戏，GTA6他来了！_2026-12-02_21_25_46_女流66_弹幕版"
+          duration_sec: 3602
+        - page: 5
+          title: "20亿美金开发的游戏，GTA6他来了！_2026-12-02_22_25_45_女流66_弹幕版"
+          duration_sec: 3600
+        - page: 6
+          title: "20亿美金开发的游戏，GTA6他来了！_2026-12-02_23_25_44_女流66_弹幕版"
+          duration_sec: 3601
+        - page: 7
+          title: "20亿美金开发的游戏，GTA6他来了！_2026-12-03_00_25_45_女流66_弹幕版"
+          duration_sec: 3458
+      label: P4–P7 是这场（弹幕版）
+    - url: "https://www.bilibili.com/video/BV1yykezbEDo"
       kind: replay
       account: bili-fan-bulanbot
       status: alive
-    - url: "https://www.bilibili.com/video/BV1TZkvzzEQX"
-      kind: replay
-      account: bili-fan-clean-replay
-      status: alive
-  note: "依据录播来源复核收录。"
+  note: "第二场判定：这天 21:26 开播、01:23 下播，录像分 P 从 21:25 开始；同日 18:01 起的那场是 2026-12-02-live-01。 依据录播来源复核收录。"
   contributed_by: collection-review
