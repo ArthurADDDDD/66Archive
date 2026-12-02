@@ -515,7 +515,7 @@
     platform: douyin
     duration_min: 180
     confidence: medium
-    cover: "http://i0.hdslb.com/bfs/archive/c7919b2893e265f729177db8a9c56605606f3b8b.jpg"
+    cover: "http://i1.hdslb.com/bfs/storyff/_000005sax1kzf2ono2khefdbqgj6jcb_firsti.jpg"
     sources:
       - url: "https://www.bilibili.com/video/BV1re836CEKH"
         kind: replay
@@ -542,7 +542,7 @@
     platform: douyin
     duration_min: 71
     confidence: medium
-    cover: "http://i0.hdslb.com/bfs/archive/e3ca324b6498a9656b820be61cad625ddeb50f58.jpg"
+    cover: "http://i1.hdslb.com/bfs/storyff/_00001igh607u5ixzd2q5meqwlvjzqlb_firsti.jpg"
     tags: [发布会]
     sources:
       - url: "https://www.bilibili.com/video/BV1Jf8c62Eyb"
@@ -564,7 +564,7 @@
     platform: douyin
     duration_min: 152
     confidence: medium
-    cover: "http://i1.hdslb.com/bfs/archive/b8c8eabe160ef21997dbb52b8a8953a01e6bb49a.jpg"
+    cover: "http://i0.hdslb.com/bfs/storyff/_000004tf2krsxnpnr2qbvz6v32sxlib_firsti.jpg"
     sources:
       - url: "https://www.bilibili.com/video/BV1ZL8h6tEWR"
         kind: replay
@@ -589,7 +589,7 @@
     platform: douyin
     duration_min: 279
     confidence: medium
-    cover: "http://i1.hdslb.com/bfs/archive/64bc053e22af7620401cc70bb135c63536635248.jpg"
+    cover: "http://i1.hdslb.com/bfs/storyff/_00001ivabsfnwvme22h3geo0ij2rxnb_firsti.jpg"
     sources:
       - url: "https://www.bilibili.com/video/BV13uhK6JE3k"
         kind: replay
@@ -619,7 +619,7 @@
     tags:
       - 弹幕版
     confidence: medium
-    cover: "http://i0.hdslb.com/bfs/archive/f9990173208e40e5bf0672b838f5cbf3199dde2f.jpg"
+    cover: "http://i1.hdslb.com/bfs/storyff/_00003rdn2bebi7dws2afsqyrggg2ixb_firsti.jpg"
     sources:
       - url: "https://www.bilibili.com/video/BV1eC8R64EQP"
         kind: replay
@@ -648,7 +648,7 @@
     tags:
       - 弹幕版
     confidence: medium
-    cover: "http://i0.hdslb.com/bfs/archive/40265503708338ab06a3de531252dd981a30d8d1.jpg"
+    cover: "http://i1.hdslb.com/bfs/storyff/_000037ktdq2hdq3x32onnteyncq0kkb_firsti.jpg"
     sources:
       - url: "https://www.bilibili.com/video/BV1zh4o6aEZo"
         kind: replay
@@ -673,7 +673,7 @@
     tags:
       - 弹幕版
     confidence: medium
-    cover: "http://i0.hdslb.com/bfs/archive/92232d22500183432f2e9d87b70ada805111b5cc.jpg"
+    cover: "http://i1.hdslb.com/bfs/storyff/_00000dee1vauj0zzl23i4atm4nzmvfb_firsti.jpg"
     sources:
       - url: "https://www.bilibili.com/video/BV1jhtP61EY3"
         kind: replay
@@ -698,7 +698,7 @@
     tags:
       - 弹幕版
     confidence: medium
-    cover: "http://i2.hdslb.com/bfs/archive/3f0c293d832e22c3b9245df1e99462bc420bfd19.jpg"
+    cover: "http://i2.hdslb.com/bfs/storyff/_000011cc0ntz5a1542j5ibvpwo2vo8b_firsti.jpg"
     sources:
       - url: "https://www.bilibili.com/video/BV1pGta6aEFh"
         kind: replay
