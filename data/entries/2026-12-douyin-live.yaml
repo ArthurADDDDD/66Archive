@@ -37,8 +37,8 @@
   sources:
     - url: "https://www.bilibili.com/video/BV1K11ezzEEs?p=4"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
+      account: bili-fan-clean-replay
       cover_unreliable: true
       part_details:
         - page: 4
@@ -50,11 +50,11 @@
         - page: 6
           title: "20亿美金开发的游戏，GTA6来啦_2026-12-01_22_56_16_女流66"
           duration_sec: 3129
-      label: P4–P6 是这场（纯净版）
+      label: "P4–P6 是这场（纯净版）"
     - url: "https://www.bilibili.com/video/BV18z1ezCE7Y?p=4"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
+      account: bili-fan-clean-replay
       cover_unreliable: true
       part_details:
         - page: 4
@@ -66,10 +66,16 @@
         - page: 6
           title: "20亿美金开发的游戏，GTA6来啦_2026-12-01_22_56_16_女流66_弹幕版"
           duration_sec: 3129
-      label: P4–P6 是这场（弹幕版）
+      label: "P4–P6 是这场（弹幕版）"
     - url: "https://www.bilibili.com/video/BV1KU1izLE9i"
       kind: replay
-      account: bili-fan-bulanbot
       status: alive
+      account: bili-fan-bulanbot
+    - url: "https://www.bilibili.com/video/BV1WL1Bz1EEZ"
+      kind: replay
+      status: alive
+      account: bili-fan-kid-replay
+      cover: "http://i2.hdslb.com/bfs/archive/29c9dfd906ca037a51aaa613d12141008f45acf6.jpg"
+      parts: 3
   note: "第二场判定：这天 20:56 开播、23:48 下播，录像分 P 从 20:56 开始；同日 17:50 起的那场是 2026-12-01-live-01。 依据录播来源复核收录。"
   contributed_by: collection-review
