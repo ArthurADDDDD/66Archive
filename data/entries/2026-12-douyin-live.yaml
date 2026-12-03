@@ -174,3 +174,23 @@
       status: alive
   note: "第二场判定：这天 21:26 开播、01:23 下播，录像分 P 从 21:25 开始；同日 18:01 起的那场是 2026-12-02-live-01。 依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-02-live-03
+  type: live
+  date: "2026-12-02"
+  title: "20亿美金开发的游戏 GTA6他来了"
+  platform: douyin
+  duration_min: 237
+  games:
+    - grand-theft-auto-vi
+  tags:
+    - 弹幕版
+  confidence: medium
+  cover: "http://i2.hdslb.com/bfs/archive/921933d56872fa13e1c9644203a2be9e6a5a9be2.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1zfkizoExB"
+      kind: replay
+      account: bili-fan-kid-replay
+      status: alive
+  note: "第二场判定：这天 21:26 开播、01:23 下播，录像分 P 从 21:26 开始；同日 18:01 起的那场是 2026-12-02-live-01。 依据录播来源复核收录。"
+  contributed_by: collection-review
