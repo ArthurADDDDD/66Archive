@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { usePathname } from 'next/navigation'
 import { BGM_OFF_KEY, BGM_ON_KEY, BGM_VOLUME, nextTrack, pickTrack, type BgmTrack } from '@/lib/bgm'
 import { trackSiteEvent } from '@/lib/site-analytics'
+import { nextScrollDockState, SCROLL_DOCK_INITIAL, type ScrollDockState } from '@/lib/scroll-dock'
 
 /**
  * 站内背景音乐。三条硬规则：
@@ -29,6 +30,8 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
   /** 「换一首」平时收着：桌面端 hover / 键盘 focus 时露出，触屏上点一下主键才露出 */
   const [revealed, setRevealed] = useState(false)
   const revealTimerRef = useRef<number | null>(null)
+  /** 与 revealed 同步的 ref：滚动监听里读，不必随状态重绑 */
+  const revealedRef = useRef(false)
   /** 用户意愿：音乐「应该」是开着的吗（和实际有没有在响分开） */
   const wantsRef = useRef(false)
   /** 只有真正收到过用户手势，回到页面时才允许自动续播。 */
@@ -237,6 +240,70 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     }
   }, [track, tryPlay])
 
+  /**
+   * 手机端向下滚动时收起浮窗，向上滚动 / 回到页顶 / 到页底时再出现。
+   * 只切 data-dock-hidden（CSS 里做 transform/opacity 过渡），不卸载、不重渲染，
+   * 音乐照常播放。停止滚动不会自动出现。桌面端（≥640px）完全不参与。
+   */
+  useEffect(() => {
+    const dock = dockRef.current
+    if (!dock) return
+    const mq = window.matchMedia('(max-width: 639px)')
+    let state: ScrollDockState = SCROLL_DOCK_INITIAL
+    let lastY = window.scrollY
+    let frame = 0
+
+    function apply(next: ScrollDockState) {
+      state = next
+      const target = dockRef.current
+      if (target) target.dataset.dockHidden = next.hidden ? 'true' : 'false'
+    }
+
+    function onFrame() {
+      frame = 0
+      const target = dockRef.current
+      if (!target) return
+      const y = window.scrollY
+      const dy = y - lastY
+      lastY = y
+      apply(
+        nextScrollDockState(state, {
+          dy,
+          scrollY: y,
+          viewportHeight: window.innerHeight,
+          documentHeight: document.documentElement.scrollHeight,
+          locked: revealedRef.current || target.matches(':focus-within'),
+        }),
+      )
+    }
+
+    function onScroll() {
+      if (!mq.matches) return
+      if (!frame) frame = window.requestAnimationFrame(onFrame)
+    }
+
+    function showNow() {
+      lastY = window.scrollY
+      apply(SCROLL_DOCK_INITIAL)
+    }
+
+    function onMediaChange() {
+      if (!mq.matches) showNow()
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    dock.addEventListener('focusin', showNow)
+    dock.addEventListener('pointerdown', showNow)
+    mq.addEventListener('change', onMediaChange)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      dock.removeEventListener('focusin', showNow)
+      dock.removeEventListener('pointerdown', showNow)
+      mq.removeEventListener('change', onMediaChange)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [track])
+
   useEffect(
     () => {
       const audio = audioRef.current
@@ -253,8 +320,12 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
   function revealForTouch() {
     if (window.matchMedia('(hover: hover)').matches) return
     setRevealed(true)
+    revealedRef.current = true
     if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current)
-    revealTimerRef.current = window.setTimeout(() => setRevealed(false), 3500)
+    revealTimerRef.current = window.setTimeout(() => {
+      revealedRef.current = false
+      setRevealed(false)
+    }, 3500)
   }
 
   function skip() {
@@ -324,7 +395,9 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
         <source src={track.m4a} type="audio/mp4; codecs=mp4a.40.2" />
       </audio>
 
-      <div ref={dockRef} className="group fixed bottom-5 left-4 z-40 flex items-center overflow-hidden rounded-full border border-line/70 bg-surface/70 opacity-45 backdrop-blur transition-opacity hover:opacity-100 focus-within:opacity-100 sm:bottom-8 sm:left-8">
+      <div ref={dockRef} data-dock-hidden="false"
+        style={{ transitionTimingFunction: 'var(--ease-out-expo)' }}
+        className="group fixed bottom-5 left-4 z-40 flex items-center overflow-hidden rounded-full border border-line/70 bg-surface/70 opacity-45 backdrop-blur transition-[opacity,transform] duration-300 hover:opacity-100 focus-within:opacity-100 max-sm:data-[dock-hidden=true]:pointer-events-none max-sm:data-[dock-hidden=true]:-translate-x-[140%] max-sm:data-[dock-hidden=true]:opacity-0 max-sm:motion-reduce:data-[dock-hidden=true]:translate-x-0 sm:bottom-8 sm:left-8">
         <button
           type="button"
           data-bgm-control

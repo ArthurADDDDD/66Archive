@@ -76,6 +76,9 @@ jobs:
       # 游戏时间轴契约与游戏环节时长计算。算错时不报错，只会让排行悄悄变样、
       # 或让跳转落到别的分 P；这里含「各游戏时长之和不超过录像时长」的守恒检查，
       # 并在真实档案上确认没有时间轴的多游戏场次不给任何游戏计时。
+      - name: Verify mobile scroll-dock logic
+        run: npm run test:scroll-dock
+
       - name: Verify game timelines and game time
         run: npm run test:game-time
 

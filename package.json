@@ -13,6 +13,7 @@
     "archive:test": "tsx scripts/test-archive-edit.ts",
     "gallery:optimize": "tsx scripts/gallery-images-optimize.ts",
     "test:vote-search": "tsx scripts/test-vote-search.ts",
+    "test:scroll-dock": "tsx scripts/test-scroll-dock.ts",
     "test:game-list-filter": "tsx scripts/test-game-list-filter.ts",
     "test:game-timeline-gaps": "node --import tsx scripts/test-game-timeline-gaps.ts",
     "test:collection-followups": "tsx scripts/test-collection-followups.ts",
