@@ -343,7 +343,6 @@ export const SITE_COPY: SiteCopy = {
     { id: 'site-live-alert-sent-spam', group: '全站 · 开播提醒表单', label: '提交成功 · 找不到信时', text: '链接 24 小时内有效；找不到的话，看看垃圾箱或推广邮件。' },
     { id: 'site-live-alert-sent-retry', group: '全站 · 开播提醒表单', label: '提交成功 · 重填链接', text: '换个邮箱' },
     { id: 'site-live-note-checked', group: '全站 · 直播状态浮窗', label: '底部说明 · 最近检查', vars: ['time'], text: '最近检查：{time}。' },
-    { id: 'home-hero-archive', group: '首页 · 顶部', label: '首屏按钮 · 进录播室', text: '找录像' },
     { id: 'home-live-alert-lead', group: '首页 · 顶部', label: '开播提醒 · 输入框上方一句', text: '下次开播，发一封信告诉你。' },
     { id: 'home-search-link', group: '首页 · 顶部', label: '右上角链接', text: '搜一场你记得的 →' },
     { id: 'home-highlights-pishuang-title', group: '首页 · 直播间梗', label: '心灵砒霜分类 · 系列卡标题', text: '那些星期日，心灵砒霜准时开场' },

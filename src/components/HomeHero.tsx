@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { PresenceIndicator } from './PresenceIndicator'
 import { RotatingAvatar } from './RotatingAvatar'
@@ -16,7 +15,6 @@ const LiveAlertInlineForm = dynamic(() => import('./LiveAlertInlineForm').then((
 
 export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYears: number }) {
   const copy = useSiteCopy()
-  const archiveAction = useSiteText('home-hero-archive')
   const alertLead = useSiteText('home-live-alert-lead')
   const heroBody = copy.hero.body.map((line) =>
     line.replace('{archiveYears}', historyYears.toString()).replace(/^十六年/, `${historyYears}年`),
@@ -92,24 +90,14 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
               </span>
             ))}
           </p>
-            <div className="mt-7 flex flex-wrap gap-3 sm:mt-9">
+            {/* 「找录像」按钮 12-03 按站长意见去掉：首屏改由就地订阅表单承接；进录播室走页头导航。手机上这一排因此为空，整排在手机上隐藏。 */}
+            <div className="mt-9 hidden flex-wrap gap-3 sm:flex">
             <a
               href="#home-acts"
               className="ui-press group hidden items-center rounded-full bg-ink px-6 py-3 text-control font-medium text-base hover:shadow-[0_16px_50px_rgba(230,228,239,0.12)] sm:inline-flex"
             >
               {copy.hero.primaryAction} <span className="ml-2 inline-block transition-transform group-hover:translate-y-0.5">↓</span>
             </a>
-            {/* 次要按钮直接进录播室，让首屏有一个一步到录像的入口（手机上「开始」不显示）。
-                lg 起页头导航整排展开、「录播室」就在上面，这里不再重复。
-                文字用独立的 home-hero-archive，不沿用 hero.secondaryAction——那个 id
-                在内容服务里存的是旧按钮「关于她」的文字，接着用会让按钮显示错的字。 */}
-            <Link
-              href="/archive/"
-              prefetch={false}
-              className="ui-press rounded-full border border-line bg-surface/60 px-6 py-3 text-control text-muted hover:border-muted hover:text-ink lg:hidden"
-            >
-              {archiveAction}
-            </Link>
             </div>
             {/* 开播提醒就地填写：不弹窗、不定时出现。浏览器通知只在弹窗里（页脚与直播面板可以打开）。 */}
             <LiveAlertInlineForm target="live-alert-home" lead={alertLead} className="mt-7 max-w-[28rem] sm:mt-8" />
