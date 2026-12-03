@@ -30,6 +30,7 @@
     "test:today-history": "tsx scripts/test-today-history.ts",
     "test:analytics": "tsx scripts/test-site-analytics.ts",
     "test:site-texts": "tsx scripts/test-site-texts.ts",
+    "test:lazy-calibration": "tsx scripts/test-lazy-calibration-chunk.ts",
     "test:popular-placeholder": "tsx scripts/test-popular-placeholder.tsx",
     "test:collection-log": "node --import tsx scripts/test-collection-log.ts",
     "test:update-notice": "node --import tsx scripts/test-update-notice.ts",

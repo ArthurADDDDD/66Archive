@@ -1,7 +1,7 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
-import { InlineTagCalibration } from '@/components/InlineTagCalibration'
 import { EntryArchiveCover } from './EntryArchiveCover'
 import { EntryClue } from './EntryClue'
 import { useGameGenres } from './GameGenresContext'
@@ -17,6 +17,17 @@ import type { Platform } from '@/lib/schema'
 import { analyticsSourceTarget } from '@/lib/site-analytics'
 import { sourceCaption } from '@/lib/source-caption'
 import { SiteText } from './SiteText'
+
+/**
+ * 投票校准只在读者展开某一条之后才会出现（EntryDetailBody 本身就是展开后才挂载），
+ * 却带着一整套投票接口客户端。静态引入会让它落进 /archive/ 与首页共用的 chunk，
+ * 没有展开任何条目的读者也要下载。改成动态引入后，它在展开时才单独取一次。
+ * 不预渲染、也不放占位：展开时本来就是水合之后才有的内容，占位只会多一次布局跳动。
+ */
+const InlineTagCalibration = dynamic(
+  () => import('./InlineTagCalibration').then((module) => module.InlineTagCalibration),
+  { ssr: false },
+)
 
 /**
  * 展开后那一整块「来源 / 分 P / 标签 / 校准」的内容，连同它的来源切换状态。
