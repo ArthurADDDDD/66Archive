@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSiteCopy, useSiteTexts } from './LiveContentProvider'
 import { openLiveAlertSignup } from '@/lib/live-alert-open'
+import { publishLiveStatus } from '@/lib/live-status-latest'
 
 type LiveWindow = {
   sessions: number
@@ -236,6 +237,9 @@ export function LiveStatusIndicator() {
   useEffect(() => () => {
     if (hintTimerRef.current !== null) window.clearTimeout(hintTimerRef.current)
   }, [])
+
+  // 录播室顶部的「上次开播」读这一份，不再自己发请求。
+  useEffect(() => publishLiveStatus(snapshot), [snapshot])
 
   useEffect(() => {
     let cancelled = false
@@ -518,6 +522,8 @@ export function LiveStatusIndicator() {
                   setOpen(false)
                   openLiveAlertSignup({ returnFocus: buttonRef.current })
                 }}
+                data-analytics-event="nav.click"
+                data-analytics-target="live-alert-panel"
                 className="ui-press tap-area relative rounded-sm text-live underline underline-offset-4 transition-opacity hover:opacity-80"
               >
                 {t('site-live-alert-cta')}

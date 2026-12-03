@@ -17,6 +17,7 @@ import { MobileQuickNav } from './ScrollAffordances'
 import { SiteNav } from './SiteNav'
 import { ResumeStrip } from './Trail'
 import { SiteText } from './SiteText'
+import { ArchiveLiveAlert } from './ArchiveLiveAlert'
 import { useSiteTexts } from './LiveContentProvider'
 
 type MonthSummary = {
@@ -522,6 +523,8 @@ export function Timeline({
               <p className="measure-body mt-3 text-body text-muted">
                 <SiteText id="archive-lede" />
               </p>
+              {/* 与加载外壳同一位置、同一行高：接管时不跳。 */}
+              <ArchiveLiveAlert />
             </div>
             {/* 口径同 ArchiveLoader 的骨架头：只留搜索范围，时长与覆盖率不在这里说。 */}
             <dl className="text-meta uppercase tracking-[0.16em] text-faint tnum">

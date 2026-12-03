@@ -6,6 +6,7 @@ import { GameGenresProvider } from './GameGenresContext'
 import { SiteNav } from './SiteNav'
 import { SiteText } from './SiteText'
 import { SiteFooter } from './primitives'
+import { ArchiveLiveAlert } from './ArchiveLiveAlert'
 import type { ArchiveBootHolder } from '@/lib/archive-loader'
 import { createArchiveShardStore } from '@/lib/archive-shard-store'
 import type { ArchiveManifest } from '@/lib/archive-shards'
@@ -134,6 +135,8 @@ function ArchiveLoadingShell({ nav, failed, onRetry }: { nav: ArchiveNav; failed
                   <p className="measure-body mt-3 text-body text-muted">
                     <SiteText id="archive-lede" />
                   </p>
+                  {/* 与加载外壳同一位置、同一行高：接管时不跳。 */}
+                  <ArchiveLiveAlert />
                 </div>
                 {/*
                   这里原本还有「已录时长」与「时长覆盖 %」。两个都是校对口径——

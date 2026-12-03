@@ -22,6 +22,8 @@ const required = [
   ['src/components/TodayInHistoryList.tsx', 'ui-press tap-area relative mt-3', '「展开这一天的全部」按钮'],
   ['src/components/CoverageMap.tsx', 'ui-press tap-area absolute', '「展开看每个月」按钮'],
   ['src/components/LiveStatusIndicator.tsx', 'ui-press tap-area relative rounded-sm text-live underline', '直播状态面板「留下邮箱」链接'],
+  ['src/components/ArchiveLiveAlert.tsx', 'ui-press tap-area relative inline-flex items-center gap-1.5', '录播室「下次开播提醒我」按钮'],
+  ['src/components/LiveAlertEmailParts.tsx', 'ui-press tap-area relative rounded-sm text-meta text-live underline', '开播提醒成功提示「换个邮箱」'],
   ['src/app/stats/page.tsx', 'tap-area relative text-live underline', '统计页「联系页」链接'],
 ]
 for (const [file, fragment, what] of required) {

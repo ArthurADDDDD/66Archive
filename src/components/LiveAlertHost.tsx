@@ -15,7 +15,7 @@ type Session = { returnFocus: HTMLElement | null }
 
 /**
  * 全站唯一的订阅弹窗挂载点（放在 layout 上）。平时只是一个事件监听，不渲染任何节点。
- * 入口（首页按钮、页脚链接、直播状态面板）通过 openLiveAlertSignup() 唤起它。
+ * 入口（页脚链接、直播状态面板）通过 openLiveAlertSignup() 唤起它。
  */
 export function LiveAlertHost() {
   const [session, setSession] = useState<Session | null>(null)

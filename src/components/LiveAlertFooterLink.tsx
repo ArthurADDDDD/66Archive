@@ -10,6 +10,8 @@ export function LiveAlertFooterLink() {
       type="button"
       aria-haspopup="dialog"
       onClick={event => openLiveAlertSignup({ returnFocus: event.currentTarget })}
+      data-analytics-event="nav.click"
+      data-analytics-target="live-alert-footer"
       className="ui-press -my-2 rounded-sm py-2 transition-colors hover:text-live"
     >
       <SiteText id="site-footer-live-alert" />

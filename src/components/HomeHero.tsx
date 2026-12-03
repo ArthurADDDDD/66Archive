@@ -5,11 +5,19 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { PresenceIndicator } from './PresenceIndicator'
 import { RotatingAvatar } from './RotatingAvatar'
 import { useSiteCopy, useSiteText } from './LiveContentProvider'
-import { LiveAlertSignup } from './LiveAlertSignup'
+import dynamic from 'next/dynamic'
+
+/**
+ * 就地订阅表单照常服务端渲染（首屏 HTML 里就有，不跳），但 JS 单独成块：
+ * 首页的 page chunk 也被编年史 / 录播室当作 SiteText 等组件的来源加载，
+ * 表单写进 page chunk 等于让那两页白背一份。
+ */
+const LiveAlertInlineForm = dynamic(() => import('./LiveAlertInlineForm').then((mod) => mod.LiveAlertInlineForm))
 
 export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYears: number }) {
   const copy = useSiteCopy()
   const archiveAction = useSiteText('home-hero-archive')
+  const alertLead = useSiteText('home-live-alert-lead')
   const heroBody = copy.hero.body.map((line) =>
     line.replace('{archiveYears}', historyYears.toString()).replace(/^十六年/, `${historyYears}年`),
   )
@@ -91,9 +99,8 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
             >
               {copy.hero.primaryAction} <span className="ml-2 inline-block transition-transform group-hover:translate-y-0.5">↓</span>
             </a>
-            <LiveAlertSignup />
             {/* 次要按钮直接进录播室，让首屏有一个一步到录像的入口（手机上「开始」不显示）。
-                lg 起页头导航整排展开、「录播室」就在上面，这里不再重复，只留「开播提醒」。
+                lg 起页头导航整排展开、「录播室」就在上面，这里不再重复。
                 文字用独立的 home-hero-archive，不沿用 hero.secondaryAction——那个 id
                 在内容服务里存的是旧按钮「关于她」的文字，接着用会让按钮显示错的字。 */}
             <Link
@@ -104,6 +111,8 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
               {archiveAction}
             </Link>
             </div>
+            {/* 开播提醒就地填写：不弹窗、不定时出现。浏览器通知只在弹窗里（页脚与直播面板可以打开）。 */}
+            <LiveAlertInlineForm target="live-alert-home" lead={alertLead} className="mt-7 max-w-[28rem] sm:mt-8" />
             <PresenceIndicator pageKey="home" mode="global" className="mt-4" />
           </div>
         </div>

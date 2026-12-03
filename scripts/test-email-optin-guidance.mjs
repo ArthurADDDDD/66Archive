@@ -1,29 +1,50 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-// 订阅表单已从首页按钮移进全站唯一的弹窗（LiveAlertSignup 只剩唤起按钮）。
-const signup = readFileSync('src/components/LiveAlertDialog.tsx', 'utf8')
+// 订阅表单：弹窗（LiveAlertDialog）与首页 / 录播室的就地表单（LiveAlertInlineForm）
+// 共用提交逻辑（lib/live-alert-email.ts）与口径块（LiveAlertEmailParts.tsx）；文字在 SITE_COPY.texts。
+const signup = readFileSync('src/lib/live-alert-email.ts', 'utf8')
+const parts = readFileSync('src/components/LiveAlertEmailParts.tsx', 'utf8')
+const dialog = readFileSync('src/components/LiveAlertDialog.tsx', 'utf8')
+const inline = readFileSync('src/components/LiveAlertInlineForm.tsx', 'utf8')
+const copy = readFileSync('src/lib/site-copy.ts', 'utf8')
 const confirm = readFileSync('src/components/LiveAlertAction.tsx', 'utf8')
+const text = (id) => {
+  const match = new RegExp(`id: '${id}'[^\\n]*text: '([^']*)'`).exec(copy)
+  assert.ok(match, `site-copy 缺少 ${id}`)
+  return match[1]
+}
 
 // The POST response only means an application was accepted. It can be identical
 // for active / pending / new addresses and cannot prove mail delivery.
 assert.match(signup, /result\.status !== 'confirmation_required'/)
-assert.match(signup, /申请已提交，别忘了去邮箱确认/)
-assert.match(signup, /尚未完成订阅/)
-assert.match(signup, /确认邮件可能稍晚到达/)
-assert.match(signup, /再到网页点击「确认订阅」/)
-assert.match(signup, /24 小时/)
-assert.match(signup, /我去邮箱完成确认/)
-assert.match(signup, /发送确认邮件（还需确认）/)
-assert.doesNotMatch(signup, /确认邮件已发送到/)
-assert.doesNotMatch(signup, />知道了<\/button>/)
+assert.match(text('site-live-alert-sent-title'), /还差一步：去邮箱打开确认邮件，在打开的页面上点「确认订阅」，才算订阅成功/)
+assert.match(text('site-live-alert-sent-body'), /「打开确认页面」/)
+assert.match(text('site-live-alert-sent-body'), /已经订阅过的邮箱不会再收到确认信/)
+assert.match(text('site-live-alert-sent-spam'), /垃圾箱或推广邮件/)
+assert.match(text('site-live-alert-sent-spam'), /24 小时/)
+assert.match(text('site-live-alert-sent-retry'), /换个邮箱/)
+assert.match(text('site-live-alert-confirm-note'), /点「确认订阅」，才算订阅成功/)
+assert.doesNotMatch(copy, /确认邮件已发送到|确认信已发送到/)
+// The success notice stays until the reader acts; never an auto-dismissing toast.
+assert.doesNotMatch(parts, /setTimeout|setInterval/)
+assert.match(parts, /role="status"/)
+assert.match(dialog, /<LiveAlertSentNotice email=\{form\.sentTo\}/)
+assert.match(inline, /<LiveAlertSentNotice/)
+assert.match(dialog, /我去邮箱完成确认/)
+assert.match(dialog, /发送确认邮件（还需确认）/)
+assert.doesNotMatch(dialog, />知道了<\/button>/)
 
-// Retain explicit, unchecked marketing consent and independent browser push.
-assert.match(signup, /const \[consent, setConsent\] = useState\(false\)/)
-assert.match(signup, /type="checkbox" required checked=\{consent\}/)
-assert.match(signup, /我自愿订阅女流档案馆的开播邮件提醒/)
-assert.match(signup, /onUseEmail=\{\(\) => chooseTab\('email'\)\}/)
-assert.match(signup, /const emailStatus = mailSent \? '需确认' : ''/)
+// Retain explicit, unchecked marketing consent (both forms) and independent browser push.
+assert.match(signup, /const \[consent, setConsent\] = useState\(initial\?\.consent \?\? false\)/)
+assert.match(signup, /if \(busy\.current \|\| !consent\) return/)
+assert.match(parts, /type="checkbox" required checked=\{checked\}/)
+assert.match(text('site-live-alert-consent'), /我自愿订阅女流档案馆的开播邮件提醒/)
+assert.match(text('site-live-alert-privacy'), /粉丝独立维护的非官方服务/)
+assert.match(parts, /href="\/privacy\/"/)
+for (const source of [dialog, inline]) assert.match(source, /<LiveAlertConsent /)
+assert.match(dialog, /onUseEmail=\{\(\) => chooseTab\('email'\)\}/)
+assert.match(dialog, /const emailStatus = mailSent \? '需确认' : ''/)
 
 // Opening a confirmation link is read-only; an explicit user click performs the POST.
 assert.match(confirm, /最后一步：确认订阅/)
