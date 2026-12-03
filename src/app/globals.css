@@ -324,6 +324,12 @@ body {
       position: absolute;
       inset: -0.625rem -0.25rem;
     }
+    /* 上下相邻的列表行（行距只有 6px）：只外扩到邻行的可见边缘，不盖住邻行。 */
+    .tap-area-tight::after {
+      content: '';
+      position: absolute;
+      inset: -0.375rem -0.25rem;
+    }
   }
 
   /* 兼顾手机与 4K：字号随视口温和增长，不让中文在超宽屏上缩成细小像素。 */

@@ -7,6 +7,7 @@ const read = (file) => readFileSync(file, 'utf8')
 
 const css = read('src/app/globals.css')
 assert.match(css, /@media \(pointer: coarse\)\s*\{\s*\.tap-area::after/, 'globals.css 缺少触屏 .tap-area::after 规则')
+assert.match(css, /\.tap-area-tight::after/, 'globals.css 缺少 .tap-area-tight::after 规则')
 
 // 文件 -> 必须带 tap-area 的元素片段
 const required = [
@@ -17,7 +18,7 @@ const required = [
   ['src/components/GalleryFeatureVideo.tsx', 'ui-press tap-area relative mt-6', '「去观看」链接'],
   ['src/components/GalleryBoard.tsx', 'ui-press tap-area relative shrink-0', '「这一年的大事件」链接'],
   ['src/app/gallery/page.tsx', 'ui-press tap-area relative mt-6', '「提供线索」链接'],
-  ['src/components/TodayInHistoryList.tsx', 'ui-press tap-area relative min-w-0', '今日往年条目标题链接'],
+  ['src/components/TodayInHistoryList.tsx', 'ui-press tap-area-tight relative min-w-0', '今日往年条目标题链接'],
   ['src/components/TodayInHistoryList.tsx', 'ui-press tap-area relative mt-3', '「展开这一天的全部」按钮'],
   ['src/components/CoverageMap.tsx', 'ui-press tap-area absolute', '「展开看每个月」按钮'],
   ['src/app/stats/page.tsx', 'tap-area relative text-live underline', '统计页「联系页」链接'],

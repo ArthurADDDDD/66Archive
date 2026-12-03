@@ -47,7 +47,7 @@ export function TodayInHistoryList({ rows }: { rows: TodayHistoryRow[] }) {
                   prefetch={false}
                   data-analytics-event="content.open"
                   data-analytics-target={`entry:${row.item.id}`}
-                  className="ui-press tap-area relative min-w-0 rounded-sm text-meta leading-relaxed text-ink/80 transition-colors hover:text-live"
+                  className="ui-press tap-area-tight relative min-w-0 rounded-sm text-meta leading-relaxed text-ink/80 transition-colors hover:text-live"
                 >
                   {row.item.title}
                 </Link>
