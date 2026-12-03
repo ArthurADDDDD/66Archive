@@ -93,14 +93,15 @@
   platform: douyin
   duration_min: 129
   games:
-    - thehunter
+    - arc-raiders
   confidence: medium
-  cover: "http://i1.hdslb.com/bfs/archive/5787a1fe2a05c255b9a89ce9644fa2fdc511cc9c.jpg"
+  cover: "http://i1.hdslb.com/bfs/storyff/_00002z9ghu0d5shzv2g8s0ofiwei5qb_firsti.jpg"
   sources:
     - url: "https://www.bilibili.com/video/BV1Hx1kzsERC"
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      label: "P1–P3 是这场（纯净版）"
     - url: "https://www.bilibili.com/video/BV1bZkvzzEY9"
       kind: replay
       status: alive
@@ -109,6 +110,8 @@
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      cover_unreliable: true
+      label: "P1–P3 是这场（弹幕版）"
     - url: "https://www.bilibili.com/video/BV1xKkizPEqa"
       kind: replay
       status: alive
@@ -127,12 +130,11 @@
 - id: 2026-12-02-live-02
   type: live
   date: "2026-12-02"
-  title: "和YJJ壮壮弧光猎人同频测试"
+  title: "20亿美金开发的游戏，GTA6他来了！"
   platform: douyin
   duration_min: 237
   games:
     - grand-theft-auto-vi
-    - thehunter
   confidence: medium
   cover: "http://i1.hdslb.com/bfs/storyff/_000002ru6up2oywpv22gn5ad34ehckb_firsti.jpg"
   sources:
@@ -178,25 +180,9 @@
       kind: replay
       account: bili-fan-bulanbot
       status: alive
-  note: "第二场判定：这天 21:26 开播、01:23 下播，录像分 P 从 21:25 开始；同日 18:01 起的那场是 2026-12-02-live-01。 依据录播来源复核收录。"
-  contributed_by: collection-review
-
-- id: 2026-12-02-live-03
-  type: live
-  date: "2026-12-02"
-  title: "20亿美金开发的游戏 GTA6他来了"
-  platform: douyin
-  duration_min: 237
-  games:
-    - grand-theft-auto-vi
-  tags:
-    - 弹幕版
-  confidence: medium
-  cover: "http://i2.hdslb.com/bfs/archive/921933d56872fa13e1c9644203a2be9e6a5a9be2.jpg"
-  sources:
     - url: "https://www.bilibili.com/video/BV1zfkizoExB"
       kind: replay
       account: bili-fan-kid-replay
       status: alive
-  note: "第二场判定：这天 21:26 开播、01:23 下播，录像分 P 从 21:26 开始；同日 18:01 起的那场是 2026-12-02-live-01。 依据录播来源复核收录。"
+  note: "第二场判定：这天 21:26 开播、01:23 下播，录像分 P 从 21:25 开始；同日 18:01 起的那场是 2026-12-02-live-01。 依据录播来源复核收录。"
   contributed_by: collection-review
