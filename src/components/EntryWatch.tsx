@@ -10,6 +10,8 @@ import { ResponsiveCover } from './ResponsiveCover'
 import { EntryArchiveCover, type ArchiveCoverEntry } from './EntryArchiveCover'
 import { useSiteTexts } from './LiveContentProvider'
 import { sourceCaption } from '@/lib/source-caption'
+import { segmentAnchors, sourceAnchors } from '@/lib/share-moment'
+import { ShareMomentButton } from './ShareMomentButton'
 
 /**
  * 一场记录的「观看台」。
@@ -61,6 +63,7 @@ const COVER_WIDTHS = [360, 720] as const
 const COVER_SIZES = '(min-width: 1024px) 328px, 92vw'
 
 export function EntryWatch({
+  entryId,
   sources,
   segments,
   totalSec,
@@ -71,6 +74,8 @@ export function EntryWatch({
   entryDate,
   chapterBasis,
 }: {
+  /** 复制链接要用：`/e/<entryId>/#锚点` */
+  entryId: string
   sources: WatchSource[]
   segments: WatchSegment[]
   totalSec: number
@@ -94,6 +99,8 @@ export function EntryWatch({
   const rowRefs = useRef<(HTMLLIElement | null)[]>([])
 
   const active = hovered ?? pinned
+  const segmentIds = useMemo(() => segmentAnchors(segments.map((s) => s.atSec)), [segments])
+  const sourceIds = useMemo(() => sourceAnchors(sources.map((s) => s.url)), [sources])
   const source = sources[sourceIndex]
   const sourcePlatform = source ? detectPlatform(source.url) : null
   const sourceMeta = sourcePlatform ? PLATFORM_META[sourcePlatform] : undefined
@@ -251,12 +258,13 @@ export function EntryWatch({
                 return (
                   <li
                     key={i}
+                    id={segmentIds[i]}
                     ref={(el) => {
                       rowRefs.current[i] = el
                     }}
                     onMouseEnter={() => setHovered(i)}
                     onMouseLeave={() => setHovered(null)}
-                    className={`grid min-h-[3rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 scroll-mt-24 px-2 py-2 transition-colors ${
+                    className={`group/row grid min-h-[3rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 scroll-mt-24 px-2 py-2 transition-colors target:bg-live/10 ${
                       isActive ? 'bg-surface/70' : ''
                     }`}
                   >
@@ -268,11 +276,14 @@ export function EntryWatch({
                       <span className="block truncate text-body text-ink">{s.name}</span>
                       {s.gameId && <span className="block truncate text-meta text-faint">{s.label}</span>}
                     </span>
-                    {s.endSec > s.atSec && (
-                      <span className="shrink-0 text-right font-mono text-meta text-faint tnum">
-                        {formatSpan(s.endSec - s.atSec)}
-                      </span>
-                    )}
+                    <span className="flex shrink-0 items-center justify-end gap-1">
+                      {s.endSec > s.atSec && (
+                        <span className="text-right font-mono text-meta text-faint tnum">
+                          {formatSpan(s.endSec - s.atSec)}
+                        </span>
+                      )}
+                      <ShareMomentButton entryId={entryId} anchor={segmentIds[i]} kind="segment" />
+                    </span>
                   </li>
                 )
               })}
@@ -320,11 +331,14 @@ export function EntryWatch({
                 <span aria-hidden className="font-mono">↗</span>
               </a>
               {sources.length === 1 && (
-                <p className="mt-2 text-meta text-faint">
-                  {SOURCE_KIND_LABEL[source.kind] ?? source.kind}
-                  {source.accountName ? ` · ${source.accountName}` : ''}
-                  {(source.parts ?? source.partDetails?.length) ? ` · ${source.parts ?? source.partDetails?.length}P` : ''}
-                </p>
+                <div id={sourceIds[0]} className="group/row mt-2 flex scroll-mt-24 items-center justify-between gap-2 rounded-lg pl-1 target:bg-live/10">
+                  <p className="min-w-0 text-meta text-faint">
+                    {SOURCE_KIND_LABEL[source.kind] ?? source.kind}
+                    {source.accountName ? ` · ${source.accountName}` : ''}
+                    {(source.parts ?? source.partDetails?.length) ? ` · ${source.parts ?? source.partDetails?.length}P` : ''}
+                  </p>
+                  <ShareMomentButton entryId={entryId} anchor={sourceIds[0]} kind="source" />
+                </div>
               )}
               {source.status === 'dead' && (
                 <p className="mt-2 text-meta text-faint">{t('entry-source-dead')}</p>
@@ -342,12 +356,12 @@ export function EntryWatch({
                     const meta = platform ? PLATFORM_META[platform] : undefined
                     const selected = i === sourceIndex
                     return (
+                      <div key={s.url} id={sourceIds[i]} className="group/row flex min-w-0 scroll-mt-24 items-center gap-1 rounded-xl target:bg-live/10">
                       <button
-                        key={s.url}
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setSourceIndex(i)}
-                        className={`ui-press flex w-full min-h-[3.25rem] items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                        className={`ui-press flex w-full min-w-0 min-h-[3.25rem] items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                           selected
                             ? 'border-live/55 bg-live/10'
                             : 'border-line bg-surface/40 hover:border-muted hover:bg-surface/70'
@@ -379,6 +393,8 @@ export function EntryWatch({
                           {selected ? '当前' : '选它'}
                         </span>
                       </button>
+                      <ShareMomentButton entryId={entryId} anchor={sourceIds[i]} kind="source" />
+                      </div>
                     )
                   })}
                 </div>

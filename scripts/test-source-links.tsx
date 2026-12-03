@@ -23,7 +23,7 @@ const hrefs = [...html.matchAll(/href="([^"]+)"/g)].map(match => match[1].replac
 assert.ok(hrefs.filter(value => value === href).length >= 3, 'cover, title and first part all open P7')
 assert.ok(!hrefs.includes(collection), 'entry cover/title must not fall back to collection P1')
 assert.ok(hrefs.some(value => value.includes('p=8')), 'other declared parts remain available')
-const watchHtml = renderToStaticMarkup(<EntryWatch sources={[source]} segments={[]} totalSec={0} accent="#65bcd3" gameNames={entry.games.map(game => game.name)} entryCover={entry.cover} entryTitle={entry.title} entryDate={entry.date} />)
+const watchHtml = renderToStaticMarkup(<EntryWatch entryId={entry.id} sources={[source]} segments={[]} totalSec={0} accent="#65bcd3" gameNames={entry.games.map(game => game.name)} entryCover={entry.cover} entryTitle={entry.title} entryDate={entry.date} />)
 const watchHrefs = [...watchHtml.matchAll(/href="([^\"]+)"/g)].map(match => match[1].replaceAll('&amp;', '&'))
 assert.ok(watchHrefs.filter(value => value === href).length >= 3, 'archive watch cover, main CTA and first part all open P7')
 assert.ok(!watchHrefs.includes(collection), 'archive watch surface must not reopen collection P1')

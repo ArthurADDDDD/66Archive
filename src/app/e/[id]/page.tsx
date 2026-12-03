@@ -267,12 +267,13 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
         </div>
       </section>
 
-      {reviewedTimeline && <GameTimelineChapters chapters={gameChapters(reviewedTimeline)} names={Object.fromEntries([...ds.games].map(([id,g])=>[id,g.name]))} seriesNames={Object.fromEntries([...ds.series].map(([id,s])=>[id,seriesDisplayName(id,s.name)]))} reviewed={reviewedTimeline.reviewed} coverage={reviewedTimeline.coverage} />}
+      {reviewedTimeline && <GameTimelineChapters chapters={gameChapters(reviewedTimeline)} names={Object.fromEntries([...ds.games].map(([id,g])=>[id,g.name]))} seriesNames={Object.fromEntries([...ds.series].map(([id,s])=>[id,seriesDisplayName(id,s.name)]))} reviewed={reviewedTimeline.reviewed} coverage={reviewedTimeline.coverage} entryId={entry.id} />}
 
       {/* 在哪儿看 + 这场里在打什么 */}
       <section className="border-y border-line bg-surface/20 py-12 sm:py-16">
         <div className="site-container px-page">
           <EntryWatch
+            entryId={entry.id}
             chapterBasis={reviewedTimeline?.basis}
             sources={sources}
             segments={segments}

@@ -127,6 +127,9 @@ jobs:
       - name: Verify site text registry
         run: npm run test:site-texts
 
+      - name: Verify share-moment anchors and links
+        run: npm run test:share-moment
+
       # 「水友们最爱看」加载中必须占位同高，否则数据回来时数据页下面各节整体下移（CLS）。
       - name: Verify popular ranking loading placeholder
         run: npm run test:popular-placeholder

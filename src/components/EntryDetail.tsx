@@ -17,6 +17,8 @@ import type { Platform } from '@/lib/schema'
 import { analyticsSourceTarget } from '@/lib/site-analytics'
 import { sourceCaption } from '@/lib/source-caption'
 import { SiteText } from './SiteText'
+import { ShareMomentButton } from './ShareMomentButton'
+import { chapterAnchors, clockSeconds, sourceAnchors } from '@/lib/share-moment'
 
 /**
  * 投票校准只在读者展开某一条之后才会出现（EntryDetailBody 本身就是展开后才挂载），
@@ -116,6 +118,7 @@ function AvailableEntryDetailBody({ entry }: { entry: TimelineEntry }) {
   // 这场里所有游戏的类型（去重）；对照表只有录播室提供，别处为空就不显示。
   const gameGenres = useGameGenres()
   const genres = [...new Set(entry.games.flatMap((game) => gameGenres[game.id] ?? []))]
+  const sourceAnchorList = sourceAnchors(entry.sources.map((item) => item.url))
 
   return (
     <div className="grid items-start sm:grid-cols-[minmax(220px,36%)_1fr]">
@@ -176,8 +179,8 @@ function AvailableEntryDetailBody({ entry }: { entry: TimelineEntry }) {
                 const sourceMeta = sourcePlatform ? PLATFORM_META[sourcePlatform] : undefined
                 const active = index === sourceIndex
                 return (
+                  <div key={source.url} className="group/row flex min-w-0 items-center gap-1">
                   <button
-                    key={source.url}
                     type="button"
                     onClick={() => setSourceIndex(index)}
                     aria-pressed={active}
@@ -201,6 +204,8 @@ function AvailableEntryDetailBody({ entry }: { entry: TimelineEntry }) {
                       ) : '切换'}
                     </span>
                   </button>
+                  <ShareMomentButton entryId={entry.id} anchor={sourceAnchorList[index]} kind="source" />
+                  </div>
                 )
               })}
             </div>
@@ -291,6 +296,7 @@ function sourcePartHref(sourceUrl: string, page: number): string {
 function ReviewedChapters({ entry }: { entry: TimelineEntry }) {
   const chapters = entry.chapters ?? []
   const basisPlatform = detectPlatform(entry.chapterBasis ?? '')
+  const anchors = chapterAnchors(chapters.map((chapter) => ({ page: chapter.page, startSec: clockSeconds(chapter.at) })))
   const platformName = basisPlatform ? PLATFORM_META[basisPlatform]?.name ?? basisPlatform : '录像'
 
   // 审阅日期、覆盖程度、核实状态属于内部校对口径，读者这里只看每段是什么、多长、从哪看（docs/game-time.md §4）。
@@ -306,7 +312,7 @@ function ReviewedChapters({ entry }: { entry: TimelineEntry }) {
         </a>
       </div>
       <ol className="divide-y divide-line">
-        {chapters.map((chapter) => {
+        {chapters.map((chapter, chapterIndex) => {
           const title = chapter.gameName ?? (chapter.kind === 'break'
             ? chapter.seriesName ?? chapter.label ?? <SiteText id="entry-detail-game-kind-rest" />
             : chapter.kind === 'unknown'
@@ -326,7 +332,7 @@ function ReviewedChapters({ entry }: { entry: TimelineEntry }) {
             : <SiteText id="entry-detail-game-jump-time" vars={{ approx: chapter.precision === 'approx' ? '约' : '', at: chapter.at }} />
 
           return (
-            <li key={chapter.index} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <li key={chapter.index} className="group/row flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <p className="font-medium text-ink">{chapter.gameId
                   ? <a href={`/games/${chapter.gameId}/`} className="hover:text-live">{title}</a>
@@ -334,11 +340,14 @@ function ReviewedChapters({ entry }: { entry: TimelineEntry }) {
                 <p className="mt-1 font-mono text-meta text-muted">P{chapter.page} {chapter.at} → P{chapter.endPage} {chapter.endAt}</p>
                 <p className="mt-1 text-meta text-faint">约 {formatPartDuration(chapter.durationSec)}{kindNote && <> · {kindNote}</>}</p>
               </div>
-              {jump && (
-                <a href={jump} target="_blank" rel="noopener noreferrer" className="ui-press inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-live/40 px-3 py-1.5 text-meta text-live hover:bg-live/10">
-                  {jumpLabel} ↗
-                </a>
-              )}
+              <div className="flex shrink-0 items-center gap-2">
+                <ShareMomentButton entryId={entry.id} anchor={anchors[chapterIndex]} kind="segment" />
+                {jump && (
+                  <a href={jump} target="_blank" rel="noopener noreferrer" className="ui-press inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-live/40 px-3 py-1.5 text-meta text-live hover:bg-live/10">
+                    {jumpLabel} ↗
+                  </a>
+                )}
+              </div>
             </li>
           )
         })}
