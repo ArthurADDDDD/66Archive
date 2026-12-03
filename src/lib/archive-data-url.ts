@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { getPublicDataset, toTimelineEntries } from './data'
 import { encodeArchivePayload, type EncodedArchivePayload } from './archive-payload'
 import { searchAliasesFor } from './archive-search'
+import { shardPath, splitArchivePayload, type ArchiveManifest, type ArchiveShard } from './archive-shards'
 
 /**
  * 录播室载荷的**构建期身份**。
@@ -43,9 +44,22 @@ import { searchAliasesFor } from './archive-search'
  * 发布后头几分钟仍然可能是「旧 HTML/JS + 新载荷」（HTML 的窗口更短），解码器必须
  * 照旧能读上一版。
  */
-let cached: { payload: EncodedArchivePayload; url: string } | null = null
 
-function build(): { payload: EncodedArchivePayload; url: string } {
+/**
+ * 按年分片（`archive-shards.ts`）沿用同一套身份规则：分片地址 `/archive-data/<年>.json?v=<分片字节的哈希>`。
+ * 路径是真实文件（静态导出），query 不参与 nginx 的 `try_files $uri`，所以旧 HTML 指向的旧版本号
+ * 永远不会 404，只会拿到当前那份——而页面端会校验年份与条数，对不上就回退整份载荷。
+ * 哈希只由该分片自己的字节决定：只有数据变动的那一年换 URL，其余年份的缓存照常复用。
+ */
+type Built = {
+  payload: EncodedArchivePayload
+  url: string
+  shards: Map<number, ArchiveShard>
+  manifest: ArchiveManifest
+}
+let cached: Built | null = null
+
+function build(): Built {
   if (cached) return cached
 
   const ds = getPublicDataset()
@@ -81,7 +95,17 @@ function build(): { payload: EncodedArchivePayload; url: string } {
 
   // 与 route handler 实际发出去的字节一致：`Response.json` 用的就是 JSON.stringify。
   const version = createHash('sha256').update(JSON.stringify(payload)).digest('hex').slice(0, 12)
-  cached = { payload, url: `/archive-data.json?v=${version}` }
+  const url = `/archive-data.json?v=${version}`
+
+  const shards = new Map<number, ArchiveShard>()
+  const manifest: ArchiveManifest = { shards: [], wholeUrl: url }
+  for (const shard of splitArchivePayload(payload)) {
+    shards.set(shard.year, shard)
+    const shardVersion = createHash('sha256').update(JSON.stringify(shard)).digest('hex').slice(0, 12)
+    manifest.shards.push({ year: shard.year, url: `${shardPath(shard.year)}?v=${shardVersion}`, count: shard.entries.length })
+  }
+
+  cached = { payload, url, shards, manifest }
   return cached
 }
 
@@ -96,4 +120,14 @@ export function archivePayload(): EncodedArchivePayload {
  */
 export function archiveDataUrl(): string {
   return build().url
+}
+
+/** 分片清单：年份、带版本号的地址、条数。**服务端专用**，要在客户端用就当 prop 传下去（只有几百字节）。 */
+export function archiveManifest(): ArchiveManifest {
+  return build().manifest
+}
+
+/** 某一年的分片本体，只有 `app/archive-data/[year]/route.ts` 该用它。没有这一年返回 undefined。 */
+export function archiveShard(year: number): ArchiveShard | undefined {
+  return build().shards.get(year)
 }

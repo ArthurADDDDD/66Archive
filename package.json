@@ -21,6 +21,7 @@
     "test:archive-query": "node --import tsx scripts/test-archive-query.ts",
     "test:archive-loader": "node --import tsx scripts/test-archive-loader.ts",
     "test:archive-payload": "tsx scripts/test-archive-payload.ts",
+    "test:archive-shards": "node --import tsx scripts/test-archive-shards.ts",
     "test:archive-search": "tsx scripts/test-archive-search.ts",
     "test:gallery-day-entries": "tsx scripts/test-gallery-day-entries.ts",
     "test:live-wall-skip": "tsx scripts/test-live-wall-skip.ts",

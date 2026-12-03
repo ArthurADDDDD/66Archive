@@ -100,6 +100,9 @@ jobs:
       - name: Verify archive payload encoding
         run: npm run test:archive-payload
 
+      - name: Verify archive year shards and fallback
+        run: npm run test:archive-shards
+
       # 搜索错了不报错，只会「明明有那一场，就是搜不到」：拿真实载荷测别名、写法、日期和只加不减。
       - name: Verify archive search matching
         run: npm run test:archive-search

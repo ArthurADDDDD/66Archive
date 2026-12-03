@@ -28,3 +28,20 @@ export function writeArchiveQuery(filters: Filters, year: number, month: number 
   if (filters.onlyAlive) params.set('alive', '1')
   return params.toString()
 }
+
+/**
+ * 首屏要取哪些数据，只由地址决定（`archiveShardBootScript` 在 HTML 里按同一条规则预取）：
+ *
+ * - 带搜索词（`?q=`）：搜索是跨全部年份的，只拿一年会给出残缺的结果——直接要全量，宁可等；
+ * - 否则只要 `?y=` 指定的那一年；没有、或不在清单里就是最新一年。
+ *
+ * `years` 是全部年份（构建期已知），不是已加载的年份。
+ */
+export function initialArchiveView(search: string, years: number[]): { year: number; all: boolean } {
+  const params = new URLSearchParams(search)
+  const requested = Number(params.get('y'))
+  return {
+    year: years.includes(requested) ? requested : years[0] ?? new Date().getFullYear(),
+    all: (params.get('q') ?? '') !== '',
+  }
+}
