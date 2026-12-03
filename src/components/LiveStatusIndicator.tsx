@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSiteCopy, useSiteTexts } from './LiveContentProvider'
+import { openLiveAlertSignup } from '@/lib/live-alert-open'
 
 type LiveWindow = {
   sessions: number
@@ -506,6 +507,21 @@ export function LiveStatusIndicator() {
                   {' '}{t('site-live-note-checked', { time: relativeTime(snapshot.observedAt, now) })}
                 </>
               )}
+            </p>
+
+            <p className="mt-4 border-t border-line/60 pt-4 text-meta leading-relaxed text-faint">
+              {t('site-live-alert-hint')}{' '}
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setOpen(false)
+                  openLiveAlertSignup({ returnFocus: buttonRef.current })
+                }}
+                className="ui-press tap-area relative rounded-sm text-live underline underline-offset-4 transition-opacity hover:opacity-80"
+              >
+                {t('site-live-alert-cta')}
+              </button>
             </p>
           </div>
         </section>,

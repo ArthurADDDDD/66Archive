@@ -5,6 +5,7 @@ import './globals.css'
 import { LiveContentProvider, LiveDocumentMeta } from '@/components/LiveContentProvider'
 import { BgmPlayer } from '@/components/BgmPlayer'
 import { LiveStatusIndicator } from '@/components/LiveStatusIndicator'
+import { LiveAlertHost } from '@/components/LiveAlertHost'
 import { UpdateNotice } from '@/components/UpdateNotice'
 import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { RouteIntentPrefetch } from '@/components/RouteIntentPrefetch'
@@ -178,6 +179,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
           {/* 直播状态属于全站浮层；挂在 layout 上，站内换页时保持显示与轮询。 */}
           <LiveStatusIndicator />
+          {/* 开播提醒订阅弹窗的唯一挂载点：平时只是个事件监听，被页脚 / 直播面板 / 首页按钮唤起时才加载弹窗。 */}
+          <LiveAlertHost />
           {/* 访客功能更新：本机每个公告版本只显示一次；与直播浮层、订阅逻辑隔离。 */}
           <UpdateNotice />
           {/* 背景音乐：挂在 layout 上，站内跳页时不会断掉重来 */}

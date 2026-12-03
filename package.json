@@ -33,6 +33,7 @@
     "test:lazy-calibration": "tsx scripts/test-lazy-calibration-chunk.ts",
     "test:share-moment": "tsx scripts/test-share-moment.ts",
     "test:updates-feed": "tsx scripts/test-updates-feed.ts",
+    "test:live-alert-entry": "tsx scripts/test-live-alert-entry.ts",
     "test:popular-placeholder": "tsx scripts/test-popular-placeholder.tsx",
     "test:collection-log": "node --import tsx scripts/test-collection-log.ts",
     "test:update-notice": "node --import tsx scripts/test-update-notice.ts",

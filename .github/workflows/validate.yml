@@ -133,6 +133,10 @@ jobs:
       - name: Verify updates feed generation
         run: npm run test:updates-feed
 
+      # 开播提醒入口：全站唯一弹窗经事件唤起、只在被唤起时才下载（防止被改回静态引入）。
+      - name: Verify live alert entry points
+        run: npm run test:live-alert-entry
+
       # 「水友们最爱看」加载中必须占位同高，否则数据回来时数据页下面各节整体下移（CLS）。
       - name: Verify popular ranking loading placeholder
         run: npm run test:popular-placeholder

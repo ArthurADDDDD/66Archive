@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { SiteText } from './SiteText'
+import { LiveAlertFooterLink } from './LiveAlertFooterLink'
 
 /**
  * 全站共享 Primitive。六个页面共用同一套字排与间距，
@@ -169,7 +170,8 @@ export function SiteFooter() {
         <br className="hidden sm:block" />
         <SiteText id="site-footer-takedown" />
       </span>
-      <div className="flex shrink-0 items-start gap-5">
+      <div className="flex shrink-0 flex-wrap items-start gap-x-5 gap-y-1">
+      <LiveAlertFooterLink />
       <Link prefetch={false} href="/updates/" className="ui-press -my-2 rounded-sm py-2 transition-colors hover:text-live"><SiteText id="site-footer-updates" /></Link>
       <Link prefetch={false} href="/privacy/" className="ui-press -my-2 rounded-sm py-2 transition-colors hover:text-live">隐私说明</Link>
       <Link prefetch={false} href="/contact/" className="ui-press -my-2 shrink-0 rounded-sm py-2 transition-colors hover:text-live">

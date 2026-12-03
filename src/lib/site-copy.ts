@@ -299,6 +299,7 @@ export const SITE_COPY: SiteCopy = {
   texts: [
     { id: 'site-footer-disclaimer', group: '全站 · 页脚', label: '免责声明（第一行）', text: '粉丝自建的非官方档案，与女流本人及其所属机构无关 · 只索引，不搬运，所有播放回到原平台' },
     { id: 'site-footer-takedown', group: '全站 · 页脚', label: '免责声明（第二行）', text: '如本人或版权方希望调整任何内容，请从这里联系，会尽快处理。' },
+    { id: 'site-footer-live-alert', group: '全站 · 页脚', label: '开播提醒入口', text: '开播时提醒我' },
     { id: 'site-footer-contact', group: '全站 · 页脚', label: '右侧链接', text: '资料纠错与联系 →' },
     { id: 'site-404-title', group: '全站 · 404 页', label: '标题', text: '这个地址下面没有东西。' },
     { id: 'site-404-body', group: '全站 · 404 页', label: '说明', text: '可能是链接写错了，也可能是这条记录还没有被收录。从录播室按年份和月份翻找通常最快。' },
@@ -321,6 +322,8 @@ export const SITE_COPY: SiteCopy = {
     { id: 'site-live-note-known', group: '全站 · 直播状态浮窗', label: '底部说明 · 平时', text: '现在在不在播来自本站定时观测，可能与平台实际时间相差一个检查周期。' },
     { id: 'site-live-note-windows', group: '全站 · 直播状态浮窗', label: '底部说明 · 最近 7 / 30 天的口径', text: '最近 7 / 30 天按站内档案已收录的场次统计；档案还没跟上的那几天，用观测补齐。' },
     { id: 'site-live-note-partial', group: '全站 · 直播状态浮窗', label: '底部说明 · 观测期不满时', vars: ['date'], text: '这段时间还没有档案支撑，只统计了 {date} 开始观测到的部分。' },
+    { id: 'site-live-alert-hint', group: '全站 · 直播状态浮窗', label: '开播提醒 · 一句话', text: '不想总来看？开播时给你发一封信。' },
+    { id: 'site-live-alert-cta', group: '全站 · 直播状态浮窗', label: '开播提醒 · 链接', text: '留下邮箱' },
     { id: 'site-live-note-checked', group: '全站 · 直播状态浮窗', label: '底部说明 · 最近检查', vars: ['time'], text: '最近检查：{time}。' },
     { id: 'home-hero-archive', group: '首页 · 顶部', label: '首屏按钮 · 进录播室', text: '找录像' },
     { id: 'home-search-link', group: '首页 · 顶部', label: '右上角链接', text: '搜一场你记得的 →' },

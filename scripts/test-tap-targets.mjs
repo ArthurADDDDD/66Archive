@@ -21,6 +21,7 @@ const required = [
   ['src/components/TodayInHistoryList.tsx', 'ui-press tap-area-tight relative min-w-0', '今日往年条目标题链接'],
   ['src/components/TodayInHistoryList.tsx', 'ui-press tap-area relative mt-3', '「展开这一天的全部」按钮'],
   ['src/components/CoverageMap.tsx', 'ui-press tap-area absolute', '「展开看每个月」按钮'],
+  ['src/components/LiveStatusIndicator.tsx', 'ui-press tap-area relative rounded-sm text-live underline', '直播状态面板「留下邮箱」链接'],
   ['src/app/stats/page.tsx', 'tap-area relative text-live underline', '统计页「联系页」链接'],
 ]
 for (const [file, fragment, what] of required) {
