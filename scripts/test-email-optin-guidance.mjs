@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-const signup = readFileSync('src/components/LiveAlertSignup.tsx', 'utf8')
+// 订阅表单已从首页按钮移进全站唯一的弹窗（LiveAlertSignup 只剩唤起按钮）。
+const signup = readFileSync('src/components/LiveAlertDialog.tsx', 'utf8')
 const confirm = readFileSync('src/components/LiveAlertAction.tsx', 'utf8')
 
 // The POST response only means an application was accepted. It can be identical
