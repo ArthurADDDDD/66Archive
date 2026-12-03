@@ -4,8 +4,8 @@ import { BackToTop } from '@/components/ScrollAffordances'
 import { ArchiveLoader } from '@/components/ArchiveLoader'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
 import { buildArchiveNav } from '@/lib/archive-nav'
-import { archiveDataUrl } from '@/lib/archive-data-url'
-import { archiveBootScript } from '@/lib/archive-loader'
+import { archiveManifest } from '@/lib/archive-data-url'
+import { archiveShardBootScript } from '@/lib/archive-loader'
 import { fetchBakedPageCopy } from '@/lib/baked-content'
 import { LiveCopySeed } from '@/components/LiveCopySeed'
 
@@ -54,12 +54,12 @@ export default async function ArchivePage() {
   const nav = buildArchiveNav(toTimelineEntries(getPublicDataset()))
   // 预取脚本与 ArchiveLoader 必须取同一个地址：两边各写一份字面量的话，
   // 只改其中一处就会让预取永远落空或者让「重新加载」悄悄换一个版本，且不报错。
-  const dataUrl = archiveDataUrl()
+  const manifest = archiveManifest()
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: archiveBootScript(dataUrl) }} />
+      <script dangerouslySetInnerHTML={{ __html: archiveShardBootScript(manifest) }} />
       <LiveCopySeed copy={bakedCopy}>
-        <ArchiveLoader nav={nav} dataUrl={dataUrl} />
+        <ArchiveLoader nav={nav} manifest={manifest} />
       </LiveCopySeed>
       <BackToTop />
     </>

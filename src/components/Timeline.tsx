@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type MouseEvent } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { readArchiveQuery, writeArchiveQuery } from '@/lib/archive-query'
+import { initialArchiveView, readArchiveQuery, writeArchiveQuery } from '@/lib/archive-query'
 import type { TimelineEntry } from '@/lib/data'
 import { buildEntrySearchIndex, matchesSearch, parseSearchQuery, type EntrySearchIndex, type GameAliasMap } from '@/lib/archive-search'
 import { MONTH_CN } from '@/lib/ui'
@@ -52,17 +52,40 @@ function formatHoursTag(minutes: number): string {
   return `${Math.round(minutes / 60)} 小时`
 }
 
+/**
+ * 分片加载时（`ArchiveLoader`）Timeline 先只拿到一部分年份。年份总表、各年条数这些
+ * 「全局」数字由构建期的 `yearIndex` 给，已加载的部分才用条目自己算——这样年份按钮与总数
+ * 从第一帧起就是对的，不会随后台补齐跳动。不传这组 props 就是旧行为（条目即全部）。
+ */
+export type TimelineYearIndex = { year: number; count: number; months: number; titles?: string[] }
+export type TimelineLoadState = { loadedYears: ReadonlySet<number>; complete: boolean; failed: boolean }
+export type TimelineNeed = { year: (year: number) => void; all: () => void }
+const ALL_MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
+
 /** 载荷没带别名表（边缘上的上一版）时用的空表；放在模块里，免得每次渲染都换一个对象、让索引白算。 */
 const NO_ALIASES: GameAliasMap = {}
+
+/**
+ * 归一化后的搜索字段，按条目对象缓存。分片加载下 `entries` 会随后台补齐不断变长，但已有条目的对象不变，
+ * 所以缓存键只用条目：别名表随分片合并会换对象，可每条记录用到的别名都在它自己那一片里、不会变。
+ * 用 WeakMap：换数据版本（整页重载 / key 变）后旧条目随之回收。
+ */
+const SEARCH_INDEX_CACHE = new WeakMap<TimelineEntry, EntrySearchIndex>()
 
 export function Timeline({
   entries,
   isDemo,
   gameAliases,
   extra,
+  yearIndex,
+  loadState,
+  need,
 }: {
   entries: TimelineEntry[]
   isDemo: boolean
+  yearIndex?: TimelineYearIndex[]
+  loadState?: TimelineLoadState
+  need?: TimelineNeed
   hiddenUnreviewed?: number
   /** 游戏 id → 搜索用别名（载荷顶层的可选表）。没有时搜索只认显示名。 */
   gameAliases?: GameAliasMap
@@ -70,12 +93,21 @@ export function Timeline({
   extra?: React.ReactNode
 }) {
   const years = useMemo(
-    () => [...new Set(entries.map((entry) => Number(entry.date.slice(0, 4))))].sort((a, b) => b - a),
-    [entries],
+    () => yearIndex
+      ? yearIndex.map((item) => item.year).sort((a, b) => b - a)
+      : [...new Set(entries.map((entry) => Number(entry.date.slice(0, 4))))].sort((a, b) => b - a),
+    [entries, yearIndex],
   )
   const latestYear = years[0] ?? new Date().getFullYear()
+  const complete = loadState?.complete ?? true
+  const loadedYears = loadState?.loadedYears
+  const yearLoaded = useCallback((year: number) => !loadedYears || loadedYears.has(year), [loadedYears])
+  const indexByYear = useMemo(() => new Map((yearIndex ?? []).map((item) => [item.year, item])), [yearIndex])
   const [filters, setFilters] = useState<Filters>(EMPTY_FILTERS)
-  const [activeYear, setActiveYear] = useState(latestYear)
+  // 首次渲染就按地址里的 ?y= 定年份：载荷分片后「还没取到的那一年」不能先当默认年请求一遍再改。
+  // Timeline 只在载荷到手后才渲染（见 ArchiveLoader），所以这里读 window 不会碰服务端渲染。
+  const [activeYear, setActiveYear] = useState(() =>
+    typeof window === 'undefined' ? latestYear : initialArchiveView(window.location.search, years).year)
   const [activeMonth, setActiveMonth] = useState<number | null>(null)
   // 展开状态改成集合：档案是用来对照着查的，逐条互斥地开合每次只能看见一条。
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set())
@@ -102,10 +134,10 @@ export function Timeline({
 
   const monthsForYear = useCallback(
     (year: number) =>
-      [...new Set(entries.filter((entry) => Number(entry.date.slice(0, 4)) === year).map((entry) => Number(entry.date.slice(5, 7))))].sort(
+      !yearLoaded(year) ? ALL_MONTHS : [...new Set(entries.filter((entry) => Number(entry.date.slice(0, 4)) === year).map((entry) => Number(entry.date.slice(5, 7))))].sort(
         (a, b) => b - a,
       ),
-    [entries],
+    [entries, yearLoaded],
   )
 
   const searchParams = useSearchParams()
@@ -200,10 +232,12 @@ export function Timeline({
 
   const aliases = gameAliases ?? NO_ALIASES
   // 归一化后的字段每条只算一次；每敲一个字只解析一次查询，再逐条比对。
+  // 按条目对象缓存（模块级 WeakMap，见上）：后台每补齐一年，只给新到的那一年算索引。
   const searchIndex = useMemo(() => {
-    const index = new Map<TimelineEntry, EntrySearchIndex>()
-    for (const entry of entries) index.set(entry, buildEntrySearchIndex(entry, aliases))
-    return index
+    for (const entry of entries) {
+      if (!SEARCH_INDEX_CACHE.has(entry)) SEARCH_INDEX_CACHE.set(entry, buildEntrySearchIndex(entry, aliases))
+    }
+    return SEARCH_INDEX_CACHE
   }, [entries, aliases])
   const searchQuery = useMemo(() => parseSearchQuery(filters.q), [filters.q])
 
@@ -222,6 +256,18 @@ export function Timeline({
   const filtered = useMemo(() => entries.filter((entry) => matchesFilters(entry)), [entries, matchesFilters])
   const filterOnly = useMemo(() => entries.filter((entry) => matchesFilters(entry, false)), [entries, matchesFilters])
   const searching = filters.q.trim().length > 0
+  const dirtyFilters = filters.platforms.length + filters.types.length + filters.games.length + Number(filters.onlyAlive)
+
+  // 当前年份还没取到：立刻单独要这一年（比后台补齐优先）。
+  useEffect(() => {
+    if (!yearLoaded(activeYear)) need?.year(activeYear)
+  }, [activeYear, need, yearLoaded])
+  // 搜索与筛选是跨年的：一旦有人用，立刻把剩下的年份全部要齐，不再等后台空闲。
+  useEffect(() => {
+    if (!complete && (searching || dirtyFilters > 0 || sheetOpen)) need?.all()
+  }, [complete, dirtyFilters, need, searching, sheetOpen])
+  const activeYearPending = !searching && !yearLoaded(activeYear)
+  const resultsPending = searching && !complete
 
   const yearCounts = useMemo(() => {
     const counts = new Map<number, number>()
@@ -314,7 +360,7 @@ export function Timeline({
     return summaries
   }, [activeYear, filterOnly])
 
-  const dirtyCount = filters.platforms.length + filters.types.length + filters.games.length + Number(filters.onlyAlive)
+  const dirtyCount = dirtyFilters
   const searchLimit = 300
   // visible 是当前范围（这一月 / 这次搜索）；标签筛选只在这个范围里再切一刀。
   const listed = useMemo(() => applyTagSelection(visible, tagSelection), [tagSelection, visible])
@@ -479,7 +525,7 @@ export function Timeline({
             </div>
             {/* 口径同 ArchiveLoader 的骨架头：只留搜索范围，时长与覆盖率不在这里说。 */}
             <dl className="text-meta uppercase tracking-[0.16em] text-faint tnum">
-              <Stat label="能翻的记录" value={entries.length.toLocaleString()} />
+              <Stat label="能翻的记录" value={(complete || !yearIndex ? entries.length : yearIndex.reduce((sum, item) => sum + item.count, 0)).toLocaleString()} />
             </dl>
           </div>
 
@@ -504,10 +550,10 @@ export function Timeline({
           <div className="grid gap-2 sm:grid-cols-3">
             {ERAS.map((era) => {
               const active = era.id === activeEra.id && !searching
-              const count = entries.filter((entry) => {
-                const year = Number(entry.date.slice(0, 4))
-                return year >= era.from && year <= era.to
-              }).length
+              const inEra = (year: number) => year >= era.from && year <= era.to
+              const count = complete || !yearIndex
+                ? entries.filter((entry) => inEra(Number(entry.date.slice(0, 4)))).length
+                : yearIndex.filter((item) => inEra(item.year)).reduce((sum, item) => sum + item.count, 0)
               return (
                 <button
                   key={era.id}
@@ -543,7 +589,12 @@ export function Timeline({
               {activeEraYears.map((year) => {
                 const active = year === activeYear && !searching
                 const summary = yearSummaries.get(year)
-                const count = yearCounts.get(year) ?? 0
+                const pending = !yearLoaded(year)
+                const indexed = indexByYear.get(year)
+                // 还没取到的年份：没有筛选时用构建期的条数；带着筛选就老实说「还在算」，不报一个没筛过的数。
+                const count = pending ? (dirtyFilters > 0 ? null : indexed?.count ?? 0) : yearCounts.get(year) ?? 0
+                const monthCount = pending ? indexed?.months ?? 0 : summary?.months.size ?? 0
+                const cardTitles = pending ? indexed?.titles : summary?.titles
                 return (
                   <a
                     key={year}
@@ -560,16 +611,16 @@ export function Timeline({
                       <span className="font-display text-xl font-bold tnum" style={{ color: active ? activeEra.color : undefined }}>{year}</span>
                       {/* 条数与月份跨度都是这张卡的数据，不是装饰性小字——两个数字都提到 ink，只有连接词留灰。 */}
                       <span className="shrink-0 text-meta text-faint tnum">
-                        <span className="font-mono text-[0.9375rem] font-semibold text-ink">{count.toLocaleString()}</span> 条 ·{' '}
-                        <span className="font-mono text-[0.9375rem] font-semibold text-ink">{summary?.months.size ?? 0}</span> 个月
+                        <span className="font-mono text-[0.9375rem] font-semibold text-ink">{count === null ? '…' : count.toLocaleString()}</span> 条 ·{' '}
+                        <span className="font-mono text-[0.9375rem] font-semibold text-ink">{monthCount}</span> 个月
                       </span>
                     </span>
                     {/* 年度卡不再报「已录 N 小时」，口径同 ArchiveLoader 的骨架卡。 */}
                     <span className="mt-2 block space-y-1">
-                      {summary?.titles.slice(0, 2).map((title) => (
+                      {cardTitles?.slice(0, 2).map((title) => (
                         <span key={title} className="block truncate text-meta leading-snug text-muted">{title}</span>
                       ))}
-                      {!summary?.titles.length && <span className="block text-meta text-faint">暂无符合条件的内容</span>}
+                      {!pending && !summary?.titles.length && <span className="block text-meta text-faint">暂无符合条件的内容</span>}
                     </span>
                   </a>
                 )
@@ -593,7 +644,10 @@ export function Timeline({
               {/* 这一行始终是「这一年（或这次搜索）总共多少条」，不随展开的月份变。 */}
               <span>
                 <span className="font-mono text-[1.125rem] font-semibold text-ink">
-                  {(searching ? visible.length : yearCounts.get(activeYear) ?? 0).toLocaleString()}
+                  {(searching
+                    ? visible.length
+                    : yearLoaded(activeYear) ? yearCounts.get(activeYear) ?? 0 : indexByYear.get(activeYear)?.count ?? 0
+                  ).toLocaleString()}
                 </span>{' '}
                 条
               </span>
@@ -603,7 +657,17 @@ export function Timeline({
             </div>
           </div>
 
-          {visible.length === 0 ? (
+          {activeYearPending || (resultsPending && visible.length === 0) ? (
+            // 这一年（或搜索范围）的数据还在路上：不能显示「没有记录」，那会把还没到的说成没有。
+            <div role="status" className="rounded-xl border border-dashed border-line py-20 text-center">
+              <p className="text-body text-muted">
+                {activeYearPending ? `正在载入 ${activeYear} 年的记录……` : '正在载入全部年份的记录，稍等一下……'}
+              </p>
+              {loadState?.failed && (
+                <p className="mt-2 text-meta text-faint">网络好像不太顺，刷新页面可以重试。</p>
+              )}
+            </div>
+          ) : visible.length === 0 ? (
             <div className="rounded-xl border border-dashed border-line py-20 text-center">
               <p className="text-body text-muted"><SiteText id="archive-empty" /></p>
               {searching && <p className="measure-note mx-auto mt-2 px-4 text-meta text-faint"><SiteText id="archive-empty-search-hint" /></p>}
@@ -638,6 +702,12 @@ export function Timeline({
                     foldOnPhone={searching}
                   />
 
+                  {resultsPending && (
+                    <p role="status" className="mt-4 rounded-md border border-line bg-surface/45 px-3 py-2 text-meta text-muted">
+                      更早或更晚年份的记录还在载入，下面先列出已经到手的；全部到齐后结果会自动补全。
+                      {loadState?.failed && '（有一部分没载入成功，刷新页面可以重试。）'}
+                    </p>
+                  )}
                   <div className="mb-4 mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                     <h3 className="text-h3 font-semibold tracking-tight text-ink">
                       {searching ? '搜索结果' : `${activeYear} 年 ${MONTH_CN[activeMonth! - 1]}`}
@@ -756,7 +826,9 @@ export function Timeline({
             <div className="mb-5 flex items-center justify-between border-b border-line pb-3">
               <div>
                 <h2 id={sheetTitleId} className="text-sm font-medium text-ink">筛选记录</h2>
-                <p id={sheetDescriptionId} className="mt-0.5 text-meta text-faint">搜索词会跨全部年份生效</p>
+                <p id={sheetDescriptionId} className="mt-0.5 text-meta text-faint">
+                  搜索词会跨全部年份生效{!complete && '；其余年份还在载入，下方数量会随之补全'}
+                </p>
               </div>
               <button type="button" onClick={() => setSheetOpen(false)} className="ui-press rounded px-2 py-2 text-meta text-live hover:bg-live/10 sm:py-1">完成</button>
             </div>

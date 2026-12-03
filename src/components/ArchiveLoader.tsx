@@ -1,62 +1,89 @@
 'use client'
 
-import { startTransition, useEffect, useState } from 'react'
-import { Timeline } from './Timeline'
+import { startTransition, useEffect, useMemo, useState } from 'react'
+import { Timeline, type TimelineYearIndex } from './Timeline'
 import { GameGenresProvider } from './GameGenresContext'
 import { SiteNav } from './SiteNav'
 import { SiteText } from './SiteText'
-import type { ArchivePayload } from '@/lib/archive-payload'
-import { createArchiveLoader, type ArchiveBootHolder } from '@/lib/archive-loader'
+import type { ArchiveBootHolder } from '@/lib/archive-loader'
+import { createArchiveShardStore } from '@/lib/archive-shard-store'
+import type { ArchiveManifest } from '@/lib/archive-shards'
+import { initialArchiveView } from '@/lib/archive-query'
 import type { ArchiveNav } from '@/lib/archive-nav'
 
-const fetchArchive = createArchiveLoader({ holder: typeof window === 'undefined' ? undefined : window as ArchiveBootHolder })
-
-export function ArchiveLoader({ nav, dataUrl }: { nav: ArchiveNav; dataUrl: string }) {
+export function ArchiveLoader({ nav, manifest }: { nav: ArchiveNav; manifest: ArchiveManifest }) {
   // A new dataset gets a fresh loading/error state, never the previous version's Timeline.
-  return <ArchiveVersion key={dataUrl} nav={nav} dataUrl={dataUrl} />
+  return <ArchiveVersion key={manifest.wholeUrl} nav={nav} manifest={manifest} />
 }
 
-function ArchiveVersion({ nav, dataUrl }: { nav: ArchiveNav; dataUrl: string }) {
-  const [payload, setPayload] = useState<ArchivePayload | null>(null)
-  const [failed, setFailed] = useState(false)
-  const [attempt, setAttempt] = useState(0)
+/**
+ * 首屏只取默认那一年（地址带 ?y= 就取那一年；带 ?q= 则直接要整份），
+ * 画完之后在浏览器空闲时把其余年份一年一年补齐。分片的取法、回退与不变量见 `lib/archive-shard-store.ts`。
+ */
+function ArchiveVersion({ nav, manifest }: { nav: ArchiveNav; manifest: ArchiveManifest }) {
+  const [store] = useState(() =>
+    createArchiveShardStore({ manifest, holder: typeof window === 'undefined' ? undefined : window as ArchiveBootHolder }),
+  )
+  const [snapshot, setSnapshot] = useState(store.getSnapshot)
+  const years = useMemo(() => nav.allYears.map((item) => item.year), [nav])
 
   useEffect(() => {
-    let active = true
-    void fetchArchive(dataUrl).then(
-      (data) => {
-        // 2,700+ 条数据的首次计算放进低优先级更新，先让已打开的页面与导航保持可交互。
-        if (active) startTransition(() => setPayload(data))
-      },
-      () => {
-        if (active) setFailed(true)
-      },
-    )
-    return () => {
-      active = false
+    // 2,700+ 条数据的计算放进低优先级更新，先让已打开的页面与导航保持可交互。
+    const off = store.subscribe(() => startTransition(() => setSnapshot(store.getSnapshot())))
+    void store.start(initialArchiveView(window.location.search, years))
+    return () => { off() }
+  }, [store, years])
+
+  // 首屏画完之后，等浏览器空闲再补齐其余年份（从离当前年份最近的开始）。
+  const ready = snapshot.status === 'ready'
+  useEffect(() => {
+    if (!ready) return
+    const nearYear = initialArchiveView(window.location.search, years).year
+    const run = () => { store.ensureAll({ concurrency: 2, nearYear }).catch(() => {}) }
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(run, { timeout: 1500 })
+      return () => window.cancelIdleCallback(id)
     }
-  }, [attempt, dataUrl])
+    const id = window.setTimeout(run, 300)
+    return () => window.clearTimeout(id)
+  }, [ready, store, years])
+
+  const need = useMemo(() => ({
+    year: (year: number) => { store.ensureYear(year).catch(() => {}) },
+    all: () => { store.ensureAll({ concurrency: 6 }).catch(() => {}) },
+  }), [store])
+
+  const yearIndex = useMemo<TimelineYearIndex[]>(() => {
+    const titles = new Map(nav.years.map((year) => [year.year, year.titles]))
+    return nav.allYears.map((item) => ({ ...item, titles: titles.get(item.year) }))
+  }, [nav])
+  const loadState = useMemo(
+    () => ({ loadedYears: snapshot.loadedYears, complete: snapshot.complete, failed: snapshot.backgroundFailed }),
+    [snapshot.loadedYears, snapshot.complete, snapshot.backgroundFailed],
+  )
 
   function retry() {
-    setFailed(false)
-    setAttempt((value) => value + 1)
+    void store.retry(initialArchiveView(window.location.search, years))
   }
 
-  if (payload) {
+  if (ready) {
     return (
-      <GameGenresProvider value={payload.gameGenres ?? {}}>
+      <GameGenresProvider value={snapshot.gameGenres}>
         <Timeline
-          entries={payload.entries}
-          isDemo={payload.isDemo}
-          hiddenUnreviewed={payload.hiddenUnreviewed}
-          gameAliases={payload.gameAliases}
+          entries={snapshot.entries}
+          isDemo={snapshot.isDemo}
+          hiddenUnreviewed={snapshot.hiddenUnreviewed}
+          gameAliases={snapshot.gameAliases}
           extra={<ArchiveBreadcrumb />}
+          yearIndex={yearIndex}
+          loadState={loadState}
+          need={need}
         />
       </GameGenresProvider>
     )
   }
 
-  return <ArchiveLoadingShell nav={nav} failed={failed} onRetry={retry} />
+  return <ArchiveLoadingShell nav={nav} failed={snapshot.status === 'failed'} onRetry={retry} />
 }
 
 function ArchiveLoadingShell({ nav, failed, onRetry }: { nav: ArchiveNav; failed: boolean; onRetry: () => void }) {

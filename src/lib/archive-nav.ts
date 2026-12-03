@@ -34,6 +34,11 @@ export type ArchiveNav = {
   eras: (Era & { count: number })[]
   activeEraLabel: string
   years: ArchiveNavYear[]
+  /**
+   * 全部年份（新→旧）的条数与月份数。录播室按年分片加载时，年份按钮与总数从第一帧起就要对，
+   * 不能等没取到的年份到齐才知道——这份是构建期算好、写进 HTML 的。
+   */
+  allYears: { year: number; count: number; months: number }[]
 }
 
 /**
@@ -80,6 +85,9 @@ export function buildArchiveNav(entries: TimelineEntry[]): ArchiveNav {
       count: entries.filter((entry) => yearOf(entry) >= era.from && yearOf(entry) <= era.to).length,
     })),
     activeEraLabel: activeEra.label,
+    allYears: [...perYear.entries()]
+      .sort((a, b) => b[0] - a[0])
+      .map(([year, bucket]) => ({ year, count: bucket.count, months: bucket.months.size })),
     years: [...perYear.entries()]
       .filter(([year]) => year >= activeEra.from && year <= activeEra.to)
       .sort((a, b) => a[0] - b[0])
