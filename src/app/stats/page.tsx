@@ -441,7 +441,7 @@ export default async function StatsPage() {
               id="stats-gaps-ask"
               vars={{
                 link: (
-                  <Link prefetch={false} href="/contact/" className="text-live underline decoration-line underline-offset-4 hover:decoration-live">
+                  <Link prefetch={false} href="/contact/" className="tap-area relative text-live underline decoration-line underline-offset-4 hover:decoration-live">
                     <SiteText id="stats-gaps-ask-link" />
                   </Link>
                 ),

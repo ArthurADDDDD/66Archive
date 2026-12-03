@@ -44,7 +44,7 @@ export function GalleryFeatureVideo() {
           </a>
           <div>
             <h2 id="gallery-feature-video-title" className="text-h2 font-semibold text-ink">
-              <a href={V.url} target="_blank" rel="noopener noreferrer" className="ui-press rounded-sm hover:text-live">
+              <a href={V.url} target="_blank" rel="noopener noreferrer" className="ui-press tap-area relative rounded-sm hover:text-live">
                 {V.title}
               </a>
             </h2>
@@ -62,7 +62,7 @@ export function GalleryFeatureVideo() {
               rel="noopener noreferrer"
               data-analytics-event="source.open"
               data-analytics-target="bilibili"
-              className="ui-press mt-6 inline-block rounded-sm text-body font-medium text-live underline decoration-live/40 underline-offset-8 hover:text-ink"
+              className="ui-press tap-area relative mt-6 inline-block rounded-sm text-body font-medium text-live underline decoration-live/40 underline-offset-8 hover:text-ink"
             >
               去观看 →
             </a>

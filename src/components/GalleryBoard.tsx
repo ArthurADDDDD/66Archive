@@ -70,7 +70,7 @@ function QualityToggle({ value, onChange, highlight = false }: { value: GalleryQ
             aria-label={o.title}
             onClick={() => onChange(o.value)}
             aria-pressed={value === o.value}
-            className={`ui-press rounded-full px-2.5 py-1.5 text-meta transition-colors ${
+            className={`ui-press tap-area relative rounded-full px-2.5 py-1.5 text-meta transition-colors ${
               value === o.value ? 'bg-raised text-ink' : 'text-faint hover:text-muted'
             }`}
           >
@@ -756,7 +756,7 @@ function PhotoWall({
               {y === UNDATED ? (
                 <span className="shrink-0 text-meta text-faint"><SiteText id="gallery-year-undated" /></span>
               ) : (
-                <Link href={`/archive/?y=${y}`} prefetch={false} className="ui-press shrink-0 rounded-sm text-meta text-faint transition-colors hover:text-live">
+                <Link href={`/archive/?y=${y}`} prefetch={false} className="ui-press tap-area relative shrink-0 rounded-sm text-meta text-faint transition-colors hover:text-live">
                   <SiteText id="gallery-year-link" />
                 </Link>
               )}

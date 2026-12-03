@@ -33,7 +33,7 @@ export function YearBarChart({ rows, topYear }: { rows: YearRow[]; topYear: numb
               key={year}
               href={`/archive/?y=${year}`}
               prefetch={false}
-              className="group relative flex h-full min-w-[1.875rem] flex-1 flex-col items-center gap-1.5 sm:min-w-0"
+              className="group relative flex h-full min-w-[2.25rem] flex-1 flex-col items-center gap-1.5 sm:min-w-0"
               title={`${year} 年 · ${row.count.toLocaleString()} 条`}
             >
               {/* 悬浮时的精确读数。放在整根柱子（含下面「最多」那行）之上，

@@ -47,7 +47,7 @@ export function TodayInHistoryList({ rows }: { rows: TodayHistoryRow[] }) {
                   prefetch={false}
                   data-analytics-event="content.open"
                   data-analytics-target={`entry:${row.item.id}`}
-                  className="ui-press min-w-0 rounded-sm text-meta leading-relaxed text-ink/80 transition-colors hover:text-live"
+                  className="ui-press tap-area relative min-w-0 rounded-sm text-meta leading-relaxed text-ink/80 transition-colors hover:text-live"
                 >
                   {row.item.title}
                 </Link>
@@ -64,7 +64,7 @@ export function TodayInHistoryList({ rows }: { rows: TodayHistoryRow[] }) {
       </ul>
       <button
         onClick={() => setExpanded((v) => !v)}
-        className="ui-press mt-3 rounded-sm text-meta text-live transition-colors hover:text-ink"
+        className="ui-press tap-area relative mt-3 rounded-sm text-meta text-live transition-colors hover:text-ink"
       >
         {expanded ? '收起 ↑' : `展开这一天的全部 ${rows.length} 年 ↓`}
       </button>

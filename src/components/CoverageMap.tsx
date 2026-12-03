@@ -94,7 +94,7 @@ export function CoverageGaps({
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="ui-press absolute right-3 top-3 rounded-full border border-line/80 bg-base/70 px-3 py-1 text-meta text-muted backdrop-blur hover:border-muted hover:text-ink"
+          className="ui-press tap-area absolute right-3 top-3 rounded-full border border-line/80 bg-base/70 px-3 py-1 text-meta text-muted backdrop-blur hover:border-muted hover:text-ink"
         >
           {expanded ? '收起 ↑' : '展开看每个月 ↓'}
         </button>

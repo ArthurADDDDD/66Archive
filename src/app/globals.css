@@ -315,6 +315,17 @@ body {
 }
 
 @layer utilities {
+  /* 触屏扩大点击热区：伪元素往四周多伸出一圈，视觉位置和行距不变。
+     用法：配合 relative（自身已是 absolute/sticky 的元素不用加）。
+     被 overflow:hidden 裁剪的元素（如 line-clamp）不要直接套，把裁剪放到内层。 */
+  @media (pointer: coarse) {
+    .tap-area::after {
+      content: '';
+      position: absolute;
+      inset: -0.625rem -0.25rem;
+    }
+  }
+
   /* 兼顾手机与 4K：字号随视口温和增长，不让中文在超宽屏上缩成细小像素。 */
   .text-hero {
     font-size: clamp(3.5rem, 8vw, 7rem);

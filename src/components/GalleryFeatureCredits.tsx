@@ -75,9 +75,9 @@ export function GalleryFeatureCredits({ stages }: { stages: readonly Stage[] }) 
                       target="_blank"
                       rel="noopener noreferrer"
                       title={c.title}
-                      className="ui-press line-clamp-2 rounded-sm text-ink hover:text-live sm:line-clamp-none sm:block sm:truncate"
+                      className="ui-press tap-area relative block rounded-sm text-ink hover:text-live"
                     >
-                      {c.title}
+                      <span className="line-clamp-2 sm:line-clamp-none sm:block sm:truncate">{c.title}</span>
                     </a>
                     {c.kind === 'photo' && c.who && <p className="truncate text-faint">{c.who}</p>}
                     <p className="truncate font-mono text-faint lg:hidden" title={c.url}>
@@ -89,7 +89,7 @@ export function GalleryFeatureCredits({ stages }: { stages: readonly Stage[] }) 
                   </span>
                   {c.entry && (
                     <span className="sm:col-start-2 lg:col-start-auto lg:text-right">
-                      <Link prefetch={false} href={`/e/${c.entry}/`} className="ui-press whitespace-nowrap rounded-sm text-live hover:text-ink">
+                      <Link prefetch={false} href={`/e/${c.entry}/`} className="ui-press tap-area relative whitespace-nowrap rounded-sm text-live hover:text-ink">
                         档案馆条目
                       </Link>
                     </span>

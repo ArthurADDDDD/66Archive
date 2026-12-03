@@ -155,6 +155,9 @@ jobs:
       - name: Verify collection source landing parts
         run: npm run test:source-links
 
+      - name: Verify mobile tap target expansion
+        run: npm run test:tap-targets
+
       - name: Verify archive audit candidate classification
         run: npm run test:audit-candidates
 
