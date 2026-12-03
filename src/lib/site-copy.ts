@@ -634,6 +634,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'updates-title', group: '更新记录 · 页头', label: '标题', text: '这些日子，我们更新了什么' },
     { id: 'updates-lede', group: '更新记录 · 页头', label: '说明', text: '新功能、找回的旧录像和照片，都记在这里。往下翻，就能看到以前的变化。' },
     { id: 'updates-note', group: '更新记录 · 页头', label: '日期说明', text: '这里是精选更新记录，日期按整理完成时间记录，实际开放时间可能稍晚。' },
+    { id: 'updates-subscribe', group: '更新记录 · 页头', label: '订阅链接（指向订阅源文件）', text: '用 RSS 阅读器订阅' },
     { id: 'updates-ending', group: '更新记录 · 页尾', label: '结束语', text: '还有新的变化，之后也会接着记在这里。' },
     { id: 'site-footer-updates', group: '全站 · 页脚', label: '更新记录入口', text: '更新记录' },
     { id: 'site-update-notice-eyebrow', group: '全站 · 更新提醒', label: '最近更新时间范围', text: '最近 30 天' },

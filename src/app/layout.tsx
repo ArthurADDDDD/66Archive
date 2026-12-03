@@ -156,6 +156,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           带上 crossorigin 会预热到另一个连接池条目，图片照样得自己再握一次手。
         */}
         <link rel="preconnect" href={IMAGE_PROXY_ORIGIN} />
+        {/* 更新记录的订阅源，只此一处：阅读器与浏览器靠它在任意页面发现订阅地址。 */}
+        <link rel="alternate" type="application/atom+xml" href="/updates/feed.xml" />
       </head>
       <body className="font-sans">
         {process.env.ARCHIVE_TIMELINE_PREVIEW && <aside className="border-b border-live/30 bg-live/10 px-page py-2 text-center text-meta text-live">本地预览 · {getGameTimelines().length} 场已审阅时间轴 · 尚未发布</aside>}

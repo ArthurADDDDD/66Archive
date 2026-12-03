@@ -5,6 +5,7 @@ import { UpdateCopy } from '@/components/UpdateCopy'
 import { SiteText } from '@/components/SiteText'
 import { getUpdateHistory, type UpdateHistoryItem } from '@/lib/update-notice'
 import { pageMetadata } from '@/lib/page-metadata'
+import { updateAnchor } from '@/lib/updates-feed'
 
 export const metadata = pageMetadata({
   path: '/updates/',
@@ -45,6 +46,18 @@ export default function UpdatesPage() {
           <p className="mt-3 text-meta text-faint">
             <SiteText id="updates-note" />
           </p>
+          <p className="mt-1">
+            <a
+              href="/updates/feed.xml"
+              className="ui-press tap-area relative inline-flex items-center gap-1.5 text-meta text-faint underline decoration-line underline-offset-4 transition-colors hover:text-live hover:decoration-live/60"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="stroke-current">
+                <path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="6" cy="18" r="1.4" className="fill-current" stroke="none" />
+              </svg>
+              <SiteText id="updates-subscribe" />
+            </a>
+          </p>
         </header>
 
         <nav aria-label="按月份跳转更新记录" className="mt-8 flex flex-wrap gap-2 sm:mt-10">
@@ -69,7 +82,7 @@ export default function UpdatesPage() {
                 </h2>
                 <ol className="min-w-0 divide-y divide-line/50">
                   {items.map((item) => (
-                    <li key={`${item.category}-${item.date}-${item.source ?? item.title}`} className="py-5 first:pt-0 last:pb-0">
+                    <li key={`${item.category}-${item.date}-${item.source ?? item.title}`} id={updateAnchor(item)} className="scroll-mt-24 py-5 first:pt-0 last:pb-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <time dateTime={item.date} className="mr-1 font-mono text-meta text-faint tnum">
                           {item.date.replaceAll('-', '.')}
