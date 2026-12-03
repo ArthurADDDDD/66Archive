@@ -22,6 +22,7 @@
     "test:archive-payload": "tsx scripts/test-archive-payload.ts",
     "test:archive-search": "tsx scripts/test-archive-search.ts",
     "test:gallery-day-entries": "tsx scripts/test-gallery-day-entries.ts",
+    "test:live-wall-skip": "tsx scripts/test-live-wall-skip.ts",
     "test:entry-description": "tsx scripts/test-entry-description.ts",
     "test:beijing-date": "tsx scripts/test-beijing-date.ts",
     "test:today-history": "tsx scripts/test-today-history.ts",
