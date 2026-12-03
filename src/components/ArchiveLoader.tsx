@@ -5,6 +5,7 @@ import { Timeline, type TimelineYearIndex } from './Timeline'
 import { GameGenresProvider } from './GameGenresContext'
 import { SiteNav } from './SiteNav'
 import { SiteText } from './SiteText'
+import { SiteFooter } from './primitives'
 import type { ArchiveBootHolder } from '@/lib/archive-loader'
 import { createArchiveShardStore } from '@/lib/archive-shard-store'
 import type { ArchiveManifest } from '@/lib/archive-shards'
@@ -79,6 +80,13 @@ function ArchiveVersion({ nav, manifest }: { nav: ArchiveNav; manifest: ArchiveM
           loadState={loadState}
           need={need}
         />
+        {/*
+          页脚只跟正文一起出现，不放进上面的加载外壳：外壳比接管后的正文矮一截（没有月度年表），
+          高屏上页脚会先露在首屏里，载荷一到又被整块推下去——那就是一次首屏可见区域的跳动。
+          等正文画出来再追加到最下面，它出现时不推动任何已在屏上的东西。
+          音乐浮窗按 `footer[data-site-footer]` 每帧重新找页脚避让，晚到也接得住。
+        */}
+        <SiteFooter />
       </GameGenresProvider>
     )
   }
