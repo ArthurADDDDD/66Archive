@@ -228,6 +228,7 @@
   games:
     - grand-theft-auto-vi
   confidence: medium
+  cover: "http://i1.hdslb.com/bfs/storyff/_000036pzd9alj8fr9268l2p6srrdlib_firsti.jpg"
   sources:
     - url: "https://www.bilibili.com/video/BV1UVkyz8Eif?p=4"
       kind: replay
