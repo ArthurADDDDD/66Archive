@@ -38,6 +38,10 @@ export const metadata: Metadata = pageMetadata({
  *
  * 预取记录 URL，消费方只接收同版本载荷。请求有超时，失败可重新加载。
  * 不覆盖浏览器默认缓存策略；版本身份由 dataUrl 保证。
+ *
+ * 现在预取的是**按年分片**（`archiveShardBootScript`）：脚本读 `location.search`，
+ * 只预取首屏那一年（`?y=` 指定，默认最新）；带 `?q=` 才预取整份。其余年份由
+ * `ArchiveLoader` 在首屏画完后的空闲时间补齐，见 `lib/archive-shards.ts`。
  */
 
 /**
