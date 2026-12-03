@@ -32,7 +32,7 @@ import { SiteText } from './SiteText'
 
 const CONTENT_ORIGIN = (process.env.NEXT_PUBLIC_CONTENT_ORIGIN ?? '').replace(/\/$/, '')
 const REQUEST_TIMEOUT_MS = 4000
-const TOP_N = 10
+export const TOP_N = 10
 /**
  * 向接口多要一些：没有来源的记录要从榜单里滤掉（标题索引里带 `x`），
  * 只取十条的话滤完可能不满十条。20 是后台 POPULAR_LIMIT_MAX。
@@ -117,6 +117,37 @@ async function fillRuntimeGalleryLabels(
   })
 }
 
+/**
+ * 加载占位：TOP_N 行骨架，每行的结构与就绪态一行一一对应（标题行 + mt-1.5 的条形行），
+ * 文字位置用不可见的不换行空格撑出同样的行高，这样两种状态的高度由同一套字号决定，
+ * 不靠写死的像素。不含任何可读文字，对辅助技术整体隐藏。
+ */
+export function PopularSkeleton() {
+  return (
+    <div aria-hidden="true" aria-busy="true" data-popular-skeleton="">
+      <ol className="space-y-3">
+        {Array.from({ length: TOP_N }, (_, index) => (
+          <li key={index} data-popular-skeleton-row="">
+            <div className="flex items-baseline gap-3">
+              <span className="w-6 shrink-0 text-meta">&nbsp;</span>
+              <span className="min-w-0 flex-1 text-body">
+                <span className="inline-block h-[1em] w-2/3 max-w-[24rem] rounded bg-raised align-middle motion-safe:animate-pulse" />
+              </span>
+              <span className="shrink-0 text-control font-semibold">&nbsp;</span>
+            </div>
+            <div className="mt-1.5 flex items-center gap-3 pl-9">
+              <span className="w-[6.5rem] shrink-0 text-meta">&nbsp;</span>
+              <span className="h-[6px] min-w-0 flex-1 overflow-hidden rounded-full bg-raised" />
+            </div>
+          </li>
+        ))}
+      </ol>
+      {/* 就绪态末尾那行「统计自……」的位置 */}
+      <p className="mt-6 text-meta">&nbsp;</p>
+    </div>
+  )
+}
+
 export function PopularContent({
   questionId,
   fallback,
@@ -173,9 +204,19 @@ export function PopularContent({
     // 地址在一次构建里是常量，列出来只是让依赖检查闭合，不会真的重跑。
   }, [labelIndexUrl])
 
-  // 还没读完、或者接口根本读不到时才整节不渲染：内容服务不可用不能让数据页
-  // 空一块，也不该在页面上立一个「一个问题」的空标题。
-  if (state !== 'ready') return null
+  // 接口根本读不到才整节不渲染：内容服务不可用不能让数据页空一块，
+  // 也不该在页面上立一个「一个问题」的空标题。
+  if (state === 'unavailable') return null
+
+  // 加载中画与就绪态同高的占位。这一节在数据页最前，若加载中不占位，数据回来
+  // 时下面所有小节会被整体挤下去（布局偏移）。占位不写任何文字。
+  if (state === 'loading') {
+    return (
+      <StatsSection question={question} accent={accent} legend={legend}>
+        <PopularSkeleton />
+      </StatsSection>
+    )
+  }
 
   // 接口通、只是还没累计到点击——这一节照常出现，只是把话说明白。
   // 空榜单和「功能没上线」看起来一模一样，分不清的话每次都要去查一遍服务器。
