@@ -186,3 +186,29 @@
       status: alive
   note: "第二场判定：这天 21:26 开播、01:23 下播，录像分 P 从 21:25 开始；同日 18:01 起的那场是 2026-12-02-live-01。 依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-03-live-01
+  type: live
+  date: "2026-12-03"
+  title: "和炮炮 壮壮 一鸣弧光猎人 同频测试"
+  platform: douyin
+  duration_min: 137
+  games:
+    - arc-raiders
+  confidence: medium
+  cover: "http://i2.hdslb.com/bfs/storyff/_0000110gqax0b84l92298pw9r8qmdpb_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1UVkyz8Eif"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1kkkCzQE2H"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1HmkCzEEcN"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
