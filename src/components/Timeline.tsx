@@ -661,10 +661,10 @@ export function Timeline({
             // 这一年（或搜索范围）的数据还在路上：不能显示「没有记录」，那会把还没到的说成没有。
             <div role="status" className="rounded-xl border border-dashed border-line py-20 text-center">
               <p className="text-body text-muted">
-                {activeYearPending ? `正在载入 ${activeYear} 年的记录……` : '正在载入全部年份的记录，稍等一下……'}
+                {activeYearPending ? <SiteText id="archive-year-loading" vars={{ year: activeYear }} /> : <SiteText id="archive-all-loading" />}
               </p>
               {loadState?.failed && (
-                <p className="mt-2 text-meta text-faint">网络好像不太顺，刷新页面可以重试。</p>
+                <p className="mt-2 text-meta text-faint"><SiteText id="archive-load-slow-hint" /></p>
               )}
             </div>
           ) : visible.length === 0 ? (
@@ -704,8 +704,8 @@ export function Timeline({
 
                   {resultsPending && (
                     <p role="status" className="mt-4 rounded-md border border-line bg-surface/45 px-3 py-2 text-meta text-muted">
-                      更早或更晚年份的记录还在载入，下面先列出已经到手的；全部到齐后结果会自动补全。
-                      {loadState?.failed && '（有一部分没载入成功，刷新页面可以重试。）'}
+                      <SiteText id="archive-results-partial" />
+                      {loadState?.failed && <SiteText id="archive-results-partial-failed" />}
                     </p>
                   )}
                   <div className="mb-4 mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
@@ -827,7 +827,7 @@ export function Timeline({
               <div>
                 <h2 id={sheetTitleId} className="text-sm font-medium text-ink">筛选记录</h2>
                 <p id={sheetDescriptionId} className="mt-0.5 text-meta text-faint">
-                  搜索词会跨全部年份生效{!complete && '；其余年份还在载入，下方数量会随之补全'}
+                  搜索词会跨全部年份生效{!complete && <SiteText id="archive-sheet-partial" />}
                 </p>
               </div>
               <button type="button" onClick={() => setSheetOpen(false)} className="ui-press rounded px-2 py-2 text-meta text-live hover:bg-live/10 sm:py-1">完成</button>
