@@ -72,14 +72,26 @@ export function buildEntryRails(entry: Entry, ds: Dataset): RelationRail[] {
   const year = entry.date.slice(0, 4)
   const month = Number(entry.date.slice(5, 7))
 
-  // 同游戏的其他记录（同一场被折叠过的同系列录像一并算）
-  const sameGame = ds.entries
-    .filter((e) => e.id !== entry.id && e.games.some((g) => entry.games.includes(g)))
-    .slice(0, 6)
-  if (sameGame.length) {
+  // 同游戏的其他记录（同一场被折叠过的同系列录像一并算）。
+  // 取时间上离这一场最近的六场（前后各三场，一侧不够就由另一侧补），按时间先后排；
+  // 紧挨着的两场标「上一场 / 下一场」，连着几天玩同一款游戏时能顺着往下看。
+  // ds.entries 已按新到旧排好，所以 at+1 是更早的一场、at-1 是更晚的一场。
+  const chain = ds.entries.filter(
+    (e) => e.id === entry.id || e.games.some((g) => entry.games.includes(g)),
+  )
+  const at = chain.findIndex((e) => e.id === entry.id)
+  if (at >= 0 && chain.length > 1) {
+    const want = 6
+    const olderCount = Math.min(chain.length - at - 1, Math.max(3, want - at))
+    const newerCount = Math.min(at, want - olderCount)
+    const picked = chain.slice(at - newerCount, at + olderCount + 1).filter((e) => e.id !== entry.id).reverse()
     rails.push({
       title: '同游戏的其他记录',
-      items: sameGame.map((e) => ({ label: `${e.date} ${e.title}`, href: `/e/${e.id}/` })),
+      items: picked.map((e) => ({
+        label: `${e.date} ${e.title}`,
+        href: `/e/${e.id}/`,
+        hint: e === chain[at + 1] ? '上一场' : e === chain[at - 1] ? '下一场' : undefined,
+      })),
     })
   }
 

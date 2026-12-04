@@ -113,6 +113,9 @@ jobs:
       - name: Verify the live wall skips hidden and removed entries
         run: npm run test:live-wall-skip
 
+      - name: Verify same-game neighbours on entry pages
+        run: npm run test:entry-neighbors
+
       - name: Verify entry page descriptions
         run: npm run test:entry-description
 
