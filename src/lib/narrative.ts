@@ -2037,16 +2037,25 @@ export function allGameIds(ds: Dataset): string[] {
   return [...new Set([...ds.games.keys(), ...Object.keys(CURATED_GAMES)])]
 }
 
+/**
+ * 一款游戏的场次列表（新到旧，与时间线同序）：游戏详情页的「场次」就是它，
+ * 条目页的「第几场，共几场」也数它，两处口径只此一份。
+ */
+export function gameSessionEntries(timeline: TimelineEntry[], gameId: string): TimelineEntry[] {
+  const curated = CURATED_GAMES[gameId]
+  return timeline.filter((e) => {
+    if (e.games.some((g) => g.id === gameId)) return true
+    if (curated && curated.entryTitlePattern.test(e.title)) return true
+    return false
+  })
+}
+
 export function getGameProfile(ds: Dataset, timeline: TimelineEntry[], gameId: string): GameProfile | null {
   const registered = ds.games.get(gameId)
   const curated = CURATED_GAMES[gameId]
   if (!registered && !curated) return null
 
-  const matches = timeline.filter((e) => {
-    if (e.games.some((g) => g.id === gameId)) return true
-    if (curated && curated.entryTitlePattern.test(e.title)) return true
-    return false
-  })
+  const matches = gameSessionEntries(timeline, gameId)
 
   const time = summarizeGameTime(gameId, matches, ds.timelines)
   const timeView = toGameTimeView(time)

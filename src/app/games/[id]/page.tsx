@@ -176,7 +176,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
             <div className="site-container px-page">
               <GameSessions entries={profile.entries.map(encodeArchiveEntry)} game={{ id: profile.id, name: profile.name }}
                 recordings={Object.fromEntries(profile.entries.map(entry => [entry.id, recordingsForGame(entry, profile, ds.timelines.get(entry.id))]))} color="#E0A244" />
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href={ctaHref}
                   prefetch={false}
@@ -185,6 +185,16 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                   <SiteText id="game-chronicle-cta" />
                   <span className="font-mono text-meta transition-transform group-hover:translate-x-1">→</span>
                 </Link>
+                {/* 场次列表降序，最后一条就是最早的一场；只有一场时没有「第一」可言 */}
+                {profile.entries.length > 1 && (
+                  <Link
+                    href={`/e/${profile.entries[profile.entries.length - 1].id}/`}
+                    prefetch={false}
+                    className="ui-press inline-flex min-h-10 items-center rounded-full border border-line px-5 text-control text-muted hover:border-muted hover:text-ink"
+                  >
+                    <SiteText id="game-first-session" />
+                  </Link>
+                )}
               </div>
             </div>
           </section>

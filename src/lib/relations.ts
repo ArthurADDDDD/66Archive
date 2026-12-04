@@ -1,5 +1,7 @@
 import { getGalleryCollections } from './gallery-photos-manifest'
-import type { Dataset } from './data'
+import { toTimelineEntries, type Dataset, type TimelineEntry } from './data'
+import { visibleGameIds } from './games'
+import { gameSessionEntries } from './narrative'
 import type { Entry } from './schema'
 import type { GameProfile } from './narrative'
 
@@ -17,6 +19,36 @@ export type RelationItem = {
 export type RelationRail = {
   title: string
   items: RelationItem[]
+  /** 标题下的一行小字：这一场是这款游戏的第几场（只有条目页的「同游戏」一栏用）。 */
+  position?: { game: string; index: number; total: number }
+}
+
+const timelineByDataset = new WeakMap<Dataset, TimelineEntry[]>()
+
+/**
+ * 这一场在它唯一那款游戏里排第几（旧到新，从 1 起）、一共几场。
+ * 场次列表与游戏详情页同源（gameSessionEntries），所以两处的「共几场」一定相同。
+ * 一场挂了好几款游戏就不给——说「第几场」得先说是哪款。
+ */
+export function entryGamePosition(
+  entry: Entry,
+  ds: Dataset,
+): { gameId: string; game: string; index: number; total: number; firstId: string } | null {
+  const visible = visibleGameIds(entry.games)
+  if (visible.length !== 1) return null
+  const gameId = visible[0]
+  let timeline = timelineByDataset.get(ds)
+  if (!timeline) timelineByDataset.set(ds, (timeline = toTimelineEntries(ds)))
+  const sessions = gameSessionEntries(timeline, gameId)
+  const at = sessions.findIndex((e) => e.id === entry.id)
+  if (at < 0) return null
+  return {
+    gameId,
+    game: ds.games.get(gameId)?.name ?? gameId,
+    index: sessions.length - at,
+    total: sessions.length,
+    firstId: sessions[sessions.length - 1].id,
+  }
 }
 
 export function buildGameRails(profile: GameProfile, ds: Dataset): RelationRail[] {
@@ -85,8 +117,10 @@ export function buildEntryRails(entry: Entry, ds: Dataset): RelationRail[] {
     const olderCount = Math.min(chain.length - at - 1, Math.max(3, want - at))
     const newerCount = Math.min(at, want - olderCount)
     const picked = chain.slice(at - newerCount, at + olderCount + 1).filter((e) => e.id !== entry.id).reverse()
+    const position = entryGamePosition(entry, ds)
     rails.push({
       title: '同游戏的其他记录',
+      ...(position && { position: { game: position.game, index: position.index, total: position.total } }),
       items: picked.map((e) => ({
         label: `${e.date} ${e.title}`,
         href: `/e/${e.id}/`,
