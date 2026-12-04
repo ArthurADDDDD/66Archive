@@ -202,10 +202,12 @@
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      label: "P1–P3 是这场（纯净版）"
     - url: "https://www.bilibili.com/video/BV1kkkCzQE2H"
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      label: "P1–P3 是这场（弹幕版）"
     - url: "https://www.bilibili.com/video/BV1HmkCzEEcN"
       kind: replay
       status: alive
