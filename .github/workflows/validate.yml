@@ -130,6 +130,9 @@ jobs:
       - name: Verify site text registry
         run: npm run test:site-texts
 
+      - name: Verify the entry 404 day link
+        run: npm run test:entry-day-link
+
       - name: Verify share-moment anchors and links
         run: npm run test:share-moment
 

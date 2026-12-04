@@ -304,6 +304,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'site-404-title', group: '全站 · 404 页', label: '标题', text: '这个地址下面没有东西。' },
     { id: 'site-404-body', group: '全站 · 404 页', label: '说明', text: '可能是链接写错了，也可能是这条记录还没有被收录。从录播室按年份和月份翻找通常最快。' },
     { id: 'site-404-archive', group: '全站 · 404 页', label: '主按钮', text: '去录播室找 →' },
+    { id: 'site-404-day-link', group: '全站 · 404 页', label: '条目地址按钮（只在地址带日期时出现）', vars: ['date'], text: '看 {date} 的录像 →' },
     { id: 'site-404-home', group: '全站 · 404 页', label: '次按钮', text: '回首页' },
     { id: 'site-live-eyebrow', group: '全站 · 直播状态浮窗', label: '小标', text: 'Live monitor · 本站观测' },
     { id: 'site-live-title-live', group: '全站 · 直播状态浮窗', label: '正在直播（拿不到直播间标题时）', text: '她现在正在直播。' },
