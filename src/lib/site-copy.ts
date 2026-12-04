@@ -584,6 +584,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'entry-calib-updated', group: '条目页 · 标签纠错', label: '再次提交（改判断）后', text: '你的判断已更新。' },
     { id: 'entry-detail-parts-title', group: '录播室 · 展开的一条', label: '分 P · 小标', text: '当前来源的分 P' },
     { id: 'entry-detail-parts-hint', group: '录播室 · 展开的一条', label: '分 P · 说明', text: '随上方来源切换；点击任意一段直接打开对应页面。' },
+    { id: 'entry-detail-parts-this-stream', group: '录播室 · 展开的一条', label: '分 P · 合录里属于这一场的标记', text: '这场' },
     { id: 'entry-detail-parts-unverified', group: '录播室 · 展开的一条', label: '分 P 还没核实时', vars: ['parts'], text: '当前来源共 {parts}P，具体标题和跳转页尚未核实。' },
     { id: 'entry-cover-no-replay', group: '录播室 · 封面', label: '没有封面时 · 角标（还没找到录像）', text: '暂无录像 · 征集中' },
     { id: 'entry-cover-dead', group: '录播室 · 封面', label: '没有封面时 · 角标（链接都失效了）', text: '链接已失效' },

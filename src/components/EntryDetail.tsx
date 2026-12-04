@@ -7,7 +7,7 @@ import { EntryClue } from './EntryClue'
 import { useGameGenres } from './GameGenresContext'
 import { GenreChips } from './GenreChips'
 import { getGameFootageCopy } from '@/lib/game-footage-copy'
-import { sourceStartHref } from '@/lib/source-links'
+import { labelPartRange, sourceStartHref } from '@/lib/source-links'
 import type { TimelineEntry, TimelineSource } from '@/lib/data'
 import { getBilibiliVideoMeta } from '@/lib/bilibili'
 import { buildJump } from '@/lib/game-time'
@@ -235,6 +235,12 @@ function SelectedSourceParts({ source }: { source: TimelineSource | undefined })
   }
 
   const folded = !showAll && source.partDetails.length > PHONE_PART_PREVIEW
+  // 同日合录：label 写明了这场是哪几 P 时，只标记范围内的；范围对不上登记的分 P 时不标记。
+  const labelRange = labelPartRange(source.label)
+  const inRange = (page: number) => !!labelRange && page >= labelRange.from && page <= labelRange.to
+  const marked = !!labelRange
+    && source.partDetails.some((part) => inRange(part.page))
+    && source.partDetails.some((part) => !inRange(part.page))
 
   return (
     <section className="ui-content-swap mt-3 rounded-xl border border-line bg-base/30 p-2.5" aria-label="当前来源的分 P">
@@ -248,15 +254,18 @@ function SelectedSourceParts({ source }: { source: TimelineSource | undefined })
       <ol className="grid gap-1.5 lg:grid-cols-2">
         {source.partDetails.map((part, index) => {
           const partCover = proxyImage(part.cover, 180)
+          const mine = marked && inRange(part.page)
+          // 手机折叠时：有标记就保留范围内的分 P，否则保留前几个。
+          const hiddenOnPhone = folded && (marked ? !mine : index >= PHONE_PART_PREVIEW)
           return (
-            <li key={part.page} className={folded && index >= PHONE_PART_PREVIEW ? 'hidden sm:block' : undefined}>
+            <li key={part.page} className={hiddenOnPhone ? 'hidden sm:block' : undefined}>
               <a
                 href={sourcePartHref(source.url, part.page)}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-analytics-event="source.open"
                 data-analytics-target={analyticsSourceTarget(detectPlatform(source.url))}
-                className="ui-press group/part flex min-h-12 items-center gap-2.5 rounded-lg border border-transparent bg-surface/35 p-1.5 transition-colors hover:border-live/35 hover:bg-live/8"
+                className={`ui-press group/part flex min-h-12 items-center gap-2.5 rounded-lg border border-transparent p-1.5 transition-colors hover:border-live/35 hover:bg-live/8 ${mine ? 'border-l-2 border-l-live bg-live/5' : 'bg-surface/35'}${marked && !mine ? ' opacity-60 hover:opacity-100' : ''}`}
               >
                 <span className="relative h-10 w-[4.5rem] shrink-0 overflow-hidden rounded-md bg-raised">
                   {partCover ? (
@@ -269,6 +278,7 @@ function SelectedSourceParts({ source }: { source: TimelineSource | undefined })
                   <span className="line-clamp-2 text-meta leading-snug text-muted group-hover/part:text-ink">{part.title}</span>
                   {part.duration_sec && <span className="mt-0.5 block font-mono text-[10px] text-faint tnum">{formatPartDuration(part.duration_sec)}</span>}
                 </span>
+                {mine && <span className="shrink-0 text-[10px] text-live"><SiteText id="entry-detail-parts-this-stream" /></span>}
                 <span className="shrink-0 font-mono text-live">↗</span>
               </a>
             </li>

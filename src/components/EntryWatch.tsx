@@ -2,13 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { buildJump } from '@/lib/game-time'
-import { sourceStartHref } from '@/lib/source-links'
+import { labelPartRange, sourceStartHref } from '@/lib/source-links'
 import { getBilibiliVideoMeta } from '@/lib/bilibili'
 import { detectPlatform, PLATFORM_META, SOURCE_KIND_LABEL, proxyImage } from '@/lib/platforms'
 import { analyticsSourceTarget } from '@/lib/site-analytics'
 import { ResponsiveCover } from './ResponsiveCover'
 import { EntryArchiveCover, type ArchiveCoverEntry } from './EntryArchiveCover'
 import { useSiteTexts } from './LiveContentProvider'
+import { SiteText } from './SiteText'
 import { sourceCaption } from '@/lib/source-caption'
 import { segmentAnchors, sourceAnchors } from '@/lib/share-moment'
 import { ShareMomentButton } from './ShareMomentButton'
@@ -518,6 +519,12 @@ function EntryCover({
  * 没有逐 P 标题时干脆不显示这一块，不向用户暴露「数据还没录全」这种内部状态。 */
 function SourceParts({ source }: { source: WatchSource }) {
   if (!source.partDetails?.length) return null
+  // 同日合录：label 写明了这场是哪几 P 时，只标记范围内的；范围对不上登记的分 P 时不标记。
+  const range = labelPartRange(source.label)
+  const inRange = (page: number) => !!range && page >= range.from && page <= range.to
+  const marked = !!range
+    && source.partDetails.some((part) => inRange(part.page))
+    && source.partDetails.some((part) => !inRange(part.page))
   return (
     <section className="ui-content-swap mt-3 rounded-xl border border-line bg-surface/30 p-2" aria-label="当前来源的分 P">
       <p className="px-1 pb-2 pt-1 text-meta uppercase tracking-[0.16em] text-faint">
@@ -526,6 +533,7 @@ function SourceParts({ source }: { source: WatchSource }) {
       <ol className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
         {source.partDetails.map((part) => {
           const cover = proxyImage(part.cover, 180)
+          const mine = marked && inRange(part.page)
           return (
             <li key={part.page}>
               <a
@@ -534,7 +542,7 @@ function SourceParts({ source }: { source: WatchSource }) {
                 rel="noopener noreferrer"
                 data-analytics-event="source.open"
                 data-analytics-target={analyticsSourceTarget(detectPlatform(source.url))}
-                className="ui-press group/part flex min-h-[3rem] items-center gap-2.5 rounded-lg border border-transparent bg-base/30 p-1.5 transition-colors hover:border-live/35 hover:bg-live/10"
+                className={`ui-press group/part flex min-h-[3rem] items-center gap-2.5 rounded-lg border border-transparent p-1.5 transition-colors hover:border-live/35 hover:bg-live/10 ${mine ? 'border-l-2 border-l-live bg-live/5' : 'bg-base/30'}${marked && !mine ? ' opacity-60 hover:opacity-100' : ''}`}
               >
                 <span className="relative h-10 w-[4.5rem] shrink-0 overflow-hidden rounded-md bg-raised">
                   {cover ? (
@@ -550,6 +558,7 @@ function SourceParts({ source }: { source: WatchSource }) {
                     <span className="mt-0.5 block font-mono text-[10px] text-faint tnum">{formatSpan(part.duration_sec)}</span>
                   )}
                 </span>
+                {mine && <span className="shrink-0 text-[10px] text-live"><SiteText id="entry-detail-parts-this-stream" /></span>}
                 <span aria-hidden className="shrink-0 font-mono text-meta text-live">↗</span>
               </a>
             </li>
