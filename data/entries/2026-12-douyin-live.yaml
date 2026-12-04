@@ -234,8 +234,8 @@
   sources:
     - url: "https://www.bilibili.com/video/BV1UVkyz8Eif?p=4"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
+      account: bili-fan-clean-replay
       cover_unreliable: true
       part_details:
         - page: 4
@@ -253,11 +253,11 @@
         - page: 8
           title: "这就是20亿美金开发的游戏吗_2026-12-04_01_06_11_女流66"
           duration_sec: 65
-      label: P4–P8 是这场（纯净版）
+      label: "P4–P8 是这场（纯净版）"
     - url: "https://www.bilibili.com/video/BV1kkkCzQE2H?p=4"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
+      account: bili-fan-clean-replay
       cover_unreliable: true
       part_details:
         - page: 4
@@ -275,10 +275,43 @@
         - page: 8
           title: "这就是20亿美金开发的游戏吗_2026-12-04_01_06_11_女流66_弹幕版"
           duration_sec: 65
-      label: P4–P8 是这场（弹幕版）
+      label: "P4–P8 是这场（弹幕版）"
     - url: "https://www.bilibili.com/video/BV11Ck1zfEbX"
       kind: replay
-      account: bili-fan-bulanbot
       status: alive
+      account: bili-fan-bulanbot
+    - url: "https://www.bilibili.com/video/BV15skmzSE1B"
+      kind: replay
+      status: alive
+      account: bili-fan-kid-replay
+      cover: "http://i2.hdslb.com/bfs/archive/08fb7a3e4a5393058fe9253e7ce0c6bf55150857.jpg"
+      parts: 4
   note: "第二场判定：这天 21:47 开播、01:07 下播，录像分 P 从 21:46 开始；同日 18:01 起的那场是 2026-12-03-live-01。 依据录播来源复核收录。"
+  contributed_by: collection-review
+
+- id: 2026-12-04-live-01
+  type: live
+  date: "2026-12-04"
+  title: "和壮壮炮炮一起弧光猎人同频测试"
+  platform: douyin
+  duration_min: 193
+  games:
+    - arc-raiders
+    - where-winds-meet
+  confidence: medium
+  cover: "http://i1.hdslb.com/bfs/storyff/_000015eevvuwrxzck27fdvj2nbofyxb_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1r9kszhERz"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1fEkszsEFq"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV16FktzNEiL"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+  note: "依据录播来源复核收录。"
   contributed_by: collection-review
