@@ -346,6 +346,7 @@
         status: alive
         account: bili-fan-clean-replay
       - url: https://www.bilibili.com/video/BV1JYAyzJErV
+        label: "官方全程录像：P1–P3 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -401,6 +402,7 @@
         status: alive
         account: bili-fan-heiji
       - url: https://www.bilibili.com/video/BV1JYAyzJErV
+        label: "官方全程录像：P4–P9 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -459,6 +461,7 @@
         status: alive
         account: bili-fan-bobi-replay
       - url: https://www.bilibili.com/video/BV1JYAyzJErV
+        label: "官方全程录像：P10–P13 是这场"
         kind: replay
         status: alive
         account: bilibili-official
