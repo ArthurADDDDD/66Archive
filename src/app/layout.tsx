@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { getGameTimelines } from '@/lib/data'
-import { Archivo, IBM_Plex_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
+import './fonts/fallback-metrics.css'
 import './globals.css'
 import { LiveContentProvider, LiveDocumentMeta } from '@/components/LiveContentProvider'
 import { BgmPlayer } from '@/components/BgmPlayer'
@@ -15,11 +16,38 @@ import { siteOrigin, siteUrl } from '@/lib/site-url'
 import { CURRENT_HOME_OG_IMAGE, CURRENT_SITE_DESCRIPTION, SITE_DESCRIPTION, SITE_NAME } from '@/lib/page-metadata'
 import { IMAGE_PROXY_ORIGIN } from '@/lib/platforms'
 
-const display = Archivo({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+/**
+ * 两套字体都随仓库自带（`src/app/fonts/`，OFL 许可证在同目录），构建时不再联网。
+ *
+ * 之前用 `next/font/google` 在构建时实时拉取，偶发 `Cannot read properties of null`：
+ * 加载器从 Google 返回的 CSS 里取到的字体地址认不出扩展名，就直接抛错，整次构建失败，
+ * 和改动内容无关。
+ *
+ * 文件就是 Google Fonts 对 `latin` 子集下发的那几份 woff2，字节未改，所以渲染不变。
+ * 原先 Google 的 CSS 还会带上 latin-ext / vietnamese / cyrillic 等子集的 @font-face，
+ * 但那些从不预载、只在页面出现对应字符时才下载；站内内容没有这些字符，这里只留 latin。
+ * 以后真出现了，那些字符会逐字回退到 tailwind 里声明的后续字体。
+ *
+ * 两处 unicode-range 都照抄 Google 下发的 latin 子集，保持原来「哪些字符归这套字体」的划分。
+ * 字体加载器只接受字面量参数，所以两处各写一遍，改时要一起改。
+ *
+ * Archivo 的 latin 文件是可变字体（wght 100–900，宽度轴已固定在 100%）。
+ * 原先声明 400/500/600/700/800 五档，Google 给的是同一个文件；这里写成 400–800 的
+ * 字重区间，整数百位的字重渲染结果相同：低于 400 取 400，`font-black`（900）取 800。
+ */
+const archivo = localFont({
+  src: './fonts/archivo-latin-wght.woff2',
+  weight: '400 800',
+  style: 'normal',
   variable: '--font-display',
   display: 'swap',
+  // 度量回退字面见 fonts/fallback-metrics.css（数值沿用原 Google 版，不让 Next 按子集文件重算）。
+  adjustFontFallback: false,
+  fallback: ['Archivo Fallback'],
+  declarations: [
+    { prop: 'font-stretch', value: '100%' },
+    { prop: 'unicode-range', value: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
+  ],
 })
 
 /**
@@ -37,11 +65,16 @@ const display = Archivo({
  * 而这里没有 700 的字面，CSS Fonts 4 的匹配会向下取最接近的 600。
  * 删掉 600，那些数字会一路退到 400，是肉眼可见的变化。
  */
-const mono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '600'],
+const ibmPlexMono = localFont({
+  src: [
+    { path: './fonts/ibm-plex-mono-latin-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/ibm-plex-mono-latin-600.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-mono',
   display: 'swap',
+  adjustFontFallback: false,
+  fallback: ['IBM Plex Mono Fallback'],
+  declarations: [{ prop: 'unicode-range', value: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' }],
 })
 
 /**
@@ -145,7 +178,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const baked = await fetchBakedNavShell()
   return (
-    <html lang="zh-CN" className={`${display.variable} ${mono.variable}`}>
+    <html lang="zh-CN" className={`${archivo.variable} ${ibmPlexMono.variable}`}>
       <head>
         {/*
           全站的远程封面现在只有一个来源（见 lib/image-proxy-policy.ts），
