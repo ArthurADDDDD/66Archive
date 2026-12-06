@@ -90,17 +90,9 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
               </span>
             ))}
           </p>
-            {/* 「找录像」按钮 12-03 按站长意见去掉：首屏改由就地订阅表单承接；进录播室走页头导航。手机上这一排因此为空，整排在手机上隐藏。 */}
-            <div className="mt-9 hidden flex-wrap gap-3 sm:flex">
-            <a
-              href="#home-acts"
-              className="ui-press group hidden items-center rounded-full bg-ink px-6 py-3 text-control font-medium text-base hover:shadow-[0_16px_50px_rgba(230,228,239,0.12)] sm:inline-flex"
-            >
-              {copy.hero.primaryAction} <span className="ml-2 inline-block transition-transform group-hover:translate-y-0.5">↓</span>
-            </a>
-            </div>
+            {/* 「找录像」12-03、「开始 ↓」12-06 先后按站长意见去掉：首屏只留标题、简介和就地订阅。 */}
             {/* 开播提醒就地填写：不弹窗、不定时出现。浏览器通知只在弹窗里（页脚与直播面板可以打开）。 */}
-            <LiveAlertInlineForm target="live-alert-home" lead={alertLead} className="mt-7 max-w-[28rem] sm:mt-8" />
+            <LiveAlertInlineForm target="live-alert-home" lead={alertLead} collapsible className="mt-7 max-w-[28rem] sm:mt-9" />
             <PresenceIndicator pageKey="home" mode="global" className="mt-4" />
           </div>
         </div>
