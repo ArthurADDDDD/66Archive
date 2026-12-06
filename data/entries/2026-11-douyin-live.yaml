@@ -1812,8 +1812,8 @@
   sources:
     - url: "https://www.bilibili.com/video/BV1hH1NzYE5f?p=1"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
+      account: bili-fan-clean-replay
       cover_unreliable: true
       part_details:
         - page: 1
@@ -1825,11 +1825,11 @@
         - page: 3
           title: "20亿美金开发的游戏，gta6来啦_2026-11-28_15_13_32_女流66"
           duration_sec: 840
-      label: P1–P3 是这场（纯净版）
+      label: "P1–P3 是这场（纯净版）"
     - url: "https://www.bilibili.com/video/BV1dG1NzBEw6?p=1"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
+      account: bili-fan-clean-replay
       cover_unreliable: true
       part_details:
         - page: 1
@@ -1841,11 +1841,17 @@
         - page: 3
           title: "20亿美金开发的游戏，gta6来啦_2026-11-28_15_13_32_女流66_弹幕版"
           duration_sec: 840
-      label: P1–P3 是这场（弹幕版）
+      label: "P1–P3 是这场（弹幕版）"
     - url: "https://www.bilibili.com/video/BV1Du1MzMEDt"
       kind: replay
-      account: bili-fan-kid-replay
       status: alive
+      account: bili-fan-kid-replay
+    - url: "https://www.bilibili.com/video/BV1V915zaE1J"
+      kind: replay
+      status: alive
+      account: bili-fan-kid-replay
+      cover: "http://i2.hdslb.com/bfs/archive/7c92779dc9f01f2ee05a2808e42c952966e13f15.jpg"
+      parts: 3
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
