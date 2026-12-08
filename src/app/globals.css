@@ -81,9 +81,10 @@ body {
     --hero-sy: 0px;
   }
 
-  /* 聚光：外层只管上下淡出与透明度，光斑是里面一块固定尺寸的渐变圆盘，用 transform 跟着鼠标走。
-     以前每动一下鼠标就改一次渐变圆心（at var(--px) var(--py)），整块铺满视口宽、比首屏还高的光层
-     都要重绘；没有 GPU 加速的 Chrome 里实测鼠标移动时每帧约 31ms，改成移动圆盘后约 9ms（与去掉聚光灯持平）。
+  /* 聚光：外层只管上下淡出与透明度，光斑是里面一块固定尺寸的渐变圆盘，用 2D translate 跟着鼠标走。
+     以前每动一下鼠标就改一次渐变圆心（at var(--px) var(--py)），整块铺满视口宽、比首屏还高的光层都要重绘。
+     圆盘故意不单独成合成层（不加 will-change、不用 translate3d）：单独成层会让外层蒙版变成离屏层，
+     没开硬件加速时每帧要多混两块大图层，反而更慢；不成层时蒙版在绘制时顺手算掉，每帧只重画圆盘扫过的那一块。
      圆盘直径 = 原渐变半径 × 2，closest-side 让 0%～76% 的色标与原先逐像素一致；
      --hero-sx/--hero-sy 是光斑中心相对光层中心的偏移，0 即原先的「50vw 50%」默认位置。 */
   .home-hero__spotlight {
@@ -103,13 +104,11 @@ body {
     height: calc(var(--spot-r) * 2);
     margin: calc(var(--spot-r) * -1) 0 0 calc(var(--spot-r) * -1);
     background: radial-gradient(closest-side, rgba(91, 200, 232, 0.07), transparent 76%);
-    transform: translate3d(var(--hero-sx), var(--hero-sy), 0);
-    will-change: transform;
+    transform: translate(var(--hero-sx), var(--hero-sy));
   }
 
   .home-hero__copy,
   .home-hero__orbit,
-  .home-hero__glow,
   .home-hero__core,
   .home-hero__avatar,
   .home-hero__node {
@@ -126,12 +125,14 @@ body {
     transition: transform 180ms ease-out;
   }
 
+  /* 光晕同理不单独成层（2D translate、无 will-change）：两块千像素见方的大图层每帧整块重混，
+     是没开硬件加速时首屏掉帧的大头；画进底层后只重画移动扫过的部分，视差幅度不变。 */
   .home-hero__glow--right {
-    transform: translate3d(calc(var(--hero-x) * 18px), calc(var(--hero-y) * 12px), 0);
+    transform: translate(calc(var(--hero-x) * 18px), calc(var(--hero-y) * 12px));
   }
 
   .home-hero__glow--left {
-    transform: translate3d(calc(var(--hero-x) * -12px), calc(var(--hero-y) * -8px), 0);
+    transform: translate(calc(var(--hero-x) * -12px), calc(var(--hero-y) * -8px));
   }
 
   .home-hero__core {
@@ -551,16 +552,19 @@ body {
     }
   }
 
+  /* 入场动画只向前填充（backwards）：终点帧就是元素本来的样子（不透明、无位移），播完不必再“填”住。
+     用 both 时播完的动画一直挂在元素上，Chrome 会让它们（包括整页的 main）永远各占一个离屏合成层；
+     没开硬件加速的浏览器每帧都要把这些层整块用 CPU 再混一遍，首屏鼠标一动就掉帧。 */
   .ui-page-in {
-    animation: ui-page-in 520ms var(--ease-out-expo) both;
+    animation: ui-page-in 520ms var(--ease-out-expo) backwards;
   }
 
   .ui-slide-down {
-    animation: ui-slide-down 420ms var(--ease-out-expo) both;
+    animation: ui-slide-down 420ms var(--ease-out-expo) backwards;
   }
 
   .ui-reveal {
-    animation: ui-page-in 560ms var(--ease-out-expo) both;
+    animation: ui-page-in 560ms var(--ease-out-expo) backwards;
   }
 
   .ui-delay-1 { animation-delay: 80ms; }
@@ -914,8 +918,9 @@ body {
     animation: ui-page-in 320ms var(--ease-out-expo) both;
   }
 
+  /* 同 .ui-page-in：终点帧的 blur(0) saturate(1) 看不出效果，但填住会让头像永远多一个滤镜层。 */
   .ui-avatar-in {
-    animation: ui-avatar-in 620ms var(--ease-out-expo) both;
+    animation: ui-avatar-in 620ms var(--ease-out-expo) backwards;
   }
 
   /* 滚动显现：挂载后由 Reveal 组件加在视口下方的元素上 */
