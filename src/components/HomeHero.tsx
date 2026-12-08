@@ -20,6 +20,7 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
     line.replace('{archiveYears}', historyYears.toString()).replace(/^十六年/, `${historyYears}年`),
   )
   const rootRef = useRef<HTMLElement>(null)
+  const spotlightRef = useRef<HTMLDivElement>(null)
   const frameRef = useRef<number | null>(null)
   const [pressed, setPressed] = useState(false)
 
@@ -34,17 +35,17 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
     const rect = root.getBoundingClientRect()
     const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1))
     const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1))
-    // 聚光层横向铺满视口，因此使用视口坐标，避免在版心边缘出现硬裁切线。
-    const px = event.clientX
-    // 光层向 Hero 上下各延伸 24svh，坐标同步补偿，避免靠近导航时出现横向裁切边。
-    const py = event.clientY - rect.top + window.innerHeight * 0.24
+    // 光斑中心对准鼠标：记的是相对聚光层中心的偏移（聚光层横向铺满视口、上下各延伸 24svh）。
+    const spot = spotlightRef.current?.getBoundingClientRect()
+    const sx = spot ? event.clientX - (spot.left + spot.width / 2) : 0
+    const sy = spot ? event.clientY - (spot.top + spot.height / 2) : 0
 
     if (frameRef.current !== null) cancelAnimationFrame(frameRef.current)
     frameRef.current = requestAnimationFrame(() => {
       root.style.setProperty('--hero-x', x.toFixed(3))
       root.style.setProperty('--hero-y', y.toFixed(3))
-      root.style.setProperty('--hero-px', `${px.toFixed(1)}px`)
-      root.style.setProperty('--hero-py', `${py.toFixed(1)}px`)
+      root.style.setProperty('--hero-sx', `${sx.toFixed(1)}px`)
+      root.style.setProperty('--hero-sy', `${sy.toFixed(1)}px`)
     })
   }
 
@@ -53,8 +54,8 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
     if (!root) return
     root.style.setProperty('--hero-x', '0')
     root.style.setProperty('--hero-y', '0')
-    root.style.setProperty('--hero-px', '50vw')
-    root.style.setProperty('--hero-py', '50%')
+    root.style.setProperty('--hero-sx', '0px')
+    root.style.setProperty('--hero-sy', '0px')
     setPressed(false)
   }
 
@@ -66,7 +67,7 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
       onPointerMove={updatePointer}
       onPointerLeave={resetPointer}
     >
-      <div className="home-hero__spotlight pointer-events-none absolute -bottom-[24svh] -top-[24svh] left-1/2 hidden w-screen -translate-x-1/2 sm:block" />
+      <div ref={spotlightRef} className="home-hero__spotlight pointer-events-none absolute -bottom-[24svh] -top-[24svh] left-1/2 hidden w-screen -translate-x-1/2 sm:block" />
 
       {/* 手机保持小尺寸 blur 柔光；sm 起改用径向渐变画同样的柔光（见下方 style）。
           100px 级的 filter: blur() 在桌面 Chrome 上每一帧都要重算（光晕随鼠标视差移动、
