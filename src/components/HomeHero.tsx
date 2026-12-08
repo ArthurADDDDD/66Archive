@@ -68,10 +68,12 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
     >
       <div className="home-hero__spotlight pointer-events-none absolute -bottom-[24svh] -top-[24svh] left-1/2 hidden w-screen -translate-x-1/2 sm:block" />
 
-      {/* 桌面和手机保持原始 blur 柔光；仅无 hover 的粗指针平板宽度使用渐变兜底，
-          避免 iPad Safari 把大尺寸 filter: blur() 合成层裁成明显的矩形色块。 */}
-      <div className="home-hero__glow home-hero__glow--right pointer-events-none absolute -right-24 -top-40 h-[280px] w-[280px] rounded-full bg-live/10 blur-[60px] sm:h-[520px] sm:w-[520px] sm:blur-[100px]" />
-      <div className="home-hero__glow home-hero__glow--left pointer-events-none absolute -left-44 top-24 h-[240px] w-[240px] rounded-full bg-today/10 blur-[60px] sm:h-[460px] sm:w-[460px] sm:blur-[110px]" />
+      {/* 手机保持小尺寸 blur 柔光；sm 起改用径向渐变画同样的柔光（见下方 style）。
+          100px 级的 filter: blur() 在桌面 Chrome 上每一帧都要重算（光晕随鼠标视差移动、
+          首屏还有转圈的轨道），实测首屏每帧多花约 70ms，整屏明显发卡；渐变只栅格化一次。
+          这也顺带解决了 iPad Safari 把大尺寸 blur 合成层裁成矩形色块的问题。 */}
+      <div className="home-hero__glow home-hero__glow--right pointer-events-none absolute -right-24 -top-40 h-[280px] w-[280px] rounded-full bg-live/10 blur-[60px]" />
+      <div className="home-hero__glow home-hero__glow--left pointer-events-none absolute -left-44 top-24 h-[240px] w-[240px] rounded-full bg-today/10 blur-[60px]" />
 
       <div className="relative grid w-full gap-10 lg:max-w-4xl lg:grid-cols-[1.15fr_.85fr] lg:items-center lg:gap-8 xl:max-w-none xl:gap-12">
         <div className="ui-reveal">
@@ -132,27 +134,47 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
       </div>
 
       <style jsx>{`
-        @media (hover: none) and (pointer: coarse) and (min-width: 768px) and (max-width: 1366px) {
+        /* 色标按「520px 圆 + blur(100px)」「460px 圆 + blur(110px)」的高斯衰减曲线算出，
+           盒子向外扩到模糊范围（中心不动），外观与原先的 blur 光晕一致。 */
+        @media (min-width: 640px) {
           .home-hero__glow--right {
+            width: 1040px;
+            height: 1040px;
+            margin: -260px -260px 0 0;
+            filter: none;
             background: radial-gradient(
-              circle at 50% 50%,
-              rgba(91, 200, 232, 0.11) 0%,
-              rgba(91, 200, 232, 0.07) 34%,
-              rgba(91, 200, 232, 0.028) 56%,
-              rgba(91, 200, 232, 0) 78%
-            ) !important;
-            filter: none !important;
+              closest-side,
+              rgba(91, 200, 232, 0.097) 0%,
+              rgba(91, 200, 232, 0.093) 15%,
+              rgba(91, 200, 232, 0.078) 30%,
+              rgba(91, 200, 232, 0.062) 40%,
+              rgba(91, 200, 232, 0.042) 50%,
+              rgba(91, 200, 232, 0.024) 60%,
+              rgba(91, 200, 232, 0.011) 70%,
+              rgba(91, 200, 232, 0.004) 80%,
+              rgba(91, 200, 232, 0.001) 90%,
+              rgba(91, 200, 232, 0) 100%
+            );
           }
 
           .home-hero__glow--left {
+            width: 1032px;
+            height: 1032px;
+            margin: -286px 0 0 -286px;
+            filter: none;
             background: radial-gradient(
-              circle at 50% 50%,
-              rgba(229, 86, 138, 0.10) 0%,
-              rgba(229, 86, 138, 0.058) 36%,
-              rgba(229, 86, 138, 0.022) 58%,
-              rgba(229, 86, 138, 0) 80%
-            ) !important;
-            filter: none !important;
+              closest-side,
+              rgba(229, 86, 138, 0.089) 0%,
+              rgba(229, 86, 138, 0.083) 15%,
+              rgba(229, 86, 138, 0.065) 30%,
+              rgba(229, 86, 138, 0.048) 40%,
+              rgba(229, 86, 138, 0.031) 50%,
+              rgba(229, 86, 138, 0.018) 60%,
+              rgba(229, 86, 138, 0.008) 70%,
+              rgba(229, 86, 138, 0.003) 80%,
+              rgba(229, 86, 138, 0.001) 90%,
+              rgba(229, 86, 138, 0) 100%
+            );
           }
         }
       `}</style>
