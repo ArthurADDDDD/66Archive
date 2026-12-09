@@ -32,6 +32,14 @@
         kind: replay
         status: alive
         account: bili-fan-heiji
+      - url: "https://www.bilibili.com/video/BV18eNGzjEgk"
+        kind: replay
+        status: alive
+        account: bili-fan-bulanbot
+      - url: "https://www.bilibili.com/video/BV1kNNgztEc2"
+        kind: clip
+        status: alive
+        account: bili-fan-bulanbot
     contributed_by: data-agent
 
     duration_min: 217

@@ -11,9 +11,10 @@ Object.assign(globalThis, { React })
 
 const entries = toTimelineEntries(getPublicDataset())
 const collection = 'https://www.bilibili.com/video/BV12hBKY8ELa'
-const entry = entries.find(entry => entry.sources.some(source => source.url === collection && source.partDetails?.[0]?.page === 7))!
+const entry = entries.find(entry => entry.sources.some(source => source.url.split('?')[0] === collection && source.partDetails?.[0]?.page === 7))!
 assert.ok(entry, 'real multi-day collection has a session starting at P7')
-const source = entry.sources.find(source => source.url === collection)!
+// 数据里这条来源已带 label / ?p=，这里还原成只有 partDetails 的形态，专测「由首个分 P 推起播页」这条路径
+const source = { ...entry.sources.find(source => source.url.split('?')[0] === collection)!, url: collection, label: undefined }
 const original = JSON.stringify(source)
 const href = sourceStartHref(source)
 assert.equal(new URL(href).searchParams.get('p'), '7')
@@ -82,6 +83,8 @@ assert.equal(sourceStartHref({ ...labelled, url: 'https://www.acfun.cn/v/ac123' 
 let labelledCount = 0, changed = 0, marks = 0
 for (const entry of entries) for (const source of entry.sources) {
   if (!source.label?.includes('是这场')) continue
+  // 单页长录像只能用时间点划分两场（如「约1:55:30前是这场」），没有页范围可解析
+  if (!/P\d/.test(source.label) && /\d:\d\d:\d\d/.test(source.label)) { assert.equal(labelPartRange(source.label), null, `${entry.id}: time label is not a page range`); continue }
   labelledCount++
   const range = labelPartRange(source.label)
   assert.ok(range, `${entry.id}: unparsable label ${source.label}`)

@@ -174,10 +174,11 @@
       - url: "https://www.bilibili.com/video/BV1S4411S7ix"
         kind: replay
         status: alive
-      - url: "https://www.bilibili.com/video/BV1K4411D7QE"
+      - url: "https://www.bilibili.com/video/BV1K4411D7QE?p=5"
         kind: replay
         status: alive
         account: bili-fan-secret-house
+        label: "P5 是女流视角"
     contributed_by: data-agent
   - id: 2019-08-15-live-01
     type: live

@@ -197,10 +197,11 @@
         label: "ICARUS"
         game: icarus
     sources:
-      - url: https://www.bilibili.com/video/BV1WM4y1A7t9
+      - url: https://www.bilibili.com/video/BV1WM4y1A7t9?p=3
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P3–P6 是这场"
       - url: "https://www.acfun.cn/v/ac32707433"
         kind: replay
         parts: 4
@@ -227,6 +228,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P1–P2 是这场"
       - url: "https://www.acfun.cn/v/ac32707131"
         kind: replay
         parts: 2
@@ -546,6 +548,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P1–P4 是这场"
       - url: "https://www.acfun.cn/v/ac32877646"
         kind: replay
         parts: 4
@@ -574,10 +577,11 @@
       - at: "03:01:53"
         label: "层层恐惧"
     sources:
-      - url: https://www.bilibili.com/video/BV1YD4y1c7sb
+      - url: https://www.bilibili.com/video/BV1YD4y1c7sb?p=5
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P5–P9 是这场"
       - url: "https://www.acfun.cn/v/ac32878030"
         kind: replay
         parts: 5

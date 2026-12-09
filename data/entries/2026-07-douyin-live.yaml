@@ -78,6 +78,7 @@
           - page: 2
             title: "Day1-2026-07-02 12点场"
             duration_sec: 559
+        label: "官方录像：P1–P2 是这场"
       - url: "https://www.bilibili.com/video/BV1LdTE6AE63"
         kind: replay
         status: alive
@@ -96,7 +97,7 @@
           - page: 3
             title: 2026-07-02 12:52 P3
             duration_sec: 609
-      - url: https://www.bilibili.com/video/BV1zWT66eEsy
+      - url: https://www.bilibili.com/video/BV1zWT66eEsy?p=3
         account: bili-fan-clean-replay
         kind: replay
         status: alive
@@ -110,6 +111,7 @@
           - page: 5
             title: 2026-07-02 12:52 P5
             duration_sec: 609
+        label: "P3–P5 是这场"
     contributed_by: data-agent
 
     duration_min: 130
@@ -145,7 +147,7 @@
         kind: replay
         status: alive
         account: bili-fan-bulanbot
-      - url: https://www.bilibili.com/video/BV12ST767EgS
+      - url: https://www.bilibili.com/video/BV12ST767EgS?p=3
         kind: replay
         status: alive
         account: bilibili-official
@@ -156,6 +158,7 @@
           - page: 4
             title: "Day2-2026-07-03 22点场"
             duration_sec: 2505
+        label: "官方录像：P3–P4 是这场"
       - url: "https://www.bilibili.com/video/BV13rTb6WEeo"
         kind: replay
         status: alive
@@ -210,7 +213,7 @@
         kind: replay
         status: alive
         account: bili-fan-bulanbot
-      - url: https://www.bilibili.com/video/BV12ST767EgS
+      - url: https://www.bilibili.com/video/BV12ST767EgS?p=5
         kind: replay
         status: alive
         account: bilibili-official
@@ -218,6 +221,7 @@
           - page: 5
             title: "Day3-2026-07-04 21点场"
             duration_sec: 2721
+        label: "官方录像：P5 是这场"
       - url: "https://www.bilibili.com/video/BV17GMP6FETb"
         kind: replay
         status: alive
@@ -288,7 +292,7 @@
         kind: replay
         status: alive
         account: bili-fan-bulanbot
-      - url: https://www.bilibili.com/video/BV12ST767EgS
+      - url: https://www.bilibili.com/video/BV12ST767EgS?p=6
         kind: replay
         status: alive
         account: bilibili-official
@@ -299,6 +303,7 @@
           - page: 7
             title: "Day4-2026-07-07 23点场"
             duration_sec: 1461
+        label: "官方录像：P6–P7 是这场"
       - url: "https://www.bilibili.com/video/BV1a5Ma6aEn3"
         kind: replay
         status: alive
@@ -412,7 +417,7 @@
         kind: replay
         status: alive
         account: bili-fan-bulanbot
-      - url: https://www.bilibili.com/video/BV12ST767EgS
+      - url: https://www.bilibili.com/video/BV12ST767EgS?p=8
         kind: replay
         status: alive
         account: bilibili-official
@@ -423,6 +428,7 @@
           - page: 9
             title: "Day5-2026-07-15 23点场"
             duration_sec: 171
+        label: "官方录像：P8–P9 是这场"
       - url: "https://www.bilibili.com/video/BV17DNB6nEL7"
         kind: replay
         status: alive

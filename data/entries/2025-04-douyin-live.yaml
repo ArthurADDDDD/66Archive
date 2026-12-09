@@ -255,6 +255,7 @@
           - page: 5
             title: "4.24日 22点场"
             duration_sec: 2560
+        label: "官方录像：P1–P5 是这场"
     contributed_by: data-agent
 
     duration_min: 283
@@ -292,7 +293,7 @@
       - url: "https://www.bilibili.com/video/BV1pNLHzWEzD"
         kind: replay
         status: alive
-      - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+      - url: https://www.bilibili.com/video/BV1E4LEzrEx3?p=6
         kind: replay
         status: alive
         account: bilibili-official
@@ -306,6 +307,7 @@
           - page: 8
             title: "4.25日 20点场"
             duration_sec: 5211
+        label: "官方录像：P6–P8 是这场"
     contributed_by: data-agent
 
     duration_min: 266
@@ -343,7 +345,7 @@
       - url: "https://www.bilibili.com/video/BV1b7LozwELF"
         kind: replay
         status: alive
-      - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+      - url: https://www.bilibili.com/video/BV1E4LEzrEx3?p=9
         kind: replay
         status: alive
         account: bilibili-official
@@ -357,6 +359,7 @@
           - page: 11
             title: "4.26日 20点场"
             duration_sec: 4775
+        label: "官方录像：P9–P11 是这场"
     contributed_by: data-agent
 
     duration_min: 277
@@ -394,7 +397,7 @@
       - url: "https://www.bilibili.com/video/BV14ULqzuEBW"
         kind: replay
         status: alive
-      - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+      - url: https://www.bilibili.com/video/BV1E4LEzrEx3?p=12
         kind: replay
         status: alive
         account: bilibili-official
@@ -411,6 +414,7 @@
           - page: 15
             title: "4.27日 21点场"
             duration_sec: 2539
+        label: "官方录像：P12–P15 是这场"
     contributed_by: data-agent
 
     duration_min: 251
@@ -452,7 +456,7 @@
       - url: "https://www.bilibili.com/video/BV1W9LUzvEn8"
         kind: replay
         status: alive
-      - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+      - url: https://www.bilibili.com/video/BV1E4LEzrEx3?p=16
         kind: replay
         status: alive
         account: bilibili-official
@@ -466,6 +470,7 @@
           - page: 18
             title: "4.28日 20点场"
             duration_sec: 4220
+        label: "官方录像：P16–P18 是这场"
     contributed_by: data-agent
 
     duration_min: 250
@@ -503,7 +508,7 @@
       - url: "https://www.bilibili.com/video/BV1JQG2z7EUc"
         kind: replay
         status: alive
-      - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+      - url: https://www.bilibili.com/video/BV1E4LEzrEx3?p=19
         kind: replay
         status: alive
         account: bilibili-official
@@ -520,6 +525,7 @@
           - page: 22
             title: "4.29日 21点场"
             duration_sec: 4557
+        label: "官方录像：P19–P22 是这场"
     contributed_by: data-agent
 
     duration_min: 256
@@ -555,7 +561,7 @@
       - url: "https://www.bilibili.com/video/BV1oNGbzREgs"
         kind: replay
         status: alive
-      - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+      - url: https://www.bilibili.com/video/BV1E4LEzrEx3?p=23
         kind: replay
         status: alive
         account: bilibili-official
@@ -572,5 +578,6 @@
           - page: 26
             title: "4.30日 21点场"
             duration_sec: 3922
+        label: "官方录像：P23–P26 是这场"
     contributed_by: data-agent
     duration_min: 208

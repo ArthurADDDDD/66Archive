@@ -109,6 +109,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "P1–P3 是这场"
       - url: "https://www.acfun.cn/v/ac18398871"
         kind: replay
         parts: 4

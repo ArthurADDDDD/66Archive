@@ -1354,6 +1354,7 @@
             title: "[2023-03-29 15-24-32][女流66][下午好呀大伙]"
             duration_sec: 15099
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-29 15-24-32][女流66][下午好呀大伙]》，1 个分P 合计 4:11:39，录制窗口 2023-03-29 15:24→2023-03-29 19:36。整场录像跨越本日多个条目，本条目对应其中一段：2023-03-29-live-01、2023-03-29-live-02。"
+        label: "当天两场合录：约1:55:30前是这场"
     contributed_by: data-agent
 
   - id: 2023-03-29-live-02
@@ -1362,7 +1363,7 @@
     title: "生化危机编年史记"
     platform: douyu
     confidence: high
-    duration_min: 240
+    duration_min: 136
     cover: "https://tx-free-imgs.acfun.cn/newUpload/4397992_8f136c3ee1b6492199d4c48bf093cda2.jpeg?imageslim"
     games: []
     sources:
@@ -1416,6 +1417,7 @@
             title: "[2023-03-29 15-24-32][女流66][下午好呀大伙]"
             duration_sec: 15099
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-29 15-24-32][女流66][下午好呀大伙]》，1 个分P 合计 4:11:39，录制窗口 2023-03-29 15:24→2023-03-29 19:36。整场录像跨越本日多个条目，本条目对应其中一段：2023-03-29-live-01、2023-03-29-live-02。"
+        label: "当天两场合录：约1:55:30起是这场"
     contributed_by: data-agent
     tags: [一起See]
   - id: 2023-03-01-live-01

@@ -642,6 +642,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P1–P5/P9–P13 是这场"
       - url: "https://www.acfun.cn/v/ac32585614"
         kind: replay
         parts: 5
@@ -666,10 +667,11 @@
       - at: "01:33:11"
         label: "雀圣"
     sources:
-      - url: https://www.bilibili.com/video/BV1TL4y1W7Dg
+      - url: https://www.bilibili.com/video/BV1TL4y1W7Dg?p=6
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P6–P8 是这场"
       - url: "https://www.acfun.cn/v/ac32584787"
         kind: replay
         parts: 3
