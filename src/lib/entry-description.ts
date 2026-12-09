@@ -1,3 +1,4 @@
+import { streamerName } from '@/config/site'
 import type { Entry } from './schema'
 import { formatDuration } from './ui'
 
@@ -18,7 +19,7 @@ export function entryDescription(
   const kind = entry.type === 'live' ? '直播' : '视频'
   const games = gameNames.length > 0 ? `：${gameNames.slice(0, 4).join('、')}${gameNames.length > 4 ? '等' : ''}` : ''
   const tail = entry.no_public_replay ? '，暂无公开录像' : entry.duration_min ? `，${formatDuration(entry.duration_min)}` : ''
-  return `女流66 ${when} 的${platformName ?? ''}${kind}${games}${tail}。只索引，不搬运。`
+  return `${streamerName} ${when} 的${platformName ?? ''}${kind}${games}${tail}。只索引，不搬运。`
 }
 
 const CJK = /[\u3400-\u9fff]/
@@ -44,5 +45,5 @@ export function gameDescription(profile: { name: string; aliases: readonly strin
       : null
   const counted = `档案收录 ${profile.sessions} 场`
   const alias = crossScriptAlias(profile.name, profile.aliases)
-  return `女流66 玩《${profile.name}》${alias ? `（${alias}）` : ''}的录像：${span ? `${counted}，${span}` : counted}。只索引，不搬运。`
+  return `${streamerName} 玩《${profile.name}》${alias ? `（${alias}）` : ''}的录像：${span ? `${counted}，${span}` : counted}。只索引，不搬运。`
 }

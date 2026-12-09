@@ -6,6 +6,7 @@ import type { GameAliasMap } from '@/lib/archive-search'
 import { PLATFORM_META } from '@/lib/platforms'
 import { gameColor } from '@/lib/ui'
 import type { Platform } from '@/lib/schema'
+import { eraColors } from '@/config/site'
 
 export type Filters = {
   q: string
@@ -53,8 +54,8 @@ export function FilterRail({ filters, set, platformCounts, gameCounts, gameAlias
       <Section label="类型">
         <div className="flex gap-1.5">
           {[
-            { id: 'video', name: '视频', color: '#E0A244' },
-            { id: 'live', name: '直播', color: '#5BC8E8' },
+            { id: 'video', name: '视频', color: eraColors.video },
+            { id: 'live', name: '直播', color: eraColors.live },
           ].map((t) => {
             const on = filters.types.includes(t.id)
             return (

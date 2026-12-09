@@ -17,6 +17,7 @@ import { getBilibiliVideoMetaAtBuild } from '@/lib/bilibili'
 import { BilibiliCoverFrame } from '@/components/BilibiliCoverFrame'
 import { SeriesMontage, type SeriesMontageSample } from '@/components/SeriesMontage'
 import { KeepDates } from '@/components/KeepDates'
+import { eraColors } from '@/config/site'
 
 /** 标题、简介、canonical 与社交卡片都由 `pageMetadata()` 一次给齐（见该文件注释）。 */
 export const metadata: Metadata = pageMetadata({
@@ -26,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
   shareId: 'series',
 })
 
-const SERIES_COLOR = { themed: '#5BC8E8', video: '#E0A244' } as const
+const SERIES_COLOR = { themed: eraColors.live, video: eraColors.video } as const
 
 /**
  * 节目单：按内容形态区分长期直播节目、主题栏目和视频系列。
@@ -84,7 +85,7 @@ export default async function SeriesPage() {
           <section className="border-y border-line/70 bg-[#0C0E15]">
             <div className="site-container grid items-start gap-10 px-page py-12 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:gap-20">
               <div className="min-w-0">
-                <Eyebrow color="#5BC8E8" dot>
+                <Eyebrow color={eraColors.live} dot>
                   <SiteText id="series-pishuang-eyebrow" />
                 </Eyebrow>
                 <h2 className="mt-5 text-hero font-bold tracking-[-0.01em] text-ink"><SiteText id="series-pishuang-title" /></h2>
@@ -96,7 +97,7 @@ export default async function SeriesPage() {
                   <span><SiteText id="series-pishuang-span" vars={{ years: Number(pishuang.lastDate.slice(0, 4)) - Number(pishuang.firstDate.slice(0, 4)) + 1 }} /></span>
                 </div>
                 <div className="mt-8">
-                  <ActivityStrip perYear={pishuang.perYear} color="#5BC8E8" height={34} descriptive />
+                  <ActivityStrip perYear={pishuang.perYear} color={eraColors.live} height={34} descriptive />
                 </div>
                 {pishuangMontage.length > 0 && (
                   <div className="mt-8 border-t border-line/50 pt-6">

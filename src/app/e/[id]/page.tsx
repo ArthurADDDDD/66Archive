@@ -28,6 +28,7 @@ import { EntryWatch, type WatchSegment, type WatchSource } from '@/components/En
 import { SiteText } from '@/components/SiteText'
 import { LiveCopySeed } from '@/components/LiveCopySeed'
 import { fetchBakedPageCopy } from '@/lib/baked-content'
+import { eraColors, palette } from '@/config/site'
 
 /**
  * 一条记录的详情页。
@@ -48,7 +49,7 @@ import { fetchBakedPageCopy } from '@/lib/baked-content'
 export const dynamicParams = false
 
 /** 无游戏分段的备用配色：只为在色带上彼此分得开，与 gameColor 的语义无关。 */
-const SEGMENT_FALLBACK = ['#5BC8E8', '#E5568A', '#E0A244', '#9B8AFB', '#72C7A5']
+const SEGMENT_FALLBACK = [eraColors.live, palette.today, eraColors.video, '#9B8AFB', '#72C7A5']
 
 export function generateStaticParams() {
   return getPublicDataset().entries.map((e) => ({ id: e.id }))

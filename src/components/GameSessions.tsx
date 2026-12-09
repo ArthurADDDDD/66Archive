@@ -13,6 +13,7 @@ import { EntryMonthRail, EntryTimeline } from './EntryTimeline'
 import { EntryViewToggle, useEntryView } from './EntryViewMode'
 import { applyEntryFilter, ClearYearButton, OrderToggle, useEntryFilter } from './EntryFilters'
 import { SiteText } from './SiteText'
+import { eraColors } from '@/config/site'
 
 const NONE: ReadonlySet<string> = new Set()
 
@@ -27,7 +28,7 @@ export function GameSessions({
   entries: encodedEntries,
   game,
   recordings,
-  color = '#E0A244',
+  color = eraColors.video,
 }: {
   /**
    * 与 `/archive-data.json` 同一套无损编码（见 `lib/archive-payload.ts`）。

@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSiteCopy, useSiteTexts } from './LiveContentProvider'
+import { roomHost } from '@/config/site'
 import { openLiveAlertSignup } from '@/lib/live-alert-open'
 import { publishLiveStatus } from '@/lib/live-status-latest'
 
@@ -54,7 +55,7 @@ function localDemo(status: 'live' | 'offline'): LiveStatusSnapshot {
   return {
     status,
     platform: '抖音直播',
-    roomUrl: 'https://live.douyin.com/',
+    roomUrl: `https://${roomHost}/`,
     title: status === 'live' ? '测试直播间标题' : '上一场的标题',
     startedAt: status === 'live' ? new Date(now - 2 * 60 * 60 * 1000 - 18 * 60 * 1000).toISOString() : undefined,
     lastEndedAt: status === 'offline' ? new Date(now - 19 * 60 * 60 * 1000).toISOString() : undefined,

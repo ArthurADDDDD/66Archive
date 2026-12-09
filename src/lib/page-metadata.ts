@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ogImage } from '@/config/site'
+import { ogImage, streamerName } from '@/config/site'
 import { siteUrl } from './site-url'
 import { BUILD_SITE_NAME } from './site-name-build'
 import type { ShareImage } from './share-image'
@@ -39,7 +39,7 @@ export const SITE_NAME = BUILD_SITE_NAME
  * 只是给 share-cards.ts 在两份数据文件缺失时兜底，同时也是这两份文件最初的取值来源。
  */
 export const SITE_DESCRIPTION =
-  '关于女流66的非官方数字档案馆：整理散落在互联网中的录播、游戏、故事与记忆。只收录链接，不搬运资源——每一次播放都回到原平台。'
+  `关于${streamerName}的非官方数字档案馆：整理散落在互联网中的录播、游戏、故事与记忆。只收录链接，不搬运资源——每一次播放都回到原平台。`
 
 /**
  * 全站默认社交卡片图兜底。1200×630，暗色底 + 站名 + 一句人话，不放任何统计数字。

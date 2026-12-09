@@ -1,5 +1,5 @@
 import type { Config } from 'tailwindcss'
-import { eraColors } from './src/config/site'
+import { eraColors, palette } from './src/config/site'
 
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
@@ -7,19 +7,19 @@ const config: Config = {
     extend: {
       colors: {
         // 深靛炭底：档案库的暗房，不是纯黑
-        base: '#12141C',
-        surface: '#191C26',
-        raised: '#212533',
-        line: '#2C3140',
-        ink: '#E6E4EF',
+        base: palette.base,
+        surface: palette.surface,
+        raised: palette.raised,
+        line: palette.line,
+        ink: palette.ink,
         // 正文灰与弱化灰：对比度按 WCAG AA 反推（vs #12141C 分别为 6.9:1 / 4.8:1）。
         // 暗房的氛围来自底色与留白，不来自「看不清的字」——所以这两档只压到刚好可读为止。
-        muted: '#9AA0B4',
-        faint: '#7C8296',
+        muted: palette.muted,
+        faint: palette.faint,
         // 时期色：由「两个时期」这一内容事实决定，不是装饰
         video: eraColors.video, // 视频期 · 琥珀金
         live: eraColors.live, // 直播期 · 冰青
-        today: '#E5568A', // 那年今日 · 品红
+        today: palette.today, // 那年今日 · 品红
       },
       /**
        * 字阶只有六档，用 clamp 一次覆盖手机到桌面——不再写 text-[30px] sm:text-[44px] 的双份。

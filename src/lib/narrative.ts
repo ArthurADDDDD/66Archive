@@ -3,6 +3,7 @@ import { summarizeGameTime, type GameTimeSummary } from './game-time'
 import { footageApproxLabel, footageRangeNumbers, toGameTimeView, type GameTimeView } from './game-time-view'
 import { proxyImage } from './platforms'
 import { isXinlingPishuangEntry } from './series'
+import { eraColors } from '@/config/site'
 
 /**
  * 叙事层 · 策展内容（唯一的前端策展源）
@@ -167,7 +168,7 @@ export const ACT_META: Record<ActId, Omit<Act, 'beats'>> = {
     years: '2010 — 2015 · 视频时代',
     from: '2010-05-08',
     to: '2015-12-31',
-    color: '#E0A244', // token: video
+    color: eraColors.video, // token: video
     kicker: 'ACT I · 女流',
     title: '女流',
     body: ['一个人，从视频，到直播间。这段回忆，也成为了很多人的青春。'],
@@ -179,7 +180,7 @@ export const ACT_META: Record<ActId, Omit<Act, 'beats'>> = {
     years: '2015.01 — 2023 · 大周的那些年',
     from: '2015-01-21',
     to: '2023-11-30',
-    color: '#5BC8E8', // token: live
+    color: eraColors.live, // token: live
     kicker: 'ACT II · 斗鱼156277',
     title: '女流66',
     body: ['直播、游戏、弹幕，还有很多个互相陪伴的晚上。'],
@@ -191,7 +192,7 @@ export const ACT_META: Record<ActId, Omit<Act, 'beats'>> = {
     years: '2022 — 现在 · 生活也开了多人模式',
     from: '2022-09-09',
     to: '',
-    color: '#FF6B75', // token: today
+    color: eraColors.douyin, // token: today
     kicker: 'ACT III · 双人成行',
     title: '余生请与我一起双人成行',
     body: ['斗鱼156277 还没有结束的时候，她人生的下一段已经开始了。'],

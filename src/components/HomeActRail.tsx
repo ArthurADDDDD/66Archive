@@ -10,6 +10,7 @@ import {
 import { tombstoneMatcher } from '@/lib/tombstones'
 import { useLiveContent, useSiteCopy } from './LiveContentProvider'
 import { TimelineRail, type TimelineRailMark } from './TimelineRail'
+import { palette } from '@/config/site'
 
 export type HomeActRailItem = {
   id: string
@@ -143,7 +144,7 @@ export function HomeActRail({ acts: baselineActs, sections: baselineSections }: 
       groupId: 'home-acts-outro',
       date: 'NEXT',
       title: '接着往下看',
-      color: '#E5568A',
+      color: palette.today,
       kind: 'act' as const,
     },
     ...sections.slice(1).map((section) => ({
