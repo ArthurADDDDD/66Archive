@@ -75,19 +75,13 @@
     date: "2025-06-03"
     title: "这是个能发现宝藏游戏的直播间_今日体验：沙丘觉醒"
     platform: douyin
-    cover: "https://i2.hdslb.com/bfs/archive/52947471b81c254c7aabd588aa430a526749192e.jpg"
-    confidence: medium
+    confidence: low
+    no_public_replay: true
     games:
       - dune-awakening
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿"
-    sources:
-      - url: "https://www.bilibili.com/video/BV1eLTuzUE6b"
-        kind: replay
-        status: alive
-        account: bili-fan-bobi-replay
+    note: "2026-12 抽帧核对：此前挂的 BV1eLTuzUE6b 实为 2025-06-06 那场沙丘觉醒的另一搬运版本（与 BV1iVT3zZEUK 在 1:00:00、3:30:00 处同一画面，总长只差 18 秒），已移到 2025-06-06-live-03，本条随之没有来源，原封面、时长（228 分钟）一并去掉。06-03 当天是否开播暂无证据，保留条目待查证，未删除。"
     contributed_by: data-agent
 
-    duration_min: 228
   - id: 2025-06-03-live-04
     type: live
     date: "2025-06-03"
@@ -138,7 +132,7 @@
     games:
       - dune-awakening
     tags: [弹幕版]
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；与 2025-06-06-live-02 为同一场直播的不同搬运版本，总时长吻合，已合并为一天一条（时长以主来源为准）。"
+    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；与 2025-06-06-live-02 为同一场直播的不同搬运版本，总时长吻合，已合并为一天一条（时长以主来源为准）。2026-12 抽帧核对：BV1eLTuzUE6b 原挂在 06-03，与 BV1iVT3zZEUK 同画面（总长差 18 秒），已移入。"
     segments:
       - at: "00:00:00"
         label: "女流66-2025年06月06日19点44分（弹幕版）"
@@ -160,6 +154,10 @@
       - url: "https://www.bilibili.com/video/BV1iVT3zZEUK"
         kind: replay
         status: alive
+      - url: "https://www.bilibili.com/video/BV1eLTuzUE6b"
+        kind: replay
+        status: alive
+        account: bili-fan-bobi-replay
     contributed_by: data-agent
 
     duration_min: 230

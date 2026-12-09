@@ -465,20 +465,14 @@
     contributed_by: data-agent
 
   - id: 2022-06-23-live-01
-    cover: "https://i1.hdslb.com/bfs/archive/904bf579bb1714e74153cbfc7121b082769a3c70.jpg"
     type: live
     date: "2022-06-23"
     title: "Fall Guys"
     platform: douyu
-    confidence: high
-    duration_min: 274
+    confidence: low
+    no_public_replay: true
     games: [fall-guys]
-    note: "B站「女流录像小屋」全长录播。"
-    sources:
-      - url: "https://www.bilibili.com/video/BV1p94y117Z5"
-        kind: replay
-        status: alive
-        account: bili-fan-record-house
+    note: "2026-12 抽帧核对：此前挂的 BV1p94y117Z5（B站「女流录像小屋」，全长 16432 秒）与 06-25 斗鱼回看三段合计 16425 秒只差 7 秒，投稿时间 06-25 23:05，而 06-23 周四休息、斗鱼无回看，实为 2022-06-25-live-01 的录像，已移过去，本条随之没有来源，原封面、时长（274 分钟）一并去掉。06-23 当天可能并未开播，保留条目待查证，未删除。"
     contributed_by: data-agent
 
   - id: 2022-06-26-live-01
@@ -678,6 +672,11 @@
         kind: replay
         status: alive
         note: "同一场次第 3/3 段（回看列表标题「【2022-06-25 19点场】女流66：【今日双倍】156277直播间」，0:33:45）。斗鱼把长直播按约 2 小时切成多段回看，条目原先只挂了其中一段；2026-09-27 按斗鱼回看分段列表（getShowReplayList）补挂。"
+      - url: "https://www.bilibili.com/video/BV1p94y117Z5"
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        note: "B站「女流录像小屋」全长录播，页名误写 6.23；2026-12 抽帧核对：全长 16432 秒，与本场斗鱼三段回看合计 16425 秒吻合，原挂在 2022-06-23-live-01，已移入。"
     contributed_by: data-agent
     note: 斗鱼官方直播回看补入
     games: [fall-guys]
