@@ -388,31 +388,12 @@
   - id: 2020-08-11-live-02
     type: live
     date: "2020-08-11"
-    title: "Thereis no game"
+    title: "纸片马里奥：折纸国王"
     platform: douyu
-    confidence: high
-    duration_min: 287
-    cover: "https://i0.hdslb.com/bfs/archive/573b5b2cd9212c2c33cda2f7df63167aafbfcf0e.png"
-    games: [there-is-no-game]
-    segments:
-      - at: "00:00:00"
-        label: "Thereis no game"
-      - at: "01:11:42"
-        label: "Thereis no game"
-      - at: "02:23:27"
-        label: "Thereis no game"
-      - at: "03:35:10"
-        label: "Thereis no game"
-    sources:
-      - url: https://www.bilibili.com/video/BV1La4y177ak
-        kind: replay
-        status: alive
-        account: bili-fan-record-house
-      - url: "https://www.acfun.cn/v/ac17497100"
-        kind: replay
-        parts: 4
-        status: alive
-        account: acfun-fan-record-house
+    confidence: low
+    no_public_replay: true
+    games: [paper-mario]
+    note: "2026-12 抽帧核对：此前挂的 B 站 BV1La4y177ak 与 A 站 ac17497100（There Is No Game）开头流程与结尾制作名单和 08-19 的 BV1aC4y1t7yx 一致，总长只差 122 秒，实为 2020-08-19-live-01 的录像，已移过去，本条随之没有来源，原封面、时长（287 分钟）、分段一并去掉。标题/游戏改按贴吧《2020年直播记录》逐日记录：08-11 当天有两场，一场为 糖豆人/禁闭求生（即 2020-08-11-live-01），另一场为 纸片马里奥：折纸国王/糖豆人，本条按后者暂定，具体内容与时长待核；录像暂未找到，未删除。"
     contributed_by: data-agent
 
   - id: 2020-08-12-live-01
@@ -549,7 +530,7 @@
     platform: douyu
     confidence: high
     games: [there-is-no-game]
-    note: 按女流吧《2020年直播记录》（tieba 6423273786）与斗鱼官方回放 API 对账补入。当日贴吧记录：8.19 游戏：这里没有游戏:错误维度/ There Is No Game:Wrong Dimension。斗鱼回放标题：thereis no game；补入 B 站「秘密录像屋」BV1aC4y1t7yx
+    note: 按女流吧《2020年直播记录》（tieba 6423273786）与斗鱼官方回放 API 对账补入。当日贴吧记录：8.19 游戏：这里没有游戏:错误维度/ There Is No Game:Wrong Dimension。斗鱼回放标题：thereis no game；补入 B 站「秘密录像屋」BV1aC4y1t7yx。2026-12 抽帧核对：录像小屋 BV1La4y177ak 与 A 站 ac17497100 原挂在 08-11，开头流程与结尾制作名单和 BV1aC4y1t7yx 一致（总长差 122 秒），已移入
     sources:
       - url: https://www.bilibili.com/video/BV1aC4y1t7yx
         kind: replay
@@ -558,6 +539,15 @@
       - url: https://v.douyu.com/show/a2JEMJjbba2MNxml
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1La4y177ak
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+      - url: "https://www.acfun.cn/v/ac17497100"
+        kind: replay
+        parts: 4
+        status: alive
+        account: acfun-fan-record-house
     contributed_by: data-agent
     time: 15:04
     duration_min: 287

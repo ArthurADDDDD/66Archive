@@ -413,7 +413,7 @@
         status: alive
         account: bili-fan-record-house
       - url: "https://www.bilibili.com/video/BV1xP4y1J7LB"
-        kind: replay
+        kind: clip
         status: alive
         account: bilibili-official
       - url: "https://www.acfun.cn/v/ac32839159"
@@ -422,6 +422,7 @@
         status: alive
         account: acfun-fan-record-house
     contributed_by: data-agent
+    note: "2026-12 抽帧核对：官方账号 BV1xP4y1J7LB（《六脑过载》约 29 分钟）有片头动画、烧入字幕、表情包和跳剪，是读来信片段的剪辑而非整场录播，来源类型改为切片；条目封面取自录像小屋来源，未受影响。"
 
   - id: 2021-12-21-live-01
     type: live

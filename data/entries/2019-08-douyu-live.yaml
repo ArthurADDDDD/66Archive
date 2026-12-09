@@ -166,10 +166,10 @@
     platform: douyu
     cover: "/images/covers/2019-08-13-live-01.jpg"
     confidence: high
-    duration_min: 385
+    duration_min: 186
     games: []
     tags: [聊天]
-    note: "来源为「列支敦士登驻通辽大使」女流视角 5P（约 3:05:53）及「秘密录像屋」多视角备份（含导师女流视角 P5）。"
+    note: "来源为「列支敦士登驻通辽大使」女流视角 5P（约 3:05:53）及「秘密录像屋」多视角备份（含导师女流视角 P5）。2026-12 抽帧核对：BV1K4411D7QE 的 P1 为官方直播间、P4 主持人视角、P5 女流视角、P6 刘飞儿视角；女流视角最长来源为 BV1S4411S7ix（3:05:53），故时长由 385 改 186 分钟。"
     sources:
       - url: "https://www.bilibili.com/video/BV1S4411S7ix"
         kind: replay
