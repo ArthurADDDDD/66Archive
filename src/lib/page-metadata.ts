@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { ogImage } from '@/config/site'
 import { siteUrl } from './site-url'
 import { BUILD_SITE_NAME } from './site-name-build'
 import type { ShareImage } from './share-image'
@@ -45,7 +46,7 @@ export const SITE_DESCRIPTION =
  * 每个页面都能在后台「分享卡片」页面单独设自己的图；没单独设过的页面用首页那张，
  * 首页也没设过才用这张。站名印在图上：后台改站名时可以按新站名重新生成首页那张。
  */
-export const OG_IMAGE = '/images/og/site.jpg'
+export const OG_IMAGE = ogImage
 
 /** 首页当前生效的分享图——读 data/share-cards.yaml 的 home 条目，没设过就用 OG_IMAGE 兜底。 */
 export const CURRENT_HOME_OG_IMAGE = getShareCardImage('home', OG_IMAGE)

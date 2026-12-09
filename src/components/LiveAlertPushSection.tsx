@@ -1,5 +1,6 @@
 'use client'
 
+import { siteHost } from '@/config/site'
 import { useEffect, useId, useRef, useState } from 'react'
 import { deviceIsSubscribed, detectPushEnvironment, disablePush, enablePush, sendTestNotification, type PushAvailability, type PushEnvironment } from '@/lib/live-push'
 
@@ -12,7 +13,7 @@ const MESSAGES: Partial<Record<State, string>> = {
   'ios-old': '网页通知需要 iOS / iPadOS 16.4 或更高版本。可以改用邮件提醒。',
   unsupported: '这个浏览器不支持网页通知，可以改用邮件提醒。',
   insecure: '当前连接不支持网页通知。',
-  denied: '本站的通知权限已被关闭。请在浏览器的网站设置里允许 nvliu.wiki 发送通知，然后点「重新检查」。',
+  denied: `本站的通知权限已被关闭。请在浏览器的网站设置里允许 ${siteHost} 发送通知，然后点「重新检查」。`,
   'push-service': '没能连上这个浏览器的推送服务。部分网络环境下 Chrome 等浏览器无法使用推送，可以换用 Edge、Firefox、Safari，或改用邮件提醒。',
   error: '浏览器通知暂时不可用，请稍后再试。',
 }
