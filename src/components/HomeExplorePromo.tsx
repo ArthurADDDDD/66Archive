@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { galleryThumbSources } from '@/lib/gallery-photos'
 import { SiteText } from './SiteText'
+import { eraColors, palette } from '@/config/site'
 
 /**
  * 三幕讲完之后的最后一屏：把「还能往哪儿走」交出去。
@@ -53,7 +54,7 @@ export function HomeExplorePromo({ data, variant = 'section' }: { data: ExploreP
           title={<SiteText id="home-outro-chronicle-title" />}
           body={<SiteText id="home-outro-chronicle-body" />}
           cta={<SiteText id="home-outro-chronicle-cta" />}
-          color="#5BC8E8"
+          color={eraColors.live}
           compact={stage}
         >
           {/*
@@ -96,7 +97,7 @@ export function HomeExplorePromo({ data, variant = 'section' }: { data: ExploreP
           title={<SiteText id="home-outro-gallery-title" />}
           body={<SiteText id="home-outro-gallery-body" vars={{ span: data.gallery.span ?? '' }} />}
           cta={<SiteText id="home-outro-gallery-cta" />}
-          color="#E5568A"
+          color={palette.today}
           compact={stage}
         >
           <div className="grid grid-cols-4 gap-1.5">

@@ -1,3 +1,4 @@
+import { fanName } from '@/config/site'
 import { getGalleryCollections } from './gallery-photos-manifest'
 import { toTimelineEntries, type Dataset, type TimelineEntry } from './data'
 import { visibleGameIds } from './games'
@@ -88,7 +89,7 @@ export function buildGameRails(profile: GameProfile, ds: Dataset): RelationRail[
   const byId = new Map([...collections.featured, ...collections.all].map((p) => [p.id, p]))
   const matched = [...byId.values()].filter((g) => g.year !== null && years.has(g.year))
   rails.push({
-    title: '水友保存的照片',
+    title: `${fanName}保存的照片`,
     items: [{ label: '打开画廊', href: '/gallery/', hint: matched.length ? `${matched.length} 张同年` : undefined }],
   })
 

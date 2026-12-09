@@ -1,4 +1,5 @@
 import type { TimelineEntry } from './data'
+import { eraColors } from '@/config/site'
 
 export type Era = {
   id: string
@@ -11,9 +12,9 @@ export type Era = {
 
 /** 三个时期的分界。录播室的时期按钮与年度线索都按它分组。 */
 export const ERAS: Era[] = [
-  { id: 'video', label: '视频时期', detail: '2010—2014', from: 2010, to: 2014, color: '#E0A244' },
-  { id: 'douyu', label: '斗鱼时期', detail: '2015—2023', from: 2015, to: 2023, color: '#5BC8E8' },
-  { id: 'douyin', label: '抖音时期', detail: '2024—至今', from: 2024, to: 9999, color: '#FF6B75' },
+  { id: 'video', label: '视频时期', detail: '2010—2014', from: 2010, to: 2014, color: eraColors.video },
+  { id: 'douyu', label: '斗鱼时期', detail: '2015—2023', from: 2015, to: 2023, color: eraColors.live },
+  { id: 'douyin', label: '抖音时期', detail: '2024—至今', from: 2024, to: 9999, color: eraColors.douyin },
 ]
 
 export type ArchiveNavYear = {

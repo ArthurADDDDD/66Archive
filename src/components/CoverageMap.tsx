@@ -6,6 +6,7 @@ import type { ConfirmedMissing, Coverage } from '@/lib/coverage'
 import { GAP_NOTES, noteForMonth, type GapNote } from '@/lib/gap-notes'
 import { actColorForDate } from '@/lib/narrative'
 import { useSiteTexts } from './LiveContentProvider'
+import { eraColors } from '@/config/site'
 
 /**
  * 联系页的「档案缺口」面板：一眼看出哪些月份还是空的，以及为什么空。
@@ -75,12 +76,12 @@ export function CoverageGaps({
         留下的两格正是这一节要说的事：还缺哪些、其中哪些已经知道为什么缺。
       */}
       <div className={`relative grid gap-px bg-line/60 ${confirmedMissing.length > 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-        <Tile label={t('stats-coverage-blank-label')} value={blankMonths.toLocaleString()} unit={t('stats-coverage-blank-unit')} accent="#5BC8E8" />
+        <Tile label={t('stats-coverage-blank-label')} value={blankMonths.toLocaleString()} unit={t('stats-coverage-blank-unit')} accent={eraColors.live} />
         <Tile
           label={t('stats-coverage-explained-label')}
           value={explainedBlanks.toLocaleString()}
           unit={t('stats-coverage-explained-unit', { pending: Math.max(0, blankMonths - explainedBlanks) })}
-          accent="#E0A244"
+          accent={eraColors.video}
         />
         {confirmedMissing.length > 0 && (
           <Tile
@@ -183,7 +184,7 @@ export function CoverageGaps({
           <span className="flex items-center gap-1.5">
             {t('stats-coverage-legend-less')}
             {[1, 2, 3, 4].map((lv) => (
-              <span key={lv} className="h-3 w-3 rounded-[0.1875rem]" style={{ background: '#5BC8E8', opacity: LEVEL_OPACITY[lv] }} />
+              <span key={lv} className="h-3 w-3 rounded-[0.1875rem]" style={{ background: eraColors.live, opacity: LEVEL_OPACITY[lv] }} />
             ))}
             {t('stats-coverage-legend-more')}
           </span>
@@ -229,7 +230,7 @@ export function CoverageGaps({
                     className="rounded-full px-2 py-0.5 text-meta"
                     style={
                       note.kind === 'gap'
-                        ? { background: 'rgba(224,162,68,0.14)', color: '#E0A244' }
+                        ? { background: 'rgba(224,162,68,0.14)', color: eraColors.video }
                         : { background: 'rgba(139,143,163,0.14)', color: '#8B8FA3' }
                     }
                   >

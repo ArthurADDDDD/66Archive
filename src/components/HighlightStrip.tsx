@@ -12,6 +12,7 @@ import { useCopyBlock, useLiveContent, useSiteTexts } from './LiveContentProvide
 import { MemeMontage } from './MemeMontage'
 import { MemeSubmissionButton, MemeSubmissionPanel } from './MemeSubmissionEntry'
 import { SiteText } from './SiteText'
+import { eraColors } from '@/config/site'
 
 /**
  * 把补充梗插回对应的叙事位置；如果以后某个锚点被撤掉，兜底追加，避免整条高光消失。
@@ -67,7 +68,7 @@ export function HighlightStrip({
     <section id="home-highlights" className="scroll-mt-4 border-t border-line py-12 sm:py-16">
       <div className="home-content-container px-page">
         <Reveal>
-          {copy.eyebrow && <Eyebrow color="#5BC8E8">{copy.eyebrow}</Eyebrow>}
+          {copy.eyebrow && <Eyebrow color={eraColors.live}>{copy.eyebrow}</Eyebrow>}
           {copy.title && <h2 className="measure-hero mt-3 text-h2 font-semibold">{copy.title}</h2>}
           {copy.lede && <p className="measure-body mt-3 text-body text-muted">{copy.lede}</p>}
         </Reveal>

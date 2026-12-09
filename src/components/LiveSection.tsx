@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Eyebrow, PageHeader } from './primitives'
 import { useCopyBlock, useLiveEditActive, useSectionEnabled, useSiteCopy } from './LiveContentProvider'
+import { eraColors, palette } from '@/config/site'
 
 /**
  * 首页区块的头部（小标 / 标题 / 引子）与房间入口卡。
@@ -214,11 +215,11 @@ const ROOM_HREF: Record<string, string> = {
 }
 
 const ROOM_COLOR: Record<string, string> = {
-  chronicle: '#5BC8E8',
+  chronicle: eraColors.live,
   series: '#A78BFA',
-  stats: '#E5568A',
-  gallery: '#FF6B75',
-  games: '#E0A244',
+  stats: palette.today,
+  gallery: eraColors.douyin,
+  games: eraColors.video,
 }
 
 /**

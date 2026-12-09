@@ -5,6 +5,7 @@ import { PresenceIndicator } from './PresenceIndicator'
 import { RotatingAvatar } from './RotatingAvatar'
 import { useSiteCopy, useSiteText } from './LiveContentProvider'
 import dynamic from 'next/dynamic'
+import { eraColors } from '@/config/site'
 
 /**
  * 就地订阅表单照常服务端渲染（首屏 HTML 里就有，不跳），但 JS 单独成块：
@@ -119,9 +120,9 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
               </div>
             </div>
             {[
-              ['12%', '48%', '#E0A244'],
-              ['78%', '18%', '#5BC8E8'],
-              ['83%', '72%', '#FF6B75'],
+              ['12%', '48%', eraColors.video],
+              ['78%', '18%', eraColors.live],
+              ['83%', '72%', eraColors.douyin],
               ['25%', '82%', '#A78BFA'],
             ].map(([left, top, color], index) => (
               <span

@@ -3,6 +3,7 @@
 import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
+import { streamerShortName } from '@/config/site'
 import { bucketOf, galleryFullSource, type GalleryPhoto, type GalleryQuality, galleryThumbBackground, galleryThumbSourcesAt, sortBucket, UNDATED, UNDATED_LABEL } from '@/lib/gallery-photos'
 import { fetchGalleryLikes, toggleGalleryLike as toggleGalleryLikeApi } from '@/lib/gallery-likes-api'
 import { gallerySourceHref } from '@/lib/gallery-href'
@@ -124,7 +125,7 @@ const SHOW_CATEGORY_GUIDE = false
 const FEATURED_CATEGORY_GUIDE = [
   {
     name: '直播时期',
-    description: '从不露脸、手部机位、“无头骑士”、屏风时代到“女流之背”，也记录皮套、双机位等形态变化与直播间场景的更替。',
+    description: `从不露脸、手部机位、“无头骑士”、屏风时代到“${streamerShortName}之背”，也记录皮套、双机位等形态变化与直播间场景的更替。`,
   },
   {
     name: '周年与生日',

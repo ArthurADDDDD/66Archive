@@ -21,6 +21,7 @@ import { recordingsForGame } from '@/lib/game-recordings'
 import { gameFootageEntry } from '@/lib/game-footage'
 import { sharedSourceIds } from '@/lib/source-scope'
 import { gameDescription } from '@/lib/entry-description'
+import { eraColors } from '@/config/site'
 
 /**
  * 游戏详情（Slice B 核心）。
@@ -175,7 +176,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
           <section id="game-sessions" className="scroll-mt-6 border-t border-line py-14 sm:py-20">
             <div className="site-container px-page">
               <GameSessions entries={profile.entries.map(encodeArchiveEntry)} game={{ id: profile.id, name: profile.name }}
-                recordings={Object.fromEntries(profile.entries.map(entry => [entry.id, recordingsForGame(entry, profile, ds.timelines.get(entry.id))]))} color="#E0A244" />
+                recordings={Object.fromEntries(profile.entries.map(entry => [entry.id, recordingsForGame(entry, profile, ds.timelines.get(entry.id))]))} color={eraColors.video} />
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href={ctaHref}

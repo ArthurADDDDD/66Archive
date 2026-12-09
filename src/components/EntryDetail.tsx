@@ -19,6 +19,7 @@ import { sourceCaption } from '@/lib/source-caption'
 import { SiteText } from './SiteText'
 import { ShareMomentButton } from './ShareMomentButton'
 import { chapterAnchors, clockSeconds, sourceAnchors } from '@/lib/share-moment'
+import { eraColors, palette } from '@/config/site'
 
 /**
  * 投票校准只在读者展开某一条之后才会出现（EntryDetailBody 本身就是展开后才挂载），
@@ -429,7 +430,7 @@ export function SegmentBar({ entry }: { entry: TimelineEntry }) {
     return <p className="text-meta text-faint"><SiteText id="entry-detail-segments-empty" /></p>
   }
   const isContentTimeline = entry.bands.some((band) => band.game)
-  const fallbackColors = ['#5BC8E8', '#E5568A', '#E0A244', '#9B8AFB', '#72C7A5']
+  const fallbackColors = [eraColors.live, palette.today, eraColors.video, '#9B8AFB', '#72C7A5']
   const colorFor = (game: string | null, index: number) => game ? gameColor(game) : fallbackColors[index % fallbackColors.length]
   return (
     <div>

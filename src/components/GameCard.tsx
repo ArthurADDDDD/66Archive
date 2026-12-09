@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import type { GameCardData } from '@/lib/games'
 import { ResponsiveCover } from './ResponsiveCover'
+import { eraColors } from '@/config/site'
 
 /** 封面缺失 / 加载失败时的档案式字排版封面（不是随机彩色渐变）：
  * 时代 accent 只由首次年份决定（视频 #E0A244 / 斗鱼 #5BC8E8 / 抖音 #FF6B75），
@@ -13,9 +14,9 @@ const CARD_WIDTHS = [320, 640] as const
 const CARD_SIZES = '(min-width: 1024px) 23vw, 45vw'
 
 const ERAS = [
-  { maxYear: 2015, label: '视频时代', color: '#E0A244' },
-  { maxYear: 2023, label: '斗鱼时代', color: '#5BC8E8' },
-  { maxYear: 9999, label: '抖音时代', color: '#FF6B75' },
+  { maxYear: 2015, label: '视频时代', color: eraColors.video },
+  { maxYear: 2023, label: '斗鱼时代', color: eraColors.live },
+  { maxYear: 9999, label: '抖音时代', color: eraColors.douyin },
 ] as const
 
 function eraFor(firstDate: string | null) {

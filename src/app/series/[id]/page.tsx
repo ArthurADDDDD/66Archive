@@ -19,6 +19,7 @@ import { buildSeries, seriesDisplayName } from '@/lib/series'
 import { coverShareImage } from '@/lib/share-image'
 import { formatDuration } from '@/lib/ui'
 import { KeepDates } from '@/components/KeepDates'
+import { eraColors } from '@/config/site'
 
 export const dynamicParams = false
 
@@ -75,7 +76,7 @@ export default async function SeriesDetailPage({ params }: { params: Promise<{ i
   const isPishuang = id === 'xinling-pishuang'
   const isTogetherSee = id === 'together-see'
   const unit = id === 'together-see' ? '场' : '期'
-  const color = s.category === 'video' ? '#E0A244' : s.category === 'themed' ? '#5BC8E8' : '#A78BFA'
+  const color = s.category === 'video' ? eraColors.video : s.category === 'themed' ? eraColors.live : '#A78BFA'
   const dark = isPishuang
 
   // 时间轴里标了本节目的场次：本页只展示那几段（没有标的场次保持整场）。计数仍按场次，上面的 s.count 不变。

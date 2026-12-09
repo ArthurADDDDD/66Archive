@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { streamerShortName } from '@/config/site'
 import { Bell } from './LiveAlertBell'
 import { LiveAlertPushSection } from './LiveAlertPushSection'
 import { LiveAlertConsent, LiveAlertFormMessages, LiveAlertSentNotice } from './LiveAlertEmailParts'
@@ -94,7 +95,7 @@ export default function LiveAlertDialog({ onClose, testCode, onTestCode }: { onC
       <p className="text-meta text-live">下一次开播，不用碰运气。</p>
       <h2 id={`${id}-title`} className="mt-1.5 text-[1.75rem] font-semibold leading-tight sm:text-[2rem]">开播提醒</h2>
       <p id={`${id}-description`} className="mt-2 text-body leading-relaxed text-muted">
-        {showTabs ? '选择适合你的提醒方式，两种方式都可以开启。' : '留下邮箱，女流在抖音开播时，我们就给你发一封提醒。只提醒开播，随时可以退订。'}
+        {showTabs ? '选择适合你的提醒方式，两种方式都可以开启。' : `留下邮箱，${streamerShortName}在抖音开播时，我们就给你发一封提醒。只提醒开播，随时可以退订。`}
       </p>
 
       {showTabs && <div role="tablist" aria-label="开播提醒方式" onKeyDown={onTabKeyDown}

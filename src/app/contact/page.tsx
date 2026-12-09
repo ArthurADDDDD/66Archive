@@ -12,6 +12,7 @@ import { BackToTop, MobileQuickNav } from '@/components/ScrollAffordances'
 import { LivePageIntro, LivePageNote, LiveRepoCard } from '@/components/LiveSection'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
 import { PLATFORM_META } from '@/lib/platforms'
+import { eraColors, palette } from '@/config/site'
 
 /** 标题、简介、canonical 与社交卡片都由 `pageMetadata()` 一次给齐（见该文件注释）。 */
 export const metadata: Metadata = pageMetadata({
@@ -73,7 +74,7 @@ export default async function ContactPage() {
         <section className="site-container px-page pb-20 pt-16 sm:pt-24">
           <div className="pointer-events-none absolute right-0 top-0 h-48 w-48 rounded-full bg-today/10 blur-[60px] sm:h-72 sm:w-72 sm:blur-[100px]" />
 
-          <LivePageIntro pageId="contact" eyebrowColor="#E5568A" />
+          <LivePageIntro pageId="contact" eyebrowColor={palette.today} />
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2">
             <CorrectionSubmission />
@@ -99,7 +100,7 @@ export default async function ContactPage() {
           <section aria-label="贡献者与来源致谢" className="mt-16 flex flex-col border-t border-line pt-10">
             <LivePageNote
               pageId="contact-credits"
-              eyebrowColor="#E0A244"
+              eyebrowColor={eraColors.video}
               className="order-2 mt-8 sm:order-none sm:mt-0"
               footer={(
                 <>
