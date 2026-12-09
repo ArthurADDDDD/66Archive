@@ -127,6 +127,7 @@
           - page: 2
             title: "5月15日 22:00场次"
             duration_sec: 6058
+        label: "官方录像：P1–P2 是这场"
       - url: "https://www.bilibili.com/video/BV1he5i6dE87"
         kind: replay
         status: alive
@@ -168,7 +169,7 @@
         kind: replay
         status: alive
         account: bili-fan-heiji
-      - url: https://www.bilibili.com/video/BV1QiLG6cErz
+      - url: https://www.bilibili.com/video/BV1QiLG6cErz?p=3
         kind: replay
         status: alive
         account: bilibili-official
@@ -182,6 +183,7 @@
           - page: 5
             title: "5月16日 23:00场次"
             duration_sec: 2407
+        label: "官方录像：P3–P5 是这场"
       - url: "https://www.bilibili.com/video/BV12MLG6JEez"
         kind: replay
         status: alive
@@ -223,7 +225,7 @@
         kind: replay
         status: alive
         account: bili-fan-heiji
-      - url: https://www.bilibili.com/video/BV1QiLG6cErz
+      - url: https://www.bilibili.com/video/BV1QiLG6cErz?p=6
         kind: replay
         status: alive
         account: bilibili-official
@@ -237,6 +239,7 @@
           - page: 8
             title: "5月17日 23:00场次"
             duration_sec: 213
+        label: "官方录像：P6–P8 是这场"
       - url: "https://www.bilibili.com/video/BV1XGLp64EZ2"
         kind: replay
         status: alive

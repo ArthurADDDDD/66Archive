@@ -21,10 +21,11 @@
         label: "世界游戏大全51"
         game: world-games-51
     sources:
-      - url: https://www.bilibili.com/video/BV1i54y157hs
+      - url: https://www.bilibili.com/video/BV1i54y157hs?p=6
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P6–P9 是这场"
       - url: "https://www.acfun.cn/v/ac28433673"
         kind: replay
         parts: 4
@@ -61,6 +62,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P1–P5 是这场"
       - url: "https://www.acfun.cn/v/ac28432400"
         kind: replay
         parts: 5
@@ -684,6 +686,27 @@
     title: "深海迷航"
     platform: douyu
     confidence: high
+    duration_min: 252
+    cover: "https://i0.hdslb.com/bfs/archive/d5f8f5aa643318992262f70d767e3c2a0da916ac.png"
+    games: [subnautica]
+    sources:
+      - url: https://www.bilibili.com/video/BV1gU4y1L7o3
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+      - url: "https://www.acfun.cn/v/ac29076827"
+        kind: replay
+        status: alive
+        account: acfun-fan-record-house
+    contributed_by: data-agent
+    note: "2026-12 核对：此前挂的 BV1pf4y1h73f、ac29116535 分 P 全写 2021.5.24，已移到 2021-05-24-live-01；本条改挂页名为 2021.5.22 的 BV1gU4y1L7o3（目录登记 251:48）与 ac29076827（目录登记 6 页，分 P 未逐页核）。分段待按新录像的分 P 重算，暂不写。"
+
+  - id: 2021-05-24-live-01
+    type: live
+    date: "2021-05-24"
+    title: "深海迷航"
+    platform: douyu
+    confidence: high
     duration_min: 271
     cover: "https://i0.hdslb.com/bfs/archive/d5f8f5aa643318992262f70d767e3c2a0da916ac.png"
     games: [subnautica]
@@ -711,17 +734,7 @@
         status: alive
         account: acfun-fan-record-house
     contributed_by: data-agent
-
-  - id: 2021-05-24-live-01
-    type: live
-    date: "2021-05-24"
-    title: "深海迷航"
-    platform: douyu
-    confidence: medium
-    no_public_replay: true
-    games: [subnautica]
-    contributed_by: data-agent
-    note: "直播日与内容取自贴吧逐日直播记录（同期吧务整理，属转述证据）：「游戏：深海迷航/ Subnautica」（https://tieba.baidu.com/p/7179137062 134 楼）。档案此前缺这一天，前后几天的条目与贴吧记录一致，无矛盾。公开录像暂未找到：本轮只核对了仓内已有的各录像目录（B站女流录像小屋/秘密录像屋/仓储员/KassyTan/zytau、A站两个搬运号、优酷号等），没有逐一在各平台重新检索，不代表确无录像。 2026-09-29：B站、AcFun、YouTube 全站检索与女流吧检索均未找到可播放的公开录像，标为 no_public_replay；开播日期与内容以上述旁证为准，录像有待私人存档补档。"
+    note: "直播日与内容取自贴吧逐日直播记录（同期吧务整理，属转述证据）：「游戏：深海迷航/ Subnautica」（https://tieba.baidu.com/p/7179137062 134 楼）。档案此前缺这一天，前后几天的条目与贴吧记录一致，无矛盾。（2026-09-29 曾标为无公开录像；2026-12 核对：BV1pf4y1h73f（6 页页名均为 2021.5.24，投稿 05-25）与 ac29116535 原误挂在 05-22 条目，已移到本条，不再标 no_public_replay。）"
 
   - id: 2021-05-25-live-01
     type: live

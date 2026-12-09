@@ -86,6 +86,7 @@
           - page: 3
             title: "2026-06-09 23点场"
             duration_sec: 1928
+        label: "官方录像：P1–P3 是这场"
     contributed_by: data-agent
 
     duration_min: 212
@@ -120,7 +121,7 @@
         kind: replay
         status: alive
         account: bili-fan-bobi-replay
-      - url: https://www.bilibili.com/video/BV1wjEd6yE4t
+      - url: https://www.bilibili.com/video/BV1wjEd6yE4t?p=4
         kind: replay
         status: alive
         account: bilibili-official
@@ -134,6 +135,7 @@
           - page: 6
             title: "2026-06-10 23点场"
             duration_sec: 174
+        label: "官方录像：P4–P6 是这场"
     contributed_by: data-agent
 
     duration_min: 182
@@ -166,7 +168,7 @@
         kind: replay
         status: alive
         account: bili-fan-bobi-replay
-      - url: https://www.bilibili.com/video/BV1wjEd6yE4t
+      - url: https://www.bilibili.com/video/BV1wjEd6yE4t?p=7
         kind: replay
         status: alive
         account: bilibili-official
@@ -180,6 +182,7 @@
           - page: 9
             title: "2026-06-12 23点场"
             duration_sec: 929
+        label: "官方录像：P7–P9 是这场"
     contributed_by: data-agent
 
     duration_min: 197
@@ -208,7 +211,7 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
-      - url: https://www.bilibili.com/video/BV1wjEd6yE4t
+      - url: https://www.bilibili.com/video/BV1wjEd6yE4t?p=10
         kind: replay
         status: alive
         account: bilibili-official
@@ -219,6 +222,7 @@
           - page: 11
             title: "2026-06-13 22点场"
             duration_sec: 1464
+        label: "官方录像：P10–P11 是这场"
     contributed_by: data-agent
 
     duration_min: 115
@@ -251,7 +255,7 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
-      - url: https://www.bilibili.com/video/BV1wjEd6yE4t
+      - url: https://www.bilibili.com/video/BV1wjEd6yE4t?p=12
         kind: replay
         status: alive
         account: bilibili-official
@@ -265,6 +269,7 @@
           - page: 14
             title: "2026-06-14 23点场"
             duration_sec: 1399
+        label: "官方录像：P12–P14 是这场"
     contributed_by: data-agent
 
     duration_min: 204
@@ -404,6 +409,7 @@
           - page: 5
             title: 2026-06-20 23点场
             duration_sec: 890
+        label: "官方录像：P1–P5 是这场"
     contributed_by: data-agent
 
     duration_min: 318
@@ -448,7 +454,7 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
-      - url: https://www.bilibili.com/video/BV1R9jH6YEfr
+      - url: https://www.bilibili.com/video/BV1R9jH6YEfr?p=6
         kind: replay
         status: alive
         account: bilibili-official
@@ -459,6 +465,7 @@
           - page: 7
             title: "2026-06-21 22点场"
             duration_sec: 4844
+        label: "官方录像：P6–P7 是这场"
     contributed_by: data-agent
 
     duration_min: 171
@@ -505,7 +512,7 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
-      - url: https://www.bilibili.com/video/BV1R9jH6YEfr
+      - url: https://www.bilibili.com/video/BV1R9jH6YEfr?p=8
         kind: replay
         status: alive
         account: bilibili-official
@@ -519,6 +526,7 @@
           - page: 10
             title: "2026-06-22 23点场"
             duration_sec: 1850
+        label: "官方录像：P8–P10 是这场"
     contributed_by: data-agent
 
     duration_min: 238
@@ -559,7 +567,7 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
-      - url: https://www.bilibili.com/video/BV1R9jH6YEfr
+      - url: https://www.bilibili.com/video/BV1R9jH6YEfr?p=11
         kind: replay
         status: alive
         account: bilibili-official
@@ -567,6 +575,7 @@
           - page: 11
             title: "2026-06-23 完结撒花"
             duration_sec: 6965
+        label: "官方录像：P11 是这场"
     contributed_by: data-agent
 
     duration_min: 116
@@ -680,6 +689,7 @@
             title: 2026-06-29 22:50 P2
             duration_sec: 2981
         account: bili-fan-clean-replay
+        label: "P1–P2 是这场"
       - url: "https://www.bilibili.com/video/BV1e4KD6EEsi"
         kind: replay
         status: alive

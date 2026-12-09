@@ -278,6 +278,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P1–P2 是这场"
       - url: "https://www.acfun.cn/v/ac15451024"
         kind: replay
         parts: 2
@@ -308,10 +309,11 @@
       - at: "03:54:30"
         label: "冬日计划"
     sources:
-      - url: https://www.bilibili.com/video/BV15t4y117EG
+      - url: https://www.bilibili.com/video/BV15t4y117EG?p=3
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P3–P8 是这场"
       - url: "https://www.acfun.cn/v/ac15450853"
         kind: replay
         parts: 6

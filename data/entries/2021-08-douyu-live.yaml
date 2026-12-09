@@ -139,6 +139,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P6–P12 是这场"
       - url: "https://www.acfun.cn/v/ac30523644"
         kind: replay
         parts: 7
@@ -176,6 +177,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P1–P5 是这场"
       - url: "https://www.acfun.cn/v/ac30523449"
         kind: replay
         parts: 5
@@ -555,10 +557,11 @@
         label: "GRIME"
         game: grime
     sources:
-      - url: https://www.bilibili.com/video/BV1mq4y1S7gX
+      - url: https://www.bilibili.com/video/BV1mq4y1S7gX?p=5
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P5–P11 是这场"
       - url: "https://www.acfun.cn/v/ac30757457"
         kind: replay
         parts: 4
@@ -594,6 +597,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P1–P4 是这场"
       - url: "https://www.acfun.cn/v/ac30756071"
         kind: replay
         parts: 4

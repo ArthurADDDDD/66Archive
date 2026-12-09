@@ -672,6 +672,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P1–P5 是这场"
       - url: "https://www.acfun.cn/v/ac28159371"
         kind: replay
         parts: 5
@@ -699,10 +700,11 @@
         label: "永劫无间"
         game: naraka-bladepoint
     sources:
-      - url: https://www.bilibili.com/video/BV1KV411J7QP
+      - url: https://www.bilibili.com/video/BV1KV411J7QP?p=6
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P6–P8 是这场"
       - url: "https://www.acfun.cn/v/ac28159717"
         kind: replay
         parts: 3

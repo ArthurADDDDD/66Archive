@@ -55,25 +55,12 @@
     date: "2026-02-05"
     title: "鸣潮"
     platform: douyin
-    cover: "https://i1.hdslb.com/bfs/archive/4845b8d6bdc9e718fac81ef7d087e22739d3aadb.jpg"
-    confidence: medium
+    confidence: low
+    no_public_replay: true
     games:
       - wuthering-waves
-    tags:
-      - 弹幕版
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿 5.5min 鸣潮短视频为同日鸣潮直播切片，并入本条，不单独计场次。"
-    sources:
-      - url: "https://www.bilibili.com/video/BV18eNGzjEgk"
-        kind: replay
-        status: alive
-        account: bili-fan-bulanbot
-      - url: "https://www.bilibili.com/video/BV1kNNgztEc2"
-        kind: clip
-        status: alive
-        account: bili-fan-bulanbot
+    note: "2026-12 核对：此前挂的 BV18eNGzjEgk（投稿 2026-03-08，P1「开播聊天 18:45」，3:36:30）与同号切片 BV1kNNgztEc2（投稿 03-08）实为 2026-03-08 那场鸣潮 2.5 的录像，已移到 2026-03-08-live-01，本条随之没有来源，原封面、时长（216 分钟）和「弹幕版」标签也一并去掉。02-05 当天是否真有鸣潮直播暂无证据，保留条目待查证，未删除。"
     contributed_by: data-agent
-
-    duration_min: 216
 
   - id: 2026-02-06-live-01
     type: live
@@ -359,6 +346,7 @@
           - page: 3
             title: "2026-2-26 22-02 生化危机9最高画质"
             duration_sec: 3831
+        label: "官方录像：P1–P3 是这场"
     contributed_by: data-agent
 
     duration_min: 244
@@ -400,7 +388,7 @@
         kind: replay
         status: alive
         account: bili-fan-heiji
-      - url: https://www.bilibili.com/video/BV1JYAyzJErV
+      - url: https://www.bilibili.com/video/BV1JYAyzJErV?p=4
         kind: replay
         status: alive
         account: bilibili-official
@@ -423,6 +411,7 @@
           - page: 9
             title: "2026-02-27 22-38 生化危机9最高画质"
             duration_sec: 1886
+        label: "官方录像：P4–P9 是这场"
     contributed_by: data-agent
 
     duration_min: 421
@@ -458,7 +447,7 @@
         kind: replay
         status: alive
         account: bili-fan-bobi-replay
-      - url: https://www.bilibili.com/video/BV1JYAyzJErV
+      - url: https://www.bilibili.com/video/BV1JYAyzJErV?p=10
         kind: replay
         status: alive
         account: bilibili-official
@@ -475,5 +464,6 @@
           - page: 13
             title: "2026-02-28 22-45 剧情花絮"
             duration_sec: 522
+        label: "官方录像：P10–P13 是这场"
     contributed_by: data-agent
     duration_min: 279

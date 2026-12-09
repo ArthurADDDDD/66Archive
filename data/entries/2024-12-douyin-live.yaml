@@ -169,6 +169,7 @@
           - page: 6
             title: 2024-12-10 21:37
             duration_sec: 2029
+        label: "P1–P6 是这场"
     contributed_by: data-agent
 
     duration_min: 345
@@ -197,7 +198,7 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
-      - url: https://www.bilibili.com/video/BV12hBKY8ELa
+      - url: https://www.bilibili.com/video/BV12hBKY8ELa?p=7
         account: bili-fan-kassytan
         kind: replay
         status: alive
@@ -214,6 +215,7 @@
           - page: 10
             title: 2024-12-11 15:13
             duration_sec: 2762
+        label: "当天两场合录：P7–P10 是这场"
       - url: "https://www.bilibili.com/video/BV1SUq2YjEA7"
         kind: replay
         status: alive
@@ -241,7 +243,7 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
-      - url: https://www.bilibili.com/video/BV12hBKY8ELa
+      - url: https://www.bilibili.com/video/BV12hBKY8ELa?p=11
         account: bili-fan-kassytan
         kind: replay
         status: alive
@@ -264,6 +266,7 @@
           - page: 16
             title: 2024-12-12 00:00
             duration_sec: 633
+        label: "当天两场合录：P11–P16 是这场"
       - url: "https://www.bilibili.com/video/BV1SUq2YjEA7"
         kind: replay
         status: alive
@@ -295,7 +298,7 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
-      - url: https://www.bilibili.com/video/BV12hBKY8ELa
+      - url: https://www.bilibili.com/video/BV12hBKY8ELa?p=17
         account: bili-fan-kassytan
         kind: replay
         status: alive
@@ -309,6 +312,7 @@
           - page: 19
             title: 2024-12-12 20:11
             duration_sec: 947
+        label: "P17–P19 是这场"
     contributed_by: data-agent
 
     duration_min: 146
@@ -351,7 +355,7 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
-      - url: https://www.bilibili.com/video/BV12hBKY8ELa
+      - url: https://www.bilibili.com/video/BV12hBKY8ELa?p=21
         account: bili-fan-kassytan
         kind: replay
         status: alive
@@ -362,6 +366,7 @@
           - page: 22
             title: 2024-12-14 19:04
             duration_sec: 1661
+        label: "P21–P22 是这场"
     contributed_by: data-agent
 
     duration_min: 88
@@ -381,7 +386,7 @@
         kind: replay
         status: alive
         account: bili-fan-kid-replay
-      - url: https://www.bilibili.com/video/BV12hBKY8ELa
+      - url: https://www.bilibili.com/video/BV12hBKY8ELa?p=23
         account: bili-fan-kassytan
         kind: replay
         status: alive
@@ -401,6 +406,7 @@
           - page: 27
             title: 2024-12-15 22:08
             duration_sec: 1034
+        label: "P23–P27 是这场"
     contributed_by: data-agent
 
     duration_min: 271

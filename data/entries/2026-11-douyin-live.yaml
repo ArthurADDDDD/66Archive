@@ -1497,14 +1497,17 @@
           duration_sec: 3601
         - page: 7
           title: "22:16"
-          duration_sec: 3602
+          duration_sec: 1383
         - page: 8
+          title: "22:39"
+          duration_sec: 2218
+        - page: 9
           title: "23:16"
           duration_sec: 3601
-        - page: 9
+        - page: 10
           title: "00:16"
           duration_sec: 2624
-      label: "P5–P9 是这场（弹幕版）"
+      label: "P5–P10 是这场（弹幕版）"
     - url: "https://www.bilibili.com/video/BV1fo1FzAEZa"
       kind: replay
       status: alive
