@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import { eraColors } from './src/config/site'
 
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
@@ -16,8 +17,8 @@ const config: Config = {
         muted: '#9AA0B4',
         faint: '#7C8296',
         // 时期色：由「两个时期」这一内容事实决定，不是装饰
-        video: '#E0A244', // 视频期 · 琥珀金
-        live: '#5BC8E8', // 直播期 · 冰青
+        video: eraColors.video, // 视频期 · 琥珀金
+        live: eraColors.live, // 直播期 · 冰青
         today: '#E5568A', // 那年今日 · 品红
       },
       /**

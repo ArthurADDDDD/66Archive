@@ -1,3 +1,5 @@
+import { siteName } from '@/config/site'
+
 /**
  * 站名的**公开仓基线**。
  *
@@ -12,5 +14,5 @@
  *
  * 注意与栏目名区分——「编年史 / Chronicle」是栏目，旧站名「女流编年史」改名后不再用作站名。
  */
-export const SITE_NAME = '女流档案馆'
+export const SITE_NAME = siteName
 

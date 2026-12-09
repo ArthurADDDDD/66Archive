@@ -249,7 +249,7 @@ export function useSectionEnabled(sectionId: string): boolean {
  *
  * 所以按页分开处理：
  * - 首页的 `<title>` 本来就是站名，整句替换；
- * - 其余页面的标题形如「录播室 · 女流档案馆」，只把 template 补上去的那个站名后缀
+ * - 其余页面的标题形如「录播室 · 站名」，只把 template 补上去的那个站名后缀
  *   换成后台的新站名，页面自己那半截原样保留；
  * - `<meta name="description">` 只在首页覆盖——别的页面都有自己的简介
  *   （`pageMetadata()` 的 description 是必填参数），站点级那句盖上去只会更不准。

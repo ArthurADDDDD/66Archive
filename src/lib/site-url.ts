@@ -1,3 +1,5 @@
+import { fallbackOrigin } from '@/config/site'
+
 /**
  * 站点公开地址的唯一来源
  * ======================
@@ -13,7 +15,7 @@
  * 谁都没配时的最后兜底。**这不是切换开关**：换域名要改的是发布流水线传进来的
  * `SITE_ORIGIN`，改这个常量不会让发布构建改变行为。
  */
-export const FALLBACK_SITE_ORIGIN = 'https://nvliu.wiki'
+export const FALLBACK_SITE_ORIGIN = fallbackOrigin
 
 /** 站点公开地址，末尾不带斜杠。 */
 export function siteOrigin(): string {

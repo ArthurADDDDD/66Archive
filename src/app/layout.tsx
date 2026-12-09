@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { siteName, themeColor } from '@/config/site'
 import { getGameTimelines } from '@/lib/data'
 import { Archivo, IBM_Plex_Mono } from 'next/font/google'
 import './globals.css'
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
    */
   metadataBase: new URL(siteOrigin()),
   /**
-   * `template` 让子页只写短名（「录播室」）就能得到「录播室 · 女流档案馆」。
+   * `template` 让子页只写短名（「录播室」）就能得到「录播室 · 站名」。
    * 站名取发布时冻结的后台站名（`site-name-build.ts`），不是写死的。
    * `/e/[id]` 的标题自带日期与场次名，也走同一条 template，不要再自己拼站名。
    */
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
    * 这里只声明名称、图标和独立窗口显示，不带任何离线缓存（service worker 没有 fetch 处理）。
    */
   manifest: '/manifest.json',
-  appleWebApp: { capable: true, title: '女流档案馆', statusBarStyle: 'black-translucent' },
+  appleWebApp: { capable: true, title: siteName, statusBarStyle: 'black-translucent' },
   /**
    * 站点级社交卡片兜底。各页用 `pageMetadata()` 覆盖成自己的标题与简介；
    * 没覆盖到的路由（404 等）至少也有图有字，不会渲染成一条裸链。
@@ -138,7 +139,7 @@ const CONTENT_BOOT_SCRIPT = `(function(){try{var o=${JSON.stringify(
 
 /** 手机浏览器的地址栏跟着页面走——否则暗色页面顶上会顶着一条亮色浏览器 chrome。 */
 export const viewport: Viewport = {
-  themeColor: '#12141C',
+  themeColor: themeColor,
   colorScheme: 'dark',
 }
 

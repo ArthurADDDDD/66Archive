@@ -1,3 +1,5 @@
+import { eras, type SiteEraId } from '@/config/site'
+
 /**
  * 编年史按平台分成三段：视频时代 / 斗鱼156277 / 抖音。
  *
@@ -7,7 +9,7 @@
  *
  * 归段只看年份段（StorySection.year），和首页三幕的边界无关。
  */
-export type ChronicleEraId = 'video' | 'douyu' | 'douyin'
+export type ChronicleEraId = SiteEraId
 
 export type ChronicleEra = {
   id: ChronicleEraId
@@ -20,11 +22,7 @@ export type ChronicleEra = {
   color: string
 }
 
-export const CHRONICLE_ERAS: readonly ChronicleEra[] = [
-  { id: 'video', label: '视频时代', shortLabel: '视频', from: 0, to: 2014, color: '#E0A244' },
-  { id: 'douyu', label: '斗鱼156277', shortLabel: '斗鱼', from: 2015, to: 2023, color: '#5BC8E8' },
-  { id: 'douyin', label: '抖音时代', shortLabel: '抖音', from: 2024, to: null, color: '#FF6B75' },
-]
+export const CHRONICLE_ERAS: readonly ChronicleEra[] = eras
 
 export const DEFAULT_CHRONICLE_ERA: ChronicleEraId = 'video'
 

@@ -1,3 +1,4 @@
+import { searchAliases } from '@/config/site'
 import type { TimelineEntry } from './data'
 
 /**
@@ -35,7 +36,7 @@ export function normalizeSearchText(value: string): string {
 
 /** 每条档案都和她有关，这些词区分不出哪一场。查询里还有别的词时忽略它们。 */
 const GENERIC_WORDS = new Set(
-  ['女流', '女流66', '66', '六六', 'nvliu', 'nvliu66', '直播', '录播', '录像', '回放', '全程', '完整版'].map(normalizeSearchText),
+  [...searchAliases, '直播', '录播', '录像', '回放', '全程', '完整版'].map(normalizeSearchText),
 )
 
 type DateQuery = { year?: number; month?: number; day?: number }
