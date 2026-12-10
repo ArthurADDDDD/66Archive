@@ -188,9 +188,6 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
-      - url: https://v.douyu.com/show/ZB5Kv95nrbmva93x
-        kind: replay
-        status: alive
     contributed_by: data-agent
 
   - id: 2020-03-08-live-01
@@ -207,6 +204,9 @@
         kind: replay
         status: alive
         account: bili-fan-secret-house
+      - url: https://v.douyu.com/show/ZB5Kv95nrbmva93x
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "「秘密录像屋」全量投稿扫描补入，吟诵者 day3，页面时长 4:44:07。"
 

@@ -495,6 +495,9 @@
         kind: replay
         status: alive
         account: bili-fan-secret-house
+      - url: https://v.douyu.com/show/8pa9v5jodOa7VrqA
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "「秘密录像屋」全量投稿扫描补入，页面时长 4:11:27。"
   - id: 2019-12-06-live-01
@@ -506,9 +509,6 @@
     duration_min: 252
     cover: "https://sta-op.douyucdn.cn/vod-cover/2019/12/06/3fee081c60af55a7c67ee74b2a224ba1.jpg"
     sources:
-      - url: https://v.douyu.com/show/8pa9v5jodOa7VrqA
-        kind: replay
-        status: alive
       - url: https://www.bilibili.com/video/BV1yJ411e7dV
         kind: replay
         status: alive
