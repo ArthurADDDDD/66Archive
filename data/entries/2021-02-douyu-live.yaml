@@ -582,30 +582,19 @@
     title: "鬼谷八荒"
     platform: douyu
     confidence: high
-    duration_min: 241
-    cover: "https://i0.hdslb.com/bfs/archive/7d095ec35644a82fb55dad128c6f81d03c85388a.png"
+    duration_min: 254
+    cover: "https://sta-op.douyucdn.cn/vod-cover/2021/02/19/04b4a7c1bd627d5c2ae74f80722f640b.jpg"
     games: [guigu-bahuang]
-    segments:
-      - at: "00:00:00"
-        label: "鬼谷八荒"
-      - at: "00:48:14"
-        label: "鬼谷八荒"
-      - at: "01:36:31"
-        label: "鬼谷八荒"
-      - at: "02:24:47"
-        label: "鬼谷八荒"
-      - at: "03:13:06"
-        label: "鬼谷八荒"
     sources:
-      - url: https://www.bilibili.com/video/BV1dK4y1Q7T9
+      - url: https://v.douyu.com/show/0Q8mMYl1Y5q749Ad
         kind: replay
         status: alive
-        account: bili-fan-record-house
-      - url: "https://www.acfun.cn/v/ac25374839"
+      - url: https://v.douyu.com/show/ERALvEaK8Xnv1Vw0
         kind: replay
-        parts: 5
         status: alive
-        account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/aRbBv35VP12M6PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-02-21-live-01
@@ -825,6 +814,17 @@
     confidence: high
     duration_min: 240
     cover: "https://sta-op.douyucdn.cn/vod-cover/2021/02/20/c3590b11653446f341f83178ee64f048.jpg"
+    segments:
+      - at: "00:00:00"
+        label: "鬼谷八荒"
+      - at: "00:48:14"
+        label: "鬼谷八荒"
+      - at: "01:36:31"
+        label: "鬼谷八荒"
+      - at: "02:24:47"
+        label: "鬼谷八荒"
+      - at: "03:13:06"
+        label: "鬼谷八荒"
     sources:
       - url: https://www.bilibili.com/video/BV1BV411e7z6
         kind: replay
@@ -845,6 +845,15 @@
             title: "04"
             duration_sec: 3608
         note: "2026-09-10 核对投稿标题中的直播日期、内容及分P元数据，总时长与条目 duration_min 吻合；未逐P验证播放与完整性。 该投稿标题无「秘密录像屋」前缀，按投稿者 UID 28047516 归属该号。"
+      - url: https://www.bilibili.com/video/BV1dK4y1Q7T9
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+      - url: "https://www.acfun.cn/v/ac25374839"
+        kind: replay
+        parts: 5
+        status: alive
+        account: acfun-fan-record-house
       - url: https://v.douyu.com/show/Qyz171gzVxBWBJj9
         kind: replay
         status: alive
