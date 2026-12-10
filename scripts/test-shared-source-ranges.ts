@@ -34,7 +34,8 @@ export function locator(source: RefSource): string | null {
     // part_details 是这场实际占的页；与 ?p= 同时存在时以 part_details 为准（范围更完整）
     pages = source.part_details.map(d => d.page).sort((a, b) => a - b)
   }
-  const range = source.label ? /P(\d+)(?:\s*[–\-~～]\s*P?(\d+))?/.exec(source.label) : null
+  const range = source.label ? /P(\d+)(?:\s*[–\-~～]\s*P?(\d+)(?![.\d]))?/.exec(source.label) : null
+  // 「P1-8.14-…」里的 8.14 是日期不是页码：第二个数后紧跟「.」或数字时不当范围
   if (!pages && range) {
     const from = Number(range[1]); const to = range[2] ? Number(range[2]) : from
     pages = Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i)
