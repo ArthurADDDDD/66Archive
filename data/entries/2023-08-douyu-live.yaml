@@ -560,6 +560,7 @@
         kind: replay
         parts: 1
         status: alive
+        label: "只有这场的一部分，约 233 分钟"
         account: acfun-fan-record-house
       - url: https://v.douyu.com/show/EO0XvNbg2KRvDrBd
         kind: replay
