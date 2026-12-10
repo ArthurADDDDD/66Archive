@@ -28,6 +28,7 @@
     - url: "https://v.youku.com/v_show/id_XMTMxMjc1NDcwNA==.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2015-09-07-video-01
@@ -46,6 +47,7 @@
     - url: "https://v.youku.com/v_show/id_XMTMyOTg0NjgxNg==.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 

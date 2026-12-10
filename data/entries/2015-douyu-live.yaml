@@ -20,6 +20,7 @@
       - url: https://v.youku.com/v_show/id_XODc4ODk2NTY4.html
         kind: original
         status: alive
+        account: youku-official
       - url: https://www.acfun.cn/v/ac1691798
         kind: replay
         status: alive

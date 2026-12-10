@@ -19,6 +19,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcxNjU2Mzk2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-10-video-01
@@ -56,6 +57,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcxOTM5NzEy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-11-video-01
@@ -74,6 +76,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyMTI2MDU2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-11-video-02
@@ -92,6 +95,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyMTU5NzYw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-11-video-03
@@ -110,6 +114,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyMTY2MTky.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-12-video-01
@@ -129,6 +134,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyMzA2NTY4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-12-video-02
@@ -148,6 +154,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyMzIzNDQ0.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-18-video-01
@@ -166,6 +173,7 @@
     - url: "https://v.youku.com/v_show/id_XMTc0MDYwMjY4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-06-05-video-01
@@ -184,6 +192,7 @@
     - url: "https://v.youku.com/v_show/id_XMTc5MDY3MzI4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-12-video-03
@@ -202,6 +211,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyMzgyODk2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-12-video-04
@@ -220,6 +230,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyNDEyNzky.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-12-video-05
@@ -238,6 +249,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyNDQ2ODE2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-12-video-06
@@ -256,6 +268,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyNDYzMzY4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-13-video-01
@@ -274,6 +287,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyNjIxNDMy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-13-video-02
@@ -292,6 +306,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyNjc3NTEy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-14-video-01
@@ -310,6 +325,7 @@
     - url: "https://v.youku.com/v_show/id_XMTcyODY3MDQw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-16-video-01
@@ -328,6 +344,7 @@
     - url: "https://v.youku.com/v_show/id_XMTczMzM2NTYw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-05-29-video-01
@@ -346,6 +363,7 @@
     - url: "https://v.youku.com/v_show/id_XMTc2Nzk5NzQ4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-06-01-video-01
@@ -364,6 +382,7 @@
     - url: "https://v.youku.com/v_show/id_XMTc3ODY4OTAw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-06-13-video-01
@@ -381,6 +400,7 @@
     - url: "https://v.youku.com/v_show/id_XMTgxMjgyODcy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-06-16-video-01
@@ -399,6 +419,7 @@
     - url: "https://v.youku.com/v_show/id_XMTgyMDcxMzU2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-06-27-video-02
@@ -416,6 +437,7 @@
     - url: "https://v.youku.com/v_show/id_XMTg0OTYwMzYw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-06-29-video-01
@@ -433,6 +455,7 @@
     - url: "https://v.youku.com/v_show/id_XMTg1MzkwMzc2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-07-03-video-01
@@ -450,6 +473,7 @@
     - url: "https://v.youku.com/v_show/id_XMTg2NjU5NzEy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-07-07-video-01
@@ -467,6 +491,7 @@
     - url: "https://v.youku.com/v_show/id_XMTg3NzIzNTc2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-07-09-video-01
@@ -484,6 +509,7 @@
     - url: "https://v.youku.com/v_show/id_XMTg4MzczNDAw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-07-11-video-01
@@ -501,6 +527,7 @@
     - url: "https://v.youku.com/v_show/id_XMTg4ODQxMzcy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
   note: "封面替换（2026-08-29）：优酷原封面已退化为全黑占位图，改用从这段录像里截取的标题画面。"
 
@@ -519,6 +546,7 @@
     - url: "https://v.youku.com/v_show/id_XMTg5OTYwNTE2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-07-22-video-01
@@ -536,6 +564,7 @@
     - url: "https://v.youku.com/v_show/id_XMTkxNjU0NDMy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-07-24-video-01
@@ -553,6 +582,7 @@
     - url: "https://v.youku.com/v_show/id_XMTkyMTkyNDE2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-07-29-video-01
@@ -570,6 +600,7 @@
     - url: "https://v.youku.com/v_show/id_XMTkzNTk2OTM2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-08-03-video-01
@@ -587,6 +618,7 @@
     - url: "https://v.youku.com/v_show/id_XMTk0ODI1MDEy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-09-09-video-01
@@ -604,6 +636,7 @@
     - url: "https://v.youku.com/v_show/id_XMjA0OTMwOTk2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-09-19-video-01
@@ -621,6 +654,7 @@
     - url: "https://v.youku.com/v_show/id_XMjA3NjU0NDE2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-10-05-video-01
@@ -639,6 +673,7 @@
     - url: "https://v.youku.com/v_show/id_XMjExOTQ1NDY4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2010-12-02-video-01
@@ -656,6 +691,7 @@
     - url: "https://v.youku.com/v_show/id_XMjI2NzA4Njc2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2012-05-20-video-01
@@ -674,6 +710,7 @@
     - url: "https://v.youku.com/v_show/id_XMzk5NjE3NjI0.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2012-05-24-video-01
@@ -692,6 +729,7 @@
     - url: "https://v.youku.com/v_show/id_XNDAxNzU1MzE2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2012-05-31-video-01
@@ -709,6 +747,7 @@
     - url: "https://v.youku.com/v_show/id_XNDA1NzE4OTA0.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2012-08-26-video-01
@@ -727,6 +766,7 @@
     - url: "https://v.youku.com/v_show/id_XNDQzNTY0MDky.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-07-16-video-01
@@ -745,6 +785,7 @@
     - url: "https://v.youku.com/v_show/id_XNTgzNzcxNTcy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-09-04-video-01
@@ -786,6 +827,7 @@
     - url: "https://v.youku.com/v_show/id_XNjEzMjI2ODI0.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-09-30-video-01
@@ -804,6 +846,7 @@
     - url: "https://v.youku.com/v_show/id_XNjE1Mzg2OTMy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-10-18-video-01
@@ -821,6 +864,7 @@
     - url: "https://v.youku.com/v_show/id_XNjIzMTYxMTY0.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-10-20-video-01
@@ -838,6 +882,7 @@
     - url: "https://v.youku.com/v_show/id_XNjIzNzgwNzUy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-11-02-video-01
@@ -855,6 +900,7 @@
     - url: "https://v.youku.com/v_show/id_XNjI5Mjk1NDgw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-11-09-video-01
@@ -872,6 +918,7 @@
     - url: "https://v.youku.com/v_show/id_XNjMyMzc3Nzg0.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-11-18-video-01
@@ -889,6 +936,7 @@
     - url: "https://v.youku.com/v_show/id_XNjM2NDM4NDY0.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-11-22-video-01
@@ -906,6 +954,7 @@
     - url: "https://v.youku.com/v_show/id_XNjM4Mjc3ODg4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-11-30-video-01
@@ -923,6 +972,7 @@
     - url: "https://v.youku.com/v_show/id_XNjQxNzMxNzMy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-12-09-video-01
@@ -940,6 +990,7 @@
     - url: "https://v.youku.com/v_show/id_XNjQ1OTY2MTI0.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-12-13-video-01
@@ -957,6 +1008,7 @@
     - url: "https://v.youku.com/v_show/id_XNjQ3NjI5MjYw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2013-12-19-video-01
@@ -974,6 +1026,7 @@
     - url: "https://v.youku.com/v_show/id_XNjUwNDcyMTQw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-01-06-video-01
@@ -991,6 +1044,7 @@
     - url: "https://v.youku.com/v_show/id_XNjU4MzM5MTM2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-01-23-video-01
@@ -1008,6 +1062,7 @@
     - url: "https://v.youku.com/v_show/id_XNjY1MTkwOTAw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-02-25-video-01
@@ -1025,6 +1080,7 @@
     - url: "https://v.youku.com/v_show/id_XNjc3Njk1NTE2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-07-27-video-01
@@ -1042,6 +1098,7 @@
     - url: "https://v.youku.com/v_show/id_XNzQ3MDE3OTcy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-09-10-video-01
@@ -1060,6 +1117,7 @@
     - url: "https://v.youku.com/v_show/id_XNzc4NTY1ODM2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-09-12-video-01
@@ -1077,6 +1135,7 @@
     - url: "https://v.youku.com/v_show/id_XNzgwNDUzMDYw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-09-19-video-01
@@ -1094,6 +1153,7 @@
     - url: "https://v.youku.com/v_show/id_XNzg1ODQ4ODIw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-10-09-video-01
@@ -1112,6 +1172,7 @@
     - url: "https://v.youku.com/v_show/id_XODAwMDQwMTg4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-10-17-video-01
@@ -1130,6 +1191,7 @@
     - url: "https://v.youku.com/v_show/id_XODA1MTQyMDE2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-10-24-video-01
@@ -1148,6 +1210,7 @@
     - url: "https://v.youku.com/v_show/id_XODEwMzQyNDYw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-11-08-video-01
@@ -1166,6 +1229,7 @@
     - url: "https://v.youku.com/v_show/id_XODIyNTU3MzU2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-11-14-video-01
@@ -1184,6 +1248,7 @@
     - url: "https://v.youku.com/v_show/id_XODI2Njg3MzIw.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-11-26-video-01
@@ -1202,6 +1267,7 @@
     - url: "https://v.youku.com/v_show/id_XODM1Mjg4MTA4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-11-26-video-02
@@ -1219,6 +1285,7 @@
     - url: "https://v.youku.com/v_show/id_XODM1MTMyMTM2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-12-01-video-01
@@ -1236,6 +1303,7 @@
     - url: "https://v.youku.com/v_show/id_XODM5MTgyNjM2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-12-06-video-01
@@ -1254,6 +1322,7 @@
     - url: "https://v.youku.com/v_show/id_XODQyNzY5NzQ4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-12-08-video-01
@@ -1271,6 +1340,7 @@
     - url: "https://v.youku.com/v_show/id_XODQ0MTA5OTQ4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-12-10-video-01
@@ -1289,6 +1359,7 @@
     - url: "https://v.youku.com/v_show/id_XODQ1Nzc5NjA4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-12-14-video-01
@@ -1307,6 +1378,7 @@
     - url: "https://v.youku.com/v_show/id_XODQ4NDkzNTQ4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-12-16-video-01
@@ -1325,6 +1397,7 @@
     - url: "https://v.youku.com/v_show/id_XODUwMDAwODcy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-12-16-video-02
@@ -1342,6 +1415,7 @@
     - url: "https://v.youku.com/v_show/id_XODQ5NzYyMjMy.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-12-24-video-01
@@ -1359,6 +1433,7 @@
     - url: "https://v.youku.com/v_show/id_XODU1ODQ2MTky.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2014-12-25-video-01
@@ -1377,6 +1452,7 @@
     - url: "https://v.youku.com/v_show/id_XODU2Mzg1NDE2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2015-01-05-video-01
@@ -1394,6 +1470,7 @@
     - url: "https://v.youku.com/v_show/id_XODY1MzI3MjA0.html"
       kind: original
       status: alive
+      account: youku-official
     - url: "https://www.bilibili.com/video/BV11x411w7a3"
       kind: original
       status: alive
@@ -1415,6 +1492,7 @@
     - url: "https://v.youku.com/v_show/id_XODcxODczNjI4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2015-01-15-video-01
@@ -1432,6 +1510,7 @@
     - url: "https://v.youku.com/v_show/id_XODcyMzM3MDA0.html"
       kind: original
       status: alive
+      account: youku-official
     - url: "https://www.bilibili.com/video/BV1Xx411w7T2"
       kind: original
       status: alive
@@ -1453,6 +1532,7 @@
     - url: "https://v.youku.com/v_show/id_XODc3MTM3Nzc2.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
 
 - id: 2015-01-23-video-01
@@ -1470,4 +1550,5 @@
     - url: "https://v.youku.com/v_show/id_XODc4ODM0NDY4.html"
       kind: original
       status: alive
+      account: youku-official
   contributed_by: data-agent
