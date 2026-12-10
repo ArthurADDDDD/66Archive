@@ -396,6 +396,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/2V0JMVa6n3E7RY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7llLnyp7Dk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMaJ6nNLWPQro
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-06-21-live-01
     type: live

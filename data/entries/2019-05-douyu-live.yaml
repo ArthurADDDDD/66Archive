@@ -418,6 +418,12 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/2V0JMVaRa8E7RY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvpZdZE9MZVRm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-05-14-live-01
@@ -642,6 +648,12 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/DO84vr6ZgbQvedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7lla6zb7Dk01
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-05-22-live-01
     series: xishuo-fengshen

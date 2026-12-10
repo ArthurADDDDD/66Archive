@@ -13,6 +13,12 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/jNBdvndojbBME2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvndojXqME2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
     tags: [聊天]
   - id: 2020-02-04-live-01
@@ -375,6 +381,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0Q8mMYkwAgNv49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJEDKZD7Nxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKnPKl0MJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-02-13-live-01

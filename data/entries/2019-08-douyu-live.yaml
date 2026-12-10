@@ -19,6 +19,12 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/EO0XvN51OZxWDrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0Mmdye237pyxA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-04-live-01
@@ -66,6 +72,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/Bjq4MewbzOGv5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QDgQXBvJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W21xJj8MA4Bz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-06-live-01
@@ -83,6 +98,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/NVm0WKbB3wBMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7Z19yVdvn5Zz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/qJgOWxAqbLyvkVzL
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-07-live-01
@@ -157,6 +181,9 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/Aox276gBo4oMVz8Z
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-13-live-01
@@ -334,6 +361,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/worZv0pxrEEvJBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evybXd6678L62
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87OpAGRDMYGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-08-28-live-01
     type: live

@@ -325,6 +325,9 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/Kp1QM8XRxbwMk4bj
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-03-13-live-01
@@ -773,6 +776,24 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/worZv0pYLkpvJBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKb4RG8MJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvEgqDa5M1Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QDRjPgvJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWRGQ0YQvGbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vr6Rw9wvedGr
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-03-28-live-01
@@ -790,6 +811,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/3rob7jDoXGyWgkZl
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzADkQlWPNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzADkl0WPNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-03-29-live-01
     type: live

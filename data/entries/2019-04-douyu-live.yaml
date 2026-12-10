@@ -156,6 +156,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/4xq3WDXj4RbWLGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgw0KpKWgk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvpZz9JQMZVRm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-10-live-01
@@ -173,6 +182,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/Bjq4MewaZGAv5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/4xq3WDXJOARWLGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv0pBkg9vJBk3
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-12-live-01
@@ -305,6 +323,12 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/kDe0W21XX9XMA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5OXXKqMVrqA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-19-live-01
@@ -354,6 +378,18 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/kDe0W21zlpRMA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvLpwo5RvmO90
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5O3bzPMVrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MewXgnQv5Ea8
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-21-live-01
@@ -546,6 +582,12 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/85BAvq4230BWG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4Mew3kogv5Ea8
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-04-26-live-01
     type: live

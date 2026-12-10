@@ -248,6 +248,12 @@
         kind: replay
         status: alive
         account: bili-fan-secret-house
+      - url: https://v.douyu.com/show/Yo4evyogG9kM8L62
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv3oAwVYv6PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-12-18-live-01
     type: live

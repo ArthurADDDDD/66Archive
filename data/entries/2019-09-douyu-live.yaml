@@ -228,6 +228,12 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/DO84vr6xAAlvedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/qJgOWxAG33GvkVzL
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-09-22-live-01
@@ -247,6 +253,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkG0j8YM40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvEg5dexM1Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPmdLJm7O4E2
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-09-23-live-01

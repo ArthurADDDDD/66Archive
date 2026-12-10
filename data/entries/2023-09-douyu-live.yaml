@@ -710,6 +710,30 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vr8mGwkMedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYYNA05M49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzgBwN07PNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8AoBRRWk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87O8bErgMYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkgJ5oOM40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87O8bDpjMYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evygBQXkM8L62
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-09-28-live-01

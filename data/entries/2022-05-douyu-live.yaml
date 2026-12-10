@@ -63,6 +63,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/jNBdvnqr300WE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKZzExBMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzKZ5dm7PNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-05-04-live-01
@@ -276,6 +285,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/DO84vr9RqyYWedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvp310jLWZVRm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvElqYpnW1Vw0
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-05-14-live-01
@@ -612,6 +630,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/GnzXvblrbBnM462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgYDPeO7gk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8WwwEgLzWLOz9
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-05-29-live-01
