@@ -1774,6 +1774,18 @@
       - url: https://v.douyu.com/show/ZB5Kv9YreDZva93x
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/DrwnvzgJZkG7PNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgjkjG2Mgk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkgbgjZM40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv3A2AaEM6PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: 斗鱼官方直播回看补入
     games: [final-fantasy-16]

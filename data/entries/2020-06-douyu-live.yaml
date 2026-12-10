@@ -62,6 +62,9 @@
       - url: https://v.douyu.com/show/ERALvENpXLA71Vw0
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/brN0MmOeRN3vpyxA
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 15:07
     duration_min: 228
@@ -256,6 +259,9 @@
     cover: "https://sta-op.douyucdn.cn/vod-cover/2020/06/10/54904aeade7f1815eddff25429f1c73b.png"
     sources:
       - url: https://v.douyu.com/show/worZv05Vn197JBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Drwnvzbn4VGvPNaX
         kind: replay
         status: alive
       - url: "https://www.bilibili.com/video/BV1qt411c7xR/?p=556"
@@ -473,6 +479,15 @@
             duration_sec: 6853
         note: "2026-09-10 核对投稿标题中的直播日期、内容及分P元数据，总时长与条目 duration_min 吻合；未逐P验证播放与完整性。 投稿标题与斗鱼回放标题「最后生还者part2难度3飒一飒」一致。"
       - url: https://v.douyu.com/show/qJgOWx2D1Xl7kVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkDzNE9W40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrJ4VzYvedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXlY5JKM6qyP
         kind: replay
         status: alive
     contributed_by: data-agent

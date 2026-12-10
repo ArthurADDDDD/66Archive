@@ -265,6 +265,12 @@
       - url: https://v.douyu.com/show/0Q8mMY1mYoqM49Ad
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/jNBdvnZA8gPvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXr9mnJv6qyP
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 15:02
     duration_min: 300

@@ -848,6 +848,9 @@
       - url: https://v.douyu.com/show/Qyz171gzVxBWBJj9
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/brN0Mmq2lE5MpyxA
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: 斗鱼官方直播回看补入
     games: [guigu-bahuang]

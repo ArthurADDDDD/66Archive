@@ -332,6 +332,12 @@
       - url: https://v.douyu.com/show/r90XWgrwbLNMgk25
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/a4Jj7l3lEDrvDk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvL5pR6j7mO90
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 15:04
     duration_min: 295
@@ -736,6 +742,9 @@
             duration_sec: 3557
         note: 2026-09-09 核对投稿日期、内容标题及分P元数据；未逐P验证播放与完整性。
       - url: https://v.douyu.com/show/a2JEMJjxwYoMNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7Zo0BEJMn5Zz
         kind: replay
         status: alive
     contributed_by: data-agent

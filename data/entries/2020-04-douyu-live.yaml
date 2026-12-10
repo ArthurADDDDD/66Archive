@@ -193,6 +193,12 @@
       - url: https://v.douyu.com/show/2V0JMVJ2QV5MRY5k
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/X3JzMaG0lePvPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPRkopEMO4E2
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 15:05
     duration_min: 276
@@ -256,6 +262,18 @@
             duration_sec: 3768
         note: 2026-09-09 核对投稿标题中的直播日期、内容及分P元数据；未逐P验证播放与完整性。
       - url: https://v.douyu.com/show/a4Jj7l2K03rWDk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvENAL5D71Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/3rob7j2eJ6Z7gkZl
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W2RrdynWA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4Me4eqez75Ea8
         kind: replay
         status: alive
     contributed_by: data-agent
@@ -377,6 +395,12 @@
       - url: https://v.douyu.com/show/r90XWgXbmaQvgk25
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/XqeO74ejKYQMxywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXlqxO1M6qyP
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 15:06
     duration_min: 251
@@ -404,6 +428,12 @@
             duration_sec: 5772
         note: "2026-09-10 核对投稿标题中的直播日期、内容及分P元数据，总时长与条目 duration_min 吻合；未逐P验证播放与完整性。"
       - url: https://v.douyu.com/show/8KxjMdJD2eovVLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvpJjA09MZVRm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv95zJOqva93x
         kind: replay
         status: alive
     contributed_by: data-agent
@@ -600,6 +630,9 @@
             duration_sec: 2703
         note: 2026-09-09 核对投稿日期、内容标题及分P元数据；未逐P验证播放与完整性。
       - url: https://v.douyu.com/show/qJgOWx2yDoX7kVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8WwZyKz8MLOz9
         kind: replay
         status: alive
     contributed_by: data-agent

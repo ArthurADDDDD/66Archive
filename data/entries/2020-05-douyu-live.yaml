@@ -30,6 +30,9 @@
       - url: https://v.douyu.com/show/JmbBMkDydROW40XA
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/EO0XvNN1Z3nvDrBd
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 13:16
     duration_min: 199
@@ -60,6 +63,12 @@
             duration_sec: 5903
         note: "2026-09-10 经 B 站空间接口全量枚举该号投稿后补入；核对投稿标题中的直播日期、内容及分P元数据，总时长与条目 duration_min 吻合；未逐P验证播放与完整性。"
       - url: https://v.douyu.com/show/n8GzMXlX3dDM6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYkyOb5v49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QNjLAZMJzx8
         kind: replay
         status: alive
     contributed_by: data-agent
@@ -144,6 +153,15 @@
       - url: https://v.douyu.com/show/Aox276k3QGxMVz8Z
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/Drwnvzb3J6nvPNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Qyz171mXAg57BJj9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7l2YD32WDk01
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 13:54
     duration_min: 411
@@ -187,6 +205,12 @@
         status: alive
         account: bili-fan-secret-house
       - url: https://v.douyu.com/show/yVmjvB42EVRMqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvLQjJqP7mO90
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrJ5neOvedGr
         kind: replay
         status: alive
     contributed_by: data-agent
@@ -429,6 +453,12 @@
       - url: https://v.douyu.com/show/a2JEMJELZx07Nxml
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/4xq3WD2L00p7LGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvpJoewEMZVRm
+        kind: replay
+        status: alive
       - url: "https://www.bilibili.com/video/BV1qt411c7xR/?p=497"
         kind: replay
         status: alive
@@ -624,6 +654,12 @@
       - url: https://v.douyu.com/show/NbwE7ZGmkQPMn5Zz
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/a2JEMJEdpeD7Nxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7ZGmk4JMn5Zz
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 15:02
     duration_min: 328
@@ -724,6 +760,12 @@
             duration_sec: 3793
         note: 2026-09-09 核对投稿日期、内容标题及分P元数据；未逐P验证播放与完整性。
       - url: https://v.douyu.com/show/NbwE7ZGqE10Mn5Zz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0MmO86q3vpyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvpJYDoQMZVRm
         kind: replay
         status: alive
     contributed_by: data-agent

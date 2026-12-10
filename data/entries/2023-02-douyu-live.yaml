@@ -1257,6 +1257,12 @@
       - url: https://v.douyu.com/show/0zZVvP9jQnE7O4E2
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/jwzOvpGL10jWZVRm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7ZJ6xBq7n5Zz
+        kind: replay
+        status: alive
       - url: "https://www.bilibili.com/video/BV1V14y1F7iq"
         kind: replay
         status: alive

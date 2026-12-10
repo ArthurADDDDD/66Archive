@@ -529,6 +529,12 @@
       - url: https://v.douyu.com/show/JmbBMkGQw8yM40XA
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/r90XWgwPJljWgk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8WwAg0Yo7LOz9
+        kind: replay
+        status: alive
       - url: "https://www.bilibili.com/video/BV1qt411c7xR/?p=118"
         kind: replay
         status: alive
@@ -621,6 +627,12 @@
         status: alive
         account: acfun-fan-record-house
       - url: https://v.douyu.com/show/worZv0pGZjlvJBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MewNxYGv5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MewNlRJv5Ea8
         kind: replay
         status: alive
     contributed_by: data-agent

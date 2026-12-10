@@ -272,6 +272,12 @@
       - url: https://v.douyu.com/show/8KxjMdo9onQ7VLwb
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/jNBdvnZgZ9zvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgrkrNOMgk25
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 15:03
     duration_min: 268
@@ -537,6 +543,12 @@
         status: alive
         account: bili-fan-secret-house
       - url: https://v.douyu.com/show/a2JEMJjbba2MNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox276922XxvVz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkV99YY740XA
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1La4y177ak

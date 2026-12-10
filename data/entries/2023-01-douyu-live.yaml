@@ -1008,6 +1008,9 @@
       - url: https://v.douyu.com/show/DrwnvzZRVJVvPNaX
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/yVY8Ww6bNlEMLOz9
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: 斗鱼官方直播回看补入
     games: [the-long-dark]
@@ -1051,6 +1054,9 @@
       - url: https://v.douyu.com/show/DO84vrKaPLG7edGr
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/Aox2762xV0P7Vz8Z
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: 斗鱼官方直播回看补入
     tags: [一起See]
@@ -1064,6 +1070,12 @@
     cover: "https://sta-op.douyucdn.cn/vod-cover/2023/01/18/dd920021639b079a94acc0fd7dae052c.jpg"
     sources:
       - url: https://v.douyu.com/show/6Aw87OObrdm7YGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0Mm4r1wk7pyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8go5l67k4bj
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1KP4y1C7Dp
