@@ -1,0 +1,136 @@
+﻿entry_id,source_or_hash,检查项,最终处置,置信度,依据摘要
+2015-01-21-live-01,XODc4ODk2NTY4,2时长不符,误报无需改,确定,条目123分，优酷1个来源合计34分26秒=34分（-72%）；条目另有非优酷来源，优酷是不完整副本
+2015-09-04-live-01,XMTMyODE4OTg2OA==,2时长不符,误报无需改,确定,条目182分，优酷1个来源合计117分20秒=117分（-36%）；条目另有非优酷来源，优酷是不完整副本
+2015-09-10-live-01,XMTM1MDMwNTUxMg==,2时长不符,误报无需改,确定,条目154分，优酷1个来源合计62分28秒=62分（-59%）；条目另有非优酷来源，优酷是不完整副本
+2016-01-28-live-01,XMTQ1OTQzMTUzMg==,2时长不符,误报无需改,确定,条目253分，优酷1个来源合计113分23秒=113分（-55%）；条目另有非优酷来源，优酷是不完整副本
+2016-03-06-live-01,XMTQ5ODE1MjIxNg==,2时长不符,误报无需改,确定,条目154分，优酷1个来源合计48分28秒=48分（-69%）；条目另有非优酷来源，优酷是不完整副本
+2016-06-05-live-01,XMTU5ODQwOTE0MA==,2时长不符,误报无需改,确定,条目203分，优酷1个来源合计78分55秒=79分（-61%）；条目另有非优酷来源，优酷是不完整副本
+2016-06-26-live-01,XMTYyMjQ5NjU0MA==,2时长不符,误报无需改,确定,条目202分，优酷1个来源合计83分40秒=84分（-59%）；条目另有非优酷来源，优酷是不完整副本
+2016-06-27-live-01,"XMTYyMzQ1Njg2MA==,XMTYyMzYzNjE5Ng==",2时长不符,误报无需改,确定,条目192分，优酷2个来源合计54分51秒 + 65分36秒=120分（-37%）；条目另有非优酷来源，优酷是不完整副本
+2016-07-23-live-01,XMTY1NzcxMjU2OA==,2时长不符,误报无需改,确定,条目172分，优酷1个来源合计141分00秒=141分（-18%）；条目另有非优酷来源，优酷是不完整副本
+2016-09-11-live-01,XMTcyMzI0OTkyMA==,2时长不符,误报无需改,确定,条目205分，优酷1个来源合计164分50秒=165分（-20%）；条目另有非优酷来源，优酷是不完整副本
+2016-09-25-live-01,XMTczOTAyODY0MA==,2时长不符,误报无需改,确定,条目161分，优酷1个来源合计108分54秒=109分（-32%）；条目另有非优酷来源，优酷是不完整副本
+2016-10-23-live-01,XMTc3MjYyMzQyOA==,2时长不符,误报无需改,确定,条目180分，优酷1个来源合计149分36秒=150分（-17%）；条目另有非优酷来源，优酷是不完整副本
+2016-11-06-live-01,XMTgxMDAzNDYzNg==,2时长不符,误报无需改,确定,条目213分，优酷1个来源合计164分31秒=165分（-23%）；条目另有非优酷来源，优酷是不完整副本
+2016-12-12-live-02,XMTg3NDk3NzM2MA==,2时长不符,误报无需改,确定,条目237分，优酷1个来源合计173分27秒=173分（-27%）；条目另有非优酷来源，优酷是不完整副本
+2017-02-18-live-01,"XMjY0MDg2MjI4OA==,XMjY0MDg4MTIxNg==",2时长不符,误报无需改,确定,条目246分，优酷2个来源合计85分05秒 + 107分47秒=193分（-22%）；条目另有非优酷来源，优酷是不完整副本
+2017-03-01-live-01,XMjY1MDEwMTkxNg==,2时长不符,误报无需改,确定,条目214分，优酷1个来源合计92分41秒=93分（-57%）；条目另有非优酷来源，优酷是不完整副本
+2017-04-15-live-01,XMjcxNTg2MjA0NA==,2时长不符,误报无需改,确定,条目365分，优酷1个来源合计156分11秒=156分（-57%）；条目另有非优酷来源，优酷是不完整副本
+2017-05-12-live-02,XMjc2ODE5MzM5Mg==,2时长不符,误报无需改,确定,条目186分，优酷1个来源合计150分42秒=151分（-19%）；条目另有非优酷来源，优酷是不完整副本
+2017-05-16-live-01,XMjgwMjM1NDg1Mg==,2时长不符,误报无需改,确定,条目187分，优酷1个来源合计109分50秒=110分（-41%）；条目另有非优酷来源，优酷是不完整副本
+2017-08-01-live-01,"XMjkzOTIyNzg1Ng==,XMjkzOTIyODU2OA==",2时长不符,误报无需改,确定,条目240分，优酷2个来源合计91分55秒 + 91分55秒=184分（-23%）；条目另有非优酷来源，优酷是不完整副本
+2017-08-02-live-01,"XMjk1MDU0OTE4NA==,XMjk1MDU1NjA0OA==,XMjk1MDU1NzAzMg==",2时长不符,误报无需改,确定,条目246分，优酷3个来源合计69分10秒 + 69分10秒 + 69分11秒=208分（-16%）；条目另有非优酷来源，优酷是不完整副本
+2017-08-04-live-01,"XMjk1MDU1ODQ0NA==,XMjk1MDYwMTY2OA==,XMjk1MDYwOTY0MA==",2时长不符,误报无需改,确定,条目228分，优酷3个来源合计64分26秒 + 64分26秒 + 64分26秒=193分（-15%）；条目另有非优酷来源，优酷是不完整副本
+2017-08-08-live-02,"XMjk3MjgxNTEyMA==,XMjk3MjgxNTg2OA==",2时长不符,误报无需改,确定,条目258分，优酷2个来源合计86分14秒 + 50分34秒=137分（-47%）；条目另有非优酷来源，优酷是不完整副本
+2017-08-11-live-01,"XMjk3MjgxNjk1Ng==,XMjk3MjgxOTM4MA==",2时长不符,误报无需改,确定,条目236分，优酷2个来源合计52分04秒 + 62分06秒=114分（-52%）；条目另有非优酷来源，优酷是不完整副本
+2017-08-14-live-01,"XMjk3MjgzMTI1Ng==,XMjk3MjgzMjI1Mg==",2时长不符,需人看,需核,条目135分，优酷2个来源合计77分57秒 + 77分59秒=156分（+16%），单个来源与条目也都不吻合；条目另有其他来源，需看其时长
+2015-10-26-live-01,XMjQxODQxMjEwNA==,4编目有档案无,误报无需改,确定,编目状态「重复投稿」，62:36，上传2015-11-02 21:14，【女流直播生放送】传说之下Undertale高评分游戏P5（30分钟以上，可能是录播）；编目已标重复投稿，且档案已挂其同场正版
+,XNTA5ODg5MjcyOA==,4编目有档案无,需人看,需核,编目状态「精剪短片·非完整录像」，35:50，上传2021-02-08 18:10，【女流】心灵砒霜：明天永不来（30分钟以上，可能是录播）
+,XMTMwMjk2MTgxNg==,4编目有档案无,需人看,需核,编目状态「已知线索·直播日未定（见 task-038/039）」，202:48，上传2015-08-06 23:31，【mc六则天】第二届女流杯建筑大赛（30分钟以上，可能是录播）
+2010-05-10-video-01,XMTcxNzY2Mjg4,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 original/dead，一致；旧标题「【女流】小游戏也可以很暴力。。。第一弹」
+2013-09-04-video-01,XNjA1MDcxMTQ0,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 original/dead，一致；旧标题「【女流】进击的巨人同人游戏【巨人の猎手】试玩解说」
+2015-06-20-video-02,XMTI1NzkyMTE3Mg==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 original/dead，一致；旧标题「【解密佳作】逃脱方块：四季女流直播录像」
+2015-09-09-live-01,XMTM0OTIzMzAyMA==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 replay/dead，一致；旧标题「女流之心灵砒霜20150909」
+2015-09-18-video-01,XMTMzODU2MzU2MA==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 original/dead，一致；旧标题「【女流实况】恐怖游戏湖景小屋4章Lakeview Cabin试玩」
+2015-09-27-live-01,XMTM1MDQ1NDE4OA==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 clip/dead，一致；旧标题「女流之心灵砒霜20150927（节选）（女流第一次直播落泪）」
+2015-12-11-live-01,XMTQxMDA0ODQ1Ng==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 reupload/dead，一致；旧标题「20151211 女流发姐逛故宫（弹幕版）」
+2016-01-28-live-02,XMTQ1OTY4MjgwMA==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 replay/dead，一致；旧标题「01-29斗鱼女流玩潜伏游戏--潜伏之赤途2（房号156277）」
+2016-01-28-live-02,XMTQ1OTcyMjU5Mg==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 replay/dead，一致；旧标题「01-29斗鱼女流玩潜伏游戏--潜伏之赤途3（房号156277）」
+2016-02-17-live-01,XMTQ3NTA0Mjc0MA==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 replay/dead，一致；旧标题「女流——2016-02-17」
+2016-02-18-live-01,XMTQ3NTM3ODg0OA==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 replay/dead，一致；旧标题「女流——2016-02-18」
+2016-02-23-live-01,XMTQ4MDExNDQyNA==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 replay/dead，一致；旧标题「女流——2016-02-23」
+2016-04-18-live-01,XMTUzOTQ1MDU4MA==,5失效,失效,确定,页面已下架（INITIAL_DATA 为空），条目已标 replay/dead，一致；旧标题「女流——2016-04-18」
+2010-05-08-video-01,XMTcxMzcyMjAw,5失效,误报无需改,确定,条目标 status=dead，页面现可打开；但来源附注已写明 task-048 复查：播放接口返回「已加密需密码」，视频被上传者设密，公开无法播放，dead 标注合理（页面存活≠可播放）
+2010-05-08-video-01,XMTcxMzcyMjAw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-09-video-01,XMTcxNjU2Mzk2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-10-video-02,XMTcxOTM5NzEy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-11-video-01,XMTcyMTI2MDU2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-11-video-02,XMTcyMTU5NzYw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-11-video-03,XMTcyMTY2MTky,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-12-video-01,XMTcyMzA2NTY4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-12-video-02,XMTcyMzIzNDQ0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-12-video-03,XMTcyMzgyODk2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-12-video-04,XMTcyNDEyNzky,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-12-video-05,XMTcyNDQ2ODE2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-12-video-06,XMTcyNDYzMzY4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-13-video-01,XMTcyNjIxNDMy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-13-video-02,XMTcyNjc3NTEy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-14-video-01,XMTcyODY3MDQw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-16-video-01,XMTczMzM2NTYw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-18-video-01,XMTc0MDYwMjY4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-05-29-video-01,XMTc2Nzk5NzQ4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-06-01-video-01,XMTc3ODY4OTAw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-06-05-video-01,XMTc5MDY3MzI4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-06-09-video-01,XMTgwMjA1Nzg0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-06-13-video-01,XMTgxMjgyODcy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-06-16-video-01,XMTgyMDcxMzU2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-06-21-video-01,XMTgzMzQ5MTcy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-06-27-video-01,XMTg1MTAwMjI0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-06-27-video-02,XMTg0OTYwMzYw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-06-29-video-01,XMTg1MzkwMzc2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-06-30-video-01,XMTg1ODIxMjM2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-07-03-video-01,XMTg2NjU5NzEy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-07-07-video-01,XMTg3NzIzNTc2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-07-09-video-01,XMTg4MzczNDAw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-07-11-video-01,XMTg4ODQxMzcy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-07-15-video-01,XMTg5OTYwNTE2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-07-22-video-01,XMTkxNjU0NDMy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-07-24-video-01,XMTkyMTkyNDE2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-07-29-video-01,XMTkzNTk2OTM2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-08-03-video-01,XMTk0ODI1MDEy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-09-09-video-01,XMjA0OTMwOTk2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-09-19-video-01,XMjA3NjU0NDE2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-10-05-video-01,XMjExOTQ1NDY4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2010-12-02-video-01,XMjI2NzA4Njc2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2012-05-20-video-01,XMzk5NjE3NjI0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2012-05-24-video-01,XNDAxNzU1MzE2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2012-05-31-video-01,XNDA1NzE4OTA0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2012-08-26-video-01,XNDQzNTY0MDky,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-07-16-video-01,XNTgzNzcxNTcy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-08-29-video-01,XNjAyNTgwODU2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-09-13-video-01,XNjA4NDc0Mzg0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-09-25-video-01,XNjEzMjI2ODI0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-09-30-video-01,XNjE1Mzg2OTMy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-10-18-video-01,XNjIzMTYxMTY0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-10-20-video-01,XNjIzNzgwNzUy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-11-02-video-01,XNjI5Mjk1NDgw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-11-09-video-01,XNjMyMzc3Nzg0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-11-18-video-01,XNjM2NDM4NDY0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-11-22-video-01,XNjM4Mjc3ODg4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-11-30-video-01,XNjQxNzMxNzMy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-12-09-video-01,XNjQ1OTY2MTI0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-12-13-video-01,XNjQ3NjI5MjYw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2013-12-19-video-01,XNjUwNDcyMTQw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-01-06-video-01,XNjU4MzM5MTM2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-01-23-video-01,XNjY1MTkwOTAw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-02-25-video-01,XNjc3Njk1NTE2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-07-27-video-01,XNzQ3MDE3OTcy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-09-10-video-01,XNzc4NTY1ODM2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-09-12-video-01,XNzgwNDUzMDYw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-09-19-video-01,XNzg1ODQ4ODIw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-10-09-video-01,XODAwMDQwMTg4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-10-17-video-01,XODA1MTQyMDE2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-10-24-video-01,XODEwMzQyNDYw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-11-02-video-01,XODE2OTgzMTI4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-11-08-video-01,XODIyNTU3MzU2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-11-14-video-01,XODI2Njg3MzIw,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-11-21-video-01,XODMxODY5ODEy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-11-26-video-01,XODM1Mjg4MTA4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-11-26-video-02,XODM1MTMyMTM2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-12-01-video-01,XODM5MTgyNjM2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-12-06-video-01,XODQyNzY5NzQ4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-12-08-video-01,XODQ0MTA5OTQ4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-12-10-video-01,XODQ1Nzc5NjA4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-12-14-video-01,XODQ4NDkzNTQ4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-12-16-video-01,XODUwMDAwODcy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-12-16-video-02,XODQ5NzYyMjMy,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-12-24-video-01,XODU1ODQ2MTky,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2014-12-25-video-01,XODU2Mzg1NDE2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2015-01-05-video-01,XODY1MzI3MjA0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2015-01-09-video-01,XODcxODczNjI4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2015-01-15-video-01,XODcyMzM3MDA0,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2015-01-18-video-01,XODc3MTM3Nzc2,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2015-01-21-live-01,XODc4ODk2NTY4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2015-01-23-video-01,XODc4ODM0NDY4,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2015-08-18-video-01,XMTMxMjc1NDcwNA==,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
+2015-09-07-video-01,XMTMyOTg0NjgxNg==,7账号标注,补标注,确定,页面作者 uid 为本人号，来源未标 account: youku-official（kind=original）
