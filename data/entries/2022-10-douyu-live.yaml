@@ -97,6 +97,7 @@
       - url: https://www.bilibili.com/video/BV1fe4y1z7RD
         kind: replay
         status: alive
+        label: "只有这场的后半，约 347 分钟"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac39081714"
         kind: replay
@@ -118,6 +119,7 @@
       - url: https://www.bilibili.com/video/BV1QT411P7xz
         kind: replay
         status: alive
+        label: "只有这场的后半，约 337 分钟"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac39098269"
         kind: replay

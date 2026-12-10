@@ -319,6 +319,7 @@
         kind: replay
         parts: 6
         status: alive
+        label: "只有这场的前约 194 分钟"
         account: acfun-fan-record-house
       - url: https://v.douyu.com/show/Qyz171mnXkJ7BJj9
         kind: replay

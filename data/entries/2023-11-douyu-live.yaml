@@ -420,6 +420,7 @@
       - url: https://www.bilibili.com/video/BV1wc411z7FS
         kind: replay
         status: alive
+        label: "只有这场中间一段，约 220 分钟"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac43053478"
         kind: replay
