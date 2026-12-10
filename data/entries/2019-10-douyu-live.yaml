@@ -16,6 +16,12 @@
       - url: https://v.douyu.com/show/DrwnvzA54mOWPNaX
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/Bjq4MewgGZAv5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evybAzzR78L62
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-10-06-live-01

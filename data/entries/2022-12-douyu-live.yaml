@@ -1211,6 +1211,12 @@
       - url: https://v.douyu.com/show/85BAvqKK6lBMG4Lm
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/ERALvEbbBAA71Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnrr6G0vE2yw
+        kind: replay
+        status: alive
       - url: https://www.bilibili.com/video/BV1GR4y1C76g
         kind: replay
         status: alive
@@ -1270,6 +1276,9 @@
             duration_sec: 630
         note: "2026-09-10 经 B 站空间接口枚举「KassyTan」（该号 2022-12-08 至 2023-07-25 近乎逐日存有女流录播）后补入。录像 9 个分P 合计 3:59:58，与条目 duration_min 的 240 分钟吻合。未逐P验证播放与完整性。"
       - url: https://v.douyu.com/show/Qyz171Zlgo5MBJj9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnrbO9BvE2yw
         kind: replay
         status: alive
     contributed_by: data-agent

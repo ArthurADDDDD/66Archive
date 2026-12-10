@@ -813,6 +813,9 @@
       - url: https://v.douyu.com/show/8KxjMd88OPYMVLwb
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/aRbBv3pp39476PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-24 task-051：本条原有两份。B站女流录像小屋 BV1eb411y7b9 与 A站 ac4909237 此前挂在 2018-01-30（投稿标题写成「女流-2018.1.30」），但 B 站投稿时间是 2019-01-31 00:12、四个分P 文件名都是 2019.1.30，《勇者斗恶龙创世小玩家2》2018-12 才发售，时长又与斗鱼官方回看 2019-01-30 15:11 起那一场同为 225 分钟，所以是同一场，合并到 2019-01-30，删去 2018-01-30-live-01。沈锋整理的节目单（data/catalogs/shenfeng-schedule-2015-2019.csv） 2018-01-30 记的是《怪物猎人：世界》，与 2018-01-30-live-02 一致；2019-01-30 记「勇者斗恶龙:创世小玩家2」。"
 
