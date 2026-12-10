@@ -1268,6 +1268,13 @@
             duration_sec: 1367
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-04-24》，9 个分P 合计 4:26:51，录制窗口 2023-04-24 15:05→2023-04-24 19:33。整场录像跨越本日多个条目，本条目对应其中一段：2023-04-24-live-01、2023-04-24-live-02。"
         label: "当天两场合录：P1–P4 是这场"
+      - url: https://v.douyu.com/show/Aox2762Pey27Vz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvqKX58qMG4Lm
+        kind: replay
+        status: alive
+        label: "第2段约0:10:00前是这场"
     contributed_by: data-agent
 
   - id: 2023-04-24-live-02
@@ -1324,6 +1331,13 @@
             duration_sec: 1367
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-04-24》，9 个分P 合计 4:26:51，录制窗口 2023-04-24 15:05→2023-04-24 19:33。整场录像跨越本日多个条目，本条目对应其中一段：2023-04-24-live-01、2023-04-24-live-02。"
         label: "当天两场合录：P5–P9 是这场"
+      - url: https://v.douyu.com/show/85BAvqKX58qMG4Lm
+        kind: replay
+        status: alive
+        label: "第2段约0:10:00起是这场"
+      - url: https://v.douyu.com/show/NVm0WKze938MJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-04-26-live-01
