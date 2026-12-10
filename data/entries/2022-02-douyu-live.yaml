@@ -272,6 +272,13 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO742zQXrWxywG
+        kind: replay
+        status: alive
+        label: "第1段约1:12:00起是这场"
+      - url: https://v.douyu.com/show/2Bj8vGQGgEVMObnd
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-17-live-02
@@ -293,6 +300,10 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO742zQXrWxywG
+        kind: replay
+        status: alive
+        label: "第1段约1:12:00前是这场"
     contributed_by: data-agent
 
   - id: 2022-02-18-live-01
