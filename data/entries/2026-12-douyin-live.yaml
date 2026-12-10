@@ -315,3 +315,30 @@
       status: alive
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-10-live-01
+  type: live
+  date: "2026-12-10"
+  title: "20年解谜老IP新作 雷顿教授与蒸汽世界"
+  platform: douyin
+  duration_min: 152
+  games:
+    - steamworld-dig
+    - leidun-jiaoshou-yu-zhengqi-xinshijie
+  confidence: medium
+  cover: "http://i0.hdslb.com/bfs/storyff/_00003t4mszp98lbtd2f16ufguwksy2b_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV168CEz2EtW"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1PWCEzQEiZ"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1xTCHzFE96"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review

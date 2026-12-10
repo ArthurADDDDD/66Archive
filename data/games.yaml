@@ -6090,3 +6090,9 @@
     genres:
       - shooter
       - survival
+
+  - id: leidun-jiaoshou-yu-zhengqi-xinshijie
+    name: 雷顿教授与蒸汽新世界
+    genres:
+      - adventure
+      - puzzle
