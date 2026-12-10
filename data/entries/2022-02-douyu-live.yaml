@@ -155,6 +155,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/qJgOWxOVPdyMkVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5rdr3R7VrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXzJKEbv6qyP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-10-live-01
@@ -210,6 +219,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/X3JzMaVrDPNWPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkbQDYw740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGQR5ayMObnd
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-16-live-01
@@ -226,6 +244,12 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/ERALvEwZypbM1Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8Ww3gy18WLOz9
+        kind: replay
+        status: alive
     contributed_by: data-agent
     games: [tribe-primitive-builder]
 

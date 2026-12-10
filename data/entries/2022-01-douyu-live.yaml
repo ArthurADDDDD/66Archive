@@ -871,6 +871,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/wLjGvLG80A0WmO90
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvBDwnV6MqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/3rob7jNyA4e7gkZl
+        kind: replay
+        status: alive
     contributed_by: data-agent
     games: [pokemon-legends-arceus]
 
@@ -888,6 +897,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/2Bj8vGQ2yByMObnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87O6Y4O0vYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/3rob7jNyVbe7gkZl
+        kind: replay
+        status: alive
     contributed_by: data-agent
     games: [pokemon-legends-arceus]
 

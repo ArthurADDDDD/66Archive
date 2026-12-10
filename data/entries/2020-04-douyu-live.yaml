@@ -65,6 +65,9 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/X3JzMaGn3zPvPQro
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-04-03-live-01
@@ -305,6 +308,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0Q8mMYkQLb5v49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evyo63RkM8L62
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0MmOGkZ5vpyxA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-04-14-live-01

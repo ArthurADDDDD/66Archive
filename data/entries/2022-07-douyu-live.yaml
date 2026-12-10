@@ -232,6 +232,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vr92owYWedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vr92B29WedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv9o0XYqMa93x
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-07-09-live-01
