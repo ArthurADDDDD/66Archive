@@ -45,7 +45,7 @@ export default async function GalleryPage() {
           </Link>
         </header>
 
-        <section className="site-container-wide px-page pb-10 pt-10 sm:pt-16">
+        <section className="relative site-container-wide px-page pb-10 pt-10 sm:pt-16">
           <div className="pointer-events-none absolute -right-20 -top-24 h-[220px] w-[220px] rounded-full bg-today/10 blur-[60px] sm:h-[380px] sm:w-[380px] sm:blur-[110px]" />
           <div className="relative measure-body">
             <LivePageHeading pageId="gallery" eyebrowColor="#E5568A" className="ui-reveal" />
