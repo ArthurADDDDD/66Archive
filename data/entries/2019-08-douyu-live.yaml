@@ -55,6 +55,15 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kg1VWRGl8eNvGbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvb4DQBzM462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvb4DQ1zM462l
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-05-live-01
@@ -143,6 +152,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/EO0XvN5mJXxWDrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPm5r2o7O4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzA3Q4QWPNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-08-live-02
@@ -237,6 +255,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO74pdgd17xywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvb4bOkGM462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvn2NOezvE2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "原误标 2018-01-15；fileName 全为 2019.8.15（中元节，疑案追声 2019-03-29 才发售），上传 8.16，归此日"
   - id: 2019-08-18-live-01
@@ -265,6 +292,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO74pdn5X7xywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/qJgOWxAV9qlvkVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkGjAnwM40XA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-20-live-01
@@ -316,6 +352,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ZB5Kv9L9EG9Wa93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJ51Ok27Nxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8XOjaJMk4bj
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-25-live-01
@@ -344,6 +389,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87OpAjloMYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkGQnDNM40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7Z1qe6Bvn5Zz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-27-live-01

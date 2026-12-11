@@ -32,6 +32,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/kDe0W21BEXJMA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvb4n6d0M462l
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-07-03-live-01
@@ -120,6 +126,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/worZv0pJ9zGvJBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7okeEA271gLY
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJ536Yo7Nxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-07-08-live-01
@@ -180,6 +195,12 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkGe02ZM40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/4xq3WDX0NZjWLGNz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-07-12-live-01
@@ -216,6 +237,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/3rob7jDR1AyWgkZl
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAxrX8g7yJRP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMd8DxZmMVLwb
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-07-14-live-01
@@ -268,6 +298,15 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0zZVvPmy2G27O4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/4xq3WDXy3ppWLGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W215wKPMA4Bz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-07-21-live-01
@@ -297,6 +336,12 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vr6z4E9vedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MewQnlQv5Ea8
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-07-22-live-01
@@ -329,6 +374,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/kDe0W216yQRMA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkG3qGKM40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJ5VxVm7Nxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-07-26-live-01
@@ -361,6 +415,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0Q8mMY0Zb3j749Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMY0Z2P2749Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMY0Zbrj749Ad
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-07-28-live-01
@@ -391,6 +454,15 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ERALvEgDwVmM1Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWRG0xJDvGbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8XzZxdMk4bj
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-07-29-live-01
@@ -423,6 +495,9 @@
         status: alive
         label: "比赛帮电竞小报的录像"
         note: "B站「比赛帮电竞小报」（uid 285355169）《第二季天下第一斗歌大会淘汰赛DAY3 王师傅VS女流66 7.29》，2019-08-02 投稿，单P 6581 秒；标题自带日期与对阵，与 2019-07-09 那期（BV1vt41137Jc）同一投稿号。2026-11-30 从 archive.org 上 saveweb 的 B站备份合集（bilibili_videos）索引里比对出来，B站原视频仍可播放。"
+      - url: https://v.douyu.com/show/wLjGvLp84gjvmO90
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-07-30-live-01
@@ -455,6 +530,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkGyALKM40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vr6yQ6XvedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXwXR2176qyP
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-07-23-live-01
     type: live
