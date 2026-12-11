@@ -349,11 +349,6 @@
   title: "一起看2026年TGA游戏颁奖典礼"
   platform: douyin
   duration_min: 233
-  games:
-    - cyberpunk-2077
-    - grand-theft-auto-vi
-    - phantom-blade-zero
-    - street-fighter-6
   confidence: medium
   cover: "http://i1.hdslb.com/bfs/storyff/_00003t976e3xzg2j9271jjxdclddr6b_firsti.jpg"
   sources:
@@ -377,5 +372,5 @@
       kind: replay
       account: bili-fan-kid-replay
       status: alive
-  note: "依据录播来源复核收录。"
+  note: "本场为观看 TGA 游戏颁奖典礼，分 P 标题中的游戏名对应典礼上展示或提及的内容。"
   contributed_by: collection-review
