@@ -483,6 +483,17 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV1UP411s7yt
+        kind: replay
+        status: alive
+        label: "只有这场的后半段，约 50 分钟"
+        account: bili-fan-record-house
+      - url: "https://www.acfun.cn/v/ac42122767"
+        kind: replay
+        parts: 1
+        status: alive
+        label: "整场录像，约 2:43:54 起是后半段"
+        account: acfun-fan-record-house
     contributed_by: data-agent
 
   - id: 2023-08-18-live-01
@@ -532,20 +543,12 @@
     date: "2023-08-18"
     title: "糖豆人"
     platform: douyu
-    confidence: high
+    confidence: low
+    no_public_replay: true
     duration_min: 214
     cover: "https://i0.hdslb.com/bfs/archive/295fb8a9f3810cd3fe6440efd9a411741564acb8.jpg"
     games: [fall-guys]
-    sources:
-      - url: https://www.bilibili.com/video/BV1UP411s7yt
-        kind: replay
-        status: alive
-        account: bili-fan-record-house
-      - url: "https://www.acfun.cn/v/ac42122767"
-        kind: replay
-        parts: 1
-        status: alive
-        account: acfun-fan-record-house
+    note: "2026-12 核对：录像实为 08-17 21:23 开播那场的后半段，已并入该条"
     contributed_by: data-agent
 
   - id: 2023-08-19-live-01
