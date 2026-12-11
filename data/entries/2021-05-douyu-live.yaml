@@ -144,6 +144,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87OqXNPXWYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7Q3XdDrWJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7o32a0Q71gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac28482825
@@ -198,6 +207,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ZB5Kv9bK5PK7a93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7Q3EG1ZWJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnVGZ4qvE2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: A站将同一场按 P1-P8 拆为两个投稿，合并为一场。
@@ -233,6 +251,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/NVm0WKg2Q9PWJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgdm83gvgk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7Q3EyXZWJzx8
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac28520367
@@ -388,6 +415,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/n8GzMXB6Oebv6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74EYQreMxywG
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-05-12-live-01
@@ -422,6 +455,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8pa9v5529EDvVrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYleXYj749Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7lzb6zrWDk01
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac28686740
@@ -573,6 +615,15 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/yVmjvBYBKnoWqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVl2dmavRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7lzKg3rWDk01
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: A站将同一场直播拆为上下两个回放：ac28949045（P1-P3，159.5min）+ ac28949328（P4-P6，164.3min），已合并为一场完整直播，时长相加，只计

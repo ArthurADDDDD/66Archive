@@ -30,6 +30,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vrokYXk7edGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMA5poreMyJRP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Drwnvz8jm0nMPNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-02-02-live-01
@@ -64,6 +73,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a2JEMJxBrVZvNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8Ww1algL7LOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvbRGzwnv462l
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-02-03-live-01
@@ -135,6 +153,12 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/1LDR7Q3q46gWJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgdBgKQvgk25
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-02-05-live-01
@@ -241,6 +265,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8pa9v55p4QPvVrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87Oq2Gq4WYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrobx6Q7edGr
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-02-09-live-01
@@ -298,6 +331,12 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/GnzXvbR4VLlv462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv9bLkq27a93x
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-02-12-live-01
@@ -373,6 +412,12 @@
         status: alive
         account: bili-fan-secret-house
         note: "前 4P 是本场马里奥3D世界，后 2P「加班」是当晚 22:47 的雀魂（见 2021-02-13-live-02）"
+      - url: https://v.douyu.com/show/DO84vro6xkO7edGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7Z01k0dWn5Zz
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-24 task-053：补挂秘密录像屋弹幕版（含当晚加班段）。"
 
@@ -424,6 +469,9 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/4xq3WDg2OVgMLGNz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-02-14-live-02
@@ -450,6 +498,9 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/4xq3WDg2JzbMLGNz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-02-15-live-01
@@ -541,6 +592,12 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO74EeOqXMxywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXBlxPgv6qyP
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-24 task-053：时长按已挂的录像小屋《马里奥3d世界新DLC》6P 共 235 分钟订正。"
 
@@ -574,6 +631,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/X3JzMa5GoVLMPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Qyz171gmXmXWBJj9
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-02-19-live-01
