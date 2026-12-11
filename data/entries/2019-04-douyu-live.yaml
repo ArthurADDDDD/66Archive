@@ -44,6 +44,9 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/mPyq7okYj9V71gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-05-live-01
@@ -76,6 +79,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0zZVvPmKQz57O4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMd81l1mMVLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMaJZQgPWPQro
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-06-live-01
@@ -109,6 +121,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0Q8mMY0Awy2749Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QDKQD8vJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJ5KDGn7Nxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-07-live-01
@@ -139,6 +160,15 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vr6V1pXvedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5O12kqMVrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/3rob7jD1L4ZWgkZl
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-09-live-01
@@ -223,6 +253,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a4Jj7llXajq7Dk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvLpNzOxvmO90
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv3plZRX76PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-13-live-01
@@ -253,6 +292,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ERALvEg42exM1Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMaJ4nweWPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74pBPzP7xywG
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-14-live-01
@@ -361,6 +409,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/jNBdvn26YezvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvb4KaJoM462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPmwYo27O4E2
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-20-live-01
@@ -424,6 +481,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Aox276gO9koMVz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/EO0XvN5oR5RWDrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv3pqpmy76PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-21-live-02
@@ -481,6 +547,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a2JEMJ5rA9o7Nxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QD2RggvJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWRGRQlLvGbNA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-23-live-01
@@ -541,6 +616,18 @@
         parts: 7
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/2V0JMVa8RgD7RY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7llwNY67Dk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W21z3PgMA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvn2o0bBvE2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-23-video-01
@@ -621,6 +708,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/2Bj8vG59DzVMObnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74pVQ1P7xywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkGkLYKM40XA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-26-live-02
@@ -735,6 +831,12 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/85BAvq4w5kbWG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMY0dRDk749Ad
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-29-live-01
@@ -765,6 +867,12 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a2JEMJ569b27Nxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVadkDb7RY5k
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-29-live-02
@@ -811,4 +919,13 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/NVm0WKblQeBMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKblyJBMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMY0dVkL749Ad
+        kind: replay
+        status: alive
     contributed_by: data-agent

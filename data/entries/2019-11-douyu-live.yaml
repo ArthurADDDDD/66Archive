@@ -65,6 +65,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ZB5Kv95QxxKva93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv05N0Zo7JBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKnnEyQMJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 搬运者把 A 站弹幕版的分P名写成了 11.4，实际是 11.3 下午 15:10 开播的这一场心灵砒霜（约 268 分钟，没有跨零点），合并。
@@ -116,6 +125,12 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0zZVvPRxpzbMO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKnxq3bMJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-08-live-01
@@ -166,6 +181,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/brN0MmO2Y4ZvpyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvqx9AmwWG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvbYwm1oW462l
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-09-live-02
@@ -267,6 +291,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/yVY8WwZP1XrMLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkDqZYQW40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKnjxKQMJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-20-live-01
@@ -374,6 +407,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ERALvENwrzA71Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evyo9Y0yM8L62
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzbJYyQvPNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-29-live-01
@@ -410,6 +452,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/NVm0WKnGYAbMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYkqzZqv49Ad
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-11-04-live-01
     type: live
