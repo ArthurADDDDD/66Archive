@@ -330,16 +330,22 @@
   sources:
     - url: "https://www.bilibili.com/video/BV168CEz2EtW"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
+      account: bili-fan-clean-replay
     - url: "https://www.bilibili.com/video/BV1PWCEzQEiZ"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
+      account: bili-fan-clean-replay
     - url: "https://www.bilibili.com/video/BV1xTCHzFE96"
       kind: replay
-      account: bili-fan-bulanbot
       status: alive
+      account: bili-fan-bulanbot
+    - url: "https://www.bilibili.com/video/BV1AUCJzWE4b"
+      kind: replay
+      status: alive
+      account: bili-fan-kid-replay
+      cover: "http://i2.hdslb.com/bfs/archive/6f22335df4373bfc94527f6688780de5ddc8f8d1.jpg"
+      parts: 3
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
@@ -354,23 +360,29 @@
   sources:
     - url: "https://www.bilibili.com/video/BV1P9CWziExb"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
+      account: bili-fan-clean-replay
     - url: "https://www.bilibili.com/video/BV1mbCszrEeC"
       kind: replay
-      account: bili-fan-heiji
       status: alive
+      account: bili-fan-heiji
     - url: "https://www.bilibili.com/video/BV1PdCWzNEAn"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
+      account: bili-fan-clean-replay
     - url: "https://www.bilibili.com/video/BV1dgCsz9E96"
       kind: replay
-      account: bili-fan-bulanbot
       status: alive
+      account: bili-fan-bulanbot
     - url: "https://www.bilibili.com/video/BV14gCxzCEGD"
       kind: replay
-      account: bili-fan-kid-replay
       status: alive
+      account: bili-fan-kid-replay
+    - url: "https://www.bilibili.com/video/BV11VCxzrEYz"
+      kind: replay
+      status: alive
+      account: bili-fan-record-house
+      cover: "http://i1.hdslb.com/bfs/archive/066cf237f00347d289b73136b395103da793f094.jpg"
+      parts: 2
   note: "本场为观看 TGA 游戏颁奖典礼，分 P 标题中的游戏名对应典礼上展示或提及的内容。"
   contributed_by: collection-review
