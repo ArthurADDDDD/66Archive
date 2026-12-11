@@ -198,6 +198,7 @@
         game: icarus
     sources:
       - url: https://www.bilibili.com/video/BV1WM4y1A7t9
+        label: "当天两场合录：P3–P6 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -224,6 +225,7 @@
         label: "雀魂麻将"
     sources:
       - url: https://www.bilibili.com/video/BV1WM4y1A7t9
+        label: "当天两场合录：P1–P2 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -543,6 +545,7 @@
         label: "FallGuys"
     sources:
       - url: https://www.bilibili.com/video/BV1YD4y1c7sb
+        label: "当天两场合录：P1–P4 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -575,6 +578,7 @@
         label: "层层恐惧"
     sources:
       - url: https://www.bilibili.com/video/BV1YD4y1c7sb
+        label: "当天两场合录：P5–P9 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
