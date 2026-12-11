@@ -913,6 +913,13 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/qJgOWxmNk8KvkVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/EO0XvN8QOaaMDrBd
+        kind: replay
+        status: alive
+        label: "第3段约1:33:00前是这场"
     contributed_by: data-agent
 
   - id: 2022-07-30-live-02
@@ -935,6 +942,16 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/EO0XvN8QOaaMDrBd
+        kind: replay
+        status: alive
+        label: "第3段约1:33:00起是这场"
+      - url: https://v.douyu.com/show/0Q8mMYGp3l2v49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vr9dq4wWedGr
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-07-31-live-01
