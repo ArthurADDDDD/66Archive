@@ -17,6 +17,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vrK9Ok97edGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVVxn3DMRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evyxKaydW8L62
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-03-live-01
@@ -87,6 +96,12 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/jNBdvnrrOEovE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgqq2a27gk25
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-07-live-01
@@ -108,6 +123,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/yVY8Ww66y9LMLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0Mm44kq37pyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7lJJ03pWDk01
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-08-live-01
@@ -193,6 +217,21 @@
             title: "女流66直播录像2022-12-08T23_41_31"
             duration_sec: 1069
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66直播录像2022-12-08》，19 个分P 合计 8:44:04，录制窗口 2022-12-08 15:14→2022-12-08 23:59。"
+      - url: https://v.douyu.com/show/2Bj8vGEp4QLMObnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJbn5g0MNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrK8JpX7edGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QJZGKbMJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Qyz171ZDzPQMBJj9
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-09-live-01
@@ -356,6 +395,15 @@
             title: "女流66直播录像2022-12-11T19_34_12"
             duration_sec: 172
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66直播录像2022-12-11》，10 个分P 合计 4:21:01，录制窗口 2022-12-11 15:16→2022-12-11 19:37。"
+      - url: https://v.douyu.com/show/r90XWgqjPa27gk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0Mm4xnNQ7pyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox2762DGy07Vz8Z
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac40137241
@@ -415,6 +463,15 @@
             title: "女流66直播录像2022-12-13T19_29_14"
             duration_sec: 1596
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66直播录像2022-12-13》，10 个分P 合计 4:44:45，录制窗口 2022-12-13 15:11→2022-12-13 19:55。"
+      - url: https://v.douyu.com/show/worZv0bYy69MJBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MerxEb4W5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvqKQYlpMG4Lm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-16-live-01
@@ -516,6 +573,24 @@
             title: "女流66直播录像2022-12-17T01_44_53"
             duration_sec: 1430
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66-心灵砒霜直播录像2022-12-16》，23 个分P 合计 10:55:01，录制窗口 2022-12-16 15:13→2022-12-17 02:08。录像跨零点，按开播日记本日。"
+      - url: https://v.douyu.com/show/aRbBv3Pw5my76PYV
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvqKGr8pMG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv9eOrNqva93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGEANGQMObnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/3rob7jOmogkMgkZl
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7oKYbaQ71gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac40182200
@@ -581,6 +656,15 @@
             title: "女流66直播录像2022-12-17T19_57_46"
             duration_sec: 1276
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66-心灵砒霜直播录像2022-12-17》，12 个分P 合计 5:09:31，录制窗口 2022-12-17 15:08→2022-12-17 20:19。"
+      - url: https://v.douyu.com/show/X3JzMaOxRolvPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8Ww6Gb2PMLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnrRxgqvE2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-18-live-01
@@ -765,6 +849,15 @@
             title: "女流66直播录像2022-12-20T19_26_12"
             duration_sec: 1480
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66-心灵砒霜直播录像2022-12-20》，10 个分P 合计 4:42:45，录制窗口 2022-12-20 15:08→2022-12-20 19:50。"
+      - url: https://v.douyu.com/show/8KxjMd41bQgMVLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8Ww643jEMLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnr1O3ovE2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-21-live-01
@@ -820,6 +913,12 @@
             title: "女流66直播录像2022-12-21T19_02_35"
             duration_sec: 607
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66-心灵砒霜直播录像2022-12-21》，9 个分P 合计 3:59:35，录制窗口 2022-12-21 15:13→2022-12-21 19:12。"
+      - url: https://v.douyu.com/show/jNBdvnr16BPvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVVYdBqMRY5k
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-22-live-01
@@ -905,6 +1004,15 @@
             title: "女流66直播录像2022-12-23T20_28_36"
             duration_sec: 1711
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66-心灵砒霜直播录像2022-12-23》，12 个分P 合计 5:43:54，录制窗口 2022-12-23 15:13→2022-12-23 20:57。"
+      - url: https://v.douyu.com/show/2Bj8vGEKdjeMObnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvEbjZPD71Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7ZJKZ0d7n5Zz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-24-live-01
@@ -963,6 +1071,15 @@
             title: "女流66直播录像2022-12-24T19_41_24"
             duration_sec: 1199
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66-心灵砒霜直播录像2022-12-24》，10 个分P 合计 4:38:08，录制窗口 2022-12-24 15:23→2022-12-24 20:01。"
+      - url: https://v.douyu.com/show/DrwnvzZEbzOvPNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMY9E1XeM49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv0bBNQpMJBk3
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-25-live-01
@@ -1028,6 +1145,15 @@
             title: "女流66直播录像2022-12-25T19_55_08"
             duration_sec: 35
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66-心灵砒霜直播录像2022-12-25》，11 个分P 合计 4:47:25，录制窗口 2022-12-25 15:08→2022-12-25 19:55。"
+      - url: https://v.douyu.com/show/Aox2762eeBN7Vz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJboO9oMNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7oKXnAp71gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac40262596
@@ -1151,6 +1277,15 @@
             title: "女流66直播录像2022-12-28T19_55_13"
             duration_sec: 684
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66-心灵砒霜直播录像2022-12-28》，11 个分P 合计 4:58:14，录制窗口 2022-12-28 15:08→2022-12-28 20:06。"
+      - url: https://v.douyu.com/show/GnzXvb9KR5GW462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W2mXQD8MA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvqK5mZRMG4Lm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-12-30-live-01
@@ -1212,6 +1347,15 @@
             title: "女流66直播录像2022-12-30T19_50_18"
             duration_sec: 1420
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《女流66-心灵砒霜直播录像2022-12-30》，11 个分P 合计 5:10:30，录制窗口 2022-12-30 15:03→2022-12-30 20:13。"
+      - url: https://v.douyu.com/show/8KxjMd45pVxMVLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGEqbKQMObnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrKpLmk7edGr
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2022-12-05-live-01
     type: live
