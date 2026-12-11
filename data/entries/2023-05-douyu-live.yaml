@@ -1534,15 +1534,6 @@
             duration_sec: 705
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-05-22》，15 个分P 合计 8:53:02，录制窗口 2023-05-22 11:44→2023-05-22 20:37。P14–P15（18:01—20:37）为本场音乐盛典；P1–P13 是此前的塞尔达传说场，见 2023-05-22-live-02。"
         label: "当天两场合录：P14–P15 是这场"
-      - url: https://v.douyu.com/show/2V0JMVGK31aWRY5k
-        kind: replay
-        status: alive
-      - url: https://v.douyu.com/show/r90XWgjxlrwMgk25
-        kind: replay
-        status: alive
-      - url: https://v.douyu.com/show/Aox276DN6zmWVz8Z
-        kind: replay
-        status: alive
     contributed_by: data-agent
 
   - id: 2023-05-23-live-01
@@ -2290,5 +2281,14 @@
             duration_sec: 705
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-05-22》，15 个分P 合计 8:53:02，录制窗口 2023-05-22 11:44→2023-05-22 20:37。P1–P13（11:44—18:01）为本场塞尔达传说；P14–P15（18:01—20:37）为同日斗鱼高校音乐盛典，见 2023-05-22-live-01。"
         label: "当天两场合录：P1–P13 是这场"
+      - url: https://v.douyu.com/show/2V0JMVGK31aWRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgjxlrwMgk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox276DN6zmWVz8Z
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-23 据 KassyTan 录像补建：BV1mo4y1G7F9 分P 文件名录制时刻 11:44 起，P1–P13 至 18:01 为塞尔达传说（预览帧确认），18:01 起换成斗鱼高校音乐盛典（即 2023-05-22-live-01）。时长取 P1–P13 合计。"
