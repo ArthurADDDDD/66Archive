@@ -102,6 +102,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/brN0Mm26bwbWpyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0Mm26bleWpyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv3Vy2RXW6PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-04-live-01
@@ -171,6 +180,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a4Jj7l36yBqvDk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8pnzpwMk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWRADwrLMGbNA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-07-live-01
@@ -206,6 +224,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/EO0XvNRkXAnvDrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5En4YLvVrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv9QnaJZva93x
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-08-live-01
@@ -271,6 +298,12 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkVaNm0740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7oQ2xZ5W1gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-10-live-01
@@ -337,6 +370,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ZB5Kv9Qkz4jva93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvEKEoNbM1Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAoZYYBvyJRP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-12-live-01
@@ -552,6 +594,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0zZVvPxjxKYvO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv0NRN1RMJBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvBNa4L5vqkNb
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-19-live-01
@@ -631,6 +682,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8pa9v5EBn3avVrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnZLl1RvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzmLq3QWPNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-21-live-01
@@ -732,6 +792,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/mPyq7oQRZx5W1gLY
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox2769bQe8vVz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv0Nmod9MJBk3
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-24-live-01
@@ -857,6 +926,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kp1QM8pV356Mk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvq93GjyvG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5EAeaRvVrqA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-29-live-01
