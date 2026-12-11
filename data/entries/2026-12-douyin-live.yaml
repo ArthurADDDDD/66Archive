@@ -342,3 +342,40 @@
       status: alive
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-11-live-01
+  type: live
+  date: "2026-12-11"
+  title: "一起看2026年TGA游戏颁奖典礼"
+  platform: douyin
+  duration_min: 233
+  games:
+    - cyberpunk-2077
+    - grand-theft-auto-vi
+    - phantom-blade-zero
+    - street-fighter-6
+  confidence: medium
+  cover: "http://i1.hdslb.com/bfs/storyff/_00003t976e3xzg2j9271jjxdclddr6b_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1P9CWziExb"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1mbCszrEeC"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1PdCWzNEAn"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1dgCsz9E96"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+    - url: "https://www.bilibili.com/video/BV14gCxzCEGD"
+      kind: replay
+      account: bili-fan-kid-replay
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
