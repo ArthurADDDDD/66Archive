@@ -472,6 +472,13 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO74eokPPMxywG
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 4 小时"
+      - url: https://v.douyu.com/show/6Aw87OaGzedWYGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-16-live-01
