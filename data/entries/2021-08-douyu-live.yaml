@@ -136,6 +136,7 @@
         label: "上古之魂"
     sources:
       - url: https://www.bilibili.com/video/BV13v411J7Ef
+        label: "当天两场合录：P6–P12 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -173,6 +174,7 @@
         game: naraka-bladepoint
     sources:
       - url: https://www.bilibili.com/video/BV13v411J7Ef
+        label: "当天两场合录：P1–P5 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -556,6 +558,7 @@
         game: grime
     sources:
       - url: https://www.bilibili.com/video/BV1mq4y1S7gX
+        label: "当天两场合录：P5–P11 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -591,6 +594,7 @@
         label: "九十六号公路"
     sources:
       - url: https://www.bilibili.com/video/BV1mq4y1S7gX
+        label: "当天两场合录：P1–P4 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house

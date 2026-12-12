@@ -1138,6 +1138,7 @@
         status: alive
         account: acfun-fan-record-house
       - url: https://www.acfun.cn/v/ac4166820
+        label: "当天两场合录：P1–P4 是这场"
         kind: replay
         status: alive
         account: acfun-fan-record-house
@@ -1190,6 +1191,7 @@
         status: alive
         account: acfun-fan-record-house
       - url: https://www.acfun.cn/v/ac4166820
+        label: "当天两场合录：P5–P9 是这场"
         kind: replay
         status: alive
         account: acfun-fan-record-house

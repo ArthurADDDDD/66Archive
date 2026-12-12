@@ -669,6 +669,7 @@
         label: "怪物男孩"
     sources:
       - url: https://www.bilibili.com/video/BV1KV411J7QP
+        label: "当天两场合录：P1–P5 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -700,6 +701,7 @@
         game: naraka-bladepoint
     sources:
       - url: https://www.bilibili.com/video/BV1KV411J7QP
+        label: "当天两场合录：P6–P8 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house

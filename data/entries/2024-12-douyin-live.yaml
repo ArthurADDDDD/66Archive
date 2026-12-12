@@ -147,6 +147,7 @@
         status: alive
         account: bili-fan-kid-replay
       - url: https://www.bilibili.com/video/BV12hBKY8ELa
+        label: "多日合录：P1–P6 是这场"
         account: bili-fan-kassytan
         kind: replay
         status: alive
@@ -198,6 +199,7 @@
         status: alive
         account: bili-fan-kid-replay
       - url: https://www.bilibili.com/video/BV12hBKY8ELa
+        label: "多日合录：P7–P10 是这场"
         account: bili-fan-kassytan
         kind: replay
         status: alive
@@ -242,6 +244,7 @@
         status: alive
         account: bili-fan-kid-replay
       - url: https://www.bilibili.com/video/BV12hBKY8ELa
+        label: "多日合录：P11–P16 是这场"
         account: bili-fan-kassytan
         kind: replay
         status: alive
@@ -296,6 +299,7 @@
         status: alive
         account: bili-fan-kid-replay
       - url: https://www.bilibili.com/video/BV12hBKY8ELa
+        label: "多日合录：P17–P19 是这场"
         account: bili-fan-kassytan
         kind: replay
         status: alive
@@ -352,6 +356,7 @@
         status: alive
         account: bili-fan-kid-replay
       - url: https://www.bilibili.com/video/BV12hBKY8ELa
+        label: "多日合录：P21–P22 是这场"
         account: bili-fan-kassytan
         kind: replay
         status: alive
@@ -382,6 +387,7 @@
         status: alive
         account: bili-fan-kid-replay
       - url: https://www.bilibili.com/video/BV12hBKY8ELa
+        label: "多日合录：P23–P27 是这场"
         account: bili-fan-kassytan
         kind: replay
         status: alive

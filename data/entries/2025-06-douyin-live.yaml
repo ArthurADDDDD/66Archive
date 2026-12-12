@@ -456,6 +456,7 @@
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1aYKuzVEMs
+        label: "当天两场合录：P1–P5 是这场"
         account: bili-fan-clean-replay
         kind: replay
         status: alive
@@ -476,6 +477,7 @@
             title: 2025-06-24 15时场 P5
             duration_sec: 2455
       - url: https://www.bilibili.com/video/BV1vWKuzJELx
+        label: "当天两场合录：P1–P5 是这场"
         account: bili-fan-clean-replay
         kind: replay
         status: alive
@@ -518,6 +520,7 @@
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1aYKuzVEMs
+        label: "当天两场合录：P6–P8 是这场"
         account: bili-fan-clean-replay
         kind: replay
         status: alive
@@ -532,6 +535,7 @@
             title: 2025-06-24 21时场 P8
             duration_sec: 269
       - url: https://www.bilibili.com/video/BV1vWKuzJELx
+        label: "当天两场合录：P6–P8 是这场"
         account: bili-fan-clean-replay
         kind: replay
         status: alive
@@ -617,6 +621,7 @@
         label: 死亡搁浅2
     sources:
       - url: "https://www.bilibili.com/video/BV1NSKRzFEK9"
+        label: "当天两场合录：P1–P6 是这场"
         kind: replay
         status: alive
         part_details:
@@ -640,6 +645,7 @@
             duration_sec: 279
         account: bili-fan-clean-replay
       - url: "https://www.bilibili.com/video/BV1hvKRzzEPJ"
+        label: "当天两场合录：P1–P6 是这场"
         account: bili-fan-clean-replay
         kind: replay
         status: alive
@@ -687,6 +693,7 @@
     duration_min: 117
     sources:
       - url: https://www.bilibili.com/video/BV1NSKRzFEK9
+        label: "当天两场合录：P7–P8 是这场"
         kind: replay
         status: alive
         part_details:
@@ -698,6 +705,7 @@
             duration_sec: 3405
         account: bili-fan-clean-replay
       - url: https://www.bilibili.com/video/BV1hvKRzzEPJ
+        label: "当天两场合录：P7–P8 是这场"
         account: bili-fan-clean-replay
         kind: replay
         status: alive

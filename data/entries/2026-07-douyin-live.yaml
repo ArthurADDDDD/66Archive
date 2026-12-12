@@ -68,6 +68,7 @@
         status: alive
         account: bili-fan-heiji
       - url: https://www.bilibili.com/video/BV12ST767EgS
+        label: "官方全程录像：P1–P2 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -97,6 +98,7 @@
             title: 2026-07-02 12:52 P3
             duration_sec: 609
       - url: https://www.bilibili.com/video/BV1zWT66eEsy
+        label: "两天合录：P3–P5 是这场"
         account: bili-fan-clean-replay
         kind: replay
         status: alive
@@ -146,6 +148,7 @@
         status: alive
         account: bili-fan-bulanbot
       - url: https://www.bilibili.com/video/BV12ST767EgS
+        label: "官方全程录像：P3–P4 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -211,6 +214,7 @@
         status: alive
         account: bili-fan-bulanbot
       - url: https://www.bilibili.com/video/BV12ST767EgS
+        label: "官方节奏天国全程录像：P5 是这场的节奏天国部分"
         kind: replay
         status: alive
         account: bilibili-official
@@ -289,6 +293,7 @@
         status: alive
         account: bili-fan-bulanbot
       - url: https://www.bilibili.com/video/BV12ST767EgS
+        label: "官方全程录像：P6–P7 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -413,6 +418,7 @@
         status: alive
         account: bili-fan-bulanbot
       - url: https://www.bilibili.com/video/BV12ST767EgS
+        label: "官方全程录像：P8–P9 是这场"
         kind: replay
         status: alive
         account: bilibili-official

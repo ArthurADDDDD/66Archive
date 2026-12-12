@@ -236,6 +236,7 @@
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+        label: "官方全程录像：P1–P5 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -293,6 +294,7 @@
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+        label: "官方全程录像：P6–P8 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -344,6 +346,7 @@
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+        label: "官方全程录像：P9–P11 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -395,6 +398,7 @@
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+        label: "官方全程录像：P12–P15 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -453,6 +457,7 @@
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+        label: "官方全程录像：P16–P18 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -504,6 +509,7 @@
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+        label: "官方全程录像：P19–P22 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -556,6 +562,7 @@
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1E4LEzrEx3
+        label: "官方全程录像：P23–P26 是这场"
         kind: replay
         status: alive
         account: bilibili-official

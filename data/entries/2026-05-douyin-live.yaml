@@ -117,6 +117,7 @@
         status: alive
         account: bili-fan-heiji
       - url: https://www.bilibili.com/video/BV1QiLG6cErz
+        label: "官方全程录像：P1–P2 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -169,6 +170,7 @@
         status: alive
         account: bili-fan-heiji
       - url: https://www.bilibili.com/video/BV1QiLG6cErz
+        label: "官方全程录像：P3–P5 是这场"
         kind: replay
         status: alive
         account: bilibili-official
@@ -224,6 +226,7 @@
         status: alive
         account: bili-fan-heiji
       - url: https://www.bilibili.com/video/BV1QiLG6cErz
+        label: "官方全程录像：P6–P8 是这场"
         kind: replay
         status: alive
         account: bilibili-official

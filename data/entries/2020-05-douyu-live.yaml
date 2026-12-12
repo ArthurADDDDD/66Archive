@@ -275,6 +275,7 @@
         label: "冒险公社"
     sources:
       - url: https://www.bilibili.com/video/BV15t4y117EG
+        label: "当天两场合录：P1–P2 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
@@ -309,6 +310,7 @@
         label: "冬日计划"
     sources:
       - url: https://www.bilibili.com/video/BV15t4y117EG
+        label: "当天两场合录：P3–P8 是这场"
         kind: replay
         status: alive
         account: bili-fan-record-house
