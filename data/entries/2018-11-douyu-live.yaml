@@ -41,7 +41,7 @@
     series: xinling-pishuang
     platform: douyu
     confidence: high
-    duration_min: 222
+    duration_min: 246
     cover: "https://i0.hdslb.com/bfs/archive/b9d57cc2dbfdcef08a61c386708efe8f9197079f.png"
     games: []
     tags: [心灵砒霜]
@@ -62,6 +62,15 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/r90XWgxyxd2vgk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Qyz171wLwa1WBJj9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPzBna5MO4E2
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2018-11-05-live-01
