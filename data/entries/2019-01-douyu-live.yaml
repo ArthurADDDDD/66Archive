@@ -68,6 +68,13 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a4Jj7lZmPOqWDk01
+        kind: replay
+        status: alive
+        label: "斗鱼回看比 B站录像少开头约 5 分钟"
+      - url: https://v.douyu.com/show/85BAvq1JjAwvG4Lm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-01-03-live-01

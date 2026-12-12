@@ -73,6 +73,10 @@
             title: "P4-2019.12.2-担架拍档"
             duration_sec: 3087
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 222 分钟，未逐 P 验证播放。"
+      - url: https://v.douyu.com/show/LDBbMAJ8NryWyJRP
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩 17:10 起的约 1 小时 43 分"
     contributed_by: data-agent
   - id: 2019-12-03-live-01
     type: live
@@ -207,6 +211,16 @@
         parts: 7
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Aox276k2ag0MVz8Z
+        kind: replay
+        status: alive
+        label: "斗鱼回看不含开头约 32 分钟前聊"
+      - url: https://v.douyu.com/show/X3JzMaGOdwLvPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/qJgOWx2ZR8l7kVzL
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-12-13-live-01
