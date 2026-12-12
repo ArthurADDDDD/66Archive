@@ -633,7 +633,7 @@
           - page: 6
             title: "斗鱼-女流66_2019-12-06 Children of morta 6"
             duration_sec: 1771
-        note: "2026-09-10 经 B 站空间接口全量枚举补入。投稿 6 个分P 合计 3:40:47，条目 duration_min 为 252 分钟，缺口约 31 分钟，覆盖范围未核实；仅作补充来源，斗鱼回放仍列首位。"
+        note: "2026-09-10 经 B 站空间接口全量枚举补入。投稿 6 个分P 合计 3:40:47，条目 duration_min 现为 223 分钟（据斗鱼回放订正），二者只差约 2 分钟；仅作补充来源，斗鱼回放仍列首位。"
       - url: https://v.douyu.com/show/yVY8WwZwqBPMLOz9
         kind: replay
         status: alive
