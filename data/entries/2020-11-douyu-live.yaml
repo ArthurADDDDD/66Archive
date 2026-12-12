@@ -146,6 +146,10 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87OmwDODWYGkg
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 2 小时"
     contributed_by: data-agent
 
   - id: 2020-11-06-live-01
@@ -888,6 +892,10 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DrwnvzmobZmWPNaX
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 2 小时"
     contributed_by: data-agent
     note: "2026-09-24 task-053：时长按已挂的录像小屋 8P 共 402 分钟订正。"
 
