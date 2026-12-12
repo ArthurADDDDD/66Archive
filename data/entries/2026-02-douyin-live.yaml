@@ -280,7 +280,7 @@
     games:
       - reanimal
     tags: [弹幕版]
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿"
+    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；另有女流66 官方号录像（已挂）。"
     segments:
       - at: "00:00:00"
         label: "13-35 聊天 &《生灵重塑》"
@@ -297,6 +297,15 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+      - url: "https://www.bilibili.com/video/BV1i7cJziEEJ?p=2"
+        kind: replay
+        account: bilibili-official
+        status: alive
+        label: "官方录像：P2 是这场"
+        part_details:
+          - page: 2
+            title: "【女流66】《Reanimal生灵重塑》全程直播录像2.14"
+            duration_sec: 8536
     contributed_by: data-agent
 
     duration_min: 166
