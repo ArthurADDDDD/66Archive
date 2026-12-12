@@ -103,7 +103,7 @@
     title: "血源诅咒"
     platform: douyu
     confidence: high
-    duration_min: 232
+    duration_min: 240
     cover: "https://i0.hdslb.com/bfs/archive/ef3bb3daefbc26bae100a1772be37837bb43de7f.jpg"
     games: [bloodborne]
     segments:
@@ -132,6 +132,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kp1QM8aqy2JWk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvLGEOJ2WmO90
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-01-04-live-01
