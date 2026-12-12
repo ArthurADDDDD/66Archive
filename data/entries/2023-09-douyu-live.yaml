@@ -1022,7 +1022,7 @@
     sources:
       - url: "https://www.bilibili.com/video/BV1P94y1Y7Ps"
         kind: replay
-        parts: 2
+        parts: 1
         status: alive
         account: bili-fan-record-house
       - url: "https://www.bilibili.com/video/BV1K84y1S7Np"
