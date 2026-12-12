@@ -834,7 +834,7 @@
     title: "集合啦！动物森友会"
     platform: douyu
     confidence: high
-    duration_min: 235
+    duration_min: 247
     cover: "https://i0.hdslb.com/bfs/archive/9855e543a4b83dc599ea2b26fba2daeea8ee9152.png"
     games: [animal-crossing-nh]
     segments:
@@ -860,6 +860,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DrwnvzbLyZnvPNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWRP65Rx7GbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVJ6BX4MRY5k
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-03-23-live-01

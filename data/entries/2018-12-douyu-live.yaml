@@ -729,7 +729,7 @@
     title: "Return of the Obra Dinn(奥布拉丁恩的回归)"
     platform: douyu
     confidence: high
-    duration_min: 225
+    duration_min: 249
     cover: "https://i0.hdslb.com/bfs/archive/7cf5324cc3910d5fbff21739d691077c23289fe8.png"
     games: [return-of-the-obra-dinn]
     segments:
@@ -757,6 +757,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Qyz171w3E58WBJj9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYa3RKeM49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87O2xk40vYGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2018-12-23-live-01

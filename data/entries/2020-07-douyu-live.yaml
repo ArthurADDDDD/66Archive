@@ -491,7 +491,7 @@
     title: "对马岛之鬼"
     platform: douyu
     confidence: high
-    duration_min: 497
+    duration_min: 437
     cover: "https://i0.hdslb.com/bfs/archive/69e971e22eca037ed1a466dcb5b5cc93f19d3ea7.png"
     games: [ghost-of-tsushima]
     note: "ACFun 将同一场直播按 60 分钟等长切片拆为 2 个回放视频（ac16894131 含 P1–P4、ac16894792 含 P5–P7，P
@@ -536,6 +536,18 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/jNBdvnZdrORvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO743eApevxywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MeY4r0GM5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8p2gNpMk4bj
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-07-19-live-01

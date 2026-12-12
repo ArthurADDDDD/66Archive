@@ -4,7 +4,7 @@
     title: "学园构想家"
     platform: douyu
     confidence: high
-    duration_min: 256
+    duration_min: 266
     cover: "https://i0.hdslb.com/bfs/archive/5a789b05eddb3f1550afb13bb4705c6a47c8ba27.jpg"
     games: [xueyuan-gouxiangjia]
     sources:
@@ -17,6 +17,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0zZVvPo1z5EWO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMaQxJkVMPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgjRw9bMgk25
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-08-02-live-01
