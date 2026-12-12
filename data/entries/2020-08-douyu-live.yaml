@@ -988,6 +988,7 @@
       - at: "02:51:27"
         label: "Inmost"
         game: inmost
+    note: "2026-12-12 核：斗鱼官方回看同日 15:07 开播、2 段各 119:59，合计 240 分，是斗鱼回看的 4 小时上限；B 站「女流录像小屋」BV1MK4y1e7Hs 4 个分 P 合计 244.6 分，游戏通关与片尾字幕在第 4 P 约 3700 秒前后，其后约 7 分钟（含斗鱼截断点之后的约 4.6 分钟）是静止的标题菜单，没有新内容，所以斗鱼回看已覆盖全部有内容的部分，条目时长按 B 站录像仍记 245。"
     sources:
       - url: https://www.bilibili.com/video/BV1MK4y1e7Hs
         kind: replay
@@ -998,6 +999,12 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/85BAvq9QKYbvG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMdol43n7VLwb
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-30-live-01
