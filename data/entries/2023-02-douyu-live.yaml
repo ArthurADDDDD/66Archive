@@ -646,6 +646,12 @@
       - url: https://v.douyu.com/show/wLjGvLqb1j27mO90
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1co4y1i78f
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（同日另一份投稿）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 105 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
   - id: 2023-02-13-live-01
@@ -1276,6 +1282,12 @@
       - url: https://v.douyu.com/show/wLjGvLq94537mO90
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1GA41127ec
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（同日另一份投稿）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 169 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
   - id: 2023-02-25-live-01

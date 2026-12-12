@@ -1308,6 +1308,12 @@
       - url: https://v.douyu.com/show/ZB5Kv9Ym88eva93x
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV14h411F7mm
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P3）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 37 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac41414292、ac41413746
@@ -2290,5 +2296,10 @@
       - url: https://v.douyu.com/show/Aox276DN6zmWVz8Z
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1rs4y1q7hq
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 377 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
     note: "2026-09-23 据 KassyTan 录像补建：BV1mo4y1G7F9 分P 文件名录制时刻 11:44 起，P1–P13 至 18:01 为塞尔达传说（预览帧确认），18:01 起换成斗鱼高校音乐盛典（即 2023-05-22-live-01）。时长取 P1–P13 合计。"

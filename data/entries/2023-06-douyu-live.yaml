@@ -1572,6 +1572,12 @@
       - url: https://v.douyu.com/show/ZB5Kv9YXkmqva93x
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1uX4y1q76f
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P2）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 296 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac41670159、ac41670161
