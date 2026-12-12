@@ -903,4 +903,18 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO74DPgrX7xywG
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 1 小时 27 分"
+      - url: https://v.douyu.com/show/worZv0Zm30ZMJBk3
+        kind: replay
+        status: alive
+        label: "斗鱼回看自约 20:06 起，之前缺约 4 小时 10 分"
+      - url: https://v.douyu.com/show/ZB5Kv9YRokqva93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0MmxZz5Q7pyxA
+        kind: replay
+        status: alive
     contributed_by: data-agent
