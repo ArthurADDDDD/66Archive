@@ -586,7 +586,7 @@
     title: "【心灵砒霜】就是因为找到了自己的笨,才能变的聪明"
     platform: douyu
     confidence: high
-    duration_min: 210
+    duration_min: 237
     cover: "https://i0.hdslb.com/bfs/archive/8936046d1978d1c673d783e5041eb2ff37cee27b.png"
     games: []
     tags: [心灵砒霜]
@@ -600,6 +600,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a4Jj7l3a6B5vDk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMamzAqAMPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO743mnrZvxywG
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-10-26-live-01
