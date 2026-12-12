@@ -68,6 +68,7 @@
       - url: https://v.douyu.com/show/X3JzMaGn3zPvPQro
         kind: replay
         status: alive
+        label: "斗鱼回看只剩 17:27 起的约 1 小时 28 分"
     contributed_by: data-agent
 
   - id: 2020-04-03-live-01
@@ -648,6 +649,10 @@
       - url: https://v.douyu.com/show/GnzXvbYy4alW462l
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/Kp1QM82zXP3vk4bj
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩前 4 小时"
     contributed_by: data-agent
     time: 15:36
     duration_min: 270

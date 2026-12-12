@@ -20,6 +20,7 @@
       - url: https://v.douyu.com/show/GnzXvbl6QEbM462l
         kind: replay
         status: alive
+        label: "斗鱼回看只剩 17 点起的 2 小时"
     contributed_by: data-agent
 
   - id: 2022-08-02-live-01
