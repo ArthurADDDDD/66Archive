@@ -495,6 +495,20 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV1Ss411h7mj
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 2
+        part_details:
+          - page: 1
+            title: "P3-1.18-王权"
+            duration_sec: 5408
+          - page: 2
+            title: "P4-1.18-王权"
+            duration_sec: 5673
+        label: "补段（原编号 P3–P4）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 184 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: A站将同一场按 P1-P4 拆为两个投稿，合并为一场。

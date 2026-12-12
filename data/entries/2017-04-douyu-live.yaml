@@ -167,6 +167,20 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV1Ux411Q7k6
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 2
+        part_details:
+          - page: 1
+            title: "P3-4.4-塞尔达传说"
+            duration_sec: 4303
+          - page: 2
+            title: "P4-4.4-塞尔达传说"
+            duration_sec: 4307
+        label: "补段（原编号 P3–P4）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 143 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     segments:
