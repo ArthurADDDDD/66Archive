@@ -583,6 +583,12 @@
       - url: https://v.douyu.com/show/wLjGvLZ9382MmO90
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/JmbBMklexxeW40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vr9eN8GWedGr
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-25 task-054：斗鱼官方回看同日另有15:07 开头的 82 分钟（与 17:19 起的心灵砒霜间隔 50 分钟、同一场次标题，按砒霜前的聊天段计；录像小屋录像只有砒霜那段），现有录像不含这一段，补挂并按合计订正时长为 253 分钟。"
 

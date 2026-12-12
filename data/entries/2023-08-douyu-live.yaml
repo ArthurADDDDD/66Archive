@@ -307,6 +307,21 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/4xq3WDBjXKj7LGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/4xq3WDBjXro7LGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0MmxgOje7pyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evygko6mM8L62
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/4xq3WDBj28N7LGNz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42052361
@@ -531,6 +546,18 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Aox276DmdnKWVz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5N1qj17VrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkgNQAYM40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74D8zB27xywG
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-08-16-live-01

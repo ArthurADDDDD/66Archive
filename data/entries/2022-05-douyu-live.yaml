@@ -108,6 +108,21 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/GnzXvblQOOnM462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMakQV5PvPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWRB8bleWGbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvLZxZQNMmO90
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO744D41X7xywG
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-05-05-live-01
@@ -327,6 +342,15 @@
       - url: https://v.douyu.com/show/wLjGvLZr0k0MmO90
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/85BAvqOQb81MG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVxQkrEvRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W29gbPJMA4Bz
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-24 task-053：斗鱼官方回看另有19:43 重连后的最后 57 分钟，B 站录像不含这一段，补挂并按合计订正时长。"
 
@@ -411,6 +435,15 @@
         status: alive
         account: acfun-fan-record-house
       - url: https://v.douyu.com/show/kDe0W29kNGaMA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/EO0XvN8x6jBMDrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8R38y3vk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W29kyOgMA4Bz
         kind: replay
         status: alive
     contributed_by: data-agent
@@ -770,6 +803,12 @@
       - url: https://v.douyu.com/show/JmbBMklX2pwW40XA
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/4xq3WDQJ0EpvLGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVxA2NkvRY5k
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-25 task-054：斗鱼官方回看同日另有15:08 开头的 64 分钟（与 16:31 起那段间隔 19 分钟；录像小屋录像只有后段），现有录像不含这一段，补挂并按合计订正时长为 228 分钟。"
 
@@ -888,6 +927,21 @@
         kind: replay
         status: alive
       - url: https://v.douyu.com/show/a2JEMJgOaO0WNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vr9p0VwWedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvB5E1prWqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPAw3Zm7O4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvLZJ4ApMmO90
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKZ9JGPMJeBP
         kind: replay
         status: alive
     contributed_by: data-agent
