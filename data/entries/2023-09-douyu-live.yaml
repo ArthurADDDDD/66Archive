@@ -86,6 +86,12 @@
       - url: https://v.douyu.com/show/ZB5Kv9Y45X2va93x
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1kF411673t
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P2）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 102 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42244840
@@ -445,6 +451,12 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV1D94y1W7gF
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P2）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 61 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42339844
@@ -711,6 +723,18 @@
       - url: https://v.douyu.com/show/LDBbMANObJqWyJRP
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1pu4y1z78R
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P3）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 194 分钟，未逐 P 验证播放。"
+      - url: https://www.bilibili.com/video/BV18F411S7Ap
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P2）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 194 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42399268、ac42399288

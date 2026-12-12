@@ -123,6 +123,18 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV1nk4y1g7go
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P1）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 289 分钟，未逐 P 验证播放。"
+      - url: https://www.bilibili.com/video/BV17h4y1r74R
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P2）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 77 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42013309、ac42012985
@@ -171,6 +183,12 @@
       - url: https://v.douyu.com/show/a4Jj7l8xLo57Dk01
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1314y1z7HK
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P1）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 34 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42020775、ac42021079
@@ -442,6 +460,12 @@
         kind: replay
         status: alive
         label: "第4段约0:42:00前是这场"
+      - url: https://www.bilibili.com/video/BV1Nm4y1W7FG
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P1）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 72 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42091047、ac42091505
@@ -930,6 +954,18 @@
       - url: https://v.douyu.com/show/0zZVvPow64jWO4E2
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1or4y1X7L4
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P1）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 296 分钟，未逐 P 验证播放。"
+      - url: https://www.bilibili.com/video/BV15u4y1v78f
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P3）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 207 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42228469、ac42228725
