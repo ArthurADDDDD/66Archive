@@ -339,7 +339,7 @@
     games:
       - phonopolis
     tags: [弹幕版]
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；与 2026-05-21-live-02 为同一场直播的不同搬运版本，总时长吻合，已合并为一天一条（时长以主来源为准）。"
+    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；与 2026-05-21-live-02 为同一场直播的不同搬运版本，总时长吻合，已合并为一天一条（时长以主来源为准）；另有女流66 官方号录像（已挂）。"
     segments:
       - at: "00:00:00"
         label: "开播聊天 20:40"
@@ -370,6 +370,15 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+      - url: "https://www.bilibili.com/video/BV1C5Gt6SETL"
+        kind: replay
+        account: bilibili-official
+        status: alive
+        label: "官方录像：P1 是这场"
+        part_details:
+          - page: 1
+            title: "2026-5-21"
+            duration_sec: 9339
     contributed_by: data-agent
 
     duration_min: 199
@@ -383,7 +392,7 @@
     games:
       - phonopolis
     tags: [弹幕版]
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；与 2026-05-22-live-02 为同一场直播的不同搬运版本，总时长吻合，已合并为一天一条（时长以主来源为准）。"
+    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；与 2026-05-22-live-02 为同一场直播的不同搬运版本，总时长吻合，已合并为一天一条（时长以主来源为准）；另有女流66 官方号录像（已挂）。"
     segments:
       - at: "00:00:00"
         label: "开播聊天 21:09"
@@ -406,6 +415,15 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+      - url: "https://www.bilibili.com/video/BV1C5Gt6SETL?p=2"
+        kind: replay
+        account: bilibili-official
+        status: alive
+        label: "官方录像：P2 是这场"
+        part_details:
+          - page: 2
+            title: "2026-05-22 完结 撒花~"
+            duration_sec: 3349
     contributed_by: data-agent
 
     duration_min: 82
@@ -466,7 +484,7 @@
     games:
       - project-007
     tags: [弹幕版]
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿"
+    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；另有女流66 官方号录像（已挂）。"
     segments:
       - at: "00:00:00"
         label: "007初露锋芒"
@@ -489,6 +507,24 @@
         kind: replay
         status: alive
         account: bili-fan-bobi-replay
+      - url: "https://www.bilibili.com/video/BV1WhGm66EVs"
+        kind: replay
+        account: bilibili-official
+        status: alive
+        label: "官方录像：P1–P4 是这场"
+        part_details:
+          - page: 1
+            title: "2026-05-27 13点场"
+            duration_sec: 6653
+          - page: 2
+            title: "2026-05-27 15点场"
+            duration_sec: 1672
+          - page: 3
+            title: "2026-05-27 20点场"
+            duration_sec: 5402
+          - page: 4
+            title: "2026-05-27 22点场"
+            duration_sec: 4578
     contributed_by: data-agent
 
     duration_min: 315
@@ -532,7 +568,7 @@
     games:
       - project-007
     tags: [弹幕版]
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；与 2026-05-29-live-02 为同一场直播的不同搬运版本，总时长吻合，已合并为一天一条（时长以主来源为准）。"
+    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；与 2026-05-29-live-02 为同一场直播的不同搬运版本，总时长吻合，已合并为一天一条（时长以主来源为准）；另有女流66 官方号录像（已挂）。"
     segments:
       - at: "00:00:00"
         label: "007 初露锋芒 14:01"
@@ -561,6 +597,24 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+      - url: "https://www.bilibili.com/video/BV1WhGm66EVs?p=5"
+        kind: replay
+        account: bilibili-official
+        status: alive
+        label: "官方录像：P5–P8 是这场"
+        part_details:
+          - page: 5
+            title: "2026-05-29 14点场"
+            duration_sec: 5401
+          - page: 6
+            title: "2026-05-29 15点场"
+            duration_sec: 2017
+          - page: 7
+            title: "2026-05-29 20点场"
+            duration_sec: 5401
+          - page: 8
+            title: "2026-05-29 22点场"
+            duration_sec: 3891
     contributed_by: data-agent
 
     duration_min: 278
@@ -575,7 +629,7 @@
       - project-007
     tags:
       - 弹幕版
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿 72min 源为 15:40 起同场后段，合并。"
+    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿 72min 源为 15:40 起同场后段，合并；另有女流66 官方号录像（已挂）。"
     segments:
       - at: "00:00:00"
         label: "2026-05-30 14-55-18-318 正在玩：007，初露锋芒"
@@ -598,6 +652,18 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+      - url: "https://www.bilibili.com/video/BV1WhGm66EVs?p=9"
+        kind: replay
+        account: bilibili-official
+        status: alive
+        label: "官方录像：P9–P10 是这场"
+        part_details:
+          - page: 9
+            title: "2026-05-30 15点场"
+            duration_sec: 3601
+          - page: 10
+            title: "2026-05-30 16点场"
+            duration_sec: 3467
     contributed_by: data-agent
 
     duration_min: 118
@@ -611,7 +677,7 @@
     games:
       - project-007
     tags: [弹幕版]
-    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；与 2026-05-31-live-02 为同一场直播的不同搬运版本，总时长吻合，已合并为一天一条（时长以主来源为准）。"
+    note: "来源为 B 站搬运（女流66 抖音直播回放），非官方账号投稿；与 2026-05-31-live-02 为同一场直播的不同搬运版本，总时长吻合，已合并为一天一条（时长以主来源为准）；另有女流66 官方号录像（已挂）。"
     segments:
       - at: "00:00:00"
         label: "007 初露锋芒 16:40"
@@ -640,6 +706,21 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+      - url: "https://www.bilibili.com/video/BV1WhGm66EVs?p=11"
+        kind: replay
+        account: bilibili-official
+        status: alive
+        label: "官方录像：P11–P13 是这场"
+        part_details:
+          - page: 11
+            title: "2026-05-31 16点场"
+            duration_sec: 5401
+          - page: 12
+            title: "2026-05-31 18点场"
+            duration_sec: 5401
+          - page: 13
+            title: "2026-05-31 19点场"
+            duration_sec: 1035
     contributed_by: data-agent
 
     duration_min: 198
