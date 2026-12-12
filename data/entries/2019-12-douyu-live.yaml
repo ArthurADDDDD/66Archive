@@ -48,6 +48,25 @@
         kind: replay
         status: alive
         account: bili-fan-secret-house
+      - url: https://www.bilibili.com/video/BV1QJ411z7qP
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 4
+        part_details:
+          - page: 1
+            title: "P1-2019.12.2-快来听快来听"
+            duration_sec: 2426
+          - page: 2
+            title: "P2-2019.12.2-担架拍档"
+            duration_sec: 4780
+          - page: 3
+            title: "P3-2019.12.2-担架拍档"
+            duration_sec: 3085
+          - page: 4
+            title: "P4-2019.12.2-担架拍档"
+            duration_sec: 3087
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 222 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
   - id: 2019-12-03-live-01
     type: live

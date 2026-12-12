@@ -86,6 +86,28 @@
       - url: https://v.douyu.com/show/3rob7jDdjLbWgkZl
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1VJ411c79i
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 5
+        part_details:
+          - page: 1
+            title: "P1-2019.10.7-游戏前聊10块钱的"
+            duration_sec: 1701
+          - page: 2
+            title: "P2-2019.10.7-过山车之星"
+            duration_sec: 2752
+          - page: 3
+            title: "P3-2019.10.7-过山车之星"
+            duration_sec: 2753
+          - page: 4
+            title: "P4-2019.10.7-过山车之星"
+            duration_sec: 3602
+          - page: 5
+            title: "P5-2019.10.7-过山车之星"
+            duration_sec: 3603
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 240 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
     games: [planet-zoo]
 
@@ -102,6 +124,28 @@
       - url: "https://www.bilibili.com/video/BV1DE411f7VZ"
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1xE411o7k2
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 5
+        part_details:
+          - page: 1
+            title: "P1-2019.10.9-Trine 4"
+            duration_sec: 3602
+          - page: 2
+            title: "P2-2019.10.9-Trine 4"
+            duration_sec: 3604
+          - page: 3
+            title: "P3-2019.10.9-Trine 4"
+            duration_sec: 3602
+          - page: 4
+            title: "P4-2019.10.9-Trine 4"
+            duration_sec: 3603
+          - page: 5
+            title: "P5-2019.10.9-Trine 4"
+            duration_sec: 2417
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 280 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
     games: [trine-4]
 
