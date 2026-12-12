@@ -537,6 +537,13 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkqDo20v40XA
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含 15:45 起的约 4 小时"
+      - url: https://v.douyu.com/show/3rob7jz2o4y7gkZl
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac30274537
