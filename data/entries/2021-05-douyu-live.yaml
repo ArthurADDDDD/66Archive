@@ -740,6 +740,19 @@
     duration_min: 252
     cover: "https://i0.hdslb.com/bfs/archive/d5f8f5aa643318992262f70d767e3c2a0da916ac.png"
     games: [subnautica]
+    segments:
+      - at: "00:00:00"
+        label: "游戏前聊10块钱的"
+      - at: "00:13:46"
+        label: "深海迷航"
+      - at: "01:01:20"
+        label: "深海迷航"
+      - at: "01:48:58"
+        label: "深海迷航"
+      - at: "02:36:35"
+        label: "深海迷航"
+      - at: "03:24:12"
+        label: "深海迷航"
     sources:
       - url: https://www.bilibili.com/video/BV1gU4y1L7o3
         kind: replay
@@ -750,7 +763,7 @@
         status: alive
         account: acfun-fan-record-house
     contributed_by: data-agent
-    note: "2026-12 核对：此前挂的 BV1pf4y1h73f、ac29116535 分 P 全写 2021.5.24，已移到 2021-05-24-live-01；本条改挂页名为 2021.5.22 的 BV1gU4y1L7o3（目录登记 251:48）与 ac29076827（目录登记 6 页，分 P 未逐页核）。分段待按新录像的分 P 重算，暂不写。"
+    note: "2026-12 核对：此前挂的 BV1pf4y1h73f、ac29116535 分 P 全写 2021.5.24，已移到 2021-05-24-live-01；本条改挂页名为 2021.5.22 的 BV1gU4y1L7o3（目录登记 251:48）与 ac29076827。两份均已逐页核对：B站 6 个分 P 合计 251:48（P1「游戏前聊10块钱的」13:46，P2–P6 均为深海迷航），A站 6 页分 P 名与时长一致（合计 251:44）；当天只有深海迷航一款，分段按 B站分 P 时长累加。"
 
   - id: 2021-05-24-live-01
     type: live
