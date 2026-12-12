@@ -275,6 +275,13 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/4xq3WDQgJ6jvLGNz
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩 17:12 起的约 2 小时 41 分"
+      - url: https://v.douyu.com/show/wLjGvLZ6NdxMmO90
+        kind: replay
+        status: alive
     contributed_by: data-agent
     tags: [聊天]
 

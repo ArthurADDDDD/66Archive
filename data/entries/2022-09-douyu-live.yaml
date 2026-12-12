@@ -83,6 +83,13 @@
         account: bili-fan-8290691
         cover_unreliable: true
         note: "1:50:52。2026-09-11 已用 storyboard/正文首帧核验实际画面为《女鬼桥》；明显短于本条 272 分钟，只作 B 站部分备份，不替代现有 A 站主来源。"
+      - url: https://v.douyu.com/show/yVY8Www20yLWLOz9
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 4 小时"
+      - url: https://v.douyu.com/show/brN0Mmz9o6rWpyxA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac37198688
