@@ -13,6 +13,18 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/a4Jj7l22eNqWDk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMaGGBlVvPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJEEq0D7Nxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM822OxNvk4bj
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-03-live-01
@@ -53,9 +65,18 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ZB5Kv95QxxKva93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv05N0Zo7JBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKnnEyQMJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
-    note: A站弹幕版按次日 11.4 命名，实为 11.3 心灵砒霜同一场（跨零点），合并。
+    note: 搬运者把 A 站弹幕版的分P名写成了 11.4，实际是 11.3 下午 15:10 开播的这一场心灵砒霜（约 268 分钟，没有跨零点），合并。
   - id: 2019-11-05-live-01
     cover: "/images/covers/2019-11-05-live-01.jpg"
     type: live
@@ -71,6 +92,12 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/DO84vrJYVklvedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvLQ5K527mO90
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-07-live-01
@@ -98,6 +125,12 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0zZVvPRxpzbMO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKnxq3bMJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-08-live-01
@@ -107,10 +140,10 @@
     title: "失落城堡"
     platform: douyu
     confidence: high
-    duration_min: 339
+    duration_min: 211
     games: [lost-castle]
     tags: []
-    note: "来源为「没被处理过」《失落城堡.女流.2019.11.8》，标题含日期，2P 全长约 3:30:33。"
+    note: "来源为「没被处理过」《失落城堡.女流.2019.11.8》，标题含日期，2P 全长约 3:30:33。2026-12 抽帧核对：BV1kE411Y7Eg P2 前约 2 小时是《死亡搁浅》开篇，P1 页名 2019-11-11 01-00-21，疑为 11-10 深夜场，开播日待核；日期暂不改。"
     sources:
       - url: "https://www.bilibili.com/video/BV1kE411Y7Eg"
         kind: replay
@@ -148,6 +181,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/brN0MmO2Y4ZvpyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvqx9AmwWG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvbYwm1oW462l
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-09-live-02
@@ -221,6 +263,13 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87Oaq3jZWYGkg
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 2 小时 40 分"
+      - url: https://v.douyu.com/show/jNBdvndVDq0ME2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-17-live-01
@@ -249,6 +298,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/yVY8WwZP1XrMLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkDqZYQW40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKnjxKQMJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-20-live-01
@@ -275,6 +333,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8pa9v5jZnQq7VrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXl0ZkrM6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzbPeDVvPNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-22-live-01
@@ -292,6 +359,12 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/n8GzMXl0JPyM6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAJmdzLWyJRP
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-11-24-live-01
     type: live
@@ -317,6 +390,12 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Bjq4Me4JZLx75Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVJ0l9EMRY5k
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-26-live-01
@@ -350,6 +429,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ERALvENwrzA71Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evyo9Y0yM8L62
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzbJYyQvPNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-29-live-01
@@ -386,6 +474,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/NVm0WKnGYAbMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYkqzZqv49Ad
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-11-04-live-01
     type: live

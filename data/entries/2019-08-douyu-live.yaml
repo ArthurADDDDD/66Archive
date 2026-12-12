@@ -19,6 +19,12 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/EO0XvN51OZxWDrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0Mmdye237pyxA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-04-live-01
@@ -49,6 +55,15 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kg1VWRGl8eNvGbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvb4DQBzM462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvb4DQ1zM462l
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-05-live-01
@@ -66,6 +81,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/Bjq4MewbzOGv5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QDgQXBvJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W21xJj8MA4Bz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-06-live-01
@@ -83,6 +107,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/NVm0WKbB3wBMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7Z19yVdvn5Zz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/qJgOWxAqbLyvkVzL
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-07-live-01
@@ -119,6 +152,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/EO0XvN5mJXxWDrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPm5r2o7O4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzA3Q4QWPNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-08-live-02
@@ -157,6 +199,9 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/Aox276gBo4oMVz8Z
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-13-live-01
@@ -166,18 +211,19 @@
     platform: douyu
     cover: "/images/covers/2019-08-13-live-01.jpg"
     confidence: high
-    duration_min: 385
+    duration_min: 186
     games: []
     tags: [聊天]
-    note: "来源为「列支敦士登驻通辽大使」女流视角 5P（约 3:05:53）及「秘密录像屋」多视角备份（含导师女流视角 P5）。"
+    note: "来源为「列支敦士登驻通辽大使」女流视角 5P（约 3:05:53）及「秘密录像屋」多视角备份（含导师女流视角 P5）。2026-12 抽帧核对：BV1K4411D7QE 的 P1 为官方直播间、P4 主持人视角、P5 女流视角、P6 刘飞儿视角；女流视角最长来源为 BV1S4411S7ix（3:05:53），故时长由 385 改 186 分钟。"
     sources:
       - url: "https://www.bilibili.com/video/BV1S4411S7ix"
         kind: replay
         status: alive
-      - url: "https://www.bilibili.com/video/BV1K4411D7QE"
+      - url: "https://www.bilibili.com/video/BV1K4411D7QE?p=5"
         kind: replay
         status: alive
         account: bili-fan-secret-house
+        label: "P5 是女流视角"
     contributed_by: data-agent
   - id: 2019-08-15-live-01
     type: live
@@ -209,6 +255,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO74pdgd17xywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvb4bOkGM462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvn2NOezvE2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "原误标 2018-01-15；fileName 全为 2019.8.15（中元节，疑案追声 2019-03-29 才发售），上传 8.16，归此日"
   - id: 2019-08-18-live-01
@@ -237,6 +292,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO74pdn5X7xywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/qJgOWxAV9qlvkVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkGjAnwM40XA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-20-live-01
@@ -254,6 +318,13 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/jNBdvn2NE1ovE2yw
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 4 小时"
+      - url: https://v.douyu.com/show/8pa9v5Odq1PMVrqA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-23-live-01
@@ -288,6 +359,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ZB5Kv9L9EG9Wa93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJ51Ok27Nxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8XOjaJMk4bj
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-25-live-01
@@ -316,6 +396,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87OpAjloMYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkGQnDNM40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7Z1qe6Bvn5Zz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-08-27-live-01
@@ -333,17 +422,33 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/worZv0pxrEEvJBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evybXd6678L62
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87OpAGRDMYGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-08-28-live-01
     type: live
     date: "2019-08-28"
     title: "遗迹：灰烬重生"
     platform: douyu
-    confidence: medium
-    no_public_replay: true
+    confidence: high
+    duration_min: 222
     games: [remnant-from-the-ashes]
+    sources:
+      - url: https://v.douyu.com/show/yVY8WwArdJr7LOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv9LGY1qWa93x
+        kind: replay
+        status: alive
     contributed_by: data-agent
-    note: "直播日与内容取自贴吧逐日直播记录（属转述证据）：「游戏：遗迹:灰烬重生/ Remnant: From the Ashes」（https://tieba.baidu.com/p/5995167560 191 楼）。档案此前缺这一天，前后几天的条目与贴吧记录一致，无矛盾。公开录像暂未找到：本轮只核对了仓内已有的各录像目录（B站女流录像小屋/秘密录像屋/仓储员/KassyTan/zytau、A站两个搬运号、优酷号等），没有逐一在各平台重新检索，不代表确无录像。 2026-09-24 task-051：更正来源性质——5995167560《2019年直播记录》是沈锋（ardea1347，节目单整理者）2019 年当期逐日发的，与节目单同一整理者，不是吧务记录。 2026-09-29：B站、AcFun、YouTube 全站检索与女流吧检索均未找到可播放的公开录像，标为 no_public_replay；开播日期与内容以上述旁证为准，录像有待私人存档补档。"
+    note: "直播日与内容取自贴吧逐日直播记录（属转述证据）：「游戏：遗迹:灰烬重生/ Remnant: From the Ashes」（https://tieba.baidu.com/p/5995167560 191 楼）。档案此前缺这一天，前后几天的条目与贴吧记录一致，无矛盾。公开录像暂未找到：本轮只核对了仓内已有的各录像目录（B站女流录像小屋/秘密录像屋/仓储员/KassyTan/zytau、A站两个搬运号、优酷号等），没有逐一在各平台重新检索，不代表确无录像。 2026-09-24 task-051：更正来源性质——5995167560《2019年直播记录》是沈锋（ardea1347，节目单整理者）2019 年当期逐日发的，与节目单同一整理者，不是吧务记录。 2026-09-29：B站、AcFun、YouTube 全站检索与女流吧检索均未找到可播放的公开录像，标为 no_public_replay；开播日期与内容以上述旁证为准，录像有待私人存档补档。 2026-12-12：斗鱼官方回看找到这一场——开播 2019-08-28 16:20，两段（16点场 1:58:13、18点场 1:43:23）合计约 222 分，分段标题与封面都是《遗迹：灰烬重生》；作者列表里的场次标题「超能力女孩的故事Control」是沿用前两天的房间名。已挂回看并补时长，去掉 no_public_replay。"
   - id: 2019-08-01-live-01
     type: live
     date: '2019-08-01'
@@ -528,6 +633,12 @@
       - url: https://v.douyu.com/show/JmbBMkGQw8yM40XA
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/r90XWgwPJljWgk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8WwAg0Yo7LOz9
+        kind: replay
+        status: alive
       - url: "https://www.bilibili.com/video/BV1qt411c7xR/?p=118"
         kind: replay
         status: alive
@@ -622,6 +733,12 @@
       - url: https://v.douyu.com/show/worZv0pGZjlvJBk3
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/Bjq4MewNxYGv5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MewNlRJv5Ea8
+        kind: replay
+        status: alive
     contributed_by: data-agent
-    note: "2026-09-24 task-051：本条原有两份。斗鱼官方回看《境界灵压对决试玩》开播于 2019-08-29 15:07，全长 5:18:40（19120 秒）；B站女流录像小屋《女流-2019.8.30-Heave Ho&死神对决》全长 19122 秒、第一个分P 文件名就是 2019.8.29，两份是同一场，合并到 08-29，删去 2019-08-30-live-01。沈锋整理的节目单（data/catalogs/shenfeng-schedule-2015-2019.csv） 也把 Heave Ho 与境界灵压对决记在 08-29、08-30 记「休假」。录像小屋叫「死神对决」、斗鱼标题叫「境界灵压对决」，很可能是同一款游戏，两个游戏 id 暂都保留，待维护者确认后合并。 2026-09-24 task-052：录像 P5/P6 的画面缩略图里是「BLEACH 境·界」标志、正版授权页与掌趣／天马时空／聚逸的厂商标，即《BLEACH 境·界-灵压对决》；「死神对决」是录像小屋的叫法，两个游戏 id 合并为 bleach-soul-resonance。"
+    note: "2026-09-24 task-051：本条原有两份。斗鱼官方回看《境界灵压对决试玩》开播于 2019-08-29 15:07，全长 5:18:40（19120 秒）；B站女流录像小屋《女流-2019.8.30-Heave Ho&死神对决》全长 19122 秒、第一个分P 文件名就是 2019.8.29，两份是同一场，合并到 08-29，删去 2019-08-30-live-01。沈锋整理的节目单（data/catalogs/shenfeng-schedule-2015-2019.csv） 也把 Heave Ho 与境界灵压对决记在 08-29、08-30 记「休假」。录像小屋叫「死神对决」、斗鱼标题叫「境界灵压对决」，是同一款游戏。 2026-09-24 task-052：录像 P5/P6 的画面缩略图里是「BLEACH 境·界」标志、正版授权页与掌趣／天马时空／聚逸的厂商标，即《BLEACH 境·界-灵压对决》；「死神对决」是录像小屋的叫法，两个游戏 id 合并为 bleach-soul-resonance。"
 

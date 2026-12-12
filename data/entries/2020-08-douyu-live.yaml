@@ -35,6 +35,18 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0Q8mMY1lVZmM49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87OmqyndWYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKxg3zQvJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Qyz171zgNR5MBJj9
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-02-live-01
@@ -70,7 +82,23 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vrYBYrGWedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkVqVbN740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO743g3AnvxywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPxbxGqvO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKxjxzNvJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
+    note: "2026-12-12 核：斗鱼当天断流重连成 5 场（15:53、16:12、16:41、17:45、18:12 起，合计 184 分）；B 站录像 BV1Ck4y117oM 第 4 P 正是斗鱼「主播暂停了直播」的待机画面（17:37–17:45），去掉后其余各 P 合计约 188 分，与斗鱼同场，已全部补挂。"
 
   - id: 2020-08-03-live-01
     type: live
@@ -103,6 +131,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO743g3ZevxywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkVqVzO740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0Mm2m2o0WpyxA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-04-live-01
@@ -138,6 +175,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ZB5Kv9QXEVjva93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87OmlkBoWYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvp4Q6JEvZVRm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-05-live-01
@@ -172,6 +218,12 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Bjq4MeYZGjgM5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJj2955MNxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-06-live-01
@@ -200,6 +252,12 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/jNBdvnZOALJvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMam3P8YMPQro
+        kind: replay
+        status: alive
     contributed_by: data-agent
     tags: [聊天]
 
@@ -235,6 +293,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/GnzXvbwOoAe7462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrYBNwlWedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W2qQO1PMA4Bz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-08-live-01
@@ -270,6 +337,12 @@
             duration_sec: 3802
         note: 2026-09-09 核对投稿日期、内容标题及分P元数据；未逐P验证播放与完整性。
       - url: https://v.douyu.com/show/8KxjMdo9onQ7VLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnZgZ9zvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgrkrNOMgk25
         kind: replay
         status: alive
     contributed_by: data-agent
@@ -347,6 +420,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkVbrXO740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMamV8ZNMPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87Om63ddWYGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-11-live-01
@@ -383,36 +465,23 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vrYreNwWedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evy196XXv8L62
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-11-live-02
     type: live
     date: "2020-08-11"
-    title: "Thereis no game"
+    title: "纸片马里奥：折纸国王"
     platform: douyu
-    confidence: high
-    duration_min: 287
-    cover: "https://i0.hdslb.com/bfs/archive/573b5b2cd9212c2c33cda2f7df63167aafbfcf0e.png"
-    games: [there-is-no-game]
-    segments:
-      - at: "00:00:00"
-        label: "Thereis no game"
-      - at: "01:11:42"
-        label: "Thereis no game"
-      - at: "02:23:27"
-        label: "Thereis no game"
-      - at: "03:35:10"
-        label: "Thereis no game"
-    sources:
-      - url: https://www.bilibili.com/video/BV1La4y177ak
-        kind: replay
-        status: alive
-        account: bili-fan-record-house
-      - url: "https://www.acfun.cn/v/ac17497100"
-        kind: replay
-        parts: 4
-        status: alive
-        account: acfun-fan-record-house
+    confidence: low
+    no_public_replay: true
+    games: [paper-mario]
+    note: "2026-12 抽帧核对：此前挂的 B 站 BV1La4y177ak 与 A 站 ac17497100（There Is No Game）开头流程与结尾制作名单和 08-19 的 BV1aC4y1t7yx 一致，总长只差 122 秒，实为 2020-08-19-live-01 的录像，已移过去，本条随之没有来源，原封面、时长（287 分钟）、分段一并去掉。标题/游戏改按贴吧《2020年直播记录》逐日记录：08-11 当天有两场，一场为 糖豆人/禁闭求生（即 2020-08-11-live-01），另一场为 纸片马里奥：折纸国王/糖豆人，本条按后者暂定，具体内容与时长待核；录像暂未找到，未删除。"
     contributed_by: data-agent
 
   - id: 2020-08-12-live-01
@@ -449,6 +518,13 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/2Bj8vGXQn4r7Obnd
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩 17:05 起的约 2 小时 36 分"
+      - url: https://v.douyu.com/show/NVm0WKxGVO0vJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-15-live-01
@@ -483,6 +559,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/2V0JMVrxNdAMRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMdokXRP7VLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7l3Q4GrvDk01
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-16-live-01
@@ -517,6 +602,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/yVY8WwjwpgoMLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgrYagbMgk25
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-18-live-01
@@ -549,7 +640,7 @@
     platform: douyu
     confidence: high
     games: [there-is-no-game]
-    note: 按女流吧《2020年直播记录》（tieba 6423273786）与斗鱼官方回放 API 对账补入。当日贴吧记录：8.19 游戏：这里没有游戏:错误维度/ There Is No Game:Wrong Dimension。斗鱼回放标题：thereis no game；补入 B 站「秘密录像屋」BV1aC4y1t7yx
+    note: 按女流吧《2020年直播记录》（tieba 6423273786）与斗鱼官方回放 API 对账补入。当日贴吧记录：8.19 游戏：这里没有游戏:错误维度/ There Is No Game:Wrong Dimension。斗鱼回放标题：thereis no game；补入 B 站「秘密录像屋」BV1aC4y1t7yx。2026-12 抽帧核对：录像小屋 BV1La4y177ak 与 A 站 ac17497100 原挂在 08-11，开头流程与结尾制作名单和 BV1aC4y1t7yx 一致（总长差 122 秒），已移入
     sources:
       - url: https://www.bilibili.com/video/BV1aC4y1t7yx
         kind: replay
@@ -558,6 +649,21 @@
       - url: https://v.douyu.com/show/a2JEMJjbba2MNxml
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/Aox276922XxvVz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkV99YY740XA
+        kind: replay
+        status: alive
+      - url: https://www.bilibili.com/video/BV1La4y177ak
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+      - url: "https://www.acfun.cn/v/ac17497100"
+        kind: replay
+        parts: 4
+        status: alive
+        account: acfun-fan-record-house
     contributed_by: data-agent
     time: 15:04
     duration_min: 287
@@ -592,6 +698,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kg1VWRA4Y6DMGbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvBNbKeovqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMamOdJeMPQro
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-21-live-01
@@ -626,6 +741,13 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8pa9v5EPKz5vVrqA
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩 17:00 起的约 2 小时 17 分"
+      - url: https://v.douyu.com/show/jwzOvp4GbLjvZVRm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-22-live-01
@@ -659,6 +781,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a2JEMJjbQm0MNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVrVg64MRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkV9ylO740XA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-23-live-01
@@ -734,6 +865,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkVgqlZ740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8pAZ8RMk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evy1g2ZNv8L62
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 B 站「秘密录像屋」BV1AT4y1L7sr
@@ -778,6 +918,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Bjq4MeYlan4M5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMdoGwRk7VLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvEK84eaM1Vw0
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 B 站「秘密录像屋」BV1zT4y1w76T
@@ -815,6 +964,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/n8GzMXr8xPyv6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGXpa3y7Obnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7oQ8l3YW1gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-27-live-01
@@ -860,6 +1018,7 @@
       - at: "02:51:27"
         label: "Inmost"
         game: inmost
+    note: "2026-12-12 核：斗鱼官方回看同日 15:07 开播、2 段各 119:59，合计 240 分，是斗鱼回看的 4 小时上限；B 站「女流录像小屋」BV1MK4y1e7Hs 4 个分 P 合计 244.6 分，游戏通关与片尾字幕在第 4 P 约 3700 秒前后，其后约 7 分钟（含斗鱼截断点之后的约 4.6 分钟）是静止的标题菜单，没有新内容，所以斗鱼回看已覆盖全部有内容的部分，条目时长按 B 站录像仍记 245。"
     sources:
       - url: https://www.bilibili.com/video/BV1MK4y1e7Hs
         kind: replay
@@ -870,6 +1029,12 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/85BAvq9QKYbvG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMdol43n7VLwb
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-30-live-01
@@ -936,6 +1101,9 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/brN0Mm2Q3p0WpyxA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-08-31-live-02
@@ -967,4 +1135,10 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/qJgOWxa5dgrvkVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMaml9QLMPQro
+        kind: replay
+        status: alive
     contributed_by: data-agent

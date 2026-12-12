@@ -70,6 +70,16 @@
             duration_sec: 42
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-03-03》，15 个分P 合计 7:18:17，录制窗口 2023-03-02 14:58→2023-03-02 22:16。整场录像跨越本日多个条目，本条目对应其中一段：2023-03-02-live-01、2023-03-02-live-02。 投稿标题写 2023-03-03，但分P 文件名录制时刻为 2023-03-02，按录制时刻记。"
         label: "当天两场合录：P9–P15 是这场（只录到前段）"
+      - url: https://v.douyu.com/show/r90XWgq8oaO7gk25
+        kind: replay
+        status: alive
+        label: "第3段约0:08:00起是这场"
+      - url: https://v.douyu.com/show/Kp1QM8gy3637k4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvb92ek0W462l
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-02-live-02
@@ -144,6 +154,16 @@
             duration_sec: 42
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-03-03》，15 个分P 合计 7:18:17，录制窗口 2023-03-02 14:58→2023-03-02 22:16。整场录像跨越本日多个条目，本条目对应其中一段：2023-03-02-live-01、2023-03-02-live-02。 投稿标题写 2023-03-03，但分P 文件名录制时刻为 2023-03-02，按录制时刻记。"
         label: "当天两场合录：P1–P8 是这场"
+      - url: https://v.douyu.com/show/yVY8Ww69dArMLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgq8j5b7gk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgq8oaO7gk25
+        kind: replay
+        status: alive
+        label: "第3段约0:08:00前是这场"
     contributed_by: data-agent
 
   - id: 2023-03-03-live-01
@@ -197,6 +217,18 @@
             title: "[2023-03-03 12-16-33][女流66][【今日双倍】中午12点继续卧龙正式版]"
             duration_sec: 27896
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-03 12-16-33][女流66][【今日双倍】中午12点继续卧龙正式版]》，1 个分P 合计 7:44:56，录制窗口 2023-03-03 12:16→2023-03-03 20:01。"
+      - url: https://v.douyu.com/show/GnzXvb92dYwW462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMk9BOxNv40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrKzEmk7edGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGEyrNLMObnd
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-04-live-01
@@ -273,6 +305,18 @@
             title: "女流66直播录像2023-03-04T19_53_27"
             duration_sec: 275
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-03-04》，16 个分P 合计 7:53:39，录制窗口 2023-03-04 12:04→2023-03-04 19:58。"
+      - url: https://v.douyu.com/show/GnzXvb92VKVW462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnrAG2PvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAby9QnWyJRP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJbymjmMNxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-05-live-01
@@ -365,6 +409,21 @@
             title: "[2023-03-05 19-32-19][女流66][【钻粉2.5倍】12点继续卧龙~~]"
             duration_sec: 2582
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-05 12-04-31][女流66][【钻粉2.5倍】12点继续卧龙~~]》，3 个分P 合计 8:08:59，录制窗口 2023-03-05 12:04→2023-03-05 20:15。"
+      - url: https://v.douyu.com/show/XqeO74Ay6A1MxywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox2762y6VV7Vz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJbyQA0MNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXm93BgW6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJbyQYkMNxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-08-live-01
@@ -435,6 +494,18 @@
             title: "女流66直播录像2023-03-08T19_03_18"
             duration_sec: 1550
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-03-08》，14 个分P 合计 7:12:09，录制窗口 2023-03-08 12:17→2023-03-08 19:29。"
+      - url: https://v.douyu.com/show/NVm0WKz3NoBMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7ZJQYoq7n5Zz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/3rob7jOVopkMgkZl
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W2m6gPJMA4Bz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-09-live-01
@@ -509,6 +580,15 @@
             title: "[2023-03-09 13-51-19][女流66][六大侠，要立志！]"
             duration_sec: 21488
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-09 13-51-19][女流66][六大侠，要立志！]》，1 个分P 合计 5:58:08，录制窗口 2023-03-09 13:51→2023-03-09 19:49。"
+      - url: https://v.douyu.com/show/DO84vrKwEow7edGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnrJxzZvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QJkQ9DMJzx8
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-10-live-01
@@ -583,6 +663,15 @@
             title: "[2023-03-10 12-31-31][女流66][六大侠，要立志！]"
             duration_sec: 21180
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-10 12-31-31][女流66][六大侠，要立志！]》，1 个分P 合计 5:53:00，录制窗口 2023-03-10 12:31→2023-03-10 18:24。"
+      - url: https://v.douyu.com/show/ZB5Kv9e6Komva93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QJkEbVMJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv3P61KX76PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-11-live-01
@@ -660,6 +749,18 @@
             title: "[2023-03-11 12-45-58][女流66][12点来,六大侠，要立志！]"
             duration_sec: 20856
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-11 12-24-12][女流66][12点来,六大侠，要立志！]》，2 个分P 合计 5:53:31，录制窗口 2023-03-11 12:24→2023-03-11 18:33。"
+      - url: https://v.douyu.com/show/yVmjvBb66pQvqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvBb66PdvqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKz3R0QMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74A6LaZMxywG
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-12-live-01
@@ -755,6 +856,18 @@
             title: "[2023-03-12 16-59-47][女流66][【钻粉2.5倍】六大侠，要立志！]"
             duration_sec: 5768
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-12 12-49-39][女流66][【钻粉2.5倍】六大侠，要立志！]》，7 个分P 合计 4:11:15，录制窗口 2023-03-12 12:49→2023-03-12 18:35。"
+      - url: https://v.douyu.com/show/NVm0WKz3qX8MJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVVPmjDMRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7oKmjOD71gLY
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Qyz171Z63pQMBJj9
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-15-live-01
@@ -1023,6 +1136,15 @@
             title: "[2023-03-18 13-01-31][女流66][156277直播间]"
             duration_sec: 18440
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-18 13-01-31][女流66][156277直播间]》，1 个分P 合计 5:07:20，录制窗口 2023-03-18 13:01→2023-03-18 18:08。"
+      - url: https://v.douyu.com/show/2V0JMVVg9kkMRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/qJgOWxZyD6K7kVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5PLgwLWVrqA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-20-live-01
@@ -1128,6 +1250,15 @@
             title: "女流66直播录像2023-03-24T18_09_44"
             duration_sec: 1238
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-03-24》，11 个分P 合计 5:33:18，录制窗口 2023-03-24 12:57→2023-03-24 18:30。"
+      - url: https://v.douyu.com/show/jNBdvnrwm9BvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8Ww6RXroMLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7oKaknp71gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-25-live-01
@@ -1205,6 +1336,18 @@
             title: "[2023-03-25 15-23-55][女流66][12点来继续clear]"
             duration_sec: 11645
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-25 12-00-41][女流66][12点来继续clear]》，2 个分P 合计 6:21:29，录制窗口 2023-03-25 12:00→2023-03-25 18:38。"
+      - url: https://v.douyu.com/show/yVmjvBbL5OzvqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVVLx3qMRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5PYP21WVrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnrwrlBvE2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-26-live-01
@@ -1288,6 +1431,18 @@
             title: "[2023-03-26 15-23-56][女流66][【钻粉2.5倍】继续clear]"
             duration_sec: 12601
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-26 12-05-02][女流66][【钻粉2.5倍】继续clear]》，2 个分P 合计 6:33:14，录制窗口 2023-03-26 12:05→2023-03-26 18:53。"
+      - url: https://v.douyu.com/show/kDe0W2m8XAnMA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvBbLzn6vqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evyxERGXW8L62
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5PYlJLWVrqA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-29-live-01
@@ -1354,6 +1509,10 @@
             title: "[2023-03-29 15-24-32][女流66][下午好呀大伙]"
             duration_sec: 15099
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-29 15-24-32][女流66][下午好呀大伙]》，1 个分P 合计 4:11:39，录制窗口 2023-03-29 15:24→2023-03-29 19:36。整场录像跨越本日多个条目，本条目对应其中一段：2023-03-29-live-01、2023-03-29-live-02。"
+        label: "当天两场合录：约1:55:30前是这场"
+      - url: https://v.douyu.com/show/6Aw87OOLxaj7YGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-03-29-live-02
@@ -1362,7 +1521,7 @@
     title: "生化危机编年史记"
     platform: douyu
     confidence: high
-    duration_min: 240
+    duration_min: 136
     cover: "https://tx-free-imgs.acfun.cn/newUpload/4397992_8f136c3ee1b6492199d4c48bf093cda2.jpeg?imageslim"
     games: []
     sources:
@@ -1416,6 +1575,7 @@
             title: "[2023-03-29 15-24-32][女流66][下午好呀大伙]"
             duration_sec: 15099
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「Zytau」《[2023-03-29 15-24-32][女流66][下午好呀大伙]》，1 个分P 合计 4:11:39，录制窗口 2023-03-29 15:24→2023-03-29 19:36。整场录像跨越本日多个条目，本条目对应其中一段：2023-03-29-live-01、2023-03-29-live-02。"
+        label: "当天两场合录：约1:55:30起是这场"
     contributed_by: data-agent
     tags: [一起See]
   - id: 2023-03-01-live-01
@@ -1428,6 +1588,12 @@
     cover: "https://sta-op.douyucdn.cn/vod-cover/2023/03/01/f8e292299b61225cf1536cbd22f8cf42.png"
     sources:
       - url: https://v.douyu.com/show/jNBdvnrApARvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87OOypkm7YGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMd4ZJYkMVLwb
         kind: replay
         status: alive
       - url: https://www.bilibili.com/video/BV1iT411v7Wa
@@ -1498,8 +1664,11 @@
           - page: 2
             title: "[2023-03-07 17-36-58][女流66][都让开，老六来了]"
             duration_sec: 9532
-        note: "2026-09-10 经 B 站空间接口枚举「Zytau」后补入。投稿标题内的日期、开播时刻（15-07-34）与房间标题「都让开，老六来了」均与本条目一致；录像 4:52:18 长于条目 duration_min 的 240 分钟。未逐P验证播放与完整性。"
+        note: "2026-09-10 经 B 站空间接口枚举「Zytau」后补入。投稿标题内的日期、开播时刻（15-07-34）与房间标题「都让开，老六来了」均与本条目一致；录像 4:52:18（292 分钟），条目 duration_min 现为 303 分钟。未逐P验证播放与完整性。"
       - url: https://v.douyu.com/show/DO84vrKwYYQ7edGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXmbr3VW6qyP
         kind: replay
         status: alive
       - url: "https://www.bilibili.com/video/BV1zY411B7eN"
@@ -1563,7 +1732,7 @@
           - page: 2
             title: "[2023-03-14 20-16-36][女流66][156277直播间]"
             duration_sec: 1903
-        note: "2026-09-10 投稿标题内的日期与开播时刻（13-12-22）同条目「13点场」一致。录像共 7:29:51，其中 P2 为当日 20:16 起的另一段，本条目 duration_min 记 120 分钟，二者出入尚未核实，未据此改动条目时长。未逐P验证播放与完整性。"
+        note: "2026-09-10 投稿标题内的日期与开播时刻（13-12-22）同条目「13点场」一致。录像共 7:29:51，其中 P2 为当日 20:16 起的另一段，本条目 duration_min 原记 120 分钟，已订正为 450 分钟（含 P2 的 20:16 起一段）。未逐P验证播放与完整性。"
       - url: https://v.douyu.com/show/yVmjvBbwgJdvqkNb
         kind: replay
         status: alive
@@ -1671,6 +1840,15 @@
       - url: https://v.douyu.com/show/4xq3WDpZYylWLGNz
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/X3JzMaOo8levPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvb9D58VW462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QJgoGrMJzx8
+        kind: replay
+        status: alive
       - url: "https://www.bilibili.com/video/BV19s4y1n7NY"
         kind: replay
         status: alive
@@ -1735,8 +1913,11 @@
           - page: 2
             title: "[2023-03-28 15-24-17][女流66][晚8点看wegame发布]"
             duration_sec: 21805
-        note: "2026-09-10 经 B 站空间接口枚举「Zytau」后补入。P2 的标题即本条目的房间标题「晚8点看wegame发布」，可确认同场；录像 7:37:08 长于条目 duration_min 的 240 分钟，13:34 起录，15:08–15:24 之间有约 16 分钟断点。未逐P验证播放与完整性。"
+        note: "2026-09-10 经 B 站空间接口枚举「Zytau」后补入。P2 的标题即本条目的房间标题「晚8点看wegame发布」，可确认同场；录像 7:37:08（457 分钟），条目 duration_min 现为 470 分钟，13:34 起录，15:08–15:24 之间有约 16 分钟断点。未逐P验证播放与完整性。"
       - url: https://v.douyu.com/show/6Aw87OOLyA07YGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7lJrONpWDk01
         kind: replay
         status: alive
       - url: "https://www.bilibili.com/video/BV1QT411q7vE"

@@ -33,6 +33,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8KxjMdJ0onYvVLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv3omVk4v6PYV
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5jQEka7VrqA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-02-live-01
@@ -60,6 +69,9 @@
             duration_sec: 6812
         note: "2026-09-10 经 B 站空间接口全量枚举该号投稿后补入；核对投稿标题中的直播日期、内容及分P元数据，总时长与条目 duration_min 吻合；未逐P验证播放与完整性。 该投稿对应当日 15:07 场《桥梁建造师 2》，不覆盖同日 20:01 的《硬核机甲》场（2020-06-02-live-02）。"
       - url: https://v.douyu.com/show/ERALvENpXLA71Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0MmOeRN3vpyxA
         kind: replay
         status: alive
     contributed_by: data-agent
@@ -107,6 +119,12 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a4Jj7l2pNL2WDk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJEz4Jm7Nxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-05-live-01
@@ -142,6 +160,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/4xq3WD2xdLj7LGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJEz1Jm7Nxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkDxjwKW40XA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-06-live-01
@@ -211,6 +238,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0zZVvPRpAEbMO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvndBqD0ME2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87Oax6G0WYGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-08-live-01
@@ -243,6 +279,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DrwnvzbnXNjvPNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv95aE09va93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJENOjZ7Nxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-09-live-01
@@ -256,6 +301,9 @@
     cover: "https://sta-op.douyucdn.cn/vod-cover/2020/06/10/54904aeade7f1815eddff25429f1c73b.png"
     sources:
       - url: https://v.douyu.com/show/worZv05Vn197JBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Drwnvzbn4VGvPNaX
         kind: replay
         status: alive
       - url: "https://www.bilibili.com/video/BV1qt411c7xR/?p=556"
@@ -337,6 +385,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkD0DQ0W40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrJxJjNvedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvbYZY5lW462l
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-13-live-01
@@ -375,6 +432,12 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/4xq3WD2NAjY7LGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKne43bMJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-14-live-01
@@ -475,6 +538,15 @@
       - url: https://v.douyu.com/show/qJgOWx2D1Xl7kVzL
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/JmbBMkDzNE9W40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrJ4VzYvedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXlY5JKM6qyP
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 11:51
     duration_min: 458
@@ -504,6 +576,18 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/aRbBv3oNZJyv6PYV
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYkBgOLv49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVJEwlGMRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvqxJnLbWG4Lm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-21-live-01
@@ -577,6 +661,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/NVm0WKnEgQVMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVJzl94MRY5k
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-24-live-01
@@ -613,6 +703,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kp1QM8204ykvk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAJq5reWyJRP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-26-live-01
@@ -647,6 +743,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/4xq3WD24mNg7LGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGoDwnrvObnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7ZGragyMn5Zz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-27-live-01
@@ -680,6 +785,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkDLKm9W40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXlOpbxM6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv05wKeR7JBk3
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-06-28-live-01
@@ -714,4 +828,10 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/kDe0W2RP6LgWA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWRPewnx7GbNA
+        kind: replay
+        status: alive
     contributed_by: data-agent

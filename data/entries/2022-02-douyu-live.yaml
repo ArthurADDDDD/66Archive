@@ -39,6 +39,12 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/2V0JMV0qPxAvRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv0al6Zo7JBk3
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-05-live-01
@@ -48,7 +54,7 @@
     title: "消逝的光芒2"
     platform: douyu
     confidence: high
-    duration_min: 402
+    duration_min: 266
     games: [dying-light-2]
     note: "B站「女流录像小屋」全长录播。"
     sources:
@@ -111,6 +117,21 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/85BAvqrDpzw7G4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYqLe38M49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXzLZqDv6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvLGLR8aWmO90
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox276QBAm8vVz8Z
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-08-live-01
@@ -136,6 +157,18 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/EO0XvNGL0qo7DrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMd9z0VgWVLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NbwE7ZVLbkk7n5Zz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPGLpkYWO4E2
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac33549272
@@ -155,6 +188,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/qJgOWxOVPdyMkVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5rdr3R7VrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXzJKEbv6qyP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-10-live-01
@@ -193,6 +235,12 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/85BAvqrlpPp7G4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/EO0XvNGdQLd7DrBd
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-13-live-01
@@ -210,6 +258,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/X3JzMaVrDPNWPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkbQDYw740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGQR5ayMObnd
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-16-live-01
@@ -226,6 +283,12 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/ERALvEwZypbM1Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8Ww3gy18WLOz9
+        kind: replay
+        status: alive
     contributed_by: data-agent
     games: [tribe-primitive-builder]
 
@@ -248,6 +311,13 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO742zQXrWxywG
+        kind: replay
+        status: alive
+        label: "第1段约1:12:00起是这场"
+      - url: https://v.douyu.com/show/2Bj8vGQGgEVMObnd
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-17-live-02
@@ -269,6 +339,10 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO742zQXrWxywG
+        kind: replay
+        status: alive
+        label: "第1段约1:12:00前是这场"
     contributed_by: data-agent
 
   - id: 2022-02-18-live-01
@@ -290,6 +364,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a2JEMJGqGymWNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGQGE4QMObnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox276QG22NvVz8Z
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-19-live-01
@@ -315,6 +398,12 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kp1QM8aGkaVWk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox276QG4jmvVz8Z
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac33710398
@@ -342,6 +431,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87O6J1ajvYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMABGrdqWyJRP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv32GBabW6PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac33724764
@@ -369,6 +467,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87O6JxQmvYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWRxkq4m7GbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJGqpboWNxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac33740743
@@ -396,6 +503,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/1LDR7Q048AOvJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkbxbm9740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87O696jDvYGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac33752405
@@ -423,6 +539,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0zZVvPGJgQEWO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMd90dNmWVLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87O69zpovYGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac33765609
@@ -446,6 +571,24 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/aRbBv32mzVbW6PYV
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvpBKAAxMZVRm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87O69LN0vYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7lDp0mp7Dk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMd90aAmWVLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrrq3lwvedGr
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-27-live-01
@@ -483,6 +626,24 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Aox276Qr268vVz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv0aVZ2Z7JBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv0aVY1Z7JBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzJnGdGvPNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvqrAqEq7G4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGQjKxrMObnd
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-28-live-01
@@ -515,6 +676,21 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8pa9v5r4kDP7VrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0MmbYo1kWpyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8Ww3x8DAWLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5r4nPl7VrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGQjVqrMObnd
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2022-02-14-live-01
     type: live

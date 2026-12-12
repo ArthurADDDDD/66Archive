@@ -19,6 +19,7 @@ import { ResumeStrip } from './Trail'
 import { SiteText } from './SiteText'
 import { ArchiveLiveAlert } from './ArchiveLiveAlert'
 import { useSiteTexts } from './LiveContentProvider'
+import { eraColors } from '@/config/site'
 
 type MonthSummary = {
   count: number
@@ -29,7 +30,7 @@ type MonthSummary = {
 }
 
 /** 构成条 / 词条时长 tag 共用的一组色板，只在同一张卡内部分配，不是跨页面的品牌色。 */
-const TITLE_PALETTE = ['#5BC8E8', '#E0A244', '#8B78E6']
+const TITLE_PALETTE = [eraColors.live, eraColors.video, '#8B78E6']
 const OTHER_SEGMENT_COLOR = '#3C4256'
 
 /** 把「前三标题的分钟数」换算成构成条的色段；未覆盖到的已知时长归进一段「其他」，不会凭空多出或漏掉。 */

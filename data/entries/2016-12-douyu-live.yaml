@@ -714,6 +714,23 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV1ds411a7iM
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 3
+        part_details:
+          - page: 1
+            title: "P4-12.28-健身"
+            duration_sec: 3161
+          - page: 2
+            title: "P5-12.28-健身"
+            duration_sec: 3857
+          - page: 3
+            title: "P6-12.28-健身"
+            duration_sec: 535
+        label: "补段（原编号 P4–P6）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 125 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: A站将同一场按 P1-P6 拆为两个投稿，合并为一场。

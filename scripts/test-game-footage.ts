@@ -106,9 +106,12 @@ const verified = get('2017-01-21-live-01')
 assert.strictEqual(gameFootageEntry(verified, verified.chapters!.find(chapter => chapter.gameId)!.gameId!), verified, 'located game chapters retain the existing per-part playback projection')
 assert.ok(gameFootageEntry(get('2016-01-24-live-01'), 'minecraft').gameFootageNotice, 'edited show source cannot stand in for MC recording')
 
+// 数据里的分 P 范围 label 会让来源算「已定位」；下面测的是未定位合集，所以先把 label 去掉。
+const unlabelled = <T extends { sources: Array<{ label?: string; url: string }> }>(entry: T): T => ({ ...entry, sources: entry.sources.map(source => ({ ...source, label: undefined, url: source.url.replace(/\?p=\d+$/, '') })) })
+
 // Real cross-game collections must not supply another game's playback fallback.
 for (const [id, game] of [['2020-05-09-live-01', 'maoxian-gongshe'], ['2020-05-09-live-02', 'project-winter']]) {
-  const original = get(id)
+  const original = unlabelled(get(id))
   const snapshot = JSON.stringify(original)
   const projected = gameFootageEntry(original, game)
   assert.ok(projected.sources.length > 0, 'independent AcFun sources remain available')
@@ -125,7 +128,7 @@ assert.ok(gameFootageEntry(locatedCollection, 'black-myth-wukong').sources.some(
 const basisCollection = get('2021-08-04-live-01')
 assert.strictEqual(gameFootageEntry(basisCollection, basisCollection.chapters!.find(chapter => chapter.gameId)!.gameId!), basisCollection, 'existing chapter/basis projection remains unchanged')
 
-const adventure = get('2020-05-09-live-01')
+const adventure = unlabelled(get('2020-05-09-live-01'))
 const sharedOnly = { ...adventure, sources: adventure.sources.filter(source => source.url.includes('BV15t4y117EG')) }
 const sharedOnlyView = gameFootageEntry(sharedOnly, adventure.games[0].id)
 assert.equal(sharedOnlyView.gameFootageNotice, 'unverified', 'ambiguous collection is unlocated, not missing')

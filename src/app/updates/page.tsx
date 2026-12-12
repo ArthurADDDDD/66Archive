@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { siteName } from '@/config/site'
 import { SiteFooter } from '@/components/primitives'
 import { UpdateTag } from '@/components/UpdateTag'
 import { UpdateCopy } from '@/components/UpdateCopy'
@@ -10,7 +11,7 @@ import { updateAnchor } from '@/lib/updates-feed'
 export const metadata = pageMetadata({
   path: '/updates/',
   title: '更新记录',
-  description: '女流档案馆的历次网站功能更新和精选补档记录，按时间查看。',
+  description: `${siteName}的历次网站功能更新和精选补档记录，按时间查看。`,
 })
 
 const history = getUpdateHistory()

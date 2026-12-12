@@ -47,6 +47,16 @@ export const FORMATS: Format[] = [
   { extension: 'webp', encode: (image) => image.webp({ quality: 74, effort: 4 }) },
 ]
 
+/** 目录不存在（新站还没有素材）按空处理。 */
+async function listDir(dir: string): Promise<string[]> {
+  try {
+    return await fs.readdir(dir)
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []
+    throw error
+  }
+}
+
 async function upToDate(source: string, destination: string) {
   try {
     const [src, dest] = await Promise.all([fs.stat(source), fs.stat(destination)])
@@ -57,8 +67,8 @@ async function upToDate(source: string, destination: string) {
 }
 
 async function main() {
-  const covers = (await fs.readdir(COVERS_DIR)).filter((name) => name.endsWith('.jpg')).sort()
-  const anniv = (await fs.readdir(ANNIV_DIR)).filter((name) => /^anniv_.+\.(jpg|png)$/i.test(name)).sort()
+  const covers = (await listDir(COVERS_DIR)).filter((name) => name.endsWith('.jpg')).sort()
+  const anniv = (await listDir(ANNIV_DIR)).filter((name) => /^anniv_.+\.(jpg|png)$/i.test(name)).sort()
   const files = [
     ...covers.map((name) => ({ dir: COVERS_DIR, name })),
     ...anniv.map((name) => ({ dir: ANNIV_DIR, name })),
@@ -86,8 +96,8 @@ async function main() {
   }
 
   const generated = [
-    ...(await fs.readdir(COVERS_DIR)).map((name) => path.join(COVERS_DIR, name)),
-    ...(await fs.readdir(ANNIV_DIR)).map((name) => path.join(ANNIV_DIR, name)),
+    ...(await listDir(COVERS_DIR)).map((name) => path.join(COVERS_DIR, name)),
+    ...(await listDir(ANNIV_DIR)).map((name) => path.join(ANNIV_DIR, name)),
   ].filter((file) => /\.w(360|720)\.(avif|webp)$/.test(file))
   const bytes = (await Promise.all(generated.map(async (file) => (await fs.stat(file)).size))).reduce((sum, size) => sum + size, 0)
 

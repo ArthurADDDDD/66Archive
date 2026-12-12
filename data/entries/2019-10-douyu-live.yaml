@@ -16,6 +16,12 @@
       - url: https://v.douyu.com/show/DrwnvzA54mOWPNaX
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/Bjq4MewgGZAv5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evybAzzR78L62
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-10-06-live-01
@@ -50,6 +56,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/jNBdvn29N4JvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKbEdobMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPmlL6o7O4E2
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-10-07-live-01
@@ -65,6 +80,34 @@
       - url: "https://www.bilibili.com/video/BV13J411c7Q7"
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/1LDR7QDxz4OvJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/3rob7jDdjLbWgkZl
+        kind: replay
+        status: alive
+      - url: https://www.bilibili.com/video/BV1VJ411c79i
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 5
+        part_details:
+          - page: 1
+            title: "P1-2019.10.7-游戏前聊10块钱的"
+            duration_sec: 1701
+          - page: 2
+            title: "P2-2019.10.7-过山车之星"
+            duration_sec: 2752
+          - page: 3
+            title: "P3-2019.10.7-过山车之星"
+            duration_sec: 2753
+          - page: 4
+            title: "P4-2019.10.7-过山车之星"
+            duration_sec: 3602
+          - page: 5
+            title: "P5-2019.10.7-过山车之星"
+            duration_sec: 3603
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 240 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
     games: [planet-zoo]
 
@@ -75,10 +118,41 @@
     title: "直播录像"
     platform: douyu
     confidence: medium
-    duration_min: 254
-    note: "B站「白陆゜」全长录播；标题仅含日期时间，未标注具体内容。"
+    duration_min: 280
+    note: "B站「白陆゜」全长录播；标题仅含日期时间，未标注具体内容。 2026-12-12 核：斗鱼官方回看同日 15:04 开播、3 段合计 4:40:22（280 分），B 站「女流录像小屋」BV1xE411o7k2 5 个分 P 合计 4:40:28，两者一致；原 254 分钟取自「白陆」录播，其第 3 P 结束约 18:35、第 4 P 才从 18:58 起，中间缺约 24 分钟。"
     sources:
       - url: "https://www.bilibili.com/video/BV1DE411f7VZ"
+        kind: replay
+        status: alive
+      - url: https://www.bilibili.com/video/BV1xE411o7k2
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 5
+        part_details:
+          - page: 1
+            title: "P1-2019.10.9-Trine 4"
+            duration_sec: 3602
+          - page: 2
+            title: "P2-2019.10.9-Trine 4"
+            duration_sec: 3604
+          - page: 3
+            title: "P3-2019.10.9-Trine 4"
+            duration_sec: 3602
+          - page: 4
+            title: "P4-2019.10.9-Trine 4"
+            duration_sec: 3603
+          - page: 5
+            title: "P5-2019.10.9-Trine 4"
+            duration_sec: 2417
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 280 分钟，未逐 P 验证播放。"
+      - url: https://v.douyu.com/show/8pa9v5jbNDR7VrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/qJgOWx2o5OG7kVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGogp2nvObnd
         kind: replay
         status: alive
     contributed_by: data-agent
@@ -97,6 +171,15 @@
       - url: "https://www.bilibili.com/video/BV1pE411o7UJ"
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/kDe0W2Rlj0XWA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzbjRjjvPNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74ebV0NMxywG
+        kind: replay
+        status: alive
     contributed_by: data-agent
     games: [trine-4]
 
@@ -111,6 +194,15 @@
     note: "B站「白陆゜」全长录播；标题仅含日期时间，未标注具体内容。"
     sources:
       - url: "https://www.bilibili.com/video/BV1wE411Z75K"
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXlDxrrM6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvqxjZmeWG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVY8WwZaO8EMLOz9
         kind: replay
         status: alive
     contributed_by: data-agent
@@ -173,6 +265,15 @@
       - url: "https://www.bilibili.com/video/BV1TE411C75c"
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/LDBbMAJ4mmVWyJRP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4Me4Djnq75Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJEwx1o7Nxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
     games: [a-knights-quest]
 
@@ -196,6 +297,9 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/aRbBv3o0w1bv6PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-10-17-live-01
@@ -228,6 +332,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/yVY8WwZXQAdMLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAJ4OjJWyJRP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7o6JAVQv1gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-10-18-live-01
@@ -278,6 +391,18 @@
       - url: "https://www.bilibili.com/video/BV1SE411k7vV"
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/ERALvENx6bx71Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Qyz171mw6ZQ7BJj9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJEwVOn7Nxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvENx69D71Vw0
+        kind: replay
+        status: alive
     contributed_by: data-agent
     games: [sos-fomt]
 
@@ -311,6 +436,18 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/3rob7j2bXPK7gkZl
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvB4xlqrMqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74exZ6NMxywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvbY8mNwW462l
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-10-21-live-01
@@ -343,6 +480,18 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0zZVvPRmRqmMO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/GnzXvbY4YO0W462l
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7o6k6Edv1gLY
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87OapaZ4WYGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-10-23-live-01
@@ -390,6 +539,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/aRbBv3opBN2v6PYV
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrJ6zoYvedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/6Aw87Oap1nZWYGkg
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-10-27-live-01
@@ -418,6 +576,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ERALvENgk5j71Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv05pwj97JBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMaGJ1AYvPQro
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-10-31-live-01
@@ -435,6 +602,15 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/jNBdvnddLzzME2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vrJJLg0vedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvB44JdrMqkNb
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-10-01-live-01
     type: live

@@ -13,6 +13,7 @@ import { Eyebrow } from './primitives'
 import { useLiveContent } from './LiveContentProvider'
 import { SiteText } from './SiteText'
 import { ChronicleEraNext, ChronicleEraTabs } from './ChronicleEraTabs'
+import { eraColors } from '@/config/site'
 
 /**
  * 故事模式：纵向编辑时间线（年份脊柱）。
@@ -52,7 +53,7 @@ export function StoryTimeline({
   return (
     <main className="ui-page-in site-container px-page pb-20">
       <section className="ui-reveal pb-8 pt-4 sm:py-12">
-        {eyebrow ?? <Eyebrow color="#5BC8E8"><SiteText id="chronicle-eyebrow" /></Eyebrow>}
+        {eyebrow ?? <Eyebrow color={eraColors.live}><SiteText id="chronicle-eyebrow" /></Eyebrow>}
         <h1 className="measure-hero mt-4 text-h1 font-semibold"><SiteText id="chronicle-title" /></h1>
         <p className="measure-body mt-5 text-body text-muted">
           <SiteText id="chronicle-lede" />

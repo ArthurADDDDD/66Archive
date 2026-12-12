@@ -21,10 +21,11 @@
         label: "世界游戏大全51"
         game: world-games-51
     sources:
-      - url: https://www.bilibili.com/video/BV1i54y157hs
+      - url: https://www.bilibili.com/video/BV1i54y157hs?p=6
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P6–P9 是这场"
       - url: "https://www.acfun.cn/v/ac28433673"
         kind: replay
         parts: 4
@@ -61,6 +62,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P1–P5 是这场"
       - url: "https://www.acfun.cn/v/ac28432400"
         kind: replay
         parts: 5
@@ -142,6 +144,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87OqXNPXWYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7Q3XdDrWJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7o32a0Q71gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac28482825
@@ -196,6 +207,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ZB5Kv9bK5PK7a93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7Q3EG1ZWJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnVGZ4qvE2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: A站将同一场按 P1-P8 拆为两个投稿，合并为一场。
@@ -231,6 +251,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/NVm0WKg2Q9PWJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgdm83gvgk25
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7Q3EyXZWJzx8
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac28520367
@@ -386,6 +415,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/n8GzMXB6Oebv6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74EYQreMxywG
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-05-12-live-01
@@ -420,6 +455,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8pa9v5529EDvVrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYleXYj749Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7lzb6zrWDk01
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac28686740
@@ -571,6 +615,15 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/yVmjvBYBKnoWqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVl2dmavRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7lzKg3rWDk01
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: A站将同一场直播拆为上下两个回放：ac28949045（P1-P3，159.5min）+ ac28949328（P4-P6，164.3min），已合并为一场完整直播，时长相加，只计
@@ -684,6 +737,40 @@
     title: "深海迷航"
     platform: douyu
     confidence: high
+    duration_min: 252
+    cover: "https://i0.hdslb.com/bfs/archive/d5f8f5aa643318992262f70d767e3c2a0da916ac.png"
+    games: [subnautica]
+    segments:
+      - at: "00:00:00"
+        label: "游戏前聊10块钱的"
+      - at: "00:13:46"
+        label: "深海迷航"
+      - at: "01:01:20"
+        label: "深海迷航"
+      - at: "01:48:58"
+        label: "深海迷航"
+      - at: "02:36:35"
+        label: "深海迷航"
+      - at: "03:24:12"
+        label: "深海迷航"
+    sources:
+      - url: https://www.bilibili.com/video/BV1gU4y1L7o3
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+      - url: "https://www.acfun.cn/v/ac29076827"
+        kind: replay
+        status: alive
+        account: acfun-fan-record-house
+    contributed_by: data-agent
+    note: "2026-12 核对：此前挂的 BV1pf4y1h73f、ac29116535 分 P 全写 2021.5.24，已移到 2021-05-24-live-01；本条改挂页名为 2021.5.22 的 BV1gU4y1L7o3（目录登记 251:48）与 ac29076827。两份均已逐页核对：B站 6 个分 P 合计 251:48（P1「游戏前聊10块钱的」13:46，P2–P6 均为深海迷航），A站 6 页分 P 名与时长一致（合计 251:44）；当天只有深海迷航一款，分段按 B站分 P 时长累加。"
+
+  - id: 2021-05-24-live-01
+    type: live
+    date: "2021-05-24"
+    title: "深海迷航"
+    platform: douyu
+    confidence: high
     duration_min: 271
     cover: "https://i0.hdslb.com/bfs/archive/d5f8f5aa643318992262f70d767e3c2a0da916ac.png"
     games: [subnautica]
@@ -711,17 +798,7 @@
         status: alive
         account: acfun-fan-record-house
     contributed_by: data-agent
-
-  - id: 2021-05-24-live-01
-    type: live
-    date: "2021-05-24"
-    title: "深海迷航"
-    platform: douyu
-    confidence: medium
-    no_public_replay: true
-    games: [subnautica]
-    contributed_by: data-agent
-    note: "直播日与内容取自贴吧逐日直播记录（同期吧务整理，属转述证据）：「游戏：深海迷航/ Subnautica」（https://tieba.baidu.com/p/7179137062 134 楼）。档案此前缺这一天，前后几天的条目与贴吧记录一致，无矛盾。公开录像暂未找到：本轮只核对了仓内已有的各录像目录（B站女流录像小屋/秘密录像屋/仓储员/KassyTan/zytau、A站两个搬运号、优酷号等），没有逐一在各平台重新检索，不代表确无录像。 2026-09-29：B站、AcFun、YouTube 全站检索与女流吧检索均未找到可播放的公开录像，标为 no_public_replay；开播日期与内容以上述旁证为准，录像有待私人存档补档。"
+    note: "直播日与内容取自贴吧逐日直播记录（同期吧务整理，属转述证据）：「游戏：深海迷航/ Subnautica」（https://tieba.baidu.com/p/7179137062 134 楼）。档案此前缺这一天，前后几天的条目与贴吧记录一致，无矛盾。（2026-09-29 曾标为无公开录像；2026-12 核对：BV1pf4y1h73f（6 页页名均为 2021.5.24，投稿 05-25）与 ac29116535 原误挂在 05-22 条目，已移到本条，不再标 no_public_replay。）"
 
   - id: 2021-05-25-live-01
     type: live

@@ -113,6 +113,7 @@
           - page: 3
             title: 8月5日 16点场 P3
             duration_sec: 2718
+        label: "当天两场合录：P1–P3 是这场"
       - url: https://www.bilibili.com/video/BV1ASMk6EE2z
         account: bili-fan-clean-replay
         kind: replay
@@ -127,6 +128,7 @@
           - page: 3
             title: 8月5日 16点场 P3
             duration_sec: 2718
+        label: "当天两场合录：P1–P3 是这场"
     contributed_by: data-agent
 
     duration_min: 165
@@ -162,7 +164,7 @@
         kind: replay
         status: alive
         account: bili-fan-bulanbot
-      - url: https://www.bilibili.com/video/BV1jnMk6MEi1
+      - url: https://www.bilibili.com/video/BV1jnMk6MEi1?p=4
         account: bili-fan-clean-replay
         kind: replay
         status: alive
@@ -176,7 +178,8 @@
           - page: 6
             title: 8月5日 22点场 P6
             duration_sec: 702
-      - url: https://www.bilibili.com/video/BV1ASMk6EE2z
+        label: "当天两场合录：P4–P6 是这场"
+      - url: https://www.bilibili.com/video/BV1ASMk6EE2z?p=4
         account: bili-fan-clean-replay
         kind: replay
         status: alive
@@ -190,6 +193,7 @@
           - page: 6
             title: 8月5日 22点场 P6
             duration_sec: 702
+        label: "当天两场合录：P4–P6 是这场"
       - url: "https://www.bilibili.com/video/BV1D1M26qEF4"
         kind: replay
         status: alive

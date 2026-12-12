@@ -30,6 +30,7 @@
     "test:today-history": "tsx scripts/test-today-history.ts",
     "test:analytics": "tsx scripts/test-site-analytics.ts",
     "test:site-texts": "tsx scripts/test-site-texts.ts",
+    "test:site-config": "tsx scripts/test-site-config.ts",
     "test:entry-day-link": "tsx scripts/test-entry-day-link.ts",
     "test:lazy-calibration": "tsx scripts/test-lazy-calibration-chunk.ts",
     "test:share-moment": "tsx scripts/test-share-moment.ts",
@@ -50,6 +51,7 @@
     "dev:timelines": "node scripts/icons/generate-site-icons.mjs && NODE_ENV=development ARCHIVE_TIMELINE_PREVIEW=.local/game-timelines-preview.json CONTENT_BAKE_ORIGIN=off NODE_OPTIONS=--max-old-space-size=768 next dev --hostname 127.0.0.1 --port 3012",
     "test:site-icons": "node scripts/test-site-icons.mjs",
     "test:source-links": "tsx scripts/test-source-links.tsx",
+    "test:shared-source-ranges": "tsx scripts/test-shared-source-ranges.ts",
     "test:tap-targets": "node scripts/test-tap-targets.mjs",
     "test:entry-neighbors": "tsx scripts/test-entry-neighbors.ts"
   },

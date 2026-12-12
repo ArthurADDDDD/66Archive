@@ -67,6 +67,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/EO0XvNzojm8vDrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVl8ar5vRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvEa3gpbv1Vw0
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac27550993
@@ -103,6 +112,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkZk5RO740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74EVXnrMxywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evy2l5Lx78L62
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac27573053
@@ -145,6 +163,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkZkmBe740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/4xq3WDgVDdjMLGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox2760OKPmWVz8Z
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac27601608
@@ -187,6 +214,12 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/X3JzMa5RaKLMPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYlR2VN749Ad
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac27620098
@@ -290,6 +323,15 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87OqzZo4WYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/3rob7jK0arjMgkZl
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MejEJNzW5Ea8
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac27736681
@@ -448,6 +490,13 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/4xq3WDg95QbMLGNz
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩 17:10 起的约 2 小时 37 分"
+      - url: https://v.douyu.com/show/0zZVvPVZOw3MO4E2
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-04-19-live-01
@@ -544,6 +593,12 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/2Bj8vGmOd6rMObnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMa5g2LeMPQro
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac28077075
@@ -581,6 +636,12 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vro03PN7edGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv35OGEyM6PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac28080719
@@ -612,6 +673,12 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/3rob7jKkQ63MgkZl
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvBY1pONWqkNb
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-04-23-live-01
@@ -672,6 +739,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P1–P5 是这场"
       - url: "https://www.acfun.cn/v/ac28159371"
         kind: replay
         parts: 5
@@ -699,10 +767,11 @@
         label: "永劫无间"
         game: naraka-bladepoint
     sources:
-      - url: https://www.bilibili.com/video/BV1KV411J7QP
+      - url: https://www.bilibili.com/video/BV1KV411J7QP?p=6
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "当天两场合录：P6–P8 是这场"
       - url: "https://www.acfun.cn/v/ac28159717"
         kind: replay
         parts: 3
@@ -792,6 +861,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kg1VWRO9ekovGbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MejGDdAW5Ea8
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: A站页面标题将同一场误写成 4.19，且分P拆为 ac28284810(P1-P5) 与 ac28284808(P6-P7)；内部文件名均为 2021.4.26，合并为一场，不另计

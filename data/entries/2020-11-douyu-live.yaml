@@ -102,6 +102,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/brN0Mm26bwbWpyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0Mm26bleWpyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv3Vy2RXW6PYV
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-04-live-01
@@ -137,6 +146,10 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87OmwDODWYGkg
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 2 小时"
     contributed_by: data-agent
 
   - id: 2020-11-06-live-01
@@ -171,6 +184,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a4Jj7l36yBqvDk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8pnzpwMk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWRADwrLMGbNA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-07-live-01
@@ -206,6 +228,15 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/EO0XvNRkXAnvDrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5En4YLvVrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv9QnaJZva93x
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-08-live-01
@@ -271,6 +302,12 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkVaNm0740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7oQ2xZ5W1gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-10-live-01
@@ -337,6 +374,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ZB5Kv9Qkz4jva93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvEKEoNbM1Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAoZYYBvyJRP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-12-live-01
@@ -552,6 +598,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0zZVvPxjxKYvO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv0NRN1RMJBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvBNa4L5vqkNb
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-19-live-01
@@ -590,6 +645,12 @@
       - url: https://v.douyu.com/show/1LDR7QG6XlgWJzx8
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/n8GzMXr6Ryrv6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MeY6GyQM5Ea8
+        kind: replay
+        status: alive
     contributed_by: data-agent
     time: 15:04
     duration_min: 345
@@ -625,6 +686,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8pa9v5EBn3avVrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnZLl1RvE2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzmLq3QWPNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-21-live-01
@@ -726,6 +796,15 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/mPyq7oQRZx5W1gLY
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox2769bQe8vVz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv0Nmod9MJBk3
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-24-live-01
@@ -733,10 +812,22 @@
     date: "2020-11-24"
     title: "恶魔之魂"
     platform: douyu
+    confidence: low
+    no_public_replay: true
+    games: [demons-souls]
+    note: "女流吧的逐日记录写这一天也玩了恶魔之魂，但斗鱼回看里没有这一天的场次。此前挂在这里的两份录像对比后是 11-25 那场，已移过去；这一天暂时没有找到录像，条目先保留。"
+    contributed_by: data-agent
+
+  - id: 2020-11-25-live-01
+    cover: "/images/covers/2020-11-25-live-01.jpg"
+    type: live
+    date: "2020-11-25"
+    title: "恶魔之魂"
+    platform: douyu
     confidence: high
     duration_min: 235
-    cover: "https://i0.hdslb.com/bfs/archive/cb6bb7d426a067aa74a0c11062817200b5e48629.png"
     games: [demons-souls]
+    note: "女流吧《2020年直播记录》记为‘11.25 恶魔之魂重制版’；B 站完整录播标题含直播日期，2P 合计 3:54:59。另有两份录像小屋的分段录像，稿件标题写成了 11.24，实为这一场。"
     segments:
       - at: "00:00:00"
         label: "佩奇又见佩奇"
@@ -750,6 +841,11 @@
         label: "恶魔之魂"
         game: demons-souls
     sources:
+      - url: https://www.bilibili.com/video/BV1PK4y1776Q
+        kind: replay
+        parts: 2
+        status: alive
+        account: bili-fan-secret-house
       - url: https://www.bilibili.com/video/BV1Mv411b76N
         kind: replay
         status: alive
@@ -759,24 +855,6 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
-    contributed_by: data-agent
-
-  - id: 2020-11-25-live-01
-    cover: "/images/covers/2020-11-25-live-01.jpg"
-    type: live
-    date: "2020-11-25"
-    title: "恶魔之魂"
-    platform: douyu
-    confidence: high
-    duration_min: 235
-    games: [demons-souls]
-    note: "女流吧《2020年直播记录》记为‘11.25 恶魔之魂重制版’；B 站完整录播标题含直播日期，2P 合计 3:54:59。"
-    sources:
-      - url: https://www.bilibili.com/video/BV1PK4y1776Q
-        kind: replay
-        parts: 2
-        status: alive
-        account: bili-fan-secret-house
     contributed_by: data-agent
 
   - id: 2020-11-27-live-01
@@ -814,6 +892,10 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DrwnvzmobZmWPNaX
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 2 小时"
     contributed_by: data-agent
     note: "2026-09-24 task-053：时长按已挂的录像小屋 8P 共 402 分钟订正。"
 
@@ -852,6 +934,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kp1QM8pV356Mk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvq93GjyvG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5EAeaRvVrqA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-11-29-live-01

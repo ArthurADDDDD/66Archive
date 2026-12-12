@@ -20,6 +20,7 @@ import { popularIndexUrl } from '@/lib/popular-index-url'
 import { LiveStatsSection as Section } from '@/components/LiveStatsSection'
 import { buildCoverage } from '@/lib/coverage'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
+import { fanName, eraColors, palette } from '@/config/site'
 import { getGameProfile } from '@/lib/narrative'
 import { buildSeriesList } from '@/lib/series'
 import { allGameIds } from '@/lib/narrative'
@@ -146,21 +147,21 @@ export default async function StatsPage() {
     {
       id: 'video',
       label: '视频时期',
-      color: '#E0A244',
+      color: eraColors.video,
       from: 2010,
       entries: timeline.filter((e) => e.date < firstLiveDate),
     },
     {
       id: 'douyu',
       label: '斗鱼时期',
-      color: '#5BC8E8',
+      color: eraColors.live,
       from: 2015,
       entries: timeline.filter((e) => e.date >= firstLiveDate && (firstDouyinDate === '' || e.date < firstDouyinDate)),
     },
     {
       id: 'douyin',
       label: '现在',
-      color: '#FF6B75',
+      color: eraColors.douyin,
       from: 2024,
       entries: timeline.filter((e) => firstDouyinDate !== '' && e.date >= firstDouyinDate),
     },
@@ -214,7 +215,7 @@ export default async function StatsPage() {
         <section className="site-container-wide px-page pb-[clamp(3rem,7vh,7rem)] pt-[clamp(2.5rem,6vh,6rem)]">
           <LivePageHeader
             pageId="stats"
-            eyebrowColor="#E5568A"
+            eyebrowColor={palette.today}
             wide
           />
           {/* 这一页说的是「我们」，那就先说此刻这里有谁、一共来过多少人。两者都拿不到就都不出现。 */}
@@ -231,7 +232,7 @@ export default async function StatsPage() {
         */}
         <PopularContent
           labelIndexUrl={popularIndexUrl()}
-          questionId="stats-q-popular" fallback="水友们最爱点开哪些记录？"
+          questionId="stats-q-popular" fallback={`${fanName}们最爱点开哪些记录？`}
           accent="#7BD88F"
           legend={<SiteText id="stats-popular-legend" />}
         />
@@ -252,7 +253,7 @@ export default async function StatsPage() {
         */}
 
         {/* 01 哪一年留下的记录最多？ */}
-        <Section questionId="stats-q-busiest-year" fallback="哪一年留下的记录最多？" accent="#E0A244">
+        <Section questionId="stats-q-busiest-year" fallback="哪一年留下的记录最多？" accent={eraColors.video}>
           <YearBarChart rows={yearRows} topYear={topYear} />
           <Observation>
             <SiteText id="stats-busiest-summary" vars={{ year: topYear, count: topCount.toLocaleString() }} />
@@ -264,7 +265,7 @@ export default async function StatsPage() {
         </Section>
 
         {/* 02 哪些游戏陪得最久？ */}
-        <Section questionId="stats-q-longest-games" fallback="哪些游戏陪得最久？" accent="#E5568A">
+        <Section questionId="stats-q-longest-games" fallback="哪些游戏陪得最久？" accent={palette.today}>
           <div className="space-y-3">
             {longest.map((p, i) => (
               <Link prefetch={false} key={p.id} href={`/games/${p.id}/`} className="group block">
@@ -281,11 +282,11 @@ export default async function StatsPage() {
                 <div className="relative mt-1.5 h-[6px] overflow-hidden rounded-full bg-raised">
                   <span
                     className="absolute inset-y-0 left-0 rounded-full opacity-30"
-                    style={{ width: `${(p.timeView.upperMinutes / maxMinutes) * 100}%`, background: '#E5568A' }}
+                    style={{ width: `${(p.timeView.upperMinutes / maxMinutes) * 100}%`, background: palette.today }}
                   />
                   <span
                     className="absolute inset-y-0 left-0 rounded-full transition-[filter] group-hover:brightness-150"
-                    style={{ width: `${(p.timeView.associatedMinutes / maxMinutes) * 100}%`, background: '#E5568A' }}
+                    style={{ width: `${(p.timeView.associatedMinutes / maxMinutes) * 100}%`, background: palette.today }}
                   />
                 </div>
               </Link>
@@ -302,7 +303,7 @@ export default async function StatsPage() {
         {SHOW_RETURNING_GAMES && (
           <Section
             questionId="stats-q-returning-games" fallback="哪些游戏，隔了几年还会回来？"
-            accent="#5BC8E8"
+            accent={eraColors.live}
             legend={`一格一年（${firstArchiveYear} — ${lastArchiveYear}）· 亮起来＝这一年打过，暗格＝这一年没碰过`}
           >
             <YearAxis from={firstArchiveYear} to={lastArchiveYear} className="mb-1.5" />
@@ -327,7 +328,7 @@ export default async function StatsPage() {
                         else acc.push({ year: y, count: 1 })
                         return acc
                       }, [])}
-                      color="#5BC8E8"
+                      color={eraColors.live}
                       unit="场"
                       compact
                       showAxis={false}
@@ -343,7 +344,7 @@ export default async function StatsPage() {
         )}
 
         {/* 04 时代如何变化？ */}
-        <Section questionId="stats-q-eras" fallback="时代如何变化？" accent="#FF6B75">
+        <Section questionId="stats-q-eras" fallback="时代如何变化？" accent={eraColors.douyin}>
           <div className="grid gap-3 sm:grid-cols-3">
             {eras.map((era) => (
               <Link
@@ -432,7 +433,7 @@ export default async function StatsPage() {
         {/* 07 档案还有多少空白？ */}
         <Section
           questionId="stats-q-gaps" fallback="档案还有多少空白？"
-          accent="#5BC8E8"
+          accent={eraColors.live}
           legend={<SiteText id="stats-gaps-legend" />}
         >
           <CoverageGaps coverage={coverage} />

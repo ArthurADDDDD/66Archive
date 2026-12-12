@@ -22,6 +22,16 @@ const FORMATS: Format[] = [
   { extension: 'webp', encode: (image) => image.webp({ quality: 74, effort: 4 }) },
 ]
 
+/** 目录不存在（新站还没有素材）按空处理。 */
+async function listDir(dir: string): Promise<string[]> {
+  try {
+    return await fs.readdir(dir)
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return []
+    throw error
+  }
+}
+
 async function upToDate(source: string, destination: string) {
   try {
     const [src, dest] = await Promise.all([fs.stat(source), fs.stat(destination)])
@@ -32,7 +42,7 @@ async function upToDate(source: string, destination: string) {
 }
 
 async function main() {
-  const files = (await fs.readdir(PHOTOS_DIR)).filter((name) => name.endsWith('.thumb.jpg')).sort()
+  const files = (await listDir(PHOTOS_DIR)).filter((name) => name.endsWith('.thumb.jpg')).sort()
   let built = 0
   let reused = 0
 
@@ -57,7 +67,7 @@ async function main() {
 
   // 灯箱大图：不缩尺寸，只转 webp。理由与档位选择见 lib/gallery-photos.ts 的
   // `galleryFullSource`——这批原图本来就只有 1,048 px 中位宽，能省的是编码不是尺寸。
-  const originals = (await fs.readdir(PHOTOS_DIR))
+  const originals = (await listDir(PHOTOS_DIR))
     .filter((name) => name.endsWith('.jpg') && !name.endsWith('.thumb.jpg'))
     .sort()
   let fullBuilt = 0
@@ -74,7 +84,7 @@ async function main() {
   }
   console.log(`灯箱大图：${originals.length} 张；新生成 ${fullBuilt} 个，复用 ${fullReused} 个`)
 
-  const generated = (await fs.readdir(PHOTOS_DIR)).filter((name) => /\.thumb-(360|720)\.(avif|webp)$/.test(name))
+  const generated = (await listDir(PHOTOS_DIR)).filter((name) => /\.thumb-(360|720)\.(avif|webp)$/.test(name))
   const bytes = (await Promise.all(generated.map(async (name) => (await fs.stat(path.join(PHOTOS_DIR, name))).size))).reduce(
     (sum, size) => sum + size,
     0,

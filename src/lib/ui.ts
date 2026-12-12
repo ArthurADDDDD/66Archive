@@ -1,4 +1,5 @@
 import type { TimelineEntry } from './data'
+import { eraColors, palette } from '@/config/site'
 
 /**
  * 时长条在常见区间内保持线性，但设置上限，避免补齐长直播时长后
@@ -50,8 +51,8 @@ const GAME_COLORS = [
  * 服务端和客户端也不会各渲染出一种颜色。相邻年份必然落在不同色相上。
  */
 const YEAR_COLORS = [
-  '#5BC8E8', '#E0A244', '#A78BFA', '#7FD6B8',
-  '#FF6B75', '#8FB8E8', '#E5568A', '#B9CE7F',
+  eraColors.live, eraColors.video, '#A78BFA', '#7FD6B8',
+  eraColors.douyin, '#8FB8E8', palette.today, '#B9CE7F',
 ]
 
 /** 年份未定的那一桶不参与配色：它不是某一年，给个中性灰。 */

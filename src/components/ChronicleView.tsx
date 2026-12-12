@@ -14,6 +14,7 @@ import { ChronicleMobileNav } from './ChronicleMobileNav'
 import { flashLandedTarget } from '@/lib/landing-flash'
 import { SiteFooter } from './primitives'
 import { CHRONICLE_ERAS, DEFAULT_CHRONICLE_ERA, eraOfYear, isChronicleEra, type ChronicleEraId } from '@/lib/chronicle-eras'
+import { eraColors } from '@/config/site'
 
 /**
  * 编年史：故事模式。年份脊柱时间线，条目仍由 STORY_ACTS 策展。
@@ -96,7 +97,7 @@ export function ChronicleView({
     }
     const first = window.setTimeout(() => {
       const target = land()
-      if (targetId && target) flashLandedTarget(targetId, CHRONICLE_ERAS.find((item) => item.id === era)?.color ?? '#5BC8E8')
+      if (targetId && target) flashLandedTarget(targetId, CHRONICLE_ERAS.find((item) => item.id === era)?.color ?? eraColors.live)
       writeUrl()
     }, 0)
     // 轨道跳转时 Next 会在稍后用它记下的地址（没有 ?era=）再同步一次，所以这里再写一遍。
