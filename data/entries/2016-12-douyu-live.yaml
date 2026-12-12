@@ -682,7 +682,7 @@
     confidence: high
     tags:
       - 健身
-    duration_min: 233
+    duration_min: 299
     cover: "https://i0.hdslb.com/bfs/archive/a36cd5165e259a2ed96824202dd5f8b2ba59135f.jpg"
     games:
       - owlboy
@@ -693,11 +693,11 @@
         label: "P2-12.28-猫头鹰男孩(Owlboy)"
       - at: "01:47:23"
         label: "P3-12.28-猫头鹰男孩(Owlboy)"
-      - at: "01:47:24"
+      - at: "02:53:01"
         label: "P4-12.28-健身"
-      - at: "02:39:42"
+      - at: "03:45:42"
         label: "P5-12.28-健身"
-      - at: "03:43:59"
+      - at: "04:49:59"
         label: "P6-12.28-健身"
     sources:
       - url: https://www.bilibili.com/video/BV1ds411a7bi
@@ -733,7 +733,7 @@
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 125 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
-    note: A站将同一场按 P1-P6 拆为两个投稿，合并为一场。
+    note: "A站将同一场按 P1-P6 拆为两个投稿，合并为一场。 2026-12-13 核：A站 P3 只有 2 秒（文件坏了），原 233 分和 P4 起点 01:47:24 都是少了 P3 算出来的；B站 BV1ds411a7bi 的 P3 是 65:38 的完整猫头鹰男孩（开头、中段、末尾暂停菜单截帧都是游戏，与 P2 末尾、P4 健身开头都不重复），B站 6 个分P合计 298.9 分（1982+4461+3938+3161+3857+535 秒），故时长改为 299，P4–P6 起点按 B站分P长度改为 02:53:01、03:45:42、04:49:59。"
   - id: 2016-12-30-live-01
     type: live
     date: "2016-12-30"
