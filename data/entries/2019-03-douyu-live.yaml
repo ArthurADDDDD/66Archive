@@ -382,6 +382,7 @@
       - url: https://v.douyu.com/show/Kp1QM8XRxbwMk4bj
         kind: replay
         status: alive
+        label: "斗鱼回看只剩前 2 小时"
     contributed_by: data-agent
 
   - id: 2019-03-13-live-01
@@ -415,6 +416,7 @@
       - url: https://v.douyu.com/show/Kg1VWRG4AmrvGbNA
         kind: replay
         status: alive
+        label: "斗鱼回看只剩开头 23 分钟"
     contributed_by: data-agent
 
   - id: 2019-03-14-live-01

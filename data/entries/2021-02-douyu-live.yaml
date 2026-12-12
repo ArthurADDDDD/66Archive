@@ -481,6 +481,7 @@
       - url: https://v.douyu.com/show/4xq3WDg2OVgMLGNz
         kind: replay
         status: alive
+        label: "斗鱼回看只剩开头 8 分钟"
     contributed_by: data-agent
 
   - id: 2021-02-14-live-02

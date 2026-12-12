@@ -2297,6 +2297,7 @@
       - url: https://v.douyu.com/show/Aox276DN6zmWVz8Z
         kind: replay
         status: alive
+        label: "斗鱼回看到 16:51 为止，最后约 70 分钟没有"
       - url: https://www.bilibili.com/video/BV1rs4y1q7hq
         kind: replay
         status: alive
