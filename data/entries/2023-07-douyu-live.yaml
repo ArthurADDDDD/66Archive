@@ -1138,18 +1138,25 @@
   - id: 2023-07-15-live-01
     type: live
     date: "2023-07-15"
-    title: "永劫无间"
+    title: "街霸6 / 永劫无间"
     platform: douyu
     confidence: high
     duration_min: 288
     cover: "https://i0.hdslb.com/bfs/archive/44d3719bec85bc14111a0f2d700b59c13e00e6da.jpg"
-    games: [naraka-bladepoint]
+    games: [street-fighter-6, naraka-bladepoint]
+    segments:
+      - at: "00:00:00"
+        game: street-fighter-6
+        label: "街霸6"
+      - at: "03:25:00"
+        game: naraka-bladepoint
+        label: "永劫无间"
     sources:
       - url: https://www.bilibili.com/video/BV1vV4y1b7rG
         kind: replay
         status: alive
         account: bili-fan-record-house
-        note: "同一天同一搬运方，A 站两条分 P 与本条 B 站稿件时长一致（288 分钟），应为同一场录像；但 A 站标题写《永劫无间》、B 站标题写《街霸6》，游戏名互相矛盾，未核实哪一侧标题有误，条目标题与 games 保持原状待人工判定。"
+        note: "同一天同一搬运方，A 站两条分 P 与本条 B 站稿件时长一致（288 分钟），应为同一场录像；A 站标题写《永劫无间》、B 站标题写《街霸6》，两边各对一半：2026-12-12 截帧核对，本录像前约 3 小时 25 分是街霸6（窗口标题 Street Fighter 6），约 12400 秒处桌面启动永劫无间（任务栏 18:43），其后都是永劫无间。"
       - url: "https://www.acfun.cn/v/ac41846278"
         kind: replay
         parts: 1
