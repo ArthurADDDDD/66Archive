@@ -1473,7 +1473,7 @@
     title: "斗鱼高校音乐盛典"
     platform: douyu
     confidence: high
-    duration_min: 308
+    duration_min: 144
     cover: "https://i0.hdslb.com/bfs/archive/4b45b81a47043b3511defbd920f7b349f840e2e9.jpg"
     games: []
     tags: [户外, 发布会]
@@ -1541,6 +1541,7 @@
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-05-22》，15 个分P 合计 8:53:02，录制窗口 2023-05-22 11:44→2023-05-22 20:37。P14–P15（18:01—20:37）为本场音乐盛典；P1–P13 是此前的塞尔达传说场，见 2023-05-22-live-02。"
         label: "当天两场合录：P14–P15 是这场"
     contributed_by: data-agent
+    note: "2026-12-12 核：原 308 分钟是同日上午塞尔达场的斗鱼回看总长，不属于本场；录像小屋《女流-2023.5.22-斗鱼高校音乐盛典》单 P 144 分钟，KassyTan 分 P 录制窗口 18:01:22 起的 P14 同为 144 分钟，两者一致，故改为 144（其后 P15 约 11 分钟未计入）。"
 
   - id: 2023-05-23-live-01
     type: live
