@@ -98,6 +98,18 @@
       - url: https://v.douyu.com/show/Kg1VWRxneax7GbNA
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1h3411j7i1
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P3）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 189 分钟，未逐 P 验证播放。"
+      - url: https://www.bilibili.com/video/BV1AL411N72A
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（原编号 P4）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 189 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
   - id: 2022-03-04-live-01

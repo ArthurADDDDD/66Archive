@@ -62,6 +62,12 @@
       - url: https://v.douyu.com/show/XqeO74AxkwnMxywG
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1RY411f7Xd
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        label: "补段（同日另一份投稿）"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 104 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
   - id: 2022-11-03-live-01
