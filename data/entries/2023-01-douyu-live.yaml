@@ -5,7 +5,7 @@
     series: xinling-pishuang
     platform: douyu
     confidence: high
-    duration_min: 228
+    duration_min: 249
     cover: "https://i0.hdslb.com/bfs/archive/59f3b763b778746e8511c7e08142b0edcd05ed7a.jpg"
     games: []
     tags: [心灵砒霜]
@@ -64,7 +64,7 @@
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 249 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac40339694
+    note: 补入 A站互补回放：ac40339694 2026-12-12 核：斗鱼官方回看同日 15:08 开播、3 段合计 4:09:03（249 分），B 站「女流录像小屋」BV1oD4y157is 投稿总长 249 分，两者一致；KassyTan 分 P 录制窗口 15:10 至 19:17，终点与斗鱼回看结束时刻（约 19:17）吻合。
   - id: 2023-01-02-live-01
     cover: "https://i2.hdslb.com/bfs/archive/6b6f173fa564aabe3b91e701960450ef22d2ae02.jpg"
     type: live

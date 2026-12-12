@@ -118,8 +118,8 @@
     title: "直播录像"
     platform: douyu
     confidence: medium
-    duration_min: 254
-    note: "B站「白陆゜」全长录播；标题仅含日期时间，未标注具体内容。"
+    duration_min: 280
+    note: "B站「白陆゜」全长录播；标题仅含日期时间，未标注具体内容。 2026-12-12 核：斗鱼官方回看同日 15:04 开播、3 段合计 4:40:22（280 分），B 站「女流录像小屋」BV1xE411o7k2 5 个分 P 合计 4:40:28，两者一致；原 254 分钟取自「白陆」录播，其第 3 P 结束约 18:35、第 4 P 才从 18:58 起，中间缺约 24 分钟。"
     sources:
       - url: "https://www.bilibili.com/video/BV1DE411f7VZ"
         kind: replay
