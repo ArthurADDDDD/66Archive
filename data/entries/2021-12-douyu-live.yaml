@@ -833,6 +833,18 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/wLjGvLGb5daWmO90
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMV0ybDEvRY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Qyz171AK5yJ7BJj9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7Q0E88ZvJzx8
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac32943431

@@ -113,6 +113,18 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkq9lgQv40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMdj4GxgvVLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8Zgg0Jvk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAmbN1KMyJRP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-08-04-live-01
@@ -589,6 +601,24 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Bjq4MeZ1JNgW5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv9X8eV8Wa93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkqNlxQv40XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0MmmgxzbMpyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MeZ11mzW5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvLPKNyPvmO90
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-08-17-live-01

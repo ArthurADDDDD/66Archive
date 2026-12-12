@@ -466,6 +466,12 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8KxjMdBlkxovVLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0Q8mMYa5GyqM49Ad
+        kind: replay
+        status: alive
     contributed_by: data-agent
     tags: [户外, 聊天]
   - id: 2018-06-22-live-01
