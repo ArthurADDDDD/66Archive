@@ -1,0 +1,217 @@
+﻿类别,子类,条目id,字段,现值,问题,建议改法,置信,旧清单已列,备注
+3日期时长,时长缺失,2015-07-06-live-01,duration_min,(无),直播无时长,由所挂分P合计补,需人看,是,
+3日期时长,时长缺失,2015-09-27-live-01,duration_min,(无),直播无时长,由所挂分P合计补,需人看,是,
+3日期时长,时长缺失,2015-12-11-live-01,duration_min,(无),直播无时长,由所挂分P合计补,需人看,是,
+3日期时长,时长缺失,2016-12-15-live-01,duration_min,(无),直播无时长,由所挂分P合计补,需人看,是,
+3日期时长,时长缺失,2016-07-27-live-01,duration_min,(无),直播无时长,由所挂分P合计补,需人看,是,
+3日期时长,时长缺失,2017-01-14-live-01,duration_min,(无),直播无时长,由所挂分P合计补,需人看,是,
+1坏链,短链,2018-08-17-video-01,sources[1].url,https://t.cn/RkZjJkE,t.cn 短链不稳定、无法核对内容,换成真实长链,需人看,是,实测 t.cn 返回 200（微博中转页），目标内容无法自动核对
+1坏链,短链,2018-08-26-video-01,sources[1].url,https://t.cn/Rk3euZS,t.cn 短链不稳定、无法核对内容,换成真实长链,需人看,是,实测 t.cn 返回 200（微博中转页），目标内容无法自动核对
+3日期时长,时长缺失,2018-08-10-live-01,duration_min,(无),直播无时长,由所挂分P合计补,需人看,是,
+3日期时长,时长缺失,2018-11-22-live-01,duration_min,(无),直播无时长,由所挂分P合计补,需人看,是,
+1坏链,cover用http,2018-11-22-live-01,cover,http://i0.hdslb.com/bfs/archive/bcad4bee97afb1b405683b51e49a9d1951c3ade9.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+3日期时长,时长缺失,2019-07-04-live-01,duration_min,(无),直播无时长,由所挂分P合计补,需人看,是,
+1坏链,cover用http,2019-07-04-live-01,cover,http://i2.hdslb.com/bfs/archive/1fc9f39342a3ec3b0070db5d31c2155b83b9cc47.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+3日期时长,分段超出时长,2020-07-18-live-01,segments.at,08:40:12 > duration_min=497,分段「P6」起点超出条目时长 23 分钟以上,核对 duration_min 或分段,需人看,是,segments.at 为累计值（schema 说明不可用来外链），多源叠加时必然超过 duration_min，仅提示
+1坏链,BV不在缓存,2021-05-22-live-01,sources[0].url,https://www.bilibili.com/video/BV1gU4y1L7o3,BV 号不在 3472 份缓存里（可能新增，或号错）,无需改,需人看,是,实测 API 返回 code 0、6 个分P、state 0：投稿存活，仅缓存缺失，可不处理
+3日期时长,时长异常,2022-10-09-live-01,duration_min,856,<=0 或 >720 分钟,核对来源时长,需人看,是,>720 分钟：多源叠加或跨日？核对分P合计
+3日期时长,时长异常,2023-07-24-live-01,duration_min,731,<=0 或 >720 分钟,核对来源时长,需人看,是,>720 分钟：多源叠加或跨日？核对分P合计
+3日期时长,时长异常,2023-08-30-live-01,duration_min,744,<=0 或 >720 分钟,核对来源时长,需人看,是,>720 分钟：多源叠加或跨日？核对分P合计
+3日期时长,时长异常,2023-09-27-live-01,duration_min,797,<=0 或 >720 分钟,核对来源时长,需人看,是,>720 分钟：多源叠加或跨日？核对分P合计
+1坏链,parts超出分P数,2023-09-29-live-02,sources[0].parts,2,parts 大于投稿实际分P 1,改为实际值或核对,确定,是,
+3日期时长,平台与斗鱼回看日不符,2023-10-05-live-02,platform,bilibili,该日作者斗鱼回看列表有场次，但条目 platform 非 douyu,核对是否真在斗鱼开播,需人看,是,
+3日期时长,平台与斗鱼回看日不符,2023-10-29-live-02,platform,bilibili,该日作者斗鱼回看列表有场次，但条目 platform 非 douyu,核对是否真在斗鱼开播,需人看,是,
+3日期时长,平台与斗鱼回看日不符,2023-11-17-live-03,platform,bilibili,该日作者斗鱼回看列表有场次，但条目 platform 非 douyu,核对是否真在斗鱼开播,需人看,是,
+1坏链,cover用http,2026-08-18-live-01,cover,http://i0.hdslb.com/bfs/archive/7649ce4007af0bdbf49906ff4862e01415a7ce67.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-08-18-live-02,cover,http://i1.hdslb.com/bfs/storyff/_000005sax1kzf2ono2khefdbqgj6jcb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-08-20-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00001igh607u5ixzd2q5meqwlvjzqlb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-08-23-live-01,cover,http://i0.hdslb.com/bfs/storyff/_000004tf2krsxnpnr2qbvz6v32sxlib_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-08-24-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00001ivabsfnwvme22h3geo0ij2rxnb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-08-26-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00003rdn2bebi7dws2afsqyrggg2ixb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-08-27-live-01,sources[1].cover,http://i0.hdslb.com/bfs/archive/f40d036c5b0cfc91b17a4b2576094f7529ccfc6d.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-08-27-live-01,cover,http://i1.hdslb.com/bfs/storyff/_000037ktdq2hdq3x32onnteyncq0kkb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-08-28-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00000dee1vauj0zzl23i4atm4nzmvfb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-08-31-live-01,cover,http://i2.hdslb.com/bfs/storyff/_000011cc0ntz5a1542j5ibvpwo2vo8b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-01-live-01,cover,http://i0.hdslb.com/bfs/archive/d7b375e41dba3856d679666b71f9c27fba57175a.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-02-live-01,sources[1].cover,http://i2.hdslb.com/bfs/archive/7535894539963502244cda0814d8f24343705131.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-02-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00000527to1ica2482lyru00nhyx88b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-03-live-01,sources[1].cover,http://i2.hdslb.com/bfs/archive/acaf19bf383729b9013f7ab70a48edf06bc15812.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-03-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00002klw3lxfkkrzj2v66iy8aztjqzb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-03-live-02,sources[1].cover,http://i1.hdslb.com/bfs/archive/8ce419b288fdd904ddf379c4b1cda77b20e7ef35.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-03-live-02,cover,http://i1.hdslb.com/bfs/storyff/_000006k7s90alaf1a2n8xp8ypv628lb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-04-live-02,cover,http://i0.hdslb.com/bfs/storyff/_000024kf9qo3uby382kvyh8ewp32lpb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-05-live-01,sources[1].cover,http://i0.hdslb.com/bfs/archive/5fdcec1b2b85a28c336b41134bec7b1445f6c485.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-05-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00000ic3gafk58aq02cbulf6luga4jb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-06-live-01,cover,http://i2.hdslb.com/bfs/storyff/_000030n7niie9tkr32j5vyivjuzw8fb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-07-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00002a7a6hesd5p922vf5j7t8l2atnb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-08-live-01,cover,http://i0.hdslb.com/bfs/storyff/_000030nrxli59nza42d5tduzkl98wqb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-09-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00003f16l0bgtl7rm2sd4nn7xepia3b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-11-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00003dij7mzu36a302oxsjwu6llqhub_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-16-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00000b3hajlqc8exw1yy52d6nzefmnb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-17-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00003uztz54cmczyt1ygjctwj29aikb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-19-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00000chomzb6ww5802egaurxxsc6g6b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-20-live-01,cover,http://i2.hdslb.com/bfs/storyff/_000004tjqi7cco1zp2f9kfliqd492ub_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-21-live-01,sources[1].cover,http://i0.hdslb.com/bfs/archive/41c56531d4a918ad5395574e9ca93393ecefa41a.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-21-live-01,cover,http://i2.hdslb.com/bfs/storyff/_000029ggn16rm6cnb2s2e6wjlxodqsb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-22-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00001zj2mqrn4qfur2jvhbd5jx1mq2b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-22-live-02,cover,http://i0.hdslb.com/bfs/archive/19e951e3275c090d2ae13b79542b7bdb4db6eedb.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-23-live-01,sources[1].cover,http://i1.hdslb.com/bfs/archive/c3bf56ef99dcdad675c52f04b6573717f3470133.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-23-live-01,cover,http://i1.hdslb.com/bfs/storyff/_000010ajv27h4w9av2ehi31wpcafhub_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-23-live-02,sources[1].cover,http://i1.hdslb.com/bfs/archive/c3bf56ef99dcdad675c52f04b6573717f3470133.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-23-live-02,cover,http://i2.hdslb.com/bfs/storyff/_00000aaowf0tbba6s26gih01n5lsonb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-24-live-01,sources[1].cover,http://i1.hdslb.com/bfs/archive/049310ae0d42a0d1f06290f43cbfe534c9a5120a.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-24-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00001eqeda6shvzo22weigr27pzmbkb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-25-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00002lh1uv99yhyx72rueeusku5q7wb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-26-live-01,sources[1].cover,http://i1.hdslb.com/bfs/archive/e01d1b668509ce713da0ee5031a1759057e75867.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-26-live-01,cover,http://i0.hdslb.com/bfs/storyff/_000016l2iu469qpbv22msnmxg5n8jnb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-27-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00001cnt4bpq1t2552rhyc7vev8vdhb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-28-live-01,cover,http://i2.hdslb.com/bfs/storyff/_000004clle8uhisle29kkm6scgtg9ob_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-09-30-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00003pnxl83qvw75w2twdchsayqy4fb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-04-live-01,sources[1].cover,http://i1.hdslb.com/bfs/archive/497da1b55c9faa3303f706022734f0cbeefbbbd5.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-04-live-01,cover,http://i2.hdslb.com/bfs/storyff/_0000299dz5fj4el9q298jom29pk9wmb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-06-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00002sc2m48nnucde2sjn40u9rhuo3b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-05-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00000xj6gamnlkbrd2o5cj631n0zd8b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-07-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00003u8wf2h1y6mdy2b60ms3sr2vw8b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-08-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00002w0h7107ymnyp2dz3n8zsjmn00b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-10-live-02,sources[1].cover,http://i0.hdslb.com/bfs/archive/01fc9276a2ca6732d0bfa92475224db20cef6261.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-10-live-02,cover,http://i1.hdslb.com/bfs/storyff/_00002s8giywtjd0gv2njik6xrc9w2tb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-11-live-01,cover,http://i0.hdslb.com/bfs/archive/885c8c5e8b7fa6709de648b152060fbd86f66344.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-12-live-01,sources[1].cover,http://i2.hdslb.com/bfs/archive/5135c2fecf3adc83f1bfe319a8c68e1db7ea3514.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-12-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00000pxsno7uybl2k272omci4x09xzb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-13-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00002ppkw6lb5shz52f3fcx2dm4pkjb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-14-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00002gwnwhcprshs52j5aihqpg14veb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-15-live-01,sources[1].cover,http://i0.hdslb.com/bfs/archive/31d7fd8911f5d0a0ed0561e034215e3cf9e86eba.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-15-live-01,sources[2].cover,http://i1.hdslb.com/bfs/archive/f1a98099ebea42a69f55aa1944934b5878e913e2.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-15-live-01,cover,http://i2.hdslb.com/bfs/storyff/_0000256n0nhtxfoiz2r23np8bt6s1ob_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-15-live-02,sources[1].cover,http://i0.hdslb.com/bfs/archive/0699f2ed156ff94ed99a659ec7eaf572fc557c09.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-15-live-02,cover,http://i2.hdslb.com/bfs/storyff/_00003p3crs18z9xoj2dpv2xbugknemb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-16-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00001lyhb48em713p26oswp67ip71fb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-17-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00003ijwe2wnfopud2u6m1i7rgw4mjb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-18-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00003v7s34zlf5vny2gfrwcj370fwfb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-19-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00001nvo5tsas1sru274gjh9wr3xbyb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-20-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00002cga89ctei5h02igc48bd1nks2b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-21-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00001a9reg1v7gswh24wxdzronuu2yb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-21-live-02,cover,http://i2.hdslb.com/bfs/storyff/_00002zrzdbqzmgc5r2ssh62rea8qytb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-22-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00003rpn11bw0ru4r2gt38udco6vcsb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-26-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00000g4deh36uifao2uejffnq19cfib_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-26-live-02,cover,http://i0.hdslb.com/bfs/archive/a40ef7e89b4b0fc21c6d638fc27048939d713d51.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-28-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00002ctg4riog1c9r269v04aofh7ffb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-29-live-01,sources[0].cover,http://i1.hdslb.com/bfs/archive/2d3b122464f82636878c3a3e56def221a5812361.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-29-live-01,sources[2].cover,http://i0.hdslb.com/bfs/archive/3689a210cf5c668cbe2ece973566503e52c8708a.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-29-live-01,sources[3].cover,http://i2.hdslb.com/bfs/archive/4f8f5372b15472fb9a6faabc7d4c6c231941e4e2.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-29-live-01,cover,http://i1.hdslb.com/bfs/storyff/_0000360rey3qqluxj2wvbmbzi5lesmb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-29-live-02,sources[0].cover,http://i1.hdslb.com/bfs/archive/2d3b122464f82636878c3a3e56def221a5812361.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-29-live-02,sources[2].cover,http://i2.hdslb.com/bfs/archive/4f8f5372b15472fb9a6faabc7d4c6c231941e4e2.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-29-live-02,cover,http://i0.hdslb.com/bfs/storyff/_00001efg850fx2bgo21e2fubaw065sb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-30-live-01,sources[0].cover,http://i1.hdslb.com/bfs/archive/2d3b122464f82636878c3a3e56def221a5812361.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-30-live-01,sources[2].cover,http://i2.hdslb.com/bfs/archive/9f2317e3fde88f60e90d007d4304693ef80ddccd.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-30-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00003ithtzt7za5422rk9wwauqe7azb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-30-live-02,sources[0].cover,http://i1.hdslb.com/bfs/archive/2d3b122464f82636878c3a3e56def221a5812361.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-30-live-02,sources[1].cover,http://i2.hdslb.com/bfs/archive/9f2317e3fde88f60e90d007d4304693ef80ddccd.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-30-live-02,cover,http://i2.hdslb.com/bfs/storyff/_00002sm3wbgim08p42mwlmrcse04ksb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-10-31-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00003tb587dt2m9x52p9l4ppkkry87b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-01-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00002rdlt0hk5bl8m2q9y6rt3p5w8sb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-01-live-02,cover,http://i0.hdslb.com/bfs/storyff/_00002wcymjb35rsff26dylehsqqv67b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-02-live-01,cover,http://i1.hdslb.com/bfs/storyff/_000036fcsg1gqx5gb2lmrmzsrkm1qgb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-02-live-02,cover,http://i1.hdslb.com/bfs/storyff/_00002twiz5zf67p8o20f8yk875an5zb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-04-live-01,sources[1].cover,http://i0.hdslb.com/bfs/archive/4a1cdf8914e1604606225220fda398d62af482f5.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-04-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00002nx9u0xkxx8a121m0srduk7dbtb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-05-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00000vhzh00svqiat2224s5uz3nfdub_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-06-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00002mid2ki5rb7uk2px3f73w8j1rxb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-07-live-01,sources[1].cover,http://i1.hdslb.com/bfs/archive/0a2b9a8f626ab56d4b459469f13992d363e11ec1.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-07-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00001vtirn03k9wei21qubuezgsjbkb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-09-live-01,cover,http://i1.hdslb.com/bfs/storyff/_000011mzwdchmc1ql1zyomgtwkco5ub_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-10-live-01,sources[1].cover,http://i2.hdslb.com/bfs/archive/c75e83d26a434df206bffee7911deacc6fee4eff.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-10-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00000ggwolwbofacl2al6ncbwdvelgb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-11-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00001nvbc44g4tuvs2bhjmdobmt5m3b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-12-live-01,sources[2].cover,http://i2.hdslb.com/bfs/archive/ef6070cf16a46be13ef63909fae7df4f0210308a.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-12-live-01,sources[3].cover,http://i2.hdslb.com/bfs/archive/376e8ffd6224337345bb4f608b64f180da696053.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-12-live-01,sources[4].cover,http://i0.hdslb.com/bfs/archive/d2a99d26e8a393388e05e5ec465a7586ea60d17c.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-12-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00001t4qbg143gkl42dgbckgk8jfu4b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-13-live-01,sources[2].cover,http://i1.hdslb.com/bfs/archive/055a109826ab931c6fd246344824e9b9c7fa295a.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-13-live-01,sources[3].cover,http://i2.hdslb.com/bfs/archive/e464ad83ac212b62d98b9d47a50da3c151ca0469.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-13-live-01,sources[4].cover,http://i0.hdslb.com/bfs/archive/f54764a2c6c52382f0eb9d9e54529c831b5c4e43.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-13-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00001weg06a4h5hfh2h4hdwmp12tkqb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-14-live-01,sources[2].cover,http://i0.hdslb.com/bfs/archive/3d7f77922e48f4b4069e67a4e5d0df3b8e5fa4f4.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-14-live-01,sources[3].cover,http://i0.hdslb.com/bfs/archive/2afbf2529f7c292671afa847f641dea587a831a6.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-14-live-01,sources[4].cover,http://i1.hdslb.com/bfs/archive/7e920b0383856e81a41803bd9fbfed01190cf905.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-14-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00001cudqyfns4vs42jxpe524ej8wgb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-15-live-01,sources[1].cover,http://i0.hdslb.com/bfs/archive/1f79f49d98a2aac41a49a8642ad991e6fc3ff001.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-15-live-01,sources[2].cover,http://i1.hdslb.com/bfs/archive/ef4f7c3c282e510baf5f04e109e576cbf8458f3a.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-15-live-01,sources[3].cover,http://i1.hdslb.com/bfs/archive/9100667cff33d1417614b4744cd3cd0c323a3b6f.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-15-live-01,sources[4].cover,http://i0.hdslb.com/bfs/archive/b590ebf7dc2cfce248406bd75ba0955ef1af979e.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-15-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00000nxw9o8ekh6ks26yqwq2q31wvub_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-18-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00002xdbeqjqi6fyb2rnpj4fqgrotkb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-18-live-02,cover,http://i2.hdslb.com/bfs/storyff/_00002g4yodlqsrbeo29qoqqx10bypnb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-19-live-01,cover,http://i1.hdslb.com/bfs/storyff/_000016uhiuhq6h9xo2ppdlhj3rf85fb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-03-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00002al2f7551d6ag2greeaj19ng81b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-19-live-02,sources[3].cover,http://i0.hdslb.com/bfs/archive/12a7aa3e063fe0374d8227b35ab8559fcf54f2a9.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-19-live-02,sources[4].cover,http://i0.hdslb.com/bfs/archive/ffbc0e8c8e9f5a2b8cd1bf606491084413872dc1.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-19-live-02,cover,http://i1.hdslb.com/bfs/storyff/_00002a232ua5koduc2bxeaemrqccm8b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-20-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00000gfalr00590hw2tlbgnudzt2rab_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-20-live-02,cover,http://i1.hdslb.com/bfs/storyff/_00001kpyqnh1l29cg2o1srdz0dgst0b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-21-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00003edlkrdo9arb02b72ch22gsc1kb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-21-live-02,sources[4].cover,http://i1.hdslb.com/bfs/archive/cddb64f4d9c53590a49a6e04865b39638d5c1853.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-21-live-02,sources[5].cover,http://i0.hdslb.com/bfs/archive/305e19ada86809f4c7ba77d51dd69d9b16f5b142.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-21-live-02,cover,http://i2.hdslb.com/bfs/storyff/_0000370ybo0k28qdz28w9qiemnz48ub_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-22-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00002cl68qkdg31jn1z4tj1tr8uvgbb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-22-live-02,cover,http://i0.hdslb.com/bfs/archive/5fe71ed2ec15abc18d5eeda6c7d94b3b2847fd0d.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-23-live-02,cover,http://i1.hdslb.com/bfs/storyff/_000027thbtts1x8i125ygsyph2a1wib_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-23-live-01,sources[3].cover,http://i0.hdslb.com/bfs/archive/ff0b67bca95a32fcd39056ffa7fae509c5adf24a.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-23-live-01,sources[4].cover,http://i0.hdslb.com/bfs/archive/e0bc2a6e5265bd79e13d537d1e87bf1c4e6b1c85.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-23-live-01,cover,http://i1.hdslb.com/bfs/storyff/_000035wu09ek5ecds24vdvb5u4l6bbb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-24-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00000g2zt200zgigk27n7gseuh0xdbb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-24-live-02,sources[4].cover,http://i0.hdslb.com/bfs/archive/0da122bb944d2f5450b109036a811fef4fb43e34.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-24-live-02,sources[5].cover,http://i2.hdslb.com/bfs/archive/00eaa8197c49aea27459d5688feb279aa2663395.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-24-live-02,cover,http://i1.hdslb.com/bfs/storyff/_00000w99g11ls19u62mr9zrnxwai7rb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-25-live-02,cover,http://i0.hdslb.com/bfs/storyff/_00003gb0yonkqj8h32lr5qvdwzjuhwb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-26-live-01,cover,http://i2.hdslb.com/bfs/archive/3205dde2e27bf5f76d05dc0cca31784224fe18bf.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-26-live-02,cover,http://i0.hdslb.com/bfs/storyff/_0000065wmyx9nn5uz2gw83tn1kfr6lb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-27-live-01,sources[2].cover,http://i0.hdslb.com/bfs/archive/1b8a4ac60982a67bff3de55368501d76fc23769e.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-27-live-01,cover,http://i1.hdslb.com/bfs/storyff/_0000168svacr4tsfw2pw20a40w5pg2b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-28-live-01,sources[3].cover,http://i2.hdslb.com/bfs/archive/7c92779dc9f01f2ee05a2808e42c952966e13f15.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-28-live-02,cover,http://i1.hdslb.com/bfs/archive/d00a5c623d7de7643db6e682a7833f51ac7f606a.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,是,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-29-live-01,cover,http://i2.hdslb.com/bfs/storyff/_000001zdgslqhgb2m1yk32on8f9xtrb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-11-30-live-01,cover,http://i2.hdslb.com/bfs/storyff/_00002gisjlnmm3s4b2rkqsamkzz1hsb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-01-live-01,sources[2].cover,http://i2.hdslb.com/bfs/archive/ffecddb316ef90f0dada459d37b35d8ceaac1286.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-01-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00001bxarccuccc6e2uhep59ebtrmhb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-01-live-02,sources[3].cover,http://i2.hdslb.com/bfs/archive/29c9dfd906ca037a51aaa613d12141008f45acf6.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-01-live-02,cover,http://i2.hdslb.com/bfs/storyff/_00001of4yy1sbuq8k2ivwn4af9xj7eb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-02-live-01,sources[3].cover,http://i0.hdslb.com/bfs/archive/da2e0b0e64edcf490090947de841395e9bd67e28.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-02-live-01,sources[4].cover,http://i1.hdslb.com/bfs/archive/6e59a8a25f0ae7f765e517cf49a48b3faa78c012.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-02-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00002z9ghu0d5shzv2g8s0ofiwei5qb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-02-live-02,cover,http://i1.hdslb.com/bfs/storyff/_000002ru6up2oywpv22gn5ad34ehckb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-03-live-01,sources[3].cover,http://i2.hdslb.com/bfs/archive/5ee4bc8fc7b4287b22d227e09f55500c9e6ff8e5.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-03-live-01,cover,http://i2.hdslb.com/bfs/storyff/_0000110gqax0b84l92298pw9r8qmdpb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-03-live-02,sources[3].cover,http://i2.hdslb.com/bfs/archive/08fb7a3e4a5393058fe9253e7ce0c6bf55150857.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-03-live-02,cover,http://i1.hdslb.com/bfs/storyff/_000036pzd9alj8fr9268l2p6srrdlib_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-04-live-01,cover,http://i1.hdslb.com/bfs/storyff/_000015eevvuwrxzck27fdvj2nbofyxb_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,BV不在缓存,2026-12-10-live-01,sources[0].url,https://www.bilibili.com/video/BV168CEz2EtW,BV 号不在 3472 份缓存里（可能新增，或号错）,核对,需人看,,抽查 BV168CEz2EtW、BV1P9CWziExb：存活，标题日期与条目一致
+1坏链,BV不在缓存,2026-12-10-live-01,sources[1].url,https://www.bilibili.com/video/BV1PWCEzQEiZ,BV 号不在 3472 份缓存里（可能新增，或号错）,核对,需人看,,抽查 BV168CEz2EtW、BV1P9CWziExb：存活，标题日期与条目一致
+1坏链,BV不在缓存,2026-12-10-live-01,sources[2].url,https://www.bilibili.com/video/BV1xTCHzFE96,BV 号不在 3472 份缓存里（可能新增，或号错）,核对,需人看,,抽查 BV168CEz2EtW、BV1P9CWziExb：存活，标题日期与条目一致
+1坏链,BV不在缓存,2026-12-10-live-01,sources[3].url,https://www.bilibili.com/video/BV1AUCJzWE4b,BV 号不在 3472 份缓存里（可能新增，或号错）,核对,需人看,,抽查 BV168CEz2EtW、BV1P9CWziExb：存活，标题日期与条目一致
+1坏链,cover用http,2026-12-10-live-01,sources[3].cover,http://i2.hdslb.com/bfs/archive/6f22335df4373bfc94527f6688780de5ddc8f8d1.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-10-live-01,cover,http://i0.hdslb.com/bfs/storyff/_00003t4mszp98lbtd2f16ufguwksy2b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,BV不在缓存,2026-12-11-live-01,sources[0].url,https://www.bilibili.com/video/BV1P9CWziExb,BV 号不在 3472 份缓存里（可能新增，或号错）,核对,需人看,,抽查 BV168CEz2EtW、BV1P9CWziExb：存活，标题日期与条目一致
+1坏链,BV不在缓存,2026-12-11-live-01,sources[1].url,https://www.bilibili.com/video/BV1mbCszrEeC,BV 号不在 3472 份缓存里（可能新增，或号错）,核对,需人看,,抽查 BV168CEz2EtW、BV1P9CWziExb：存活，标题日期与条目一致
+1坏链,BV不在缓存,2026-12-11-live-01,sources[2].url,https://www.bilibili.com/video/BV1PdCWzNEAn,BV 号不在 3472 份缓存里（可能新增，或号错）,核对,需人看,,抽查 BV168CEz2EtW、BV1P9CWziExb：存活，标题日期与条目一致
+1坏链,BV不在缓存,2026-12-11-live-01,sources[3].url,https://www.bilibili.com/video/BV1dgCsz9E96,BV 号不在 3472 份缓存里（可能新增，或号错）,核对,需人看,,抽查 BV168CEz2EtW、BV1P9CWziExb：存活，标题日期与条目一致
+1坏链,BV不在缓存,2026-12-11-live-01,sources[4].url,https://www.bilibili.com/video/BV14gCxzCEGD,BV 号不在 3472 份缓存里（可能新增，或号错）,核对,需人看,,抽查 BV168CEz2EtW、BV1P9CWziExb：存活，标题日期与条目一致
+1坏链,BV不在缓存,2026-12-11-live-01,sources[5].url,https://www.bilibili.com/video/BV11VCxzrEYz,BV 号不在 3472 份缓存里（可能新增，或号错）,核对,需人看,,抽查 BV168CEz2EtW、BV1P9CWziExb：存活，标题日期与条目一致
+1坏链,cover用http,2026-12-11-live-01,sources[5].cover,http://i1.hdslb.com/bfs/archive/066cf237f00347d289b73136b395103da793f094.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+1坏链,cover用http,2026-12-11-live-01,cover,http://i1.hdslb.com/bfs/storyff/_00003t976e3xzg2j9271jjxdclddr6b_firsti.jpg,http 封面（HTTPS 站混合内容）,改 https（hdslb 支持）,需人看,,B站图床 http 与 https 同源；若前台已统一升级则无影响
+2重复,同日同标题,"2026-09-23-live-01,2026-09-23-live-02",title,寂静岭新作出炉 寂静岭townfall,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-10-29-live-01,2026-10-29-live-02",title,国产单机新作 影之刃零 最高难度最高画质首播,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-10-30-live-01,2026-10-30-live-02",title,国产单机新作 影之刃零 最高难度最高画质首播,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-10-31-live-01,2026-10-31-live-02",title,国产单机新作 影之刃零 最高难度最高画质首播,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-01-live-01,2026-11-01-live-02",title,国产单机新作 影之刃零 最高难度最高画质首播,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-02-live-01,2026-11-02-live-02",title,国产单机新作 影之刃零 最高难度最高画质首播,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-18-live-01,2026-11-18-live-02",title,20亿美元开发的游戏 GTA6他来了,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-19-live-01,2026-11-19-live-02",title,20亿美元开发的游戏 GTA6他来了,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-20-live-01,2026-11-20-live-02",title,20亿美元开发的游戏 GTA6他来了,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-21-live-01,2026-11-21-live-02",title,20亿美元开发的游戏 GTA6他来了,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-22-live-01,2026-11-22-live-02",title,20亿美元开发的游戏 GTA6他来了,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-23-live-02,2026-11-23-live-01",title,20亿美元开发的游戏 GTA6他来了,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-24-live-01,2026-11-24-live-02",title,20亿美元开发的游戏 GTA6他来了,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-25-live-01,2026-11-25-live-02",title,20亿美元开发的游戏 GTA6他来了,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
+2重复,同日同标题,"2026-11-26-live-01,2026-11-26-live-02",title,20亿美元开发的游戏 GTA6他来了,同日期同标题的两条条目,核对是否重复（同日两场应有区分）,需人看,,2026-09～11 同日两场（两条各有独立来源）的惯例，多半是正确的“同日两场”；仅当来源其实相同才是重复
