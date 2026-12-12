@@ -415,6 +415,16 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Aox276DKr40WVz8Z
+        kind: replay
+        status: alive
+        label: "第5段约0:21:00起是这场"
+      - url: https://v.douyu.com/show/LDBbMAN9RjnWyJRP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkgKEQKM40XA
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-11-20-live-02
@@ -437,6 +447,20 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/r90XWgjm50gMgk25
+        kind: replay
+        status: alive
+        label: "第2段约1:07:00起是这场"
+      - url: https://v.douyu.com/show/qJgOWxgN4lGMkVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74DKJgy7xywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox276DKr40WVz8Z
+        kind: replay
+        status: alive
+        label: "第5段约0:21:00前是这场"
     contributed_by: data-agent
 
   - id: 2023-11-20-live-03
@@ -459,6 +483,13 @@
         label: "约2:33:30前是这场（挂机桌面，无游戏）"
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/a2JEMJnPqkZMNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/r90XWgjm50gMgk25
+        kind: replay
+        status: alive
+        label: "第2段约1:07:00前是这场"
     contributed_by: data-agent
     tags: [聊天]
 
