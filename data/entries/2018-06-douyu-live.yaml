@@ -279,6 +279,13 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/NVm0WKpzO1PvJeBP
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 2 小时 22 分"
+      - url: https://v.douyu.com/show/4xq3WDRp09r7LGNz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2018-06-12-live-02
@@ -306,6 +313,12 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/yVmjvBxbayzMqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnprLKBME2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2018-06-13-live-01
@@ -339,6 +352,21 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/0Q8mMYa9OD8M49Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXGmXby76qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Aox276N23dK7Vz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/wLjGvLlqjdEvmO90
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnprwEBME2yw
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2018-06-16-live-01
@@ -611,6 +639,10 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kp1QM8LYE1JMk4bj
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩 19:03 起的最后 39 分钟"
     contributed_by: data-agent
 
   - id: 2018-06-26-live-01

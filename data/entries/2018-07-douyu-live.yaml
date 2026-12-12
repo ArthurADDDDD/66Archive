@@ -200,6 +200,13 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Aox276NewLL7Vz8Z
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩 17:06 起的约 3 小时 24 分"
+      - url: https://v.douyu.com/show/yVY8WwXEQ9zvLOz9
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2018-07-11-live-01
