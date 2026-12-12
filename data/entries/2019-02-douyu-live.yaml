@@ -184,9 +184,9 @@
     title: "勇者斗恶龙"
     platform: douyu
     confidence: medium
-    duration_min: 205
+    duration_min: 373
     games: [dragon-quest-builders-2]
-    note: "B站「星星在那远方」全长录播；标题含日期与时间段。"
+    note: "B站「星星在那远方」全长录播；标题含日期与时间段。 2026-12-12 核：斗鱼官方回看同日 15:03 开播、4 段合计 6:13:23（373 分），B 站「女流录像小屋」BV1Hb411U7QN 8 个分 P 合计 6:13:31，两者一致；原 205 分钟取自「星星在那远方」15:41-19:06 的节选录播，不是整场。"
     sources:
       - url: "https://www.bilibili.com/video/BV1tb411U7Mt"
         kind: replay
