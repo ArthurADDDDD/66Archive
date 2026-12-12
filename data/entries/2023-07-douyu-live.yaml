@@ -77,7 +77,7 @@
     title: "潜水员戴夫"
     platform: douyu
     confidence: high
-    duration_min: 171
+    duration_min: 285
     cover: "https://i0.hdslb.com/bfs/archive/bda05dc28da380e8d4707042ffdbb3fe95c6d5f9.jpg"
     games: [dave-the-diver]
     sources:
@@ -149,6 +149,17 @@
             duration_sec: 1276
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-07-02》，17 个分P 合计 8:41:32，录制窗口 2023-07-02 14:56→2023-07-02 23:37。整场录像跨越本日多个条目，本条目对应其中一段：2023-07-02-live-01、2023-07-02-live-02。"
         label: "当天两场合录：P1–P9 是这场"
+      - url: https://v.douyu.com/show/worZv0ZaQNjMJBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzgJ16o7PNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evyg93knM8L62
+        kind: replay
+        status: alive
+        label: "第3段约1:20:00前是这场"
+    note: "2026-12-12：开播 14:54，前约 1 小时 54 分是软件展示（含「格子互动」宣传片）和聊天，约 16:48 起才玩潜水员戴夫，约 19:40 换糖豆人。原时长 171 分只是录像小屋剪出的游戏部分，改为从开播到换游戏的 285 分（斗鱼回看整场 523 分 = 本条 285 + 糖豆人 238）。"
     contributed_by: data-agent
 
   - id: 2023-07-02-live-02
@@ -229,6 +240,19 @@
             duration_sec: 1276
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-07-02》，17 个分P 合计 8:41:32，录制窗口 2023-07-02 14:56→2023-07-02 23:37。整场录像跨越本日多个条目，本条目对应其中一段：2023-07-02-live-01、2023-07-02-live-02。"
         label: "当天两场合录：P10–P17 是这场"
+      - url: https://v.douyu.com/show/Yo4evyg93knM8L62
+        kind: replay
+        status: alive
+        label: "第3段约1:20:00起是这场"
+      - url: https://v.douyu.com/show/n8GzMX8znwKM6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGpQG4V7Obnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvq8rBQpWG4Lm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-07-04-live-01
