@@ -302,6 +302,15 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Qyz171gQ5RJWBJj9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Bjq4MejwJBqW5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W2p1Q8g7A4Bz
+        kind: replay
+        status: alive
     contributed_by: data-agent
     tags: [户外]
 

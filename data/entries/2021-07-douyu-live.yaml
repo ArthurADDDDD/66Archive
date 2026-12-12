@@ -160,6 +160,42 @@
         parts: 12
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8pa9v5ZbpOa7VrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/aRbBv3Re0ooW6PYV
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvqmj19qvG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jNBdvnOmpVZ7E2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0MmmPjgOMpyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzPjy8GMPNaX
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJ2BwjDMNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/4xq3WDOkRgrMLGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMX0DGQJM6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7Q8qpZZvJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKjapjjMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGxg4Nr7Obnd
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2021-07-06-live-01

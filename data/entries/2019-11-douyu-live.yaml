@@ -326,6 +326,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/8pa9v5jZnQq7VrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/n8GzMXl0ZkrM6qyP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DrwnvzbPeDVvPNaX
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-22-live-01
@@ -374,6 +383,12 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Bjq4Me4JZLx75Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVJ0l9EMRY5k
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-11-26-live-01
