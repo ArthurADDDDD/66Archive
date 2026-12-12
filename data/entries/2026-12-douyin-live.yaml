@@ -386,3 +386,37 @@
       parts: 2
   note: "本场为观看 TGA 游戏颁奖典礼，分 P 标题中的游戏名对应典礼上展示或提及的内容。"
   contributed_by: collection-review
+
+- id: 2026-12-12-live-01
+  type: live
+  date: "2026-12-12"
+  title: "玩一玩流放2国服新职业"
+  platform: douyin
+  duration_min: 135
+  games:
+    - path-of-exile-2
+  confidence: medium
+  cover: "http://i0.hdslb.com/bfs/storyff/_00003r1fesaef7ekw2v605r2shaxqwb_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1xcyAzLEKL"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1ywyAzyEJJ"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1MdywzUEMC"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1uByNzZEpd"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1giyNzFEAF"
+      kind: replay
+      account: bili-fan-kid-replay
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
