@@ -146,6 +146,15 @@
             title: "P5-2019.10.9-Trine 4"
             duration_sec: 2417
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 280 分钟，未逐 P 验证播放。"
+      - url: https://v.douyu.com/show/8pa9v5jbNDR7VrqA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/qJgOWx2o5OG7kVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGogp2nvObnd
+        kind: replay
+        status: alive
     contributed_by: data-agent
     games: [trine-4]
 
