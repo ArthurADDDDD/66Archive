@@ -910,6 +910,17 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/r90XWgjGa1QMgk25
+        kind: replay
+        status: alive
+        label: "斗鱼回看在约 15:45 处断开"
+      - url: https://v.douyu.com/show/ZB5Kv9YE2gmva93x
+        kind: replay
+        status: alive
+        label: "斗鱼回看自约 19 点起接上，中间缺一段"
+      - url: https://v.douyu.com/show/X3JzMaQe0ZNMPQro
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-08-30-live-01

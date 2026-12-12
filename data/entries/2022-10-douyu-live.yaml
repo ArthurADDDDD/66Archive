@@ -560,6 +560,14 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/brN0MmzVQOrWpyxA
+        kind: replay
+        status: alive
+        label: "斗鱼回看在约 15:23 处断开"
+      - url: https://v.douyu.com/show/ZB5Kv9opOllMa93x
+        kind: replay
+        status: alive
+        label: "斗鱼回看自约 17:23 起接上"
     contributed_by: data-agent
 
   - id: 2022-10-19-live-01
