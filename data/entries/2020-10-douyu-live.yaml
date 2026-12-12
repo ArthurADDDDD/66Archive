@@ -91,6 +91,38 @@
       - url: https://v.douyu.com/show/Qyz171zJmjBMBJj9
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV15k4y1C7bw
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 8
+        part_details:
+          - page: 1
+            title: "P1-2020.10.4-砒霜前聊10块钱的"
+            duration_sec: 2206
+          - page: 2
+            title: "P2-2020.10.4-心灵砒霜"
+            duration_sec: 3726
+          - page: 3
+            title: "P3-2020.10.4-心灵砒霜"
+            duration_sec: 3726
+          - page: 4
+            title: "P4-2020.10.4-心灵砒霜"
+            duration_sec: 3729
+          - page: 5
+            title: "P5.1-2020.10.4-砒霜前聊10块钱的弹幕版"
+            duration_sec: 2206
+          - page: 6
+            title: "P5.2-2020.10.4-心灵砒霜弹幕版"
+            duration_sec: 3726
+          - page: 7
+            title: "P5.3-2020.10.4-心灵砒霜弹幕"
+            duration_sec: 3722
+          - page: 8
+            title: "P5.4-2020.10.4-心灵砒霜弹幕"
+            duration_sec: 3726
+        label: "P1–P4 无弹幕，P5–P8 为弹幕版"
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 446 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
     note: 补入 B 站「秘密录像屋」BV1uh41197bE
