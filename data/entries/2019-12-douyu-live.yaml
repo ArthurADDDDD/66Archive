@@ -39,10 +39,16 @@
     title: 放着我来吧
     platform: douyu
     confidence: high
-    duration_min: 182
+    duration_min: 223
+    time: "15:10"
     games: [the-stretchers]
-    note: 补自 B 站「秘密录像屋」已注销账号（UID 28047516）BV1SJ411q7HK；标题与日期经 BiliPlus / Bilibili
-      API 双重确认。
+    note: "补自 B 站「秘密录像屋」已注销账号（UID 28047516）BV1SJ411q7HK；标题与日期经 BiliPlus / Bilibili API 双重确认。2026-12-12 核：录像小屋 BV1QJ411z7qP 的 P1 是 Switch 主屏，时钟 15:10 起、15:30 仍在主屏，约 40 分后进《担架拍档》，4 个分 P 衔接连续，合计约 223 分（至约 18:53）；秘密录像屋 182 分只含游戏段；斗鱼回看 103 分（17:10 起）只是这场的后半段。故时长改为 223。"
+    segments:
+      - at: "00:00:00"
+        label: "开场听歌"
+      - at: "00:40:26"
+        game: the-stretchers
+        label: "担架拍档"
     sources:
       - url: https://www.bilibili.com/video/BV1SJ411q7HK
         kind: replay

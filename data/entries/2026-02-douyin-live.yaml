@@ -266,6 +266,15 @@
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+      - url: "https://www.bilibili.com/video/BV1i7cJziEEJ?p=1"
+        kind: replay
+        account: bilibili-official
+        status: alive
+        label: "官方录像：P1 是这场（游戏段）"
+        part_details:
+          - page: 1
+            title: "【女流66】《Reanimal生灵重塑》全程直播录像"
+            duration_sec: 6906
     contributed_by: data-agent
 
     duration_min: 154
