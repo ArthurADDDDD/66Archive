@@ -124,6 +124,17 @@
             title: "女流66直播录像2023-05-03T20_48_16"
             duration_sec: 1009
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-05-03》，13 个分P 合计 6:32:05，录制窗口 2023-05-03 14:33→2023-05-03 21:05。 条目时长据此改为 392 分钟（14:33—21:05 连续录像；预览帧显示前约 2 小时为出镜聊天，之后才是 Bramble；原值取自不完整回放）。"
+      - url: https://v.douyu.com/show/Yo4evyxPreNW8L62
+        kind: replay
+        status: alive
+        label: "斗鱼回看只到约 17:57，其后缺约 1 小时 41 分"
+      - url: https://v.douyu.com/show/mPyq7oKOjrm71gLY
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QJbzKOMJzx8
+        kind: replay
+        status: alive
+        label: "斗鱼回看自约 19:38 起接上"
     contributed_by: data-agent
 
   - id: 2023-05-04-live-01
