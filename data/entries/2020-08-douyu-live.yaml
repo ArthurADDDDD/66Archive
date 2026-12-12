@@ -82,7 +82,23 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vrYBYrGWedGr
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/JmbBMkVqVbN740XA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO743g3AnvxywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPxbxGqvO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKxjxzNvJeBP
+        kind: replay
+        status: alive
     contributed_by: data-agent
+    note: "2026-12-12 核：斗鱼当天断流重连成 5 场（15:53、16:12、16:41、17:45、18:12 起，合计 184 分）；B 站录像 BV1Ck4y117oM 第 4 P 正是斗鱼「主播暂停了直播」的待机画面（17:37–17:45），去掉后其余各 P 合计约 188 分，与斗鱼同场，已全部补挂。"
 
   - id: 2020-08-03-live-01
     type: live
