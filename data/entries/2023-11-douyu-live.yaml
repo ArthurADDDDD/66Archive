@@ -261,6 +261,18 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kg1VWR81NAe7GbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/worZv0ZKOEoMJBk3
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvq8pnqBWG4Lm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAN9QxJWyJRP
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "补入 A站 P2 互补回放：ac42981802。"
 
@@ -332,6 +344,18 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/kDe0W2DKrko7A4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvpxNeoAvZVRm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8AK5gVWk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8pa9v5NKypP7VrqA
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "补入 A站 P1 互补回放：ac42995236。"
 
@@ -709,6 +733,30 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/a2JEMJnmQ4qMNxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/0zZVvPojB62WO4E2
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/NVm0WKN8BZPMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8Aq9rwWk4bj
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMaQ6ojLMPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMdG6Q5P7VLwb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWR86zlm7GbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/mPyq7o8L5RqM1gLY
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "补入 A站 P2/P3 互补回放：ac43081533、ac43081535。"
 
