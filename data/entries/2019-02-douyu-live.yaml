@@ -191,6 +191,37 @@
       - url: "https://www.bilibili.com/video/BV1tb411U7Mt"
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1Hb411U7QN
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 8
+        part_details:
+          - page: 1
+            title: "P1-2019.2.13-游戏前聊10块钱的"
+            duration_sec: 1611
+          - page: 2
+            title: "P2-2019.2.13-勇者斗恶龙创世小玩家2"
+            duration_sec: 2797
+          - page: 3
+            title: "P3-2019.2.13-勇者斗恶龙创世小玩家2"
+            duration_sec: 2797
+          - page: 4
+            title: "P4-2019.2.13-勇者斗恶龙创世小玩家2"
+            duration_sec: 3602
+          - page: 5
+            title: "P5-2019.2.13-勇者斗恶龙创世小玩家2"
+            duration_sec: 3602
+          - page: 6
+            title: "P6-2019.2.13-勇者斗恶龙创世小玩家2"
+            duration_sec: 3602
+          - page: 7
+            title: "P7-2019.2.13-勇者斗恶龙创世小玩家2"
+            duration_sec: 3603
+          - page: 8
+            title: "P8-2019.2.13-勇者斗恶龙创世小玩家2"
+            duration_sec: 797
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 373 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
   - id: 2019-02-14-live-01

@@ -306,6 +306,34 @@
       - url: https://v.douyu.com/show/jwzOvpZaQOxMZVRm
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1s4411v7Jy
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+        parts: 7
+        part_details:
+          - page: 1
+            title: "P1-2019.5.8-游戏前聊会儿封神"
+            duration_sec: 2901
+          - page: 2
+            title: "P2-2019.5.8-游戏前聊会儿封神"
+            duration_sec: 2901
+          - page: 3
+            title: "P3-2019.5.8-迷雾侦探"
+            duration_sec: 1403
+          - page: 4
+            title: "P4-2019.5.8-迷雾侦探"
+            duration_sec: 3311
+          - page: 5
+            title: "P5-2019.5.8-迷雾侦探"
+            duration_sec: 3312
+          - page: 6
+            title: "P6-2019.5.8-大富翁"
+            duration_sec: 534
+          - page: 7
+            title: "P7-2019.5.8-大富翁"
+            duration_sec: 4363
+        note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 312 分钟，未逐 P 验证播放。"
     contributed_by: data-agent
 
   - id: 2019-05-10-live-01
