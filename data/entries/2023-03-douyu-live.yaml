@@ -1668,6 +1668,9 @@
       - url: https://v.douyu.com/show/DO84vrKwYYQ7edGr
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/n8GzMXmbr3VW6qyP
+        kind: replay
+        status: alive
       - url: "https://www.bilibili.com/video/BV1zY411B7eN"
         kind: replay
         status: alive
@@ -1912,6 +1915,9 @@
             duration_sec: 21805
         note: "2026-09-10 经 B 站空间接口枚举「Zytau」后补入。P2 的标题即本条目的房间标题「晚8点看wegame发布」，可确认同场；录像 7:37:08（457 分钟），条目 duration_min 现为 470 分钟，13:34 起录，15:08–15:24 之间有约 16 分钟断点。未逐P验证播放与完整性。"
       - url: https://v.douyu.com/show/6Aw87OOLyA07YGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7lJrONpWDk01
         kind: replay
         status: alive
       - url: "https://www.bilibili.com/video/BV1QT411q7vE"

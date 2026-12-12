@@ -1560,6 +1560,9 @@
       - url: https://v.douyu.com/show/0zZVvP9wPJ27O4E2
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/a4Jj7lJ59RBWDk01
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "斗鱼官方直播回看补入 2026-09-25 task-054：时长订正为 280 分钟，按已挂录像 BV1zR4y1D7yy 的纯净版全长（10 个分P，分P 名都是当天）；原值只算了其中一部分。"
     games: [the-house-of-da-vinci-3]
