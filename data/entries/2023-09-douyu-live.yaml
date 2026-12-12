@@ -13,6 +13,17 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kp1QM8AJNx3Wk4bj
+        kind: replay
+        status: alive
+        label: "第3段约0:43:00起是这场"
+      - url: https://v.douyu.com/show/4xq3WDBVRjR7LGNz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Qyz171DEw3bvBJj9
+        kind: replay
+        status: alive
+        label: "第5段约0:16:00前是这场"
     contributed_by: data-agent
 
   - id: 2023-09-01-live-02
@@ -30,6 +41,16 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/NVm0WKN9EE0MJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvpxPnmLvZVRm
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8AJNx3Wk4bj
+        kind: replay
+        status: alive
+        label: "第3段约0:43:00前是这场"
     contributed_by: data-agent
 
   - id: 2023-09-01-live-03
@@ -55,6 +76,16 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Qyz171DEw3bvBJj9
+        kind: replay
+        status: alive
+        label: "第5段约0:16:00起是这场"
+      - url: https://v.douyu.com/show/yVmjvBpzZ4zMqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv9Y45X2va93x
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42244840
