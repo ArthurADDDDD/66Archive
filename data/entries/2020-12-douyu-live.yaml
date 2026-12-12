@@ -30,6 +30,16 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/GnzXvbwnBRe7462l
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩 15:15 起的约 4 小时 37 分"
+      - url: https://v.douyu.com/show/qJgOWxawj2RvkVzL
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/qJgOWxawDdGvkVzL
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-24 task-053：时长按已挂的录像小屋 8P 共 397 分钟订正。"
 
@@ -113,6 +123,10 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/DO84vrYeEkNWedGr
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 1 小时 21 分"
     contributed_by: data-agent
 
   - id: 2020-12-06-live-01

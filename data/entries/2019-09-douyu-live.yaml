@@ -458,6 +458,16 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/worZv0pjwXjvJBk3
+        kind: replay
+        status: alive
+        label: "斗鱼回看只含前 4 小时 52 分"
+      - url: https://v.douyu.com/show/Bjq4Mewngdzv5Ea8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/8KxjMd8eN9kMVLwb
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-09-04-live-01
     type: live
