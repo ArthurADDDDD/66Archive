@@ -361,14 +361,29 @@
     title: "Supraland"
     platform: douyu
     confidence: high
-    duration_min: 312
+    duration_min: 378
     games: [supraland]
-    note: "B站「女流录像小屋」《Supraland》，全长录播。"
+    note: "B站「女流录像小屋」《Supraland》，全长录播。 2026-12-12 核：斗鱼官方回看同日 15:12 开播、5 段合计 6:18:14（378 分），其前 4 段合计 311.5 分，与 B 站「女流录像小屋」BV13b411574x 6 个分 P 合计 311.6 分一致；该录像末帧仍在《Supraland》游戏中途、没有下播画面，缺的是斗鱼第 5 段（约 66 分钟）所覆盖的结尾，故整场为 378 分钟。"
     sources:
       - url: "https://www.bilibili.com/video/BV13b411574x"
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87Opk6lXMYGkg
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7QDalRrvJzx8
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74pX4bN7xywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Qyz171QyAJ87BJj9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ERALvEgBw5jM1Vw0
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-04-17-live-01
