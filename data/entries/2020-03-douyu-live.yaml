@@ -118,6 +118,16 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/GnzXvbYEz4zW462l
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩 14:54 起的约 4 小时 49 分"
+      - url: https://v.douyu.com/show/X3JzMaG8e0GvPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/jwzOvpJD63QMZVRm
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-25 task-054：时长订正为 437 分钟，按已挂录像 BV1NE411s7BL 的纯净版全长（8 个分P，分P 名都是当天）；原值只算了其中一部分。"
 
@@ -215,6 +225,13 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Yo4evyozdyRM8L62
+        kind: replay
+        status: alive
+        label: "斗鱼回看只剩 17:06 起的约 3 小时 49 分"
+      - url: https://v.douyu.com/show/jwzOvpJDlyXMZVRm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2020-03-08-live-01
