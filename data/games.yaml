@@ -6096,3 +6096,50 @@
     genres:
       - adventure
       - puzzle
+
+  - id: full-pipe
+    name: Full Pipe
+    aliases:
+      - 管道冒险
+    genres:
+      - puzzle
+      - adventure
+
+  - id: music-in-motion
+    name: Music in Motion
+    genres:
+      - puzzle
+
+  - id: this-is-the-only-level
+    name: This is the Only Level
+    aliases:
+      - This is the Only Level Too
+      - 只有一关的过关游戏
+    genres:
+      - puzzle
+      - platformer
+
+  - id: silent-hill-2-remake
+    name: 寂静岭2重制版
+    aliases:
+      - Silent Hill 2 Remake
+      - 寂静岭2 重制版
+    genres:
+      - horror
+
+  - id: pragmata
+    name: 虚实万象 Pragmata
+    aliases:
+      - Pragmata
+      - 虚实万象
+    genres:
+      - action
+      - adventure
+
+  - id: bits-and-bops
+    name: 啵点节奏 Bits & Bops
+    aliases:
+      - Bits & Bops
+      - 啵点节奏
+    genres:
+      - rhythm
