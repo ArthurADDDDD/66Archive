@@ -426,6 +426,10 @@
       - url: https://v.douyu.com/show/XqeO742Q1yQWxywG
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/JmbBMkbL3ON740XA
+        kind: replay
+        status: alive
+        label: "开播后断线重连前的 9 分钟"
     contributed_by: data-agent
 
   - id: 2022-03-16-live-01
