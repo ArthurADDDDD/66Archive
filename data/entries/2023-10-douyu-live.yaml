@@ -794,7 +794,18 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/brN0MmxwR4b7pyxA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2Bj8vGp0Ae37Obnd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Yo4evygzGrNM8L62
+        kind: replay
+        status: alive
+        label: "第3段至少到1:31:00前是这场"
     contributed_by: data-agent
+    note: "2026-12-13 核：斗鱼这天 13:45 起一场四段（112.6×3+65.8 分，共 404 分），前三段封面是蜘蛛侠2，第 4 段封面是超级马里奥兄弟 惊奇。两条录像 266+87=353 分，比斗鱼少约 51 分，录像两头没有时钟，定不了缺在哪。马里奥 87 分长于第 4 段 66 分，所以第 3 段末尾至少 21 分钟已是马里奥；第 1、2 段属蜘蛛侠2。"
 
   - id: 2023-10-22-live-02
     type: live
@@ -815,7 +826,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Yo4evygzGrNM8L62
+        kind: replay
+        status: alive
+        label: "第3段最晚1:32:00起是这场"
+      - url: https://v.douyu.com/show/1LDR7QZOKGZMJzx8
+        kind: replay
+        status: alive
     contributed_by: data-agent
+    note: "2026-12-13 核：斗鱼这天 13:45 起一场四段（112.6×3+65.8 分，共 404 分），前三段封面是蜘蛛侠2，第 4 段封面是超级马里奥兄弟 惊奇。两条录像 266+87=353 分，比斗鱼少约 51 分，录像两头没有时钟，定不了缺在哪。马里奥 87 分长于第 4 段 66 分，所以第 3 段末尾至少 21 分钟已是马里奥；第 1、2 段属蜘蛛侠2。"
 
   - id: 2023-10-23-live-01
     type: live

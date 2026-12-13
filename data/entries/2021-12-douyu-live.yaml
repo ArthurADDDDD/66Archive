@@ -317,7 +317,15 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/2Bj8vGQKoY3MObnd
+        kind: replay
+        status: alive
+        label: "第2段约0:53:00起是这场"
+      - url: https://v.douyu.com/show/a2JEMJGKEE5WNxml
+        kind: replay
+        status: alive
     contributed_by: data-agent
+    note: "2026-12-13 核：斗鱼这天 15:27 起一场三段（120+120+23 分，共 263 分）。三段封面依次是 Steam 商店页、Rubber Bandits、Propnight；两条 A站录像 136+90=226 分，比斗鱼少 37 分，第 1 段封面不是游戏，判为开播闲聊。按 15:27 闲聊约 37 分→Rubber Bandits 136 分→Propnight 90 分排，切换在第 2 段约 0:53，与封面一致。时间是推算，说明里写了「约」。"
 
   - id: 2021-12-11-live-02
     type: live
@@ -346,7 +354,16 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87O6K0yovYGkg
+        kind: replay
+        status: alive
+        label: "第1段开头约37分钟是开播闲聊"
+      - url: https://v.douyu.com/show/2Bj8vGQKoY3MObnd
+        kind: replay
+        status: alive
+        label: "第2段约0:53:00前是这场"
     contributed_by: data-agent
+    note: "2026-12-13 核：斗鱼这天 15:27 起一场三段（120+120+23 分，共 263 分）。三段封面依次是 Steam 商店页、Rubber Bandits、Propnight；两条 A站录像 136+90=226 分，比斗鱼少 37 分，第 1 段封面不是游戏，判为开播闲聊。按 15:27 闲聊约 37 分→Rubber Bandits 136 分→Propnight 90 分排，切换在第 2 段约 0:53，与封面一致。时间是推算，说明里写了「约」。"
 
   - id: 2021-12-12-live-01
     type: live
