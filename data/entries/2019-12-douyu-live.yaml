@@ -527,6 +527,16 @@
         kind: replay
         status: alive
         account: bili-fan-secret-house
+      - url: https://v.douyu.com/show/a4Jj7l2Boy2WDk01
+        kind: replay
+        status: alive
+        label: "斗鱼回看三段共约 173 分，比条目多约 6 分"
+      - url: https://v.douyu.com/show/Kg1VWRPQ14Q7GbNA
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/ZB5Kv95gk6eva93x
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-12-27-live-01
     type: live

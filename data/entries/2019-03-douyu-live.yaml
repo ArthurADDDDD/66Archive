@@ -240,6 +240,16 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/2Bj8vG5QGqyMObnd
+        kind: replay
+        status: alive
+        label: "斗鱼回看三段共约 111 分，比条目少约 4 分"
+      - url: https://v.douyu.com/show/0Q8mMY0qbN2749Ad
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/DO84vr6r3VwvedGr
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2019-03-07-live-01

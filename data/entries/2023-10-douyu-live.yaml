@@ -990,6 +990,16 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/wLjGvLx0ggjvmO90
+        kind: replay
+        status: alive
+        label: "斗鱼回看约 228 分，比条目多约 12 分"
+      - url: https://v.douyu.com/show/X3JzMaQ8bELMPQro
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAN0jynWyJRP
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2023-10-28-live-01
