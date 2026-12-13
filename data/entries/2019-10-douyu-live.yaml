@@ -260,7 +260,7 @@
     platform: douyu
     confidence: medium
     duration_min: 281
-    note: "B站「白陆゜」全长录播；标题仅含日期时间，未标注具体内容。"
+    note: "B站「白陆゜」全长录播；标题仅含日期时间，未标注具体内容。 2026-12-14 核：录像 P2 前约 65 分钟是聊天，约 1:10 起是骑士之旅，约 2:57 起换成时光之帽（Mafia Town、电影片场关卡）一直到下播；斗鱼回看标题只写了时光之帽，补上该标签。"
     sources:
       - url: "https://www.bilibili.com/video/BV1TE411C75c"
         kind: replay
@@ -275,7 +275,7 @@
         kind: replay
         status: alive
     contributed_by: data-agent
-    games: [a-knights-quest]
+    games: [a-knights-quest, a-hat-in-time]
 
   - id: 2019-10-16-live-01
     type: live

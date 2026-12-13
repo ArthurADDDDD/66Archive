@@ -201,9 +201,9 @@
     confidence: high
     duration_min: 336
     cover: "https://i0.hdslb.com/bfs/archive/135daa8143eedaa9af88cb479f4d9be32154acdd.jpg"
-    games: []
+    games: [outer-wilds]
     tags: [聊天]
-    note: "当日单 P 独立聊天视频（非完整录播分 P），标题如实反映直播前聊天环节，非错标。"
+    note: "当日单 P 独立聊天视频（非完整录播分 P），标题如实反映直播前聊天环节，非错标。 2026-12-14 核：斗鱼 17、19 点场封面是星际拓荒 DLC 实机画面（氧气燃料仪表、幻灯片放映机），15 点场封面是游戏前聊天的待机插画；补上星际拓荒标签。"
     sources:
       - url: https://www.bilibili.com/video/BV1uq4y1Y7A9
         kind: replay

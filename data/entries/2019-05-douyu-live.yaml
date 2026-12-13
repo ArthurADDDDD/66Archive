@@ -280,13 +280,19 @@
     confidence: high
     duration_min: 313
     cover: "https://i0.hdslb.com/bfs/archive/3fdda000b7d012432b91543fda07b60ca68a8b96.png"
-    games: []
+    games: [mist-detective, rento]
     tags: [戏说封神]
     segments:
       - at: "00:00:00"
         label: "女流-2019.5.8-戏说封神第十一期_1"
       - at: "00:38:20"
         label: "女流-2019.5.8-戏说封神第十一期_2"
+      - at: "01:36:42"
+        game: mist-detective
+        label: "迷雾侦探"
+      - at: "03:50:28"
+        game: rento
+        label: "RENTO 大富翁"
     sources:
       - url: https://www.bilibili.com/video/BV144411v7fj
         kind: replay
@@ -334,6 +340,7 @@
             title: "P7-2019.5.8-大富翁"
             duration_sec: 4363
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 312 分钟，未逐 P 验证播放。"
+    note: "2026-12-14 核：这天封神之后还玩了迷雾侦探和 RENTO 大富翁：BV1s4411v7Jy 的 P3–P5 是迷雾侦探实机（电路谜题、密码盘），P6–P7 是 RENTO 棋盘对局（大厅写着 Rento 大富翁群），与斗鱼三段封面一致；按该投稿分 P 累计，约 1:36:42 起迷雾侦探、约 3:50:28 起 RENTO，补游戏标签与时间轴。"
     contributed_by: data-agent
 
   - id: 2019-05-10-live-01
