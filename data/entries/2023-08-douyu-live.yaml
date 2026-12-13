@@ -456,28 +456,32 @@
         kind: replay
         status: alive
         account: acfun-fan-record-house
-      - url: https://v.douyu.com/show/8pa9v5N1KbR7VrqA
-        kind: replay
-        status: alive
-      - url: https://v.douyu.com/show/6Aw87O8KRbmMYGkg
-        kind: replay
-        status: alive
-      - url: https://v.douyu.com/show/0zZVvPoKjm4WO4E2
-        kind: replay
-        status: alive
-      - url: https://v.douyu.com/show/yVmjvBpja06MqkNb
-        kind: replay
-        status: alive
-        label: "第4段约0:42:00前是这场"
       - url: https://www.bilibili.com/video/BV1Nm4y1W7FG
         kind: replay
         status: alive
         account: bili-fan-record-house
         label: "补段（原编号 P1）"
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 72 分钟，未逐 P 验证播放。"
+      - url: https://v.douyu.com/show/8pa9v5N1KbR7VrqA
+        kind: replay
+        status: alive
+        label: "第1段约1:12:00前是这场"
+      - url: https://v.douyu.com/show/0zZVvPoKjm4WO4E2
+        kind: replay
+        status: alive
+        label: "第3段约1:09:00起是这场"
+      - url: https://v.douyu.com/show/yVmjvBpja06MqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/XqeO74D8Pqy7xywG
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W2DyoL27A4Bz
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac42091047、ac42091505
+    note: "补入 A站互补回放：ac42091047、ac42091505 2026-12-13 核：斗鱼这场 6 段的封面依次是博德之门3、女巫来了、女巫来了、博德之门3、博德之门3、博德之门3，女巫来了夹在中间，不是放在最后；按 B站 P1（72 分）在前推算，约开播后 1:12 转女巫来了（202 分），约 4:34 回到博德之门3，斗鱼分段按此改挂。"
   - id: 2023-08-13-live-02
     type: live
     date: "2023-08-13"
@@ -497,16 +501,17 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
-      - url: https://v.douyu.com/show/yVmjvBpja06MqkNb
+      - url: https://v.douyu.com/show/8pa9v5N1KbR7VrqA
         kind: replay
         status: alive
-        label: "第4段约0:42:00起是这场"
-      - url: https://v.douyu.com/show/XqeO74D8Pqy7xywG
+        label: "第1段约1:12:00起是这场"
+      - url: https://v.douyu.com/show/6Aw87O8KRbmMYGkg
         kind: replay
         status: alive
-      - url: https://v.douyu.com/show/kDe0W2DyoL27A4Bz
+      - url: https://v.douyu.com/show/0zZVvPoKjm4WO4E2
         kind: replay
         status: alive
+        label: "第3段约1:09:00前是这场"
     contributed_by: data-agent
 
   - id: 2023-08-14-live-01
