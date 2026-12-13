@@ -387,7 +387,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/ZB5Kv9YlXwjva93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVGdbo6WRY5k
+        kind: replay
+        status: alive
+        label: "第2段末约20分钟可能已是下一条"
     contributed_by: data-agent
+    note: "2026-12-13 核：斗鱼这天 15:05 起一场三段（112.6+112.6+112.6 分，止于 20:43），共 338 分；本条与下一条 B站录像首尾相接（结尾和开头是同一封来信画面），合计 305 分，比斗鱼少约 33 分，但录像两头都没有时钟，定不了少的是开头还是结尾。第 1 段两种情况下都属本条，第 2 段大部分属本条，第 3 段（封面是猛兽派对）大部分属下一条，挂法按此、说明写明不确定处。"
 
   - id: 2023-09-10-live-02
     type: live
@@ -408,7 +416,12 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/NbwE7Z8dVaRWn5Zz
+        kind: replay
+        status: alive
+        label: "第3段开头约10分钟可能仍是上一条"
     contributed_by: data-agent
+    note: "2026-12-13 核：斗鱼这天 15:05 起一场三段（112.6+112.6+112.6 分，止于 20:43），共 338 分；本条与下一条 B站录像首尾相接（结尾和开头是同一封来信画面），合计 305 分，比斗鱼少约 33 分，但录像两头都没有时钟，定不了少的是开头还是结尾。第 1 段两种情况下都属本条，第 2 段大部分属本条，第 3 段（封面是猛兽派对）大部分属下一条，挂法按此、说明写明不确定处。"
 
   - id: 2023-09-11-live-01
     cover: "https://i2.hdslb.com/bfs/archive/1137fda993fa84969cc7b15822bab2bcd5f4f82f.jpg"

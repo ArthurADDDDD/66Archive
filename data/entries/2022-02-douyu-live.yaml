@@ -54,9 +54,9 @@
     title: "消逝的光芒2"
     platform: douyu
     confidence: high
-    duration_min: 266
+    duration_min: 402
     games: [dying-light-2]
-    note: "B站「女流录像小屋」全长录播。"
+    note: "B站「女流录像小屋」全长录播。 2026-12-13 核：时长由 266 改为 402。斗鱼回看列表这场 11:39 开播、回看总长 6:42:20；分段 120+120+26 分到 16:05，紧接着 16:05 重开 120+16 分，合计 402 分；重开后两段封面仍是消逝的光芒2，同一场连续直播。B站录像只收了前 266 分。"
     sources:
       - url: "https://www.bilibili.com/video/BV1y34y1y7za"
         kind: replay
