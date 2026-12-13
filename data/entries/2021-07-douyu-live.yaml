@@ -637,6 +637,18 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/6Aw87Olm43mMYGkg
+        kind: replay
+        status: alive
+        label: "第1段前约 26 分是发布会开场倒计时"
+      - url: https://v.douyu.com/show/ZB5Kv9XQ6jbWa93x
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kp1QM8Zp6Prvk4bj
+        kind: replay
+        status: alive
+        label: "第3段约1:00:00后无录像对照"
+    note: "2026-12-14 核：斗鱼 TapTap 发布会回看三段共 360 分，封面是发布会预告卡；B站 P1 开头倒计时 01:39，对应回看约 26 分处，录像 274 分覆盖到第3段约 1:00:00，之后约 60 分钟无录像，时长不改。"
     contributed_by: data-agent
 
   - id: 2021-07-18-live-02

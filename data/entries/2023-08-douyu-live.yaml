@@ -135,9 +135,25 @@
         account: bili-fan-record-house
         label: "补段（原编号 P2）"
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 77 分钟，未逐 P 验证播放。"
+      - url: https://v.douyu.com/show/X3JzMaQxEo1MPQro
+        kind: replay
+        status: alive
+        label: "15:27 开播那次的第1段"
+      - url: https://v.douyu.com/show/XqeO74DarAe7xywG
+        kind: replay
+        status: alive
+        label: "15:27 开播那次的第2段"
+      - url: https://v.douyu.com/show/a2JEMJnA4p5MNxml
+        kind: replay
+        status: alive
+        label: "20:24 重开那次，前一段回看已缺"
+      - url: https://v.douyu.com/show/GnzXvbQeqloW462l
+        kind: replay
+        status: alive
+        label: "20:24 重开那次的最后一段"
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac42013309、ac42012985
+    note: "补入 A站互补回放：ac42013309、ac42012985。2026-12-14 核：斗鱼两次开播（15:27 起 205 分；20:24 起，回看缺 20 点场，只剩 163 分）封面全是博德之门3，15 点场封面的捏脸画面与 B站 P1 开头一致，都在这条里，已挂；回看合计少于条目，时长不改。"
   - id: 2023-08-05-live-01
     type: live
     date: "2023-08-05"
@@ -690,9 +706,9 @@
     title: "绝地求生"
     platform: douyu
     confidence: high
-    duration_min: 161
+    duration_min: 214
     cover: "https://i0.hdslb.com/bfs/archive/c74e0db126e40c8f59a3def370851803cfc5c5d0.jpg"
-    games: [pubg]
+    games: [pubg, fall-guys]
     sources:
       - url: https://www.bilibili.com/video/BV1yG411f7mY
         kind: replay
@@ -714,6 +730,18 @@
         status: alive
         label: "整场录像，约 2:43:54 起是后半段"
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/wLjGvLxNPPEvmO90
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/X3JzMaQ43yVMPQro
+        kind: replay
+        status: alive
+        label: "第2段约0:57:00起转糖豆人"
+      - url: https://v.douyu.com/show/DrwnvzgEP4V7PNaX
+        kind: replay
+        status: alive
+        label: "00 点场：糖豆人"
+    note: "2026-12-14 核：斗鱼 21:23 场回看共 213.6 分：前两段封面是绝地求生，第3段封面的糖豆人关卡码与 B站糖豆人录像约 42 分处相同；B站绝地求生录像 9834 秒末尾已载入糖豆人，接糖豆人录像 2972 秒，合计 213.4 分，与回看一致。原时长 161 分只算了绝地求生，补上糖豆人后半段，161→214。"
     contributed_by: data-agent
 
   - id: 2023-08-18-live-01

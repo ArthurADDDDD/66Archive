@@ -349,6 +349,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkg6pNeM40XA
+        kind: replay
+        status: alive
+        label: "20 点场整段（18 点场回看已缺）"
+      - url: https://v.douyu.com/show/JmbBMkg6pEeM40XA
+        kind: replay
+        status: alive
+        label: "第4段约1:03:00前是这场"
+    note: "2026-12-14 核：斗鱼回看分段是 14、16、20、22 点场，中间缺 18 点场一段。20、22 点场封面的投票、讨论界面与 B站录像约 50、159 分处同一画面，鹅鸭杀到 22 点场约 1:03 结束；14、16 点场是聊天和看别人直播（封面时钟 15:24、17:17），不挂。"
     contributed_by: data-agent
 
   - id: 2023-10-10-live-02
@@ -370,6 +379,11 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/JmbBMkg6pEeM40XA
+        kind: replay
+        status: alive
+        label: "第4段约1:03:00起是这场"
+    note: "2026-12-14 核：斗鱼 22 点场约 1:03 起是糖豆人，录像 39 分正好到下播。"
     contributed_by: data-agent
 
   - id: 2023-10-11-live-01

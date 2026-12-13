@@ -303,8 +303,15 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/2V0JMVGyXd4WRY5k
+        kind: replay
+        status: alive
+        label: "回看缺 12 点场，从录像约 1:25 起"
+      - url: https://v.douyu.com/show/1LDR7QZEX0BMJzx8
+        kind: replay
+        status: alive
     contributed_by: data-agent
-    note: "A站 ac42983241 标题明确为《节奏医生》《遗迹2》P1；后半段《遗迹2》已补入游戏标签。"
+    note: "A站 ac42983241 标题明确为《节奏医生》《遗迹2》P1；后半段《遗迹2》已补入游戏标签。2026-12-14 核：A站录像首帧时钟 13:01，末帧是关播画面，247 分止于约 17:07，与斗鱼回看终点相同；14 点场封面的节奏医生对话与 A站约 90 分处一致，16 点场封面的遗迹2 Boss 战与约 212 分处一致。斗鱼缺 12 点场，只剩这场后约 160 分，已挂。"
 
   - id: 2023-11-17-live-02
     type: live

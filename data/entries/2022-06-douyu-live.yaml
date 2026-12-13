@@ -741,6 +741,14 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/EO0XvN8aQzRMDrBd
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/brN0Mmzlpn6WpyxA
+        kind: replay
+        status: alive
+        label: "第2段约1:44:00前是这场"
+    note: "2026-12-14 核：斗鱼第1段封面（键盘桌面）与 B站录像开头同一画面，这场从 12:47 开播起，224 分到第2段约 1:44 结束。"
     contributed_by: data-agent
 
   - id: 2022-06-29-live-02
@@ -762,6 +770,14 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/4xq3WDQqD6YvLGNz
+        kind: replay
+        status: alive
+        label: "第3段封面已是 RAFT，录像只覆盖约1:44:00起"
+      - url: https://v.douyu.com/show/8pa9v5oJBmRMVrqA
+        kind: replay
+        status: alive
+    note: "2026-12-14 核：斗鱼第4段封面与 B站录像约 16 分处同一画面，录像是回看最后约 29 分（第3段约 1:44 起）；第3段（16:47 起）封面已是 RAFT，之前大概还玩了约 2 小时，没有录像，时长暂按录像。"
     contributed_by: data-agent
 
   - id: 2022-06-30-live-01

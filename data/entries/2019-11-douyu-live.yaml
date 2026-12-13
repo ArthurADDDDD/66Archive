@@ -141,13 +141,25 @@
     platform: douyu
     confidence: high
     duration_min: 211
-    games: [lost-castle]
+    games: [death-stranding, lost-castle]
     tags: []
-    note: "来源为「没被处理过」《失落城堡.女流.2019.11.8》，标题含日期，2P 全长约 3:30:33。2026-12 抽帧核对：BV1kE411Y7Eg P2 前约 2 小时是《死亡搁浅》开篇，P1 页名 2019-11-11 01-00-21，疑为 11-10 深夜场，开播日待核；日期暂不改。"
+    note: "来源为「没被处理过」《失落城堡.女流.2019.11.8》，标题含日期，2P 全长约 3:30:33。2026-12 抽帧核对：BV1kE411Y7Eg P2 前约 2 小时是《死亡搁浅》开篇，P1 页名 2019-11-11 01-00-21，疑为 11-10 深夜场，开播日待核；日期暂不改。 2026-12-14 核：B站 P2（7203 秒）与斗鱼第1段（2:00:03）等长，画面前约 103 分钟是《死亡搁浅》，之后转失落城堡；P1 全程失落城堡，接在 P2 之后（分 P 顺序与 P1 文件名日期都不可信）。补上死亡搁浅标签并挂斗鱼三段；斗鱼共 339 分，录像只覆盖前约 211 分，时长不改。"
     sources:
       - url: "https://www.bilibili.com/video/BV1kE411Y7Eg"
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/0zZVvPRxBZoMO4E2
+        kind: replay
+        status: alive
+        label: "第1段：死亡搁浅，约1:43:00起失落城堡"
+      - url: https://v.douyu.com/show/Aox276k9L80MVz8Z
+        kind: replay
+        status: alive
+        label: "第2段：失落城堡，约1:30:30后无录像对照"
+      - url: https://v.douyu.com/show/Qyz171mz6GJ7BJj9
+        kind: replay
+        status: alive
+        label: "第3段：无录像对照"
     contributed_by: data-agent
   - id: 2019-11-09-live-01
     type: live

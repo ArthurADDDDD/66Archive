@@ -480,9 +480,20 @@
         account: bili-fan-record-house
         label: "补段（原编号 P2）"
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 61 分钟，未逐 P 验证播放。"
+      - url: https://v.douyu.com/show/Yo4evygRRZ6M8L62
+        kind: replay
+        status: alive
+        label: "回看缺开头约 112 分，从 15:41 起"
+      - url: https://v.douyu.com/show/yVY8WwdbBw8vLOz9
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/Kg1VWR8YNBr7GbNA
+        kind: replay
+        status: alive
+        label: "第3段约0:07:00前是这场"
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac42339844
+    note: "补入 A站互补回放：ac42339844。2026-12-14 核：斗鱼 13:49 开播，回看缺 13 点场，只剩 15:41 起四段；鉴宝 344 分到约 19:33 结束（补段末尾已打开无畏契约），即第3段约 0:07。"
 
   - id: 2023-09-12-live-02
     type: live
@@ -503,6 +514,14 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Kg1VWR8YNBr7GbNA
+        kind: replay
+        status: alive
+        label: "第3段约0:07:00起是这场"
+      - url: https://v.douyu.com/show/jwzOvpxmEgXvZVRm
+        kind: replay
+        status: alive
+    note: "2026-12-14 核：斗鱼第3、4段封面是无畏契约，与 B站录像约 25 分、约 107 分处的地图一致；这场从第3段约 0:07 起到下播。"
     contributed_by: data-agent
 
   - id: 2023-09-13-live-01

@@ -393,6 +393,11 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/mPyq7okwPgV71gLY
+        kind: replay
+        status: alive
+        label: "斗鱼回看约 120 分，只有这场后段（迷雾侦探起）"
+    note: "2026-12-14 核：斗鱼 15:09 那次开播的回看（120 分）封面是《迷雾侦探》标题画面，与 B站 P3 开头同一画面；P3、P4 约 113 分加 P2 末尾约 7 分钟闲聊正好约 120 分，是这条的后段，已挂。"
     contributed_by: data-agent
 
   - id: 2019-05-11-live-01

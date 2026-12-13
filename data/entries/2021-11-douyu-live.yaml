@@ -802,6 +802,15 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Bjq4MeJZ5VAW5Ea8
+        kind: replay
+        status: alive
+        label: "第1段约0:48:00起是这场"
+      - url: https://v.douyu.com/show/yVY8Ww3PzXdWLOz9
+        kind: replay
+        status: alive
+        label: "第2段约1:58:30前是这场"
+    note: "2026-12-14 核：斗鱼第2段封面的水友来信与 B站 P3 约 25 分处同一封；按 P1–P5 约 191 分推得这场在回看约 0:48 至 3:58，前约 48 分钟是雀魂（无录像）。"
     contributed_by: data-agent
 
   - id: 2021-11-28-live-02
@@ -831,6 +840,17 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/yVY8Ww3PzXdWLOz9
+        kind: replay
+        status: alive
+        label: "第2段约1:58:30起是这场"
+      - url: https://v.douyu.com/show/jNBdvngON0z7E2yw
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/3rob7jNzBDO7gkZl
+        kind: replay
+        status: alive
+    note: "2026-12-14 核：斗鱼第3段封面的雀魂大厅与 B站 P6 开头同一画面，第4段封面的 28700 分牌局与 P8 约 28 分处同一局，这场是回看约 3:58 起到下播。开播后前约 48 分钟也在打雀魂，无录像，未计入时长。"
     contributed_by: data-agent
 
   - id: 2021-11-29-live-01

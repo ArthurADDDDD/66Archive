@@ -1589,7 +1589,7 @@
     title: "遗迹2"
     platform: douyu
     confidence: high
-    duration_min: 324
+    duration_min: 425
     cover: "https://i0.hdslb.com/bfs/archive/86a9f86c2922b6298f5e6f5b36711ceb32e4ab54.jpg"
     games: [remnant-2]
     sources:
@@ -1722,9 +1722,13 @@
         account: bili-fan-record-house
         label: "补段（原编号 P1）"
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 197 分钟，未逐 P 验证播放。"
+      - url: https://v.douyu.com/show/mPyq7o88BDqM1gLY
+        kind: replay
+        status: alive
+        label: "21:11 那次开播，约 101 分"
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac41903706
+    note: "补入 A站互补回放：ac41903706。2026-12-14 核：21:11 那次开播的斗鱼回看（101 分，遗迹2）与已挂 B站 BV1bh4y127Pu（分 P 文件名 21:17:16 起，约 95 分）是同一段，封面同一场 Boss 战；原时长只算了 11:48 场后段 197 分与 23:03 场 127 分，补上这 101 分，324→425。"
 
   - id: 2023-07-23-live-01
     type: live
