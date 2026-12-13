@@ -653,7 +653,7 @@
     confidence: high
     duration_min: 220
     cover: "https://i0.hdslb.com/bfs/archive/191ef557f8bd5f1b74390a4a430cdc2b62056000.jpg"
-    games: [retirement-simulator]
+    games: [retirement-simulator, caihong-shenyuan]
     sources:
       - url: https://www.bilibili.com/video/BV14S4y1c7Cg
         kind: replay
@@ -675,6 +675,7 @@
         kind: replay
         status: alive
     contributed_by: data-agent
+    note: "2026-12-13 核：本条 B站录像（BV14S4y1c7Cg）至少从第 115 分钟到收尾前都在玩《彩虹深渊》（6900、7300、7800、10000、12000 秒截帧，界面与 2022-04-19 彩虹深渊相同），斗鱼 19 点场封面也是它，补进 games。"
 
   - id: 2022-04-24-live-01
     type: live
