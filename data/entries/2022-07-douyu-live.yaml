@@ -372,6 +372,13 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/wLjGvLZ0KbpMmO90
+        kind: replay
+        status: alive
+        label: "斗鱼回看前约 25 分是上一条「在路上」"
+      - url: https://v.douyu.com/show/ERALvEl04KmW1Vw0
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-07-10-live-01
