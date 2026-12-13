@@ -212,9 +212,9 @@
     cover: "/images/covers/2019-08-13-live-01.jpg"
     confidence: high
     duration_min: 186
-    games: []
+    games: [doraemon-story-of-seasons]
     tags: [聊天]
-    note: "来源为「列支敦士登驻通辽大使」女流视角 5P（约 3:05:53）及「秘密录像屋」多视角备份（含导师女流视角 P5）。2026-12 抽帧核对：BV1K4411D7QE 的 P1 为官方直播间、P4 主持人视角、P5 女流视角、P6 刘飞儿视角；女流视角最长来源为 BV1S4411S7ix（3:05:53），故时长由 385 改 186 分钟。"
+    note: "来源为「列支敦士登驻通辽大使」女流视角 5P（约 3:05:53）及「秘密录像屋」多视角备份（含导师女流视角 P5）。2026-12 抽帧核对：BV1K4411D7QE 的 P1 为官方直播间、P4 主持人视角、P5 女流视角、P6 刘飞儿视角；女流视角最长来源为 BV1S4411S7ix（3:05:53），故时长由 385 改 186 分钟。 2026-12-14 核：BV1S4411S7ix 的 P1–P3（约 153 分，分 P 名钟点 16:27 起）是她自己直播间在玩哆啦A梦 牧场物语（矿洞、背包、农田画面），P4、P5（19:28 起）才是斗歌大会；斗鱼同日 15:15 开播的整场回看（四段 385 分，标题与封面都是牧场物语）就是这条的母场，补上游戏标签并挂上。时长暂按录像 186 分不改。"
     sources:
       - url: "https://www.bilibili.com/video/BV1S4411S7ix"
         kind: replay
@@ -224,6 +224,19 @@
         status: alive
         account: bili-fan-secret-house
         label: "P5 是女流视角"
+      - url: https://v.douyu.com/show/JmbBMkG4yqNM40XA
+        kind: replay
+        status: alive
+        label: "斗鱼整场回看约 385 分，比条目多约 199 分"
+      - url: https://v.douyu.com/show/a2JEMJ5LQDq7Nxml
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/2V0JMVaLgZA7RY5k
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/4xq3WDXL6ypWLGNz
+        kind: replay
+        status: alive
     contributed_by: data-agent
   - id: 2019-08-15-live-01
     type: live
