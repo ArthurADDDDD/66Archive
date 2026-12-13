@@ -508,7 +508,7 @@
     confidence: high
     duration_min: 332
     cover: "https://i0.hdslb.com/bfs/archive/845c9e36b33a7b52b9452d1d8304ed849cde45ba.png"
-    games: [sos-fomt]
+    games: [doraemon-story-of-seasons]
     segments:
       - at: "00:00:00"
         label: "游戏前聊10块钱的"
@@ -539,6 +539,7 @@
       - url: https://v.douyu.com/show/n8GzMXwXR2176qyP
         kind: replay
         status: alive
+    note: "2026-12-14 核：斗鱼回看封面是哆啦A梦 牧场物语（标题画面或大雄、哆啦A梦的农场画面），重聚矿石镇 2019-10-17 才发售，原标签不可能；游戏改为哆啦A梦 牧场物语。"
     contributed_by: data-agent
   - id: 2019-07-23-live-01
     type: live

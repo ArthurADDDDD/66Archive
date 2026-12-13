@@ -216,13 +216,13 @@
     platform: douyu
     confidence: medium
     duration_min: 252
-    note: "B站「白陆゜」全长录播；标题仅含日期时间，未标注具体内容。"
+    note: "B站「白陆゜」全长录播；标题仅含日期时间，未标注具体内容。 2026-12-14 核：录像 P2 约 1:00～2:15 是 3rd eye，约 2:30～4:02 是三位一体4 实机游玩（两名角色合作解谜），贴吧当日记录也写三位一体4，补上标签。"
     sources:
       - url: "https://www.bilibili.com/video/BV1sE411Z7YA"
         kind: replay
         status: alive
     contributed_by: data-agent
-    games: [3rd-eye]
+    games: [3rd-eye, trine-4]
 
   - id: 2019-10-13-live-01
     type: live

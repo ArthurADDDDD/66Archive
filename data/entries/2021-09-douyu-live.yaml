@@ -693,6 +693,7 @@
     platform: douyu
     confidence: high
     duration_min: 378
+    games: [warioware-get-it-together]
     cover: "https://sta-op.douyucdn.cn/vod-cover/2021/09/15/eb2e55ec93a9f7c5a48e989413cc9932.png"
     sources:
       - url: https://v.douyu.com/show/0Q8mMYKoLmNv49Ad
@@ -710,7 +711,7 @@
         kind: replay
         status: alive
     contributed_by: data-agent
-    note: "斗鱼官方直播回看补入 2026-09-24 task-053：斗鱼官方回看另有19:32 重连后的最后 120 分钟，B 站录像不含这一段，补挂并按合计订正时长。"
+    note: "斗鱼官方直播回看补入 2026-09-24 task-053：斗鱼官方回看另有19:32 重连后的最后 120 分钟，B 站录像不含这一段，补挂并按合计订正时长。 2026-12-14 核：斗鱼 19 点场两张封面是瓦里奥制造 一起来！（闹钟小游戏、她手持 Joy-Con，以及游戏暂停菜单），贴吧当日记录也写瓦里奥制造，补上标签。"
     tags: [户外, 聊天]
   - id: 2021-09-21-live-01
     type: live

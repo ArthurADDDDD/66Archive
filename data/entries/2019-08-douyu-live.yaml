@@ -74,8 +74,8 @@
     platform: douyu
     confidence: high
     duration_min: 341
-    games: [sos-fomt]
-    note: "B站「女流录像小屋」《牧场物语》，全长录播。"
+    games: [doraemon-story-of-seasons]
+    note: "B站「女流录像小屋」《牧场物语》，全长录播。 2026-12-14 核：斗鱼回看封面是哆啦A梦 牧场物语（标题画面或大雄、哆啦A梦的农场画面），重聚矿石镇 2019-10-17 才发售，原标签不可能；游戏改为哆啦A梦 牧场物语。"
     sources:
       - url: "https://www.bilibili.com/video/BV1st411K7KK"
         kind: replay
@@ -100,8 +100,8 @@
     platform: douyu
     confidence: high
     duration_min: 305
-    games: [sos-fomt]
-    note: "B站「女流录像小屋」《牧场物语》，全长录播。"
+    games: [doraemon-story-of-seasons]
+    note: "B站「女流录像小屋」《牧场物语》，全长录播。 2026-12-14 核：斗鱼回看封面是哆啦A梦 牧场物语（标题画面或大雄、哆啦A梦的农场画面），重聚矿石镇 2019-10-17 才发售，原标签不可能；游戏改为哆啦A梦 牧场物语。"
     sources:
       - url: "https://www.bilibili.com/video/BV1ot411K79A"
         kind: replay
@@ -324,8 +324,8 @@
     platform: douyu
     confidence: high
     duration_min: 302
-    games: [sos-fomt]
-    note: "B站「女流录像小屋」《牧场物语》，全长录播。"
+    games: [doraemon-story-of-seasons]
+    note: "B站「女流录像小屋」《牧场物语》，全长录播。 2026-12-14 核：斗鱼回看封面是哆啦A梦 牧场物语（标题画面或大雄、哆啦A梦的农场画面），重聚矿石镇 2019-10-17 才发售，原标签不可能；游戏改为哆啦A梦 牧场物语。"
     sources:
       - url: "https://www.bilibili.com/video/BV1J4411d7L7"
         kind: replay
@@ -544,8 +544,8 @@
         status: alive
         note: "同一场次第 3/3 段（回看列表标题「【女流直播】牧场物语 P3 2019.8.14」，0:55:50）。斗鱼把长直播按约 2 小时切成多段回看，条目原先只挂了其中一段；2026-09-27 按斗鱼回看分段列表（getShowReplayList）补挂。"
     contributed_by: data-agent
-    note: 斗鱼官方直播回看补入
-    games: [sos-fomt]
+    note: "斗鱼官方直播回看补入 2026-12-14 核：斗鱼第1、2段封面是哆啦A梦 牧场物语（大雄房间，游戏内夏季19日），第3段封面是 Jump King 实机画面；重聚矿石镇 2019-10-17 才发售，原标签不可能，改为这两款。贴吧当日记录也写跳跃之王。"
+    games: [doraemon-story-of-seasons, jump-king]
   - id: 2019-08-16-live-01
     type: live
     date: '2019-08-16'
@@ -590,8 +590,8 @@
         status: alive
         note: "同一场次第 4/4 段（回看列表标题「【女流直播】牧场物语 P4 2019.8.17」，0:51:31）。斗鱼把长直播按约 2 小时切成多段回看，条目原先只挂了其中一段；2026-09-27 按斗鱼回看分段列表（getShowReplayList）补挂。"
     contributed_by: data-agent
-    note: 斗鱼官方直播回看补入
-    games: [sos-fomt]
+    note: "斗鱼官方直播回看补入 2026-12-14 核：斗鱼回看封面是哆啦A梦 牧场物语（标题画面或大雄、哆啦A梦的农场画面），重聚矿石镇 2019-10-17 才发售，原标签不可能；游戏改为哆啦A梦 牧场物语。"
+    games: [doraemon-story-of-seasons]
   - id: 2019-08-19-live-01
     type: live
     date: '2019-08-19'
@@ -613,8 +613,8 @@
         status: alive
         note: "同一场次第 3/3 段（回看列表标题「【女流直播】 牧场物语 P3 2019.8.19」，1:35:55）。斗鱼把长直播按约 2 小时切成多段回看，条目原先只挂了其中一段；2026-09-27 按斗鱼回看分段列表（getShowReplayList）补挂。"
     contributed_by: data-agent
-    note: 斗鱼官方直播回看补入
-    games: [sos-fomt]
+    note: "斗鱼官方直播回看补入 2026-12-14 核：斗鱼回看封面是哆啦A梦 牧场物语（标题画面或大雄、哆啦A梦的农场画面），重聚矿石镇 2019-10-17 才发售，原标签不可能；游戏改为哆啦A梦 牧场物语。"
+    games: [doraemon-story-of-seasons]
   - id: 2019-08-21-live-01
     type: live
     date: '2019-08-21'

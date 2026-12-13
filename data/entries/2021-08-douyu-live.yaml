@@ -578,7 +578,7 @@
     confidence: high
     duration_min: 511
     cover: "https://i0.hdslb.com/bfs/archive/c6037cbf894fc13f02b490b5de69057d95c5602e.png"
-    games: []
+    games: [back-4-blood]
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
@@ -619,6 +619,7 @@
       - url: https://v.douyu.com/show/wLjGvLPKNyPvmO90
         kind: replay
         status: alive
+    note: "2026-12-14 核：斗鱼 17、19、23 点场封面是喋血复仇实机游玩（15 点场是主菜单），B站所挂分P只有前段心灵砒霜；贴吧当日记录也写喋血复仇，补上标签。"
     contributed_by: data-agent
 
   - id: 2021-08-17-live-01
@@ -1207,6 +1208,7 @@
     platform: douyu
     confidence: high
     duration_min: 347
+    games: [naraka-bladepoint]
     cover: "https://sta-op.douyucdn.cn/vod-cover/2021/08/15/18a91548000155d6d3bb42b53776010d.png"
     sources:
       - url: https://v.douyu.com/show/a4Jj7lVxR46WDk01
@@ -1221,7 +1223,7 @@
         status: alive
         note: "同一场次第 3/3 段（回看列表标题「【2021-08-15 19点场】女流66：整点送主机400w福利」，1:47:19）。斗鱼把长直播按约 2 小时切成多段回看，条目原先只挂了其中一段；2026-09-27 按斗鱼回看分段列表（getShowReplayList）补挂。"
     contributed_by: data-agent
-    note: 斗鱼官方直播回看补入
+    note: "斗鱼官方直播回看补入 2026-12-14 核：斗鱼 19 点场封面是永劫无间对局画面（存活人数、缩圈地图、技能栏），贴吧当日记录写心灵砒霜加永劫无间，补上标签。"
     tags: [心灵砒霜]
   - id: 2021-08-21-live-01
     type: live

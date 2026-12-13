@@ -1056,7 +1056,7 @@
     confidence: high
     duration_min: 181
     cover: "https://i0.hdslb.com/bfs/archive/805447859536f2b45d1948272ed578791a319887.png"
-    games: []
+    games: [pubg]
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
@@ -1083,6 +1083,7 @@
         parts: 7
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-14 核：B站录像 P1 约 25～35 分是绝地求生实机对局（「感受144帧的吃鸡」），贴吧当日记录也写绝地求生，补上标签；之后是闲聊和心灵砒霜。"
     contributed_by: data-agent
 
   - id: 2017-10-30-live-01

@@ -46,7 +46,7 @@
     confidence: high
     duration_min: 271
     cover: "https://i0.hdslb.com/bfs/archive/51e9adc01a75604474f7f22469453d8c2637b6ce.png"
-    games: [sos-fomt]
+    games: [doraemon-story-of-seasons]
     segments:
       - at: "00:00:00"
         label: "大雄好久不见"
@@ -75,6 +75,7 @@
       - url: https://v.douyu.com/show/Kg1VWRGrKxNvGbNA
         kind: replay
         status: alive
+    note: "2026-12-14 核：斗鱼回看封面是哆啦A梦 牧场物语（标题画面或大雄、哆啦A梦的农场画面），重聚矿石镇 2019-10-17 才发售，原标签不可能；游戏改为哆啦A梦 牧场物语。"
     contributed_by: data-agent
 
   - id: 2019-09-06-live-02
@@ -486,8 +487,8 @@
         status: alive
         note: "同一场次第 2/2 段（回看列表标题「【女流直播】 好久不见大雄 P2 2019.9.4」，1:55:49）。斗鱼把长直播按约 2 小时切成多段回看，条目原先只挂了其中一段；2026-09-27 按斗鱼回看分段列表（getShowReplayList）补挂。"
     contributed_by: data-agent
-    note: 斗鱼官方直播回看补入
-    games: [sos-fomt]
+    note: "斗鱼官方直播回看补入 2026-12-14 核：斗鱼回看封面是哆啦A梦 牧场物语（标题画面或大雄、哆啦A梦的农场画面），重聚矿石镇 2019-10-17 才发售，原标签不可能；游戏改为哆啦A梦 牧场物语。"
+    games: [doraemon-story-of-seasons]
   - id: 2019-09-06-live-01
     type: live
     date: '2019-09-06'

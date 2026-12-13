@@ -476,7 +476,7 @@
     confidence: high
     duration_min: 290
     cover: "https://i0.hdslb.com/bfs/archive/557af8d511eb13b77f19cac698ecd50e0ade4ddf.png"
-    games: [monster-boy]
+    games: [wonder-boy-asha]
     segments:
       - at: "00:00:00"
         label: "怪物男孩"
@@ -502,7 +502,7 @@
         account: acfun-fan-record-house
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac28722548
+    note: "补入 A站互补回放：ac28722548 2026-12-14 核：录像 P2～P8 全是神奇男孩 爱莎在怪物世界（绿发主角阿莎、蓝色小怪皮普洛古、冰雪与金字塔关卡），分P名「怪物男孩」是把两作叫混了，贴吧当日记录也写爱莎在怪物世界；游戏改为爱莎。"
 
   - id: 2021-05-16-live-01
     type: live

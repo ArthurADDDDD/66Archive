@@ -856,6 +856,7 @@
     confidence: high
     duration_min: 140
     tags: [户外, 发布会]
+    games: [borderlands-3]
     cover: "https://sta-op.douyucdn.cn/vod-cover/2019/06/14/3ba147824fda97b6610e99a1cd1740d0.jpg"
     sources:
       - url: https://v.douyu.com/show/8pa9v5OKmLqMVrqA
@@ -865,4 +866,4 @@
         kind: replay
         status: alive
     contributed_by: data-agent
-    note: "斗鱼官方直播回看补入 2026-09-25 task-054：斗鱼官方回看同日另有05:33 重连后的 108 分钟（与 04:59 那段间隔 2 分钟），现有录像不含这一段，补挂并按合计订正时长为 140 分钟。"
+    note: "斗鱼官方直播回看补入 2026-09-25 task-054：斗鱼官方回看同日另有05:33 重连后的 108 分钟（与 04:59 那段间隔 2 分钟），现有录像不含这一段，补挂并按合计订正时长为 140 分钟。 2026-12-14 核：斗鱼 05 点场封面是无主之地3 E3 2019 试玩版实机画面（带 E3 2019 角标的射击 HUD，右侧是她的镜头），贴吧当日记录也写「试玩无主之地3」，补上标签。"

@@ -325,6 +325,14 @@
       - platformer
       - puzzle
 
+  - id: borderlands-3
+    name: 无主之地3
+    aliases:
+      - Borderlands 3
+    genres:
+      - shooter
+      - action
+
   - id: bossgard
     name: Bossgard
     genres:
@@ -3066,6 +3074,14 @@
       - simulation
       - platformer
 
+  - id: sos-olive-town
+    name: 牧场物语 橄榄镇与希望的大地
+    aliases:
+      - 牧场物语之橄榄镇与希望的大地
+      - 'STORY OF SEASONS: Pioneers of Olive Town'
+    genres:
+      - simulation
+
   - id: storyteller
     name: Storyteller
     genres:
@@ -3547,6 +3563,15 @@
     genres:
       - shooter
       - action
+
+  - id: warioware-get-it-together
+    name: 瓦里奥制造 一起来！
+    aliases:
+      - 'WarioWare: Get It Together!'
+      - 瓦里奥制造一起来
+    genres:
+      - party
+      - casual
 
   - id: warm-snow
     name: 暖雪
