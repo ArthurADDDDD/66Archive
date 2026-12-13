@@ -2137,5 +2137,15 @@
             title: "女流66直播录像2023-06-16T18_56_06"
             duration_sec: 1726
         note: "2026-09-23 KassyTan/Zytau 逐条处置时补入。B站「KassyTan」《【女流66】直播回放2023-06-16》，9 个分P 合计 4:13:54，录制窗口 2023-06-16 15:10→2023-06-16 19:24。15:10—19:24 连续录像；预览帧显示开头约 40 分钟是一款未能辨认的奇幻 3D 游戏，其后为糖豆人。"
+      - url: https://v.douyu.com/show/Kg1VWR8OD9e7GbNA
+        kind: replay
+        status: alive
+        label: "斗鱼回看约 259 分，比条目多约 6 分"
+      - url: https://v.douyu.com/show/NVm0WKNgJEVMJeBP
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/LDBbMAN5Z5BWyJRP
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-23 据 KassyTan 录像补建：BV15c411M7C8 录制时刻 15:10—19:24，预览帧开头约 40 分钟是一款未能辨认的奇幻 3D 游戏，其后全是糖豆人。同日 20:00 起的冒险岛是另一段（2023-06-16-live-01）。时长取整段录像，含开头那款未辨认的游戏。"
