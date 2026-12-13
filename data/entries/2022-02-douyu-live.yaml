@@ -62,6 +62,22 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/ERALvEwQpZaM1Vw0
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/yVmjvBD28RRMqkNb
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a4Jj7lDY1dr7Dk01
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/a2JEMJGYpADWNxml
+        kind: replay
+        status: alive
+        label: "16:05 重开后的约 2 小时 16 分，录像未收"
+      - url: https://v.douyu.com/show/X3JzMaVobJVWPQro
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
   - id: 2022-02-06-live-01
@@ -227,6 +243,16 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+      - url: https://v.douyu.com/show/Aox276QdX0ovVz8Z
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/kDe0W2adXA5MA4Bz
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/1LDR7Q0d2OOvJzx8
+        kind: replay
+        status: alive
+        label: "斗鱼回看比录像多出末尾约 21 分"
     contributed_by: data-agent
 
   - id: 2022-02-11-live-01

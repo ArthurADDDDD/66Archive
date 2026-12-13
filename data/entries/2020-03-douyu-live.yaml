@@ -326,6 +326,13 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/XqeO74enYDNMxywG
+        kind: replay
+        status: alive
+        label: "斗鱼回看缺 P1，只剩 17:05 起约 2 小时 45 分"
+      - url: https://v.douyu.com/show/yVY8WwZONxBMLOz9
+        kind: replay
+        status: alive
     contributed_by: data-agent
     note: "2026-09-24 task-053：时长按已挂的录像小屋 7P 共 273 分钟订正。"
 

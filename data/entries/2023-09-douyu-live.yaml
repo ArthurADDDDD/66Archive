@@ -959,6 +959,10 @@
       - url: https://v.douyu.com/show/wLjGvLxDqZxvmO90
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/wLjGvLxDGN2vmO90
+        kind: replay
+        status: alive
+        label: "开播后断线重连前的 16 分钟"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42493917
