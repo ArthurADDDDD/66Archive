@@ -450,6 +450,10 @@
       - url: https://v.douyu.com/show/Aox276QG4jmvVz8Z
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/r90XWgkgzZgWgk25
+        kind: replay
+        status: alive
+        label: "14:39 先开播约 7 分钟后断开，15:32 重开"
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac33710398

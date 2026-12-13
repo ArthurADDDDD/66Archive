@@ -140,6 +140,10 @@
       - url: https://v.douyu.com/show/4xq3WDpdDKjWLGNz
         kind: replay
         status: alive
+      - url: https://v.douyu.com/show/0Q8mMY94XmqM49Ad
+        kind: replay
+        status: alive
+        label: "14:06 先开播约 5 分钟后断开，14:30 重开"
     contributed_by: data-agent
 
   - id: 2023-04-03-live-01
