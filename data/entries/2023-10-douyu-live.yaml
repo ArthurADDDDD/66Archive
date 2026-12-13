@@ -201,6 +201,16 @@
         account: bili-fan-record-house
         label: "补段（原编号 P1）"
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 83 分钟，未逐 P 验证播放。"
+      - url: https://v.douyu.com/show/2V0JMVGRGRGWRY5k
+        kind: replay
+        status: alive
+        label: "斗鱼 15:21 场全程，不含 A站补段 80 分"
+      - url: https://v.douyu.com/show/Yo4evyg0D1NM8L62
+        kind: replay
+        status: alive
+      - url: https://v.douyu.com/show/85BAvq8nQwRWG4Lm
+        kind: replay
+        status: alive
     contributed_by: data-agent
 
     note: 补入 A站互补回放：ac42569724
