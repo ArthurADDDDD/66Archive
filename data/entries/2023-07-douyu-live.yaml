@@ -2038,7 +2038,8 @@
     confidence: high
     duration_min: 440
     cover: "https://i0.hdslb.com/bfs/archive/6570a3c2dd1c9e8ed8a866c5e29ade581e405ec3.jpg"
-    games: [remnant-2]
+    games: [remnant-2, menghuan-xiyou]
+    note: "2026-12-14 核：同日补段投稿（BV1y94y1Y7Zr）标题写梦幻西游；截帧确认 KassyTan 全程录像 P10 约 22 分（选服务器）到 P13 约 15 分是梦幻西游客户端游玩，前后都是遗迹2（P10 约 16～22 分是黑屏和聊天），补上标签并写时间轴。"
     sources:
       - url: https://www.bilibili.com/video/BV1Uz4y1W7i8
         kind: replay

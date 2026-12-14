@@ -1446,6 +1446,49 @@
     precision: approx
     evidence: thumbnails
   reviewed: '2026-10-20'
+- entry: 2018-05-12-live-01
+  basis: https://www.bilibili.com/video/BV11p411o7zb
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 38910460
+    duration_sec: 2368
+  - page: 2
+    id: 38910461
+    duration_sec: 1596
+  - page: 3
+    id: 38910462
+    duration_sec: 1600
+  - page: 4
+    id: 38910463
+    duration_sec: 5568
+  - page: 5
+    id: 38910464
+    duration_sec: 1609
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: part
+    evidence: part_title
+    note: 游戏前聊10块钱的（刷微博、抖音）；P2 是 We Were Here 联机没调通（VR 主菜单、等待另一位玩家），未实际游玩
+  - page: 3
+    at: 00:00:00
+    game: zomday
+    precision: part
+    evidence: part_title
+  - page: 4
+    at: 00:00:00
+    game: beat-saber
+    precision: part
+    evidence: part_title
+  - page: 5
+    at: 00:00:00
+    kind: break
+    precision: part
+    evidence: part_title
+    note: Tilt Brush VR 绘画（绘画工具，不算游戏）
+  reviewed: '2026-12-14'
 - entry: 2018-06-22-live-01
   basis: https://www.bilibili.com/video/BV1Ws41177oL
   coverage: unknown
@@ -7304,3 +7347,166 @@
     evidence: thumbnails
   reviewed: '2026-12-14'
   note: 服部平次分 P 名写「开播聊天 / 度假咖啡厅 / 度假咖啡厅&沉星之序 / 沉星之序」；P3 850 秒是咖啡厅暂停菜单、860～880 秒采集卡无信号、890 秒是沉星之序开场选配音画面。
+- entry: 2017-08-13-live-01
+  basis: https://www.bilibili.com/video/BV1sx411H7Em
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 21862304
+    duration_sec: 1359
+  - page: 2
+    id: 21862305
+    duration_sec: 3089
+  - page: 3
+    id: 21862306
+    duration_sec: 9482
+  - page: 4
+    id: 21862307
+    duration_sec: 1858
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: part
+    evidence: part_title
+    note: 砒霜前聊10块钱的
+  - page: 2
+    at: 00:00:00
+    game: pubg
+    precision: part
+    evidence: part_title
+  - page: 3
+    at: 00:00:00
+    kind: break
+    series: xinling-pishuang
+    precision: part
+    evidence: part_title
+    note: 心灵砒霜读信
+  - page: 4
+    at: 00:00:00
+    game: pubg
+    precision: part
+    evidence: part_title
+  reviewed: '2026-12-14'
+- entry: 2019-06-09-live-01
+  basis: https://www.bilibili.com/video/BV1v4411N7wX
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 96366422
+    duration_sec: 2703
+  - page: 2
+    id: 96375137
+    duration_sec: 4502
+  - page: 3
+    id: 96369961
+    duration_sec: 1651
+  - page: 4
+    id: 96376619
+    duration_sec: 2778
+  - page: 5
+    id: 96376620
+    duration_sec: 2778
+  - page: 6
+    id: 96375143
+    duration_sec: 1876
+  - page: 7
+    id: 96508668
+    duration_sec: 8801
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: part
+    evidence: part_title
+    note: 砒霜前聊10块钱的
+  - page: 2
+    at: 00:00:00
+    kind: break
+    series: xinling-pishuang
+    precision: part
+    evidence: part_title
+    note: 心灵砒霜读信（P2–P3）
+  - page: 4
+    at: 00:00:00
+    game: cooking-simulator
+    precision: part
+    evidence: part_title
+  - page: 7
+    at: 00:00:00
+    kind: break
+    series: xinling-pishuang
+    precision: part
+    evidence: part_title
+    note: 心灵砒霜弹幕版，与 P2–P3 是同一段的重复上传
+  reviewed: '2026-12-14'
+- entry: 2023-07-25-live-01
+  basis: https://www.bilibili.com/video/BV1Vm4y1j7X2
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 1209883055
+    duration_sec: 1876
+  - page: 2
+    id: 1209887619
+    duration_sec: 1876
+  - page: 3
+    id: 1209891780
+    duration_sec: 1876
+  - page: 4
+    id: 1209896594
+    duration_sec: 1876
+  - page: 5
+    id: 1209901755
+    duration_sec: 1876
+  - page: 6
+    id: 1209906164
+    duration_sec: 1876
+  - page: 7
+    id: 1209910502
+    duration_sec: 1876
+  - page: 8
+    id: 1209915135
+    duration_sec: 1876
+  - page: 9
+    id: 1209919267
+    duration_sec: 1876
+  - page: 10
+    id: 1209923659
+    duration_sec: 1876
+  - page: 11
+    id: 1209928754
+    duration_sec: 1876
+  - page: 12
+    id: 1209933153
+    duration_sec: 1876
+  - page: 13
+    id: 1209937638
+    duration_sec: 1876
+  - page: 14
+    id: 1209942219
+    duration_sec: 1631
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: remnant-2
+    precision: approx
+    evidence: thumbnails
+  - page: 10
+    at: 00:16:10
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 遗迹2 打完后黑屏与聊天，换梦幻西游
+  - page: 10
+    at: 00:22:30
+    game: menghuan-xiyou
+    precision: approx
+    evidence: thumbnails
+  - page: 13
+    at: 00:16:00
+    game: remnant-2
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: P10 960 秒还是遗迹2、975 秒起黑屏，1350 秒是梦幻西游选服务器；P13 880 秒仍是梦幻西游、900～940 秒黑屏、960 秒回到遗迹2。

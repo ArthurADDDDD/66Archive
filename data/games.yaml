@@ -4226,9 +4226,10 @@
       - arpg
 
   - id: stickman
-    name: Stickman
+    name: 火柴人亨利合集
     aliases:
-      - 火柴人
+      - The Henry Stickmin Collection
+      - Henry Stickmin Collection
     genres:
       - adventure
       - puzzle
@@ -6313,3 +6314,9 @@
       - 啵点节奏
     genres:
       - rhythm
+
+  - id: zomday
+    name: ZOMDAY
+    genres:
+      - shooter
+      - horror

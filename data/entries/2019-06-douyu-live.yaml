@@ -190,8 +190,9 @@
     confidence: high
     duration_min: 271
     cover: "https://i0.hdslb.com/bfs/archive/442a356d253d01697f7058c17447354eb9e500b3.png"
-    games: []
+    games: [cooking-simulator]
     tags: [心灵砒霜]
+    note: "2026-12-14 核：B站投稿（BV1v4411N7wX）分P名 P4–P6 写 Cooking Simulator，节目单与女流吧当日直播记录也记料理模拟器；截帧确认 P4 开头是 Cooking Simulator 标题画面、P4–P6 是后厨做菜实机，P1–P3 是开场聊天与读信，P7 是砒霜弹幕版（与 P2–P3 重复），补上标签并写时间轴。"
     sources:
       - url: https://www.bilibili.com/video/BV1v4411N7wX
         kind: replay

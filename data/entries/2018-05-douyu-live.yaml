@@ -346,8 +346,9 @@
     confidence: high
     duration_min: 212
     cover: "https://i0.hdslb.com/bfs/archive/f17ac5de70dcea82e309ad7f0fc15b6742f1f57a.png"
-    games: []
+    games: [zomday, beat-saber]
     tags: [健身]
+    note: "2026-12-14 核：B站录像分P名写 Zomday、Beat Saber，节目单也记节奏光剑；截帧确认 P3 是 ZOMDAY（标题画面、关卡进度界面），P4 约 93 分钟是 Beat Saber（选歌界面、连击计数），补上两款。P2 停在 We Were Here 的 VR 主菜单和「等待另一位玩家」，联机没调通、没有实际游玩；P5 是 Tilt Brush VR 绘画（绘画工具，不算游戏）；这两段都不挂游戏。"
     segments:
       - at: "00:00:00"
         label: "P1.1-2018.5.12-游戏前聊10块钱的"
