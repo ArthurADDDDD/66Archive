@@ -357,6 +357,7 @@
   duration_min: 233
   confidence: medium
   cover: "http://i1.hdslb.com/bfs/storyff/_00003t976e3xzg2j9271jjxdclddr6b_firsti.jpg"
+  tags: [发布会]
   sources:
     - url: "https://www.bilibili.com/video/BV1P9CWziExb"
       kind: replay

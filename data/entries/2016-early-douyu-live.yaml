@@ -1747,6 +1747,7 @@
     missing_footage: "几分钟片段以外的整场"
     cover: "https://i2.hdslb.com/bfs/archive/ac4907f5be1e982aac40e8b15b90c110686d8892.jpg"
     games: []
+    tags: [户外]
     sources:
       - url: https://www.bilibili.com/video/BV1cs411C7QV
         kind: clip
