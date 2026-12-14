@@ -8098,7 +8098,7 @@
     precision: approx
     evidence: thumbnails
   - page: 7
-    at: 00:01:30
+    at: 00:05:30
     kind: break
     precision: approx
     evidence: thumbnails
@@ -8109,7 +8109,7 @@
     precision: approx
     evidence: thumbnails
   reviewed: '2026-12-14'
-  note: 'P7 1:00 片尾字幕、2:00 起停在标题画面；P9 6:00 还在看视频，8:00 逆战大厅。'
+  note: 'P7 1:00 片尾字幕、2:00～5:00 停在深海迷航标题画面、6:00 Steam 库，休息从 5:30 起；P9 6:00 还在看视频，8:00 逆战大厅。'
 - entry: 2023-02-12-live-01
   basis: https://www.bilibili.com/video/BV1mj411P7Xi
   coverage: unknown
