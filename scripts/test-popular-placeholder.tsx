@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { PopularContent, PopularSkeleton, TOP_N } from '../src/components/PopularContent'
+import { PopularContent, PopularSkeleton, TOP_N, rankPopularItems } from '../src/components/PopularContent'
 
 // The CLI JSX transform uses React globals; Next supplies the automatic runtime.
 Object.assign(globalThis, { React })
@@ -23,5 +23,18 @@ assert.ok(loading.includes('测试问题'), 'loading state keeps the section tit
 assert.ok(loading.includes('图例'), 'loading state keeps the legend')
 assert.equal(loading.match(/data-popular-skeleton-row/g)?.length, TOP_N, 'loading state has TOP_N skeleton rows')
 assert.ok(loading.includes('aria-busy="true"'), 'loading state is aria-busy')
+
+// Ranking: numeric order by count even if the service hands back text order
+// (the 2026-12 bug returned 9,7,61,6); ties keep the service order; malformed items drop.
+const served = [
+  { targetKey: 'game:a', kind: 'game', id: 'a', count: 9 },
+  { targetKey: 'entry:b', kind: 'entry', id: 'b', count: 7 },
+  { targetKey: 'entry:c', kind: 'entry', id: 'c', count: 7 },
+  { targetKey: 'entry:d', kind: 'entry', id: 'd', count: 61 },
+  { targetKey: 'entry:e', kind: 'entry', id: 'e', count: 6 },
+  { targetKey: 'entry:bad', kind: 'video', id: 'bad', count: 99 },
+  { targetKey: 'entry:zero', kind: 'entry', id: 'zero', count: 0 },
+]
+assert.deepEqual(rankPopularItems(served).map((item) => item.targetKey), ['entry:d', 'game:a', 'entry:b', 'entry:c', 'entry:e'])
 
 console.log('popular placeholder ok')

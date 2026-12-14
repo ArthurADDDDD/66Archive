@@ -84,6 +84,17 @@ function isPopularItem(value: unknown): value is PopularItem {
 }
 
 /**
+ * 接口数据 → 可展示的排行：滤掉不合规的项，再按次数从高到低排（同次数保持接口顺序）。
+ *
+ * 后台本该已经排好，这里仍在客户端再排一次：2026-12 发现后台曾按次数的**文字**排序
+ * （61 次排在 7 次之后），前台照单全收，榜单就一直是错的。客户端补一道数值排序，
+ * 后台再出这类问题时至少拿到的这批是对的。（挤出前 N 的项前台补不回来，那只能在后台修。）
+ */
+export function rankPopularItems(items: unknown[]): PopularItem[] {
+  return items.filter(isPopularItem).sort((a, b) => b.count - a.count)
+}
+
+/**
  * 补上构建期索引里没有的画廊标题。
  *
  * 画廊是唯一会在两次部署之间长出新内容的一类：新收的照片由内容服务在运行时并进
@@ -182,7 +193,7 @@ export function PopularContent({
         setState('unavailable')
         return
       }
-      const candidates = data.items.filter(isPopularItem)
+      const candidates = rankPopularItems(data.items)
       // 先按接口的前十画出来，索引到了再滤掉没有来源的记录、用后面的补位。
       setItems(candidates.slice(0, TOP_N))
       setCountedSince(typeof data.countedSince === 'string' ? data.countedSince : null)
