@@ -312,6 +312,7 @@
   title: "坐我副驾 越过山丘"
   platform: douyin
   duration_min: 137
+  games: [over-the-hill]
   tags:
     - 弹幕版
   confidence: medium
@@ -325,7 +326,7 @@
       kind: replay
       account: bili-fan-heiji
       status: alive
-  note: "依据录播来源复核收录。"
+  note: "依据录播来源复核收录。 2026-12-14 核：录像（服部平次 BV1AJJ866Eg9）P1 约 24 分钟开播聊天，P2 21:09 起到收播都是越过山丘（Over the Hill）实机驾驶，画面角标「over the hill」，分P名同；游戏库补登这款并标上。"
   contributed_by: collection-review
 
 - id: 2026-10-17-live-01
@@ -456,6 +457,7 @@
   title: "良心动物园 鼓捣animal"
   platform: douyin
   duration_min: 168
+  games: [planet-zoo-2]
   tags:
     - 弹幕版
   confidence: medium
@@ -469,7 +471,7 @@
       kind: replay
       status: alive
       account: bili-fan-benxueren
-  note: "依据录播来源复核收录。"
+  note: "依据录播来源复核收录。 2026-12-14 核：录像（笨蛋雪人像素头 BV1BZnr6TE5R）开头约 20 分钟聊天并看燕云十六声官方视频（不算玩），之后到结束都是动物园之星2 建造与管理，界面与同日 2026-10-21-live-01 相同；标上动物园之星2。"
   contributed_by: collection-review
 
 - id: 2026-10-22-live-01

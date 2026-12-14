@@ -1553,6 +1553,7 @@
     confidence: high
     duration_min: 42
     games: []
+    tags: [聊天]
     sources:
       - url: "https://www.bilibili.com/video/BV1Ls411y78J"
         kind: replay

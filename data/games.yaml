@@ -2389,6 +2389,14 @@
     genres:
       - adventure
       - puzzle
+  - id: over-the-hill
+    name: 越过山丘
+    aliases:
+      - Over the Hill
+    genres:
+      - racing
+      - open-world
+
   - id: overcooked
     name: 煮糊了
     aliases:
