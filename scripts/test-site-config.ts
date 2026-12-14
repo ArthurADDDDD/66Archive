@@ -97,4 +97,46 @@ assert.ok(SITE_CONFIG.fallbackOrigin.endsWith(SITE_CONFIG.siteHost))
 assert.equal(SITE_CONFIG.avatars.length, 3)
 assert.deepEqual(SITE_CONFIG.eras.map((era) => era.id), ['video', 'douyu', 'douyin'])
 
+/**
+ * 后台生成数据快照时，用它自己的 tsx 直接 import 下面这几个公开模块（见后台仓 scripts/import-dataset.ts）。
+ * 那边的 @/ 指向后台自己的 src，所以从这些入口能走到的文件只许用相对路径 import，
+ * 否则后台 CI 报 Cannot find module '@/…'，任何后台发版都卡住。
+ */
+const ADMIN_LOADED_MODULES = [
+  'src/lib/data.ts',
+  'src/lib/gallery.ts',
+  'src/lib/gallery-photos-manifest.ts',
+  'src/lib/narrative.ts',
+  'src/lib/highlight-extras.ts',
+  'src/lib/site-copy.ts',
+  'src/lib/share-cards.ts',
+]
+const IMPORT_SPEC = /(?:import|export)[^'"]*?from\s+['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g
+function resolveRelative(from: string, spec: string): string | null {
+  const base = path.normalize(path.join(path.dirname(from), spec))
+  for (const candidate of [base, `${base}.ts`, `${base}.tsx`, path.join(base, 'index.ts')]) {
+    if (fs.existsSync(path.join(root, candidate)) && fs.statSync(path.join(root, candidate)).isFile()) return candidate
+  }
+  return null
+}
+const aliasImports: string[] = []
+const visited = new Set<string>()
+const pending = ADMIN_LOADED_MODULES.filter((file) => fs.existsSync(path.join(root, file)))
+while (pending.length > 0) {
+  const file = pending.pop() as string
+  if (visited.has(file) || !/\.tsx?$/.test(file)) continue
+  visited.add(file)
+  const source = fs.readFileSync(path.join(root, file), 'utf8')
+  for (const match of source.matchAll(IMPORT_SPEC)) {
+    const spec = match[1] ?? match[2]
+    if (spec.startsWith('@/')) aliasImports.push(`${file} → ${spec}`)
+    else if (spec.startsWith('.')) {
+      const next = resolveRelative(file, spec)
+      if (next) pending.push(next.split(path.sep).join('/'))
+    }
+  }
+}
+assert.deepEqual(aliasImports, [], `后台会直接加载的模块里不能用 @/ 别名：\n${aliasImports.join('\n')}`)
+assert.ok(visited.has('src/lib/narrative.ts') && visited.has('src/config/site.ts'), '应当走到 narrative 与站点配置')
+
 console.log('site config ok')

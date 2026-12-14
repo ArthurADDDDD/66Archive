@@ -3,7 +3,8 @@ import { summarizeGameTime, type GameTimeSummary } from './game-time'
 import { footageApproxLabel, footageRangeNumbers, toGameTimeView, type GameTimeView } from './game-time-view'
 import { proxyImage } from './platforms'
 import { isXinlingPishuangEntry } from './series'
-import { eraColors } from '@/config/site'
+// 相对路径：后台导入公开数据时直接加载本文件，认不得 @/ 别名（见 test:site-config）。
+import { eraColors } from '../config/site'
 
 /**
  * 叙事层 · 策展内容（唯一的前端策展源）
