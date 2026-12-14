@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { PopularContent, PopularSkeleton, TOP_N, rankPopularItems } from '../src/components/PopularContent'
+import { PopularContent, PopularSkeleton, TOP_N, hrefFor, rankPopularItems } from '../src/components/PopularContent'
 
 // The CLI JSX transform uses React globals; Next supplies the automatic runtime.
 Object.assign(globalThis, { React })
@@ -36,5 +36,10 @@ const served = [
   { targetKey: 'entry:zero', kind: 'entry', id: 'zero', count: 0 },
 ]
 assert.deepEqual(rankPopularItems(served).map((item) => item.targetKey), ['entry:d', 'game:a', 'entry:b', 'entry:c', 'entry:e'])
+
+// 画廊照片要直达那一张，而不是落在画廊首页（GalleryBoard 认 `?photo=<id>` 打开灯箱）。
+assert.equal(hrefFor({ kind: 'gallery', id: 'g55-0123' }), '/gallery/?photo=g55-0123', 'gallery item links to its own photo')
+assert.equal(hrefFor({ kind: 'gallery', id: 'a b/c' }), '/gallery/?photo=a%20b%2Fc', 'gallery photo id is URL-encoded')
+assert.equal(hrefFor({ kind: 'entry', id: '2017-04-24-live-01' }), '/e/2017-04-24-live-01/')
 
 console.log('popular placeholder ok')

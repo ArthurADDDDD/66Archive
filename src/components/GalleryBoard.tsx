@@ -401,8 +401,11 @@ export function GalleryBoard({
   useEffect(() => {
     const id = pendingPhoto.current
     if (!id || !allPhotos) return
+    // 找到才清：运行期新收的照片（gallery-additions）可能比全量清单晚一拍并进来，
+    // 第一次拿到清单时还没有它。排行榜里正是这类新照片最容易被点上榜。
+    if (!allPhotos.some((photo) => photo.id === id)) return
     pendingPhoto.current = null
-    if (allPhotos.some((photo) => photo.id === id)) setOpenId(id)
+    setOpenId(id)
   }, [allPhotos])
 
   const closeLightbox = useCallback(() => {

@@ -50,11 +50,16 @@ type LabelIndex = Record<string, { t?: string; d?: string; x?: 1 } | undefined>
 
 const KIND_LABEL: Record<PopularKind, string> = { entry: '记录', game: '游戏', series: '节目', gallery: '画廊' }
 
-function hrefFor(item: PopularItem): string {
+/**
+ * 榜单一行点进去的地址。画廊照片直达那一张：`/gallery/?photo=<id>` 与条目页
+ * 「这一天的照片」同一个入口，画廊页挂载后打开灯箱（纪念版里没有就切到全量版再开）。
+ * 早先只给 `/gallery/`，点进去落在画廊首页，还得自己再找一遍那张照片。
+ */
+export function hrefFor(item: Pick<PopularItem, 'kind' | 'id'>): string {
   if (item.kind === 'entry') return `/e/${item.id}/`
   if (item.kind === 'game') return `/games/${item.id}/`
   if (item.kind === 'series') return `/series/${item.id}/`
-  return '/gallery/'
+  return `/gallery/?photo=${encodeURIComponent(item.id)}`
 }
 
 async function fetchJson<T>(url: string): Promise<T | null> {
