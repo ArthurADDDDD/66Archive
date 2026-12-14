@@ -1533,7 +1533,7 @@
     confidence: high
     duration_min: 356
     cover: "https://i0.hdslb.com/bfs/archive/210bf37794419dbf9189e8e78b40f4ced547ba8b.jpg"
-    games: [volcanos-daughter, honkai-star-rail]
+    games: [majsoul, volcanos-daughter, honkai-star-rail]
     sources:
       - url: https://www.bilibili.com/video/BV14k4y1J7GN
         kind: replay
@@ -1596,7 +1596,7 @@
       - url: https://v.douyu.com/show/yVmjvBb02JdvqkNb
         kind: replay
         status: alive
-    note: "2026-12-14 核：录像约 19:00 起是崩坏：星穹铁道（当天公测）实机游玩，之前是火山的女儿，女流吧当日直播记录也写星穹铁道，补上标签。"
+    note: "2026-12-14 核：录像约 19:00 起是崩坏：星穹铁道（当天公测）实机游玩，之前是火山的女儿，女流吧当日直播记录也写星穹铁道，补上标签。 2026-12-14 核：KassyTan 录像 P1–P2（约 14:21～15:29）是《雀魂麻将》与《Code Geass 反叛的鲁路修》联动期间的寻觅（抽卡）、契约和大厅（段位场／比赛场／友人场）画面，补上标签。"
     contributed_by: data-agent
 
   - id: 2023-04-27-live-01

@@ -323,7 +323,6 @@
   platform: douyin
   duration_min: 152
   games:
-    - steamworld-dig
     - leidun-jiaoshou-yu-zhengqi-xinshijie
   confidence: medium
   cover: "http://i0.hdslb.com/bfs/storyff/_00003t4mszp98lbtd2f16ufguwksy2b_firsti.jpg"
@@ -352,7 +351,7 @@
       account: bili-fan-bulanbot
       cover: "http://i2.hdslb.com/bfs/archive/fde5f120ff413f3e61fe8c32c2d2040cd25b245f.jpg"
       parts: 2
-  note: "依据录播来源复核收录。"
+  note: "依据录播来源复核收录。 2026-12-14 核：纯净版录像三个分 P 截帧全是《雷顿教授与蒸汽新世界》，没有《蒸汽世界》；标题少了一个「新」字，被误认成《蒸汽世界》，去掉这个标签。"
   contributed_by: collection-review
 
 - id: 2026-12-11-live-01

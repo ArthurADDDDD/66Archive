@@ -4,9 +4,10 @@
     title: "打猎的日子不刮痧"
     platform: douyu
     confidence: high
-    duration_min: 183
+    duration_min: 218
     cover: "https://i0.hdslb.com/bfs/archive/47338dde47a611b3ff20e9f661c33d37f66113d4.png"
     games: []
+    note: "2026-12-14 核：时长按 B站录像 6 个分 P 合计（3:38:20）改为 218 分钟。这份录像从头到尾都是停在主界面的 Switch 画面，录不到游戏；右上角时钟从 P1 开头的 15:03 走到 P6 末尾的 18:40，与录像时长对得上。原来的 183 分钟取自 A站投稿，那份少了最后一个分 P。"
     segments:
       - at: "00:00:00"
         label: "打猎的日子不刮痧"

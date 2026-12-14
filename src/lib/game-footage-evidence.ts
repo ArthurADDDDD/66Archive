@@ -124,6 +124,18 @@ export const REVIEWED_GAPS: ReviewedGap[] = [
     status: 'playable_complement',
     reason: 'A站 ac42909912（P1，11285s）约 1790s–3870s 为魔法工艺，之后是鹅鹅鸭；它是一条独立视频，A站只能跳到分P开头。',
   },
+  {
+    entry: '2021-08-22-live-01',
+    games: ['naraka-bladepoint'],
+    status: 'playable_complement',
+    reason: 'basis B站 BV1SL4y1a7w9 五个分 P 全是截码战；永劫无间在斗鱼 19 点场回看 v.douyu.com/show/yVY8WwP5PRBvLOz9（封面为永劫无间对局），已挂在来源里。',
+  },
+  {
+    entry: '2021-08-25-live-01',
+    games: ['naraka-bladepoint'],
+    status: 'playable_complement',
+    reason: 'basis B站 BV1LQ4y117Wq 只录到花之灵通关与片尾；永劫无间在斗鱼 19 点场回看 v.douyu.com/show/NbwE7Zl5B4kWn5Zz（封面为永劫无间观战画面），已挂在来源里。',
+  },
 ]
 
 /** Publicly documented cross-session lead; display as context, never as a source. */

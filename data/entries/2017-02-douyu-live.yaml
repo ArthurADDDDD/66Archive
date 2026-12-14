@@ -110,9 +110,10 @@
     title: "黑暗之魂3"
     platform: douyu
     confidence: high
-    duration_min: 63
+    duration_min: 90
     cover: "https://i0.hdslb.com/bfs/archive/65d76462397401cda7ca03a64ea79e336dc89c2e.jpg"
     games: [dark-souls-3]
+    note: "2026-12-14 核：时长按 B站录像两个分 P 合计（1:30:26，开头约 28 分钟聊天加黑暗之魂3）改为 90 分钟。原来的 63 分钟取自 A站投稿，那份的「P1-聊天」是 0 秒、没有传上去。"
     segments:
       - at: "00:00:00"
         label: "P1-聊天"

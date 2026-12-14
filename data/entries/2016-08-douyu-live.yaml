@@ -94,9 +94,10 @@
     title: "DOTA2"
     platform: douyu
     confidence: high
-    duration_min: 174
+    duration_min: 237
     cover: "https://i0.hdslb.com/bfs/archive/bfc92ab392fdc87c1972cc492eeb4a242391bbc1.jpg"
     games: [dota-2]
+    note: "2026-12-14 核：时长按 B站录像 5 个分 P 合计（3:56:58）改为 237 分钟。原来的 174 分钟取自 A站投稿，那份的 P5 只有 0 秒、没有传上去；原分段里 P5 也是从 2:54:05 开始的。"
     segments:
       - at: "00:00:00"
         label: "P1-8.8-DOTA2"
@@ -155,9 +156,10 @@
     title: "逆转裁判6"
     platform: douyu
     confidence: high
-    duration_min: 185
+    duration_min: 234
     cover: "https://i0.hdslb.com/bfs/archive/dea119f359c1658c314c02acc62c6eb4211fa069.jpg"
     games: [gyakuten-saiban-6]
+    note: "2026-12-14 核：时长按 B站录像 4 个分 P 合计（3:54:30）改为 234 分钟。原来的 185 分钟取自 A站投稿，那份的 P4 只有几秒、没有传完整。"
     segments:
       - at: "00:00:00"
         label: "P1-8.10-逆转裁判6-day1"
@@ -185,9 +187,10 @@
     title: "逆转裁判6"
     platform: douyu
     confidence: high
-    duration_min: 205
+    duration_min: 257
     cover: "https://i0.hdslb.com/bfs/archive/dea119f359c1658c314c02acc62c6eb4211fa069.jpg"
     games: [gyakuten-saiban-6]
+    note: "2026-12-14 核：时长按 B站录像 5 个分 P 合计（4:16:49）改为 257 分钟。原来的 205 分钟取自 A站投稿，那份的 P5 只有几秒、没有传完整。"
     segments:
       - at: "00:00:00"
         label: "P1-8.12-逆转裁判6-day2"
