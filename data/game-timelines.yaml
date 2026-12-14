@@ -7510,6 +7510,41 @@
     evidence: thumbnails
   reviewed: '2026-12-14'
   note: P10 960 秒还是遗迹2、975 秒起黑屏，1350 秒是梦幻西游选服务器；P13 880 秒仍是梦幻西游、900～940 秒黑屏、960 秒回到遗迹2。
+- entry: 2017-04-24-live-01
+  basis: https://www.bilibili.com/video/BV1ax411U7w4
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 16654365
+    duration_sec: 13733
+  - page: 2
+    id: 16654366
+    duration_sec: 2843
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 开播聊天
+  - page: 1
+    at: 00:46:30
+    game: puyo-puyo-tetris
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 01:03:30
+    game: jianjian-shijie
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 03:28:35
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 聊天、看网页、听歌
+  reviewed: '2026-12-14'
+  note: '截帧：开播约 40 分钟聊天，0:48 起噗哟噗哟，1:07 起剪剪世界，P1 3:28 剪剪世界还停在选关、3:29 起看网页、听歌到结束；P2「安可」也是聊天唱歌。'
 - entry: 2017-12-11-live-01
   basis: https://www.bilibili.com/video/BV12W411h7bC
   coverage: unknown
@@ -8362,3 +8397,104 @@
     evidence: thumbnails
   reviewed: '2026-12-14'
   note: 'P6 31:54 起看网页到分 P 末尾约 3 分钟，不满 5 分钟并入街霸6。'
+- entry: 2024-10-07-live-03
+  basis: https://www.bilibili.com/video/BV13h12YMEZt
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 26186288913
+    duration_sec: 3601
+  - page: 2
+    id: 26187268981
+    duration_sec: 3601
+  - page: 3
+    id: 26188123321
+    duration_sec: 3385
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 开播聊天
+  - page: 1
+    at: 00:13:45
+    game: daxia-lizhizhuan
+    precision: approx
+    evidence: thumbnails
+  - page: 2
+    at: 00:28:00
+    game: silent-hill-2-remake
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P4–P6 是「4K弹幕版」重复上传，不列。P1 13:00 还在聊天、13:30 无信号、14:00 大侠立志传手机版；P2 27:30 还是大侠立志传，28:30 PlayStation 主页、29:30 KONAMI 标志进寂静岭2。'
+- entry: 2025-07-27-live-02
+  basis: https://www.bilibili.com/video/BV1VN8pzVERW
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 31344037148
+    duration_sec: 3601
+  - page: 2
+    id: 31344103134
+    duration_sec: 3601
+  - page: 3
+    id: 31344168637
+    duration_sec: 3601
+  - page: 4
+    id: 31344295964
+    duration_sec: 500
+  - page: 5
+    id: 31344296481
+    duration_sec: 1147
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: seeing-stars
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 00:29:45
+    game: mecha-break
+    precision: approx
+    evidence: thumbnails
+  - page: 3
+    at: 00:30:30
+    game: seeing-stars
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P1 27:30 还在往左一点，28:30～29:30 黑屏，30:00 解限机；P3 30:00 解限机退出画面，31:00 回到往左一点选关。'
+- entry: 2025-12-17-live-01
+  basis: https://www.bilibili.com/video/BV1cgq5BYE79
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 34799226260
+    duration_sec: 3601
+  - page: 2
+    id: 34800599589
+    duration_sec: 3601
+  - page: 3
+    id: 34801323679
+    duration_sec: 1962
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 开播聊天
+  - page: 1
+    at: 00:41:30
+    game: pragmata
+    precision: approx
+    evidence: thumbnails
+  - page: 2
+    at: 00:10:30
+    game: bits-and-bops
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: '依据巴拉蹦吧整场录像（3P）：P1 41:00 还在聊天、42:00 Pragmata 标题画面；P2 10:00 前后 Pragmata 试玩结束、11:00 啵点节奏。'
