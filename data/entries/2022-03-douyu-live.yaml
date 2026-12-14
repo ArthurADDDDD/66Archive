@@ -545,7 +545,7 @@
     confidence: high
     duration_min: 312
     cover: "https://i0.hdslb.com/bfs/archive/8ff6bc3ff4ee4fd480cb8d23528ac80794495cb3.jpg"
-    games: [kirby-star-allies]
+    games: [kirby-forgotten-land]
     sources:
       - url: https://www.bilibili.com/video/BV1BS4y127Vm
         kind: replay
@@ -565,6 +565,7 @@
       - url: https://v.douyu.com/show/Qyz171Ow0Y8WBJj9
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像与斗鱼封面是 3D 关卡与 Switch 上选中「星之卡比 探索发现」，没有新星同盟的 2D 画面；探索发现 2022-03-25 发售，女流吧当日记录也写探索发现，原标的新星同盟（2018）改为探索发现。"
     contributed_by: data-agent
 
   - id: 2022-03-26-live-01
@@ -575,7 +576,7 @@
     confidence: high
     duration_min: 436
     cover: "https://i0.hdslb.com/bfs/archive/75a7b1bc9be6458dfd7cdc366a8fc2b2fc378a77.jpg"
-    games: [kirby-star-allies]
+    games: [kirby-forgotten-land]
     sources:
       - url: https://www.bilibili.com/video/BV1RS4y1N7bg
         kind: replay
@@ -598,6 +599,7 @@
       - url: https://v.douyu.com/show/2V0JMVxaxBkvRY5k
         kind: replay
         status: alive
+    note: "2026-12-14 核：条目标题即「星之卡比：探索发现」，03-25 截帧已确认是这一作；探索发现 2022-03-25 发售，女流吧当日记录也写探索发现，原标的新星同盟（2018）改为探索发现。"
     contributed_by: data-agent
 
   - id: 2022-03-27-live-01
@@ -608,7 +610,7 @@
     confidence: high
     duration_min: 439
     cover: "https://i0.hdslb.com/bfs/archive/75a7b1bc9be6458dfd7cdc366a8fc2b2fc378a77.jpg"
-    games: [kirby-star-allies]
+    games: [kirby-forgotten-land]
     sources:
       - url: https://www.bilibili.com/video/BV1Pi4y1Q7Wa
         kind: replay
@@ -631,6 +633,7 @@
       - url: https://v.douyu.com/show/n8GzMXKwdeV76qyP
         kind: replay
         status: alive
+    note: "2026-12-14 核：条目标题即「星之卡比：探索发现」，03-25 截帧已确认是这一作；探索发现 2022-03-25 发售，女流吧当日记录也写探索发现，原标的新星同盟（2018）改为探索发现。"
     contributed_by: data-agent
 
   - id: 2022-03-28-live-01
@@ -641,7 +644,7 @@
     confidence: high
     duration_min: 268
     cover: "https://i0.hdslb.com/bfs/archive/75a7b1bc9be6458dfd7cdc366a8fc2b2fc378a77.jpg"
-    games: [kirby-star-allies]
+    games: [kirby-forgotten-land]
     sources:
       - url: https://www.bilibili.com/video/BV1U44y1A7J2
         kind: replay
@@ -667,7 +670,7 @@
         status: alive
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac34201097
+    note: "补入 A站互补回放：ac34201097 2026-12-14 核：条目标题即「星之卡比：探索发现」，03-25 截帧已确认是这一作；探索发现 2022-03-25 发售，女流吧当日记录也写探索发现，原标的新星同盟（2018）改为探索发现。"
   - id: 2022-03-29-live-01
     type: live
     date: "2022-03-29"
@@ -676,7 +679,7 @@
     confidence: high
     duration_min: 253
     cover: "https://i0.hdslb.com/bfs/archive/75a7b1bc9be6458dfd7cdc366a8fc2b2fc378a77.jpg"
-    games: [kirby-star-allies]
+    games: [kirby-forgotten-land]
     sources:
       - url: https://www.bilibili.com/video/BV1L3411W7Pm
         kind: replay
@@ -701,7 +704,7 @@
         kind: replay
         status: alive
     contributed_by: data-agent
-    note: 补入 A站互补回放：ac34214607
+    note: "补入 A站互补回放：ac34214607 2026-12-14 核：条目标题即「星之卡比：探索发现」，03-25 截帧已确认是这一作；探索发现 2022-03-25 发售，女流吧当日记录也写探索发现，原标的新星同盟（2018）改为探索发现。"
   - id: 2022-03-03-live-01
     type: live
     date: '2022-03-03'

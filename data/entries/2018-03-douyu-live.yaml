@@ -922,7 +922,7 @@
     confidence: high
     duration_min: 249
     cover: "https://i0.hdslb.com/bfs/archive/be30dea281d0e11605ffcdf38e24d228ebe2d355.png"
-    games: [kirby-star-allies]
+    games: [kirby-star-allies, mom-hid-my-game]
     segments:
       - at: "00:00:00"
         label: "P1.1-2018.3.30-游戏前聊10块钱的"
@@ -954,6 +954,7 @@
         parts: 10
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-14 核：录像 P3 约 1:05 起到结束是妈妈把我的游戏藏起来了（日文「第N日目」关卡、CLEAR 结算），女流吧当日直播记录也写这款，补上标签。"
     contributed_by: data-agent
 
   - id: 2018-03-31-live-01

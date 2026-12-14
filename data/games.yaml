@@ -461,6 +461,13 @@
       - platformer
       - action
 
+  - id: chongfan-diguo
+    name: 重返帝国
+    aliases:
+      - Return to Empire
+    genres:
+      - strategy
+
   - id: civilization-6
     name: 文明6
     aliases:
@@ -574,6 +581,14 @@
       - action
       - simulation
 
+  - id: cultivation-tales
+    name: 太荒初境
+    aliases:
+      - Cultivation Tales
+    genres:
+      - action
+      - rpg
+
   - id: cuphead
     name: 茶杯头
     aliases:
@@ -589,6 +604,14 @@
     genres:
       - roguelike
       - strategy
+
+  - id: cursed-to-golf
+    name: 诅咒高尔夫
+    aliases:
+      - Cursed to Golf
+    genres:
+      - sports
+      - roguelike
 
   - id: cyberpunk-2077
     name: 赛博朋克2077
@@ -823,6 +846,14 @@
     genres:
       - simulation
 
+  - id: dorfromantik
+    name: 筑梦颂
+    aliases:
+      - Dorfromantik
+    genres:
+      - puzzle
+      - strategy
+
   - id: dota-2
     name: DOTA2
     aliases:
@@ -842,6 +873,8 @@
     aliases:
       - DQ建造者2
       - DQ Builders 2
+      - 勇者斗恶龙：建造者2
+      - Dragon Quest Builders 2
     genres:
       - sandbox
       - rpg
@@ -904,6 +937,14 @@
     genres:
       - adventure
       - rpg
+
+  - id: eggy-party
+    name: 蛋仔派对
+    aliases:
+      - Eggy Party
+    genres:
+      - party
+      - casual
 
   - id: elden-ring
     name: 艾尔登法环
@@ -1071,6 +1112,15 @@
     genres:
       - metroidvania
       - action
+
+  - id: fitness-boxing-2
+    name: 健身拳击2
+    aliases:
+      - Fitness Boxing 2
+      - Fit Boxing 2
+    genres:
+      - sports
+      - rhythm
 
   - id: fling-to-the-finish
     name: Fling to the Finish
@@ -1449,6 +1499,14 @@
     genres:
       - metroidvania
       - action
+  - id: honkai-star-rail
+    name: 崩坏：星穹铁道
+    aliases:
+      - 'Honkai: Star Rail'
+      - 星穹铁道
+    genres:
+      - rpg
+
   - id: honor-of-kings-world
     name: 王者荣耀：世界
     aliases:
@@ -1627,6 +1685,15 @@
       - puzzle
       - adventure
 
+  - id: isoland-3
+    name: 迷失岛3：宇宙的尘埃
+    aliases:
+      - 迷失岛3
+      - 'Isoland 3: Dust of the Universe'
+    genres:
+      - puzzle
+      - adventure
+
   - id: it-takes-two
     name: It Takes Two
     aliases:
@@ -1748,6 +1815,15 @@
     genres:
       - tower-defense
       - strategy
+
+  - id: kirby-forgotten-land
+    name: 星之卡比：探索发现
+    aliases:
+      - Kirby and the Forgotten Land
+      - 星之卡比 探索发现
+    genres:
+      - platformer
+      - action
 
   - id: kirby-star-allies
     name: 星之卡比：新星同盟
@@ -2196,6 +2272,15 @@
     genres:
       - roguelike
       - shooter
+  - id: nintendo-switch-sports
+    name: Nintendo Switch 运动
+    aliases:
+      - Nintendo Switch Sports
+      - Switch运动
+    genres:
+      - sports
+      - party
+
   - id: nioh-2
     name: 仁王2
     aliases:
@@ -2212,6 +2297,13 @@
     genres:
       - arpg
       - soulslike
+  - id: nizhan
+    name: 逆战
+    aliases:
+      - AssaultFire
+    genres:
+      - shooter
+
   - id: no-mans-sky
     name: 无人深空
     aliases:
@@ -3228,6 +3320,12 @@
       - puzzle
       - adventure
 
+  - id: taoyuan-shenchu
+    name: 桃源深处有人家
+    genres:
+      - simulation
+      - casual
+
   - id: teardown
     name: Teardown
     genres:
@@ -3389,6 +3487,14 @@
       - adventure
       - puzzle
 
+  - id: tongshenbang
+    name: 通神榜
+    aliases:
+      - Taoist of Legend
+    genres:
+      - roguelike
+      - action
+
   - id: toodee-and-topdee
     name: Toodee and Topdee
     genres:
@@ -3429,6 +3535,14 @@
     genres:
       - platformer
       - puzzle
+
+  - id: trombone-champ
+    name: 长号冠军
+    aliases:
+      - Trombone Champ
+    genres:
+      - rhythm
+      - casual
 
   - id: trove
     name: 宝藏世界
@@ -3739,6 +3853,14 @@
       - card
       - party
 
+  - id: world-war-z
+    name: 僵尸世界大战
+    aliases:
+      - World War Z
+    genres:
+      - shooter
+      - action
+
   - id: worms-wmd
     name: 百战天虫W.M.D
     aliases:
@@ -3975,6 +4097,9 @@
 
   - id: feiyue-13haofang
     name: 飞跃13号房
+    aliases:
+      - 飞越13号房
+      - Breakout 13
     genres:
       - visual-novel
 
@@ -4190,6 +4315,9 @@
 
   - id: yingzi-gongchang
     name: 影子工场
+    aliases:
+      - 影子工厂
+      - Impostor Factory
     genres:
       - adventure
 
@@ -4211,6 +4339,9 @@
 
   - id: zhentan
     name: 真探
+    aliases:
+      - 真探系统
+      - Case Cracker
     genres:
       - puzzle
       - horror
@@ -4812,6 +4943,7 @@
     name: 路易吉洋楼3
     aliases:
       - Luigi's Mansion 3
+      - 路易吉洋馆3
     genres:
       - adventure
       - puzzle
@@ -4945,6 +5077,9 @@
 
   - id: mario-sonic-tokyo-2020
     name: 马力欧与索尼克 2020东京奥运
+    aliases:
+      - 马里奥和索尼克在东京奥运会
+      - 'Mario & Sonic at the Olympic Games Tokyo 2020'
     genres:
       - sports
       - party

@@ -96,18 +96,26 @@
     confidence: high
     duration_min: 437
     cover: "https://i0.hdslb.com/bfs/archive/c12ad09043922d051bfd870f1c2bd6a1bef392b6.png"
-    games: [luna-shadow]
+    games: [luna-shadow, isoland-3]
     segments:
       - at: "00:00:00"
+        game: luna-shadow
         label: "P4-2020-03-04-月影之塔"
       - at: "00:59:42"
+        game: luna-shadow
         label: "P5-2020-03-04-月影之塔"
       - at: "01:59:26"
+        game: luna-shadow
         label: "P6-2020-03-04-月影之塔"
+      - at: "02:51:06"
+        game: isoland-3
+        label: "约此处起是迷失岛3"
       - at: "02:59:11"
-        label: "P7-2020-03-04-月影之塔"
+        game: isoland-3
+        label: "P7-2020-03-04-迷失岛3"
       - at: "03:59:01"
-        label: "P8-2020-03-04-月影之塔"
+        game: isoland-3
+        label: "P8-2020-03-04-迷失岛3"
     sources:
       - url: https://www.bilibili.com/video/BV1NE411s7BL
         kind: replay
@@ -129,7 +137,7 @@
         kind: replay
         status: alive
     contributed_by: data-agent
-    note: "2026-09-25 task-054：时长订正为 437 分钟，按已挂录像 BV1NE411s7BL 的纯净版全长（8 个分P，分P 名都是当天）；原值只算了其中一部分。"
+    note: "2026-09-25 task-054：时长订正为 437 分钟，按已挂录像 BV1NE411s7BL 的纯净版全长（8 个分P，分P 名都是当天）；原值只算了其中一部分。 2026-12-14 核：录像 P6 后段（约 2:51 起）到 P8 是迷失岛3：宇宙的尘埃（P8 末有「ISOLAND 3 迷失岛 宇宙的尘埃」标题），分P名沿用「月影之塔」是错的；斗鱼标题「解密游戏二则」，女流吧当日直播记录也写迷失岛3，补上标签并订正分段。"
 
   - id: 2020-03-05-live-01
     type: live

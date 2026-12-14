@@ -540,7 +540,7 @@
     confidence: high
     duration_min: 338
     cover: "https://i0.hdslb.com/bfs/archive/4a16ec12e822de5995954f9371f7bd1ca13df031.jpg"
-    games: [jiyi-bianjing]
+    games: [cursed-to-golf, jiyi-bianjing]
     sources:
       - url: https://www.bilibili.com/video/BV1TG41147wz
         kind: replay
@@ -560,6 +560,7 @@
       - url: https://v.douyu.com/show/brN0MmzG0xZWpyxA
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像约 1:18～1:35 是诅咒高尔夫实机游玩（画面水印「游戏：cursed to golf」），斗鱼 14、16 点场封面是记忆边境，女流吧当日直播记录也写诅咒高尔夫，补上标签。"
     contributed_by: data-agent
 
   - id: 2022-08-21-live-01

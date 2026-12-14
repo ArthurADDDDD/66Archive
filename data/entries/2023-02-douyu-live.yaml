@@ -739,7 +739,7 @@
     confidence: high
     duration_min: 370
     cover: "https://i0.hdslb.com/bfs/archive/9d1a428700e332cbc0d6a12d47285ae797f2c12b.jpg"
-    games: [death-cathedral]
+    games: [tongshenbang, death-cathedral]
     sources:
       - url: https://www.bilibili.com/video/BV14A41127Us
         kind: replay
@@ -802,6 +802,7 @@
       - url: https://v.douyu.com/show/2Bj8vGEbn0rMObnd
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像第 1 段开头是通神榜实机游玩（俯视角战斗与晋阶界面），之后才是死亡教堂，女流吧当日直播记录也写通神榜，补上标签。"
     contributed_by: data-agent
 
   - id: 2023-02-17-live-01

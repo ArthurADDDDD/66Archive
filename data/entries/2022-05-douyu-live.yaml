@@ -44,7 +44,7 @@
     confidence: high
     duration_min: 240
     cover: "https://i0.hdslb.com/bfs/archive/4b11059e68e4ce2bfae5d7bd80d178c4d98858ec.jpg"
-    games: [fitness-lab-switch]
+    games: [fitness-boxing-2, nintendo-switch-sports]
     sources:
       - url: https://www.bilibili.com/video/BV15Y4y1h7f6
         kind: replay
@@ -61,6 +61,7 @@
       - url: https://v.douyu.com/show/ERALvElbL85W1Vw0
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像约 0:30～1:30 是健身拳击2（教练示范、连击评分），约 1:30 起到结束是 Nintendo Switch 运动（网球、羽毛球对局）；原标的「体能实验室」是直播标题字样，不是游戏。女流吧当日记录写健身拳击2，游戏改为这两款。"
     contributed_by: data-agent
 
   - id: 2022-05-03-live-01
@@ -71,7 +72,7 @@
     confidence: high
     duration_min: 311
     cover: "https://tx-free-imgs.acfun.cn/newUpload/4397992_312f60be98014c3dadd5948a26dbb769.jpeg?imageslim"
-    games: [yifang-lingtian]
+    games: [dorfromantik, yifang-lingtian]
     sources:
       - url: "https://www.acfun.cn/v/ac34715503"
         kind: replay
@@ -87,6 +88,7 @@
       - url: https://v.douyu.com/show/DrwnvzKZ5dm7PNaX
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像开头约 1.5 小时是筑梦颂（六边形地块放置、得分与剩余板块在变），之后是一方灵田，女流吧当日直播记录也写筑梦颂，补上标签。"
     contributed_by: data-agent
 
   - id: 2022-05-04-live-01

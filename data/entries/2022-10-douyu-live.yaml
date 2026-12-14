@@ -247,7 +247,7 @@
     confidence: high
     duration_min: 230
     cover: "https://i0.hdslb.com/bfs/archive/9efde603662cf55c2c9b82a4382cac9b23a32ca8.jpg"
-    games: [brotato]
+    games: [trombone-champ, brotato]
     sources:
       - url: https://www.bilibili.com/video/BV1RD4y1k7RE
         kind: replay
@@ -264,6 +264,7 @@
       - url: https://v.douyu.com/show/NbwE7Z2OB3y7n5Zz
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像开头约 1 小时是长号冠军（教程与评分 PERFECTO），之后是土豆兄弟，女流吧当日直播记录也写长号冠军，补上标签。"
     contributed_by: data-agent
 
   - id: 2022-10-09-live-01

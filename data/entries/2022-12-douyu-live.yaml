@@ -1187,7 +1187,7 @@
     confidence: high
     duration_min: 315
     cover: "https://i0.hdslb.com/bfs/archive/7781f3640a2501f777d74ae803d6a8a9d17c9113.jpg"
-    games: [subnautica]
+    games: [subnautica, nizhan]
     sources:
       - url: https://www.bilibili.com/video/BV1WG4y1E7Pc
         kind: replay
@@ -1245,6 +1245,7 @@
         kind: replay
         status: alive
         label: "斗鱼回看只含前 4 小时"
+    note: "2026-12-14 核：录像 P10、P11 是逆战实机对局（组队匹配与射击），之前是深海迷航和看视频，女流吧当日直播记录也写逆战，补上标签。"
     contributed_by: data-agent
 
   - id: 2022-12-28-live-01

@@ -937,7 +937,7 @@
     confidence: high
     duration_min: 263
     cover: "https://i0.hdslb.com/bfs/archive/3fdda000b7d012432b91543fda07b60ca68a8b96.png"
-    games: []
+    games: [world-war-z]
     tags: [戏说封神]
     sources:
       - url: https://www.bilibili.com/video/BV134411t71r
@@ -983,4 +983,5 @@
             title: "P6-2019-4-30-僵尸世界大战"
             duration_sec: 1355
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 262 分钟，未逐 P 验证播放。"
+    note: "2026-12-14 核：B站整场录像 P2 起到结束是僵尸世界大战合作射击实机游玩，斗鱼三段回看标题也都是「僵尸世界大战」，贴吧当日记录同样，补上标签。"
     contributed_by: data-agent

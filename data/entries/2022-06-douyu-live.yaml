@@ -353,7 +353,7 @@
     confidence: high
     duration_min: 314
     cover: "https://i0.hdslb.com/bfs/archive/862ed335ccefac36544528e3fe33ba95233a531a.jpg"
-    games: [necesse]
+    games: [necesse, chongfan-diguo]
     sources:
       - url: https://www.bilibili.com/video/BV1qS4y1e7Jr
         kind: replay
@@ -373,6 +373,7 @@
       - url: https://v.douyu.com/show/a2JEMJg6Y5kWNxml
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像约 3:45 起到结束是重返帝国手游（主城、联盟、世界地图，商务合作画框），女流吧当日直播记录也写重返帝国，补上标签。"
     contributed_by: data-agent
 
   - id: 2022-06-17-live-01

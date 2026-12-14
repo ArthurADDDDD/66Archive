@@ -407,7 +407,7 @@
     confidence: high
     duration_min: 421
     cover: "https://i0.hdslb.com/bfs/archive/23f52c0ed58313ae96dff6bc7f822390d26e99e2.jpg"
-    games: [sekiro]
+    games: [sekiro, eggy-party]
     sources:
       - url: https://www.bilibili.com/video/BV1o84y1T7pG
         kind: replay
@@ -496,6 +496,7 @@
       - url: https://v.douyu.com/show/ZB5Kv9e9Gxeva93x
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像后段与斗鱼 19 点场封面是蛋仔派对手游关卡进行中的画面，女流吧当日直播记录也写蛋仔派对，补上标签。"
     contributed_by: data-agent
 
   - id: 2023-04-09-live-01
@@ -1532,7 +1533,7 @@
     confidence: high
     duration_min: 356
     cover: "https://i0.hdslb.com/bfs/archive/210bf37794419dbf9189e8e78b40f4ced547ba8b.jpg"
-    games: [volcanos-daughter]
+    games: [volcanos-daughter, honkai-star-rail]
     sources:
       - url: https://www.bilibili.com/video/BV14k4y1J7GN
         kind: replay
@@ -1595,6 +1596,7 @@
       - url: https://v.douyu.com/show/yVmjvBb02JdvqkNb
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像约 19:00 起是崩坏：星穹铁道（当天公测）实机游玩，之前是火山的女儿，女流吧当日直播记录也写星穹铁道，补上标签。"
     contributed_by: data-agent
 
   - id: 2023-04-27-live-01
@@ -1666,7 +1668,7 @@
     confidence: high
     duration_min: 220
     cover: "https://i0.hdslb.com/bfs/archive/d624ec862b6a4ddbc5ed2ca2ffc8e8fe3c9b2386.jpg"
-    games: [changmeng]
+    games: [taoyuan-shenchu, changmeng]
     sources:
       - url: https://www.bilibili.com/video/BV1Ds4y1c7c3
         kind: replay
@@ -1714,6 +1716,7 @@
       - url: https://v.douyu.com/show/1LDR7QJblrZMJzx8
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像前段是桃源深处有人家（种田与村落对话），之后才是长梦，女流吧当日直播记录也写桃源深处有人家，补上标签。"
     contributed_by: data-agent
 
   - id: 2023-04-29-live-01
