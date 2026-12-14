@@ -178,6 +178,26 @@ export const REVIEWED_CROSS_CHECKS: ReviewedCrossCheck[] = [
     kind: "break", page: 2, at: "00:00:00",
     reason: "BV1Li4y1P7SR：P6 33:53、36:53、39:53 的抽帧仍为来信文字与摄像头；旧 03:45:00 游戏分段落在此段来信内容内，不是赛车实机。",
   },
+  {
+    entry: '2020-03-04-live-01', segmentAt: '00:00:00', game: 'luna-shadow',
+    kind: 'break', page: 1, at: '00:00:00',
+    reason: '旧分段从 BV1NE411s7BL 的 P4 起算（标签即「P4/P5/P6-月影之塔」），不是从 P1；B站 P1 分P名「游戏前聊10块钱的」、P2–P3「我是歌手」，月影之塔从 P4 开始，P6 约 39:25 换迷失岛3。',
+  },
+  {
+    entry: '2020-03-04-live-01', segmentAt: '00:59:42', game: 'luna-shadow',
+    kind: 'break', page: 1, at: '00:00:00',
+    reason: '同上：这条旧分段是 P5 起点（从 P4 起算），对应时间轴 P5 00:00:00 的月影之塔。',
+  },
+  {
+    entry: '2020-03-04-live-01', segmentAt: '01:59:26', game: 'luna-shadow',
+    kind: 'break', page: 1, at: '00:00:00',
+    reason: '同上：这条旧分段是 P6 起点（从 P4 起算），对应时间轴 P6 00:00:00 的月影之塔。',
+  },
+  {
+    entry: '2021-03-02-live-01', segmentAt: '00:00:00', game: 'guigu-bahuang',
+    kind: 'break', page: 1, at: '00:00:00',
+    reason: '旧分段按 A站 ac26178904（只传了 3 个鬼谷八荒分P）计时；B站 BV1NK4y1D7hG P1「游戏前聊10块钱的」截帧全是 Switch 主页与设置（时钟 15:02～15:12），P2 是橄榄镇，鬼谷八荒从 P3 开始。',
+  },
 ]
 /**
  * 已按多帧抽检复核、仍保留为 unknown 的长时间未归属段（≥30 分钟）。

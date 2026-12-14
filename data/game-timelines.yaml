@@ -7510,3 +7510,855 @@
     evidence: thumbnails
   reviewed: '2026-12-14'
   note: P10 960 秒还是遗迹2、975 秒起黑屏，1350 秒是梦幻西游选服务器；P13 880 秒仍是梦幻西游、900～940 秒黑屏、960 秒回到遗迹2。
+- entry: 2017-12-11-live-01
+  basis: https://www.bilibili.com/video/BV12W411h7bC
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 28053909
+    duration_sec: 2780
+  - page: 2
+    id: 28053910
+    duration_sec: 5020
+  - page: 3
+    id: 28053911
+    duration_sec: 5022
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 游戏前聊10块钱的
+  - page: 2
+    at: 00:00:00
+    game: catan
+    precision: approx
+    evidence: thumbnails
+  - page: 3
+    at: 00:00:00
+    game: im-the-boss
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P2 分 P 名写我是大老板，画面是卡坦岛；P3 起我是大老板，1:19 起黑屏到分 P 末尾约 4 分钟，不满 5 分钟并入。'
+- entry: 2018-03-30-live-01
+  basis: https://www.bilibili.com/video/BV1WW411u7SR
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 35249624
+    duration_sec: 3046
+  - page: 2
+    id: 35249625
+    duration_sec: 5954
+  - page: 3
+    id: 35249626
+    duration_sec: 5953
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 游戏前聊10块钱的
+  - page: 2
+    at: 00:24:30
+    game: kirby-star-allies
+    precision: approx
+    evidence: thumbnails
+  - page: 3
+    at: 01:01:34
+    game: mom-hid-my-game
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P2 开头无信号、主机更新、停在 Switch 主页，24:00 还在主页，25:00 星之卡比；P3 59:04 还是星之卡比，1:01 回主页，1:02 hap 标志进老妈把我的游戏藏起来了。'
+- entry: 2018-09-08-live-01
+  basis: https://www.bilibili.com/video/BV1RW411d7rf
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 54782407
+    duration_sec: 1244
+  - page: 2
+    id: 54784373
+    duration_sec: 5961
+  - page: 3
+    id: 54785013
+    duration_sec: 7201
+  - page: 4
+    id: 54789226
+    duration_sec: 2120
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 游戏前聊10块钱的
+  - page: 1
+    at: 00:19:01
+    game: donut-county
+    precision: approx
+    evidence: thumbnails
+  - page: 3
+    at: 00:57:30
+    game: two-point-hospital
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P1 18:49 还在聊天、19:14 进甜甜圈县；P3 0:55 甜甜圈县标题菜单，56～57 分钟黑屏，58:00 双点医院。'
+- entry: 2018-12-03-live-01
+  basis: https://www.bilibili.com/video/BV1St411D7hz
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 65649390
+    duration_sec: 1721
+  - page: 2
+    id: 65651209
+    duration_sec: 6722
+  - page: 3
+    id: 65651974
+    duration_sec: 6723
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 开播聊天
+  - page: 1
+    at: 00:07:30
+    game: doudizhu
+    precision: approx
+    evidence: thumbnails
+  - page: 2
+    at: 00:00:00
+    game: gujian-qitan-3
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P1 7:00 还在聊天、8:00 斗地主大厅；P1 末尾约 1 分钟黑屏并入；P3 37:21 黑屏是古剑三载入画面。'
+- entry: 2019-05-08-live-01
+  basis: https://www.bilibili.com/video/BV1s4411v7Jy
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 90796368
+    duration_sec: 2901
+  - page: 2
+    id: 90796360
+    duration_sec: 2901
+  - page: 3
+    id: 90793167
+    duration_sec: 1403
+  - page: 4
+    id: 90798780
+    duration_sec: 3311
+  - page: 5
+    id: 90800271
+    duration_sec: 3312
+  - page: 6
+    id: 90939019
+    duration_sec: 534
+  - page: 7
+    id: 90802727
+    duration_sec: 4363
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 游戏前聊会儿封神
+  - page: 2
+    at: 00:45:14
+    game: mist-detective
+    precision: approx
+    evidence: thumbnails
+  - page: 6
+    at: 00:00:00
+    game: rento
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P2 44:14 还在聊天、46:14 迷雾侦探标题。'
+- entry: 2019-10-12-live-01
+  basis: https://www.bilibili.com/video/BV1sE411Z7YA
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 123019958
+    duration_sec: 126
+  - page: 2
+    id: 123020061
+    duration_sec: 14983
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 开播聊天
+  - page: 2
+    at: 00:40:00
+    game: 3rd-eye
+    precision: approx
+    evidence: thumbnails
+  - page: 2
+    at: 02:27:44
+    game: trine-4
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P2 开头约 40 分钟聊天，39:30 还在聊、40:30 3rd eye 标题；2:26:14 还是 3rd eye，一分钟黑屏后 2:28:14 三位一体4 选关。P3 是 8 秒的投稿三连片尾，不列。'
+- entry: 2019-10-15-live-01
+  basis: https://www.bilibili.com/video/BV1TE411C75c
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 123635194
+    duration_sec: 105
+  - page: 2
+    id: 123635334
+    duration_sec: 16761
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 开播聊天
+  - page: 2
+    at: 01:06:00
+    game: a-knights-quest
+    precision: approx
+    evidence: thumbnails
+  - page: 2
+    at: 02:47:37
+    game: a-hat-in-time
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P2 开头约一小时聊天，1:05:30 还在聊、1:06:30 骑士之旅标题；2:45:07 还是骑士之旅，两分钟黑屏后 2:48:07 时光之帽设置画面；时光之帽一直玩到 4:37 标题画面，之后 1 分多钟黑屏并入。P3 是 8 秒的投稿三连片尾，不列。'
+- entry: 2019-11-08-live-01
+  basis: https://www.bilibili.com/video/BV1kE411Y7Eg
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 128790751
+    duration_sec: 5430
+  - page: 2
+    id: 133672592
+    duration_sec: 7203
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: lost-castle
+    precision: approx
+    evidence: thumbnails
+  - page: 2
+    at: 00:00:00
+    game: death-stranding
+    precision: approx
+    evidence: thumbnails
+  - page: 2
+    at: 01:39:32
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 游戏间休息（黑屏）
+  - page: 2
+    at: 01:46:32
+    game: lost-castle
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P1 是失落城堡，P2 先死亡搁浅、后半段回到失落城堡：1:39:02 死亡搁浅系统菜单，1:40～1:46 黑屏约 7 分钟，1:47:02 失落城堡登录画面。'
+- entry: 2020-03-04-live-01
+  basis: https://www.bilibili.com/video/BV1NE411s7BL
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 160577751
+    duration_sec: 1667
+  - page: 2
+    id: 160581100
+    duration_sec: 3301
+  - page: 3
+    id: 160587351
+    duration_sec: 3301
+  - page: 4
+    id: 160591620
+    duration_sec: 3583
+  - page: 5
+    id: 160585906
+    duration_sec: 3585
+  - page: 6
+    id: 160591441
+    duration_sec: 3585
+  - page: 7
+    id: 160588702
+    duration_sec: 3591
+  - page: 8
+    id: 160591564
+    duration_sec: 3588
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 游戏前聊10块钱的
+  - page: 4
+    at: 00:00:00
+    game: luna-shadow
+    precision: approx
+    evidence: thumbnails
+  - page: 6
+    at: 00:39:25
+    game: isoland-3
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P2–P3 分 P 名「我是歌手」，不是游戏。P6 35:55 月影之塔片尾字幕、36:55 回到标题，两分钟黑屏后 39:55 迷失岛3 开场谜题。'
+- entry: 2020-05-11-live-01
+  basis: https://www.bilibili.com/video/BV1TK4y1t7qx
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 190333502
+    duration_sec: 1981
+  - page: 2
+    id: 190344761
+    duration_sec: 3463
+  - page: 3
+    id: 190343099
+    duration_sec: 3466
+  - page: 4
+    id: 190343885
+    duration_sec: 3464
+  - page: 5
+    id: 190343412
+    duration_sec: 3465
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 游戏前聊10块钱的
+  - page: 2
+    at: 00:01:30
+    game: a-dance-of-fire-and-ice
+    precision: approx
+    evidence: thumbnails
+  - page: 4
+    at: 00:39:14
+    game: project-winter
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P2 1:00 还在聊天、2:00 冰与火之舞菜单；P4 36:44 冰与火之舞结算，37:44～38:44 黑屏，39:44 起是冬日计划的星空标题背景，42:29 大厅。'
+- entry: 2021-03-02-live-01
+  basis: https://www.bilibili.com/video/BV1NK4y1D7hG
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 305219787
+    duration_sec: 1019
+  - page: 2
+    id: 305227871
+    duration_sec: 761
+  - page: 3
+    id: 305262198
+    duration_sec: 2416
+  - page: 4
+    id: 305259541
+    duration_sec: 2415
+  - page: 5
+    id: 305268802
+    duration_sec: 2373
+  - page: 6
+    id: 305260321
+    duration_sec: 2373
+  - page: 7
+    id: 305263809
+    duration_sec: 2373
+  - page: 8
+    id: 305276487
+    duration_sec: 2372
+  - page: 9
+    id: 305276506
+    duration_sec: 2372
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 游戏前聊10块钱的
+  - page: 2
+    at: 00:00:00
+    game: sos-olive-town
+    precision: approx
+    evidence: thumbnails
+  - page: 3
+    at: 00:00:00
+    game: guigu-bahuang
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P1 全程 Switch 主页与设置；P2 10:27 存档、11:11 回主页，末尾不到 3 分钟并入橄榄镇。'
+- entry: 2021-08-22-live-01
+  basis: https://www.bilibili.com/video/BV1SL4y1a7w9
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 396158183
+    duration_sec: 2616
+  - page: 2
+    id: 396161469
+    duration_sec: 2615
+  - page: 3
+    id: 396161256
+    duration_sec: 2615
+  - page: 4
+    id: 396162857
+    duration_sec: 2614
+  - page: 5
+    id: 396161630
+    duration_sec: 2613
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: codenames
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: '开播约 2 分钟等待画面并入；2:30～11:30 在桌游模拟器空桌等人，算截码战准备，13:00 起对局。永劫无间不在这份录像里，见斗鱼 19 点场回看。'
+- entry: 2021-08-25-live-01
+  basis: https://www.bilibili.com/video/BV1LQ4y117Wq
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 397423126
+    duration_sec: 841
+  - page: 2
+    id: 397443928
+    duration_sec: 2763
+  - page: 3
+    id: 397447160
+    duration_sec: 2596
+  - page: 4
+    id: 397446510
+    duration_sec: 2599
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 游戏前聊10块钱的
+  - page: 2
+    at: 00:00:00
+    game: hoa
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: P2 末尾约 1.5 分钟黑屏并入；P4 是花之灵终章与片尾。永劫无间不在这份录像里，见斗鱼 19 点场回看。
+- entry: 2022-12-12-live-01
+  basis: https://www.bilibili.com/video/BV1c14y1T7G1
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 921517369
+    duration_sec: 1721
+  - page: 2
+    id: 921520500
+    duration_sec: 1721
+  - page: 3
+    id: 921523828
+    duration_sec: 1721
+  - page: 4
+    id: 921527006
+    duration_sec: 1721
+  - page: 5
+    id: 921530090
+    duration_sec: 1721
+  - page: 6
+    id: 921533419
+    duration_sec: 1721
+  - page: 7
+    id: 921536540
+    duration_sec: 1721
+  - page: 8
+    id: 921539825
+    duration_sec: 1721
+  - page: 9
+    id: 921542881
+    duration_sec: 630
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 开播聊天、看网页
+  - page: 1
+    at: 00:08:30
+    game: bits-and-bops
+    precision: approx
+    evidence: thumbnails
+  - page: 2
+    at: 00:09:46
+    game: crafty-survivors
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P1 开播后看 Steam 商店页和微博，9:00 啵点节奏标题；P2 9:00 还是啵点节奏，9:33 Steam 库，10:33 Crafty Survivors。'
+- entry: 2022-12-26-live-01
+  basis: https://www.bilibili.com/video/BV1p84y1x7kP
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 937960561
+    duration_sec: 1721
+  - page: 2
+    id: 937964757
+    duration_sec: 1721
+  - page: 3
+    id: 937968927
+    duration_sec: 1721
+  - page: 4
+    id: 937973109
+    duration_sec: 1721
+  - page: 5
+    id: 937976916
+    duration_sec: 1721
+  - page: 6
+    id: 937981095
+    duration_sec: 1721
+  - page: 7
+    id: 937985142
+    duration_sec: 1721
+  - page: 8
+    id: 937988849
+    duration_sec: 1721
+  - page: 9
+    id: 937992867
+    duration_sec: 1721
+  - page: 10
+    id: 937997083
+    duration_sec: 1721
+  - page: 11
+    id: 938000976
+    duration_sec: 1603
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: subnautica
+    precision: approx
+    evidence: thumbnails
+  - page: 7
+    at: 00:01:30
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 看视频/聊天（深海迷航通关后）
+  - page: 9
+    at: 00:07:00
+    game: nizhan
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P7 1:00 片尾字幕、2:00 起停在标题画面；P9 6:00 还在看视频，8:00 逆战大厅。'
+- entry: 2023-02-12-live-01
+  basis: https://www.bilibili.com/video/BV1mj411P7Xi
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 1005078219
+    duration_sec: 1876
+  - page: 2
+    id: 1005083143
+    duration_sec: 1876
+  - page: 3
+    id: 1005088201
+    duration_sec: 1876
+  - page: 4
+    id: 1005092948
+    duration_sec: 1876
+  - page: 5
+    id: 1005097744
+    duration_sec: 1876
+  - page: 6
+    id: 1005102746
+    duration_sec: 1876
+  - page: 7
+    id: 1005107856
+    duration_sec: 1876
+  - page: 8
+    id: 1005114308
+    duration_sec: 1876
+  - page: 9
+    id: 1005122600
+    duration_sec: 1876
+  - page: 10
+    id: 1005127924
+    duration_sec: 1876
+  - page: 11
+    id: 1005132438
+    duration_sec: 1876
+  - page: 12
+    id: 1005136983
+    duration_sec: 1876
+  - page: 13
+    id: 1005141659
+    duration_sec: 1088
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: maplestory
+    precision: approx
+    evidence: thumbnails
+  - page: 4
+    at: 00:05:30
+    game: hogwarts-legacy
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: '开头约 1 分钟黑屏并入；P4 3:00 还是冒险岛，4:00～5:00 黑屏，6:00 霍格沃茨之遗载入。'
+- entry: 2023-02-16-live-01
+  basis: https://www.bilibili.com/video/BV15x4y157Yv
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 1010986758
+    duration_sec: 1876
+  - page: 2
+    id: 1010991453
+    duration_sec: 1876
+  - page: 3
+    id: 1010995947
+    duration_sec: 1876
+  - page: 4
+    id: 1010999678
+    duration_sec: 1876
+  - page: 5
+    id: 1011004937
+    duration_sec: 1876
+  - page: 6
+    id: 1011009233
+    duration_sec: 1876
+  - page: 7
+    id: 1011013700
+    duration_sec: 1876
+  - page: 8
+    id: 1011019684
+    duration_sec: 1876
+  - page: 9
+    id: 1011025453
+    duration_sec: 1876
+  - page: 10
+    id: 1011033675
+    duration_sec: 1876
+  - page: 11
+    id: 1011047004
+    duration_sec: 1397
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 开播聊天
+  - page: 1
+    at: 00:07:30
+    game: tongshenbang
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 00:26:50
+    game: death-cathedral
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P1 前 7 分钟桌面聊天；25:50 通神榜结算、27:50 死亡教堂开场；P9、P10 开头的黑屏是死亡教堂场景切换。'
+- entry: 2023-04-08-live-01
+  basis: https://www.bilibili.com/video/BV1pa4y1T7iw
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 1087993505
+    duration_sec: 1876
+  - page: 2
+    id: 1087996730
+    duration_sec: 1876
+  - page: 3
+    id: 1087999942
+    duration_sec: 1876
+  - page: 4
+    id: 1088003035
+    duration_sec: 1876
+  - page: 5
+    id: 1088006065
+    duration_sec: 1876
+  - page: 6
+    id: 1088009861
+    duration_sec: 1876
+  - page: 7
+    id: 1088013003
+    duration_sec: 659
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: sekiro
+    precision: approx
+    evidence: thumbnails
+  - page: 5
+    at: 00:06:30
+    game: eggy-party
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P5 2:00 还是只狼，3:00 FromSoftware 标志、4:00～6:00 黑屏挂头像，7:00 蛋仔派对；空档不满 5 分钟并入只狼。'
+- entry: 2023-04-26-live-01
+  basis: https://www.bilibili.com/video/BV1rh4y1n74j
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 1109895908
+    duration_sec: 2059
+  - page: 2
+    id: 1109914360
+    duration_sec: 2059
+  - page: 3
+    id: 1109917950
+    duration_sec: 2059
+  - page: 4
+    id: 1109921298
+    duration_sec: 2059
+  - page: 5
+    id: 1109924633
+    duration_sec: 2059
+  - page: 6
+    id: 1109927893
+    duration_sec: 2059
+  - page: 7
+    id: 1109931039
+    duration_sec: 2059
+  - page: 8
+    id: 1109935423
+    duration_sec: 2059
+  - page: 9
+    id: 1109939812
+    duration_sec: 2059
+  - page: 10
+    id: 1109942480
+    duration_sec: 2059
+  - page: 11
+    id: 1109945939
+    duration_sec: 542
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: majsoul
+    precision: approx
+    evidence: thumbnails
+  - page: 3
+    at: 00:00:00
+    game: volcanos-daughter
+    precision: approx
+    evidence: thumbnails
+  - page: 9
+    at: 00:03:30
+    game: honkai-star-rail
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P1–P2 是雀魂与 Code Geass 联动的寻觅、契约和大厅，P2 末尾约 1.5 分钟黑屏并入；P9 1:00 还是火山的女儿，2:00～3:00 黑屏，4:00 星穹铁道。'
+- entry: 2023-04-28-live-01
+  basis: https://www.bilibili.com/video/BV1hg4y1L7vG
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 1111996644
+    duration_sec: 1876
+  - page: 2
+    id: 1111998847
+    duration_sec: 1876
+  - page: 3
+    id: 1111999398
+    duration_sec: 1876
+  - page: 4
+    id: 1112001638
+    duration_sec: 1876
+  - page: 5
+    id: 1112003050
+    duration_sec: 1876
+  - page: 6
+    id: 1112004930
+    duration_sec: 1876
+  - page: 7
+    id: 1112007220
+    duration_sec: 1876
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: taoyuan-shenchu
+    precision: approx
+    evidence: thumbnails
+  - page: 2
+    at: 00:19:10
+    game: changmeng
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: '开播约 2.5 分钟看网页并入；P2 18:55 还是桃源深处，19:25 起长梦的黑底开场文字，20:50 对话。'
+- entry: 2023-07-15-live-01
+  basis: https://www.bilibili.com/video/BV1RX4y1a72P
+  coverage: unknown
+  parts:
+  - page: 1
+    id: 1197674089
+    duration_sec: 2061
+  - page: 2
+    id: 1197678517
+    duration_sec: 2061
+  - page: 3
+    id: 1197682195
+    duration_sec: 2061
+  - page: 4
+    id: 1197686318
+    duration_sec: 2061
+  - page: 5
+    id: 1197690248
+    duration_sec: 2061
+  - page: 6
+    id: 1197694230
+    duration_sec: 2061
+  - page: 7
+    id: 1197698408
+    duration_sec: 2061
+  - page: 8
+    id: 1197702628
+    duration_sec: 2061
+  - page: 9
+    id: 1197706615
+    duration_sec: 514
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: street-fighter-6
+    precision: approx
+    evidence: thumbnails
+  - page: 7
+    at: 00:00:00
+    game: naraka-bladepoint
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 'P6 31:54 起看网页到分 P 末尾约 3 分钟，不满 5 分钟并入街霸6。'
