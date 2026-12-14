@@ -29,6 +29,10 @@ export const RETIRED_GAME_PAGES: Record<string, string> = {
   'linghuo-naoxueyuan': '/games/brain-school/', // 「灵活脑学院」是灵活脑学校的误写
   quesheng: '/games/majsoul/', // 「雀圣」「雀士」是雀魂的段位名
   queshi: '/games/majsoul/',
+  // 原来挂的那一场按录像改挂了别的游戏，这款游戏页就空了——跳到那场实际玩的
+  'tiny-rogues': '/e/2022-12-12-live-01/', // 那场是 Bits & Bops 和 Crafty Survivors
+  'the-room': '/games/the-room-vr/', // 2021-08-24 玩的是 VR 版《房间：黑暗物质》
+  'dont-starve': '/games/dont-starve-together/', // 2023-04 那场是联机版
 }
 
 export function visibleGameIds(gameIds: string[]): string[] {

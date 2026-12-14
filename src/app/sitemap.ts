@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getPublicDataset } from '@/lib/data'
-import { allGameIds } from '@/lib/narrative'
+import { allGameIds, CURATED_GAMES } from '@/lib/narrative'
 import { siteUrl } from '@/lib/site-url'
 
 /**
@@ -63,8 +63,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: siteUrl(`/e/${entry.id}/`),
   }))
 
+  // 一场都没挂的游戏（目前只剩演示数据要用的几款）页面只有一句「还没有标记过」，
+  // 不该向搜索引擎推荐；页面本身照常生成，外链不会断。
+  const gamesWithEntries = new Set(
+    ds.entries.flatMap((e) => [...e.games, ...e.segments.flatMap((s) => (s.game ? [s.game] : []))]),
+  )
   const gamePages: MetadataRoute.Sitemap = allGameIds(ds)
     .filter((id) => !REDIRECTED_GAME_IDS.has(id))
+    .filter((id) => gamesWithEntries.has(id) || id in CURATED_GAMES)
     .map((id) => ({ url: siteUrl(`/games/${id}/`) }))
 
   const seriesPages: MetadataRoute.Sitemap = [...ds.series.keys()].map((id) => ({

@@ -820,14 +820,6 @@
       - puzzle
       - adventure
 
-  - id: dont-starve
-    name: 饥荒
-    aliases:
-      - 'Don''t Starve'
-    genres:
-      - survival
-      - sandbox
-
   - id: dont-starve-together
     name: 饥荒联机版
     aliases:
@@ -4346,36 +4338,11 @@
       - puzzle
       - horror
 
-  - id: zhuoyou-monishe
-    name: 桌游模拟器
-    aliases:
-      - Tabletop Simulator
-    genres:
-      - card
-      - sandbox
-      - simulation
-
   - id: zuoye-fengle
     name: 作业疯了
     genres:
       - puzzle
       - casual
-
-  - id: call-of-duty-black-ops-6
-    name: 使命召唤21：黑色行动6
-    aliases:
-      - COD21
-      - "Call of Duty: Black Ops 6"
-    genres:
-      - shooter
-
-  - id: counter-strike-2
-    name: 反恐精英2
-    aliases:
-      - CS2
-      - Counter-Strike 2
-    genres:
-      - shooter
 
   - id: taiwu-hui-juan
     name: 太吾绘卷
@@ -5365,13 +5332,6 @@
       - puzzle
       - platformer
 
-  - id: the-room
-    name: 未上锁的房间
-    aliases:
-      - The Room
-    genres:
-      - puzzle
-
   - id: the-sims
     name: 模拟人生
     aliases:
@@ -5413,12 +5373,6 @@
     genres:
       - simulation
       - strategy
-
-  - id: tiny-rogues
-    name: Tiny Rogues
-    genres:
-      - roguelike
-      - shooter
 
   - id: to-the-moon
     name: 去月球

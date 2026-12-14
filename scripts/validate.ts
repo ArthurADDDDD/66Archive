@@ -184,6 +184,15 @@ const usedTags = new Set(entries.flatMap((e) => e.tags))
 const unusedTags = tags.filter((t) => !usedTags.has(t.name)).map((t) => t.name)
 if (unusedTags.length) warnings.push(`标签词表里有 ${unusedTags.length} 个暂未被使用：${unusedTags.join('、')}`)
 
+// 一场都没挂的游戏会生成一个空游戏页。改挂场次把某款游戏挂空了，就该把它挪进
+// RETIRED_GAME_PAGES（跳到实际玩的那款）或从 games.yaml 拿掉；演示数据引用的不算。
+const gamesInEntries = new Set(entries.flatMap((e) => [...e.games, ...(e.segments ?? []).flatMap((s) => (s.game ? [s.game] : []))]))
+const emptyGames = games.filter((g) => !gamesInEntries.has(g.id)).map((g) => g.id)
+if (emptyGames.length) warnings.push(`游戏库里有 ${emptyGames.length} 款一场都没挂：${emptyGames.join('、')}`)
+const realGames = new Set(real.flatMap((e) => [...e.games, ...(e.segments ?? []).flatMap((s) => (s.game ? [s.game] : []))]))
+const demoOnlyGames = games.filter((g) => gamesInEntries.has(g.id) && !realGames.has(g.id)).map((g) => g.id)
+if (demoOnlyGames.length) console.log(`  只有演示数据用到的游戏 ${demoOnlyGames.length} 款（不进 sitemap）：${demoOnlyGames.join('、')}`)
+
 if (warnings.length) {
   console.log(`\n  ⚠ ${warnings.length} 条提醒`)
   for (const w of warnings.slice(0, 20)) console.log(`    · ${w}`)
