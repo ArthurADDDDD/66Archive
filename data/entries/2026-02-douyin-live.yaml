@@ -71,9 +71,8 @@
     confidence: high
     games:
       - nioh-3
-      - where-winds-meet
     tags: [弹幕版]
-    note: "同一场直播（13:54 仁王3 至 16:03）由 服部平次（2:09:08）与 bobi华（2:08:51）分别搬运，总时长吻合，已合并为一天一条。直播回放巴拉蹦吧的投稿为仁王3+燕云皇宫跨段合集（5:08:16），此处仅对应仁王3 段（2:09:01）。"
+    note: "同一场直播（13:54 仁王3 至 16:03）由 服部平次（2:09:08）与 bobi华（2:08:51）分别搬运，总时长吻合，已合并为一天一条。直播回放巴拉蹦吧的投稿为仁王3+燕云皇宫跨段合集（5:08:16），此处仅对应仁王3 段（2:09:01）。 2026-12-14 核：此前误把巴拉蹦吧合集整份算进本场（308 分钟、并挂了燕云十六声），而服部平次 BV1LGFrzxENg（7748 秒）与 bobi华 BV1nwFrzAEdH（13:54～16:03 三段共 7731 秒）两份仁王3 录像在 8 月整理时被漏掉；合集 P1–P3 文件名 13:54:54 起、共 7741 秒，P4–P7 文件名 18:48:12 起，是 2026-02-06-live-03 那场燕云新地图皇宫。时长改回 129 分钟，燕云十六声只留在 live-03，两份仁王3 录像重新挂上。"
     segments:
       - at: "00:00:00"
         label: "仁王3"
@@ -81,26 +80,28 @@
         label: "仁王3"
       - at: "02:00:02"
         label: "仁王3"
-      - at: "02:09:01"
-        label: "更新拉~燕云新地图皇宫"
-      - at: "03:09:02"
-        label: "更新拉~燕云新地图皇宫"
-      - at: "03:30:25"
-        label: "更新拉~燕云新地图皇宫"
-      - at: "04:30:26"
-        label: "更新拉~燕云新地图皇宫"
     sources:
+      - url: "https://www.bilibili.com/video/BV1LGFrzxENg"
+        kind: replay
+        status: alive
+        account: bili-fan-heiji
+      - url: "https://www.bilibili.com/video/BV1nwFrzAEdH"
+        kind: replay
+        status: alive
+        account: bili-fan-bobi-replay
       - url: "https://www.bilibili.com/video/BV1nrFrziEbD"
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+        label: "当天两场合录：P1–P3 是这场"
       - url: "https://www.bilibili.com/video/BV1uxFrz2EHE"
         kind: replay
         status: alive
         account: bili-fan-clean-replay
+        label: "当天两场合录：P1–P3 是这场"
     contributed_by: data-agent
 
-    duration_min: 308
+    duration_min: 129
 
   - id: 2026-02-06-live-03
     type: live
@@ -112,7 +113,7 @@
     games:
       - where-winds-meet
     tags: [弹幕版]
-    note: "同一场直播（18:48 燕云新地图皇宫 至 21:48）由 bobi华（BV1ijFCzhEG5，3:00:17）与 不懒bot（BV1KUF7zCE9H，剪辑 2:59:33，投稿另含完整录像页）分别搬运，总时长吻合，已合并为一天一条。 不懒bot源“剪辑+完整页”为同场两版，只按一版计时。"
+    note: "同一场直播（18:48 燕云新地图皇宫 至 21:48）由 bobi华（BV1ijFCzhEG5，3:00:17）与 不懒bot（BV1KUF7zCE9H，剪辑 2:59:33，投稿另含完整录像页）分别搬运，总时长吻合，已合并为一天一条。 不懒bot源“剪辑+完整页”为同场两版，只按一版计时。 2026-12-14 核：补挂直播回放巴拉蹦吧的当天合集，P4–P7 文件名 18:48:12 起、共约 179 分钟，就是这场。"
     segments:
       - at: "00:00:00"
         label: "18-48  更新拉~燕云新地图皇宫"
@@ -131,6 +132,16 @@
         kind: replay
         status: alive
         account: bili-fan-bulanbot
+      - url: "https://www.bilibili.com/video/BV1nrFrziEbD?p=4"
+        kind: replay
+        status: alive
+        account: bili-fan-clean-replay
+        label: "当天两场合录：P4–P7 是这场"
+      - url: "https://www.bilibili.com/video/BV1uxFrz2EHE?p=4"
+        kind: replay
+        status: alive
+        account: bili-fan-clean-replay
+        label: "当天两场合录：P4–P7 是这场"
     contributed_by: data-agent
 
     duration_min: 180

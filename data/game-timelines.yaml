@@ -4828,18 +4828,6 @@
   - page: 3
     id: 35861170553
     duration_sec: 539
-  - page: 4
-    id: 35867068103
-    duration_sec: 3601
-  - page: 5
-    id: 35867266222
-    duration_sec: 1283
-  - page: 6
-    id: 35868970980
-    duration_sec: 3601
-  - page: 7
-    id: 35869951944
-    duration_sec: 2270
   spans:
   - page: 1
     at: 00:00:00
@@ -4852,12 +4840,8 @@
     game: nioh-3
     precision: approx
     evidence: thumbnails
-  - page: 4
-    at: 00:00:00
-    game: where-winds-meet
-    precision: part
-    evidence: part_title
-  reviewed: '2026-10-19'
+  reviewed: '2026-12-14'
+  note: 基准投稿是当天两场合录，P1–P3（13:54:54 起）是这场仁王3；P4–P7（18:48:12 起）是 2026-02-06-live-03 的燕云新地图皇宫，2026-12-14 从这条时间轴移出。
 - entry: 2026-04-16-live-03
   basis: https://www.bilibili.com/video/BV1f5daBtEZz
   coverage: complete
@@ -7232,3 +7216,91 @@
     game: where-winds-meet
     precision: part
     evidence: part_title
+- entry: 2024-08-26-live-01
+  basis: https://www.bilibili.com/video/BV1Cas7eGExT
+  coverage: complete
+  parts:
+  - page: 1
+    id: 500001662963884
+    duration_sec: 3601
+  - page: 2
+    id: 500001663025398
+    duration_sec: 3600
+  - page: 3
+    id: 500001663071240
+    duration_sec: 3601
+  - page: 4
+    id: 500001663141407
+    duration_sec: 3601
+  - page: 5
+    id: 500001663235488
+    duration_sec: 3601
+  - page: 6
+    id: 500001663249211
+    duration_sec: 975
+  - page: 7
+    id: 500001663293478
+    duration_sec: 3601
+  - page: 8
+    id: 500001663484096
+    duration_sec: 3601
+  - page: 9
+    id: 500001663487004
+    duration_sec: 3601
+  - page: 10
+    id: 500001663489630
+    duration_sec: 794
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: 开播，PS5 选用户界面
+  - page: 1
+    at: 00:06:15
+    game: black-myth-wukong
+    precision: approx
+    evidence: thumbnails
+  - page: 9
+    at: 00:15:30
+    game: naraka-bladepoint-mobile
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: P1 330 秒还是 PS5 开机画面、420 秒进黑神话；P9 720 秒是黑神话奖杯列表（白金 100%），840～900 秒采集卡无信号，960 秒是永劫无间手游大厅（PC 上跑的手游，有自动寻路、辅助战斗按钮）。
+- entry: 2026-08-26-live-01
+  basis: https://www.bilibili.com/video/BV12XhF6REKf
+  coverage: complete
+  parts:
+  - page: 1
+    id: 41302493666
+    duration_sec: 2480
+  - page: 2
+    id: 41302035120
+    duration_sec: 3137
+  - page: 3
+    id: 41300852790
+    duration_sec: 2401
+  - page: 4
+    id: 41300987832
+    duration_sec: 1615
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: part
+    evidence: part_title
+    note: 开播聊天
+  - page: 2
+    at: 00:00:00
+    game: vacation-cafe-simulator
+    precision: part
+    evidence: part_title
+  - page: 3
+    at: 00:14:45
+    game: chenxingzhixu
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-14'
+  note: 服部平次分 P 名写「开播聊天 / 度假咖啡厅 / 度假咖啡厅&沉星之序 / 沉星之序」；P3 850 秒是咖啡厅暂停菜单、860～880 秒采集卡无信号、890 秒是沉星之序开场选配音画面。

@@ -15,7 +15,10 @@
       - shooter
 
   - id: 20migong
-    name: 20个休闲迷宫
+    name: 20 More, Somehow Even Smaller, Mazes
+    aliases:
+      - 20个更小的迷宫
+      - 20个休闲迷宫
     genres:
       - puzzle
       - casual

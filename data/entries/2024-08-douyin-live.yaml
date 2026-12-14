@@ -208,8 +208,8 @@
     platform: douyin
     confidence: high
     duration_min: 510
-    games: [black-myth-wukong]
-    note: "B站多个全长录播（浮尘呃/N瓜冰冰/KassyTan/bobi华/无尚大 等），合并为一天一条。"
+    games: [black-myth-wukong, naraka-bladepoint-mobile]
+    note: "B站多个全长录播（浮尘呃/N瓜冰冰/KassyTan/bobi华/无尚大 等），合并为一天一条。 2026-12-14 核：bobi华那份 P9–P10 分 P 名写「深夜永劫无间」，截帧看到 P9 约 15 分钟处黑神话白金奖杯列表之后换成永劫无间，之后约 70 分钟是实际对局；界面有「自动寻路」「辅助战斗」、大厅有天命通行证和聚宝阁，是在电脑上跑的永劫无间手游，不是端游（与 2024-08-18 首秀同款），补挂。"
     sources:
       - url: "https://www.bilibili.com/video/BV1QgHMe9EQj"
         kind: replay
