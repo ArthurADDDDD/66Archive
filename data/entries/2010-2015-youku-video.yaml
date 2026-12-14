@@ -1335,7 +1335,7 @@
   cover: "https://m.ykimg.com/0541050854852E916A0A440930DB5CD5"
   games: [samansa-yingle]
   tags: [视频时代]
-  note: "详情页复核（2026-08-11）：页面存在明确视频标题、videoId 对应、时长元数据齐全，恢复为 alive。"
+  note: "详情页复核（2026-08-11）：页面存在明确视频标题、videoId 对应、时长元数据齐全，恢复为 alive。2026-12-14 核：视频简介里附的游戏链接是 7K7K 的《谁赢了》（2014-11-03 上架的密室逃脱解谜小游戏：醒来发现猫在说话，去别的房间找关键物品），封面也是这款游戏的画面。"
   sources:
     - url: "https://v.youku.com/v_show/id_XODQ0MTA5OTQ4.html"
       kind: original

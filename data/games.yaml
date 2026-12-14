@@ -1022,6 +1022,14 @@
     genres:
       - adventure
 
+  - id: fantastic-dizzy
+    name: 小蛋大冒险
+    aliases:
+      - Fantastic Dizzy
+    genres:
+      - platformer
+      - adventure
+
   - id: fall-guys
     name: 糖豆人
     aliases: [Fall Guys, 糖豆人终极淘汰赛, FallGuys]
@@ -4621,7 +4629,12 @@
       - platformer
 
   - id: dragon-pinball
-    name: 龙之弹珠台
+    name: 龙之弹珠台：革命版
+    aliases:
+      - 龙之弹珠台
+      - "Dragon's Revenge"
+    genres:
+      - casual
 
   - id: dragon-quest-builders
     name: 勇者斗恶龙：创世小玩家
@@ -5001,6 +5014,9 @@
 
   - id: samansa-yingle
     name: 萨曼莎赢了
+    genres:
+      - puzzle
+      - adventure
 
   - id: santa-run
     name: SANTA RUN
@@ -6171,6 +6187,9 @@
     name: 直至醒来
     aliases:
       - Until You Wake Up
+    genres:
+      - puzzle
+      - adventure
 
   - id: the-swords
     name: 说剑
