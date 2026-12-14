@@ -178,7 +178,7 @@
     confidence: high
     duration_min: 332
     cover: "https://i0.hdslb.com/bfs/archive/d8d2fa43724278fc408e98ed6e8bf3ccc26c8093.png"
-    games: [queshi]
+    games: [majsoul]
     segments:
       - at: "00:00:00"
         label: "游戏前聊10块钱的"
@@ -210,7 +210,7 @@
         label: "斗鱼回看只剩前 2 小时"
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac32057132
+    note: "补入 A站互补回放：ac32057132 2026-12-14 核：「雀士」是雀魂的段位名，不是游戏；截帧 B站 BV1pq4y1u7QS P2、P6 的 20 分钟处都是雀魂牌局，原先挂的同名「游戏」并入雀魂麻将。"
   - id: 2021-11-12-live-01
     type: live
     date: "2021-11-12"
@@ -740,7 +740,8 @@
     confidence: high
     duration_min: 274
     cover: "https://i0.hdslb.com/bfs/archive/aff702f92e69b0798e4b5fa0263d1398b6d19a5e.png"
-    games: [quesheng]
+    games: [majsoul]
+    note: "2026-12-14 核：「雀圣」是雀魂的段位名，不是游戏；截帧 B站 BV1K34y1R7K1 P3 的 20 分钟处、P6 的 25 分钟处都是雀魂牌局（画面上写「目标：雀士三星，冲！」，投稿标题也写雀魂），原先挂的同名「游戏」并入雀魂麻将。"
     segments:
       - at: "00:00:00"
         label: "雀圣"
@@ -821,7 +822,7 @@
     confidence: high
     duration_min: 140
     cover: "https://i0.hdslb.com/bfs/archive/36a5ccfb0b030b252951f0d813576b50333b6e9b.png"
-    games: [quesheng]
+    games: [majsoul]
     segments:
       - at: "00:00:00"
         label: "雀圣"
@@ -850,7 +851,7 @@
       - url: https://v.douyu.com/show/3rob7jNzBDO7gkZl
         kind: replay
         status: alive
-    note: "2026-12-14 核：斗鱼第3段封面的雀魂大厅与 B站 P6 开头同一画面，第4段封面的 28700 分牌局与 P8 约 28 分处同一局，这场是回看约 3:58 起到下播。开播后前约 48 分钟也在打雀魂，无录像，未计入时长。"
+    note: "2026-12-14 核：斗鱼第3段封面的雀魂大厅与 B站 P6 开头同一画面，第4段封面的 28700 分牌局与 P8 约 28 分处同一局，这场是回看约 3:58 起到下播。开播后前约 48 分钟也在打雀魂，无录像，未计入时长。 「雀圣」是雀魂的段位名，原先挂的同名「游戏」并入雀魂麻将。"
     contributed_by: data-agent
 
   - id: 2021-11-29-live-01
@@ -861,7 +862,7 @@
     confidence: high
     duration_min: 245
     cover: "https://i0.hdslb.com/bfs/archive/541fb52fd769136f6307f79d55297e67fb0d9ec7.png"
-    games: [quesheng]
+    games: [majsoul]
     segments:
       - at: "00:00:00"
         label: "雀圣"
@@ -894,7 +895,7 @@
         status: alive
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac32598135
+    note: "补入 A站互补回放：ac32598135 2026-12-14 核：「雀圣」是雀魂的段位名，不是游戏；截帧 B站 BV1CP4y1V7tq P3 的 20 分钟处是段位场大厅、P6 的 25 分钟处是牌局 都是雀魂牌局（投稿标题也写雀魂），原先挂的同名「游戏」并入雀魂麻将。"
   - id: 2021-11-04-live-01
     type: live
     date: '2021-11-04'

@@ -1,0 +1,12 @@
+﻿游戏 id,名称,判断,依据,处置
+are-you-sleeping,睡了吗,不是游戏,2026-03-27 那场《她的树：迷梦》的直播间标题；0 场，网上查不到同名游戏,从游戏库拿掉，旧地址跳到 2026-03-27-live-02
+peiqi-de-kuaile,佩奇的快乐你想象不到,不是游戏,2021-04-19 的直播标题；六个分 P 截帧全是音乐播放器和 KTV 伴奏、右侧佩奇红夹克布景,从游戏库拿掉；那场标「佩奇」「唱歌」；新建「佩奇」节目（35 场唱歌/K 歌场次原本就挂着佩奇标签），旧地址跳到节目页
+fitness-lab-switch,体能实验室,不是游戏,2022-05-02 的直播标题，那场已按录像改挂健身拳击2 与 Nintendo Switch 运动；0 场,从游戏库拿掉，旧地址跳到 2022-05-02-live-01
+xunlong-jue,寻龙诀,不是她的档案,唯一一场是 8 月清理掉的 YJJ 回放（42ca8cf0），之后 0 场；网上只有同名电影，查不到同名游戏,从游戏库拿掉，不设跳转
+caihong-shenyuan,彩虹深渊,误写,霓虹深渊的误写，三场已按录像改挂 neon-abyss；0 场,从游戏库拿掉，旧地址跳到霓虹深渊
+headbangers,Headbangers,重复,与 rhythm-royale 是同一款《Headbangers: Rhythm Royale》；截帧 BV1Hu411K7Wd 主菜单写 HEAD BANGERS RHYTHM ROYALE,2023-10-12 改挂 rhythm-royale，名称改成全名、两半名字留作别名，旧地址跳转
+linghuo-naoxueyuan,灵活脑学院,误写,官方中文名是《灵活脑学校》（Big Brain Academy: Brain vs. Brain）；截帧 BV1r341147Ns P2、P4 是灵活脑学校的题目,2021-12-06 改挂 brain-school，「灵活脑学院」留作别名，旧地址跳转
+quesheng,雀圣,不是游戏,雀魂的段位名；截帧 2021-11-27、11-29 都是雀魂牌局/段位场，11-28 此前已核为雀魂,三场改挂 majsoul，旧地址跳到雀魂
+queshi,雀士,不是游戏,雀魂的段位名；截帧 2021-11-11 P2、P6 都是雀魂牌局,改挂 majsoul，旧地址跳到雀魂
+oink-games,一起来玩吧！Oink Games,是游戏,Steam 上的《Let's Play! Oink Games》合集（2022-07-06 发售，直播在次日）,保留，补英文名别名
+samansa-yingle,萨曼莎赢了,是游戏,2014-12-08 优酷视频封面是 2D 游戏画面（带 7K7K 水印），查不到原名,保留，类型暂空

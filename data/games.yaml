@@ -165,9 +165,6 @@
     genres:
       - simulation
 
-  - id: are-you-sleeping
-    name: 睡了吗
-    aliases: []
   - id: arena-breakout
     name: 暗区突围
     aliases:
@@ -1436,12 +1433,6 @@
     genres:
       - simulation
 
-  - id: headbangers
-    name: Headbangers
-    genres:
-      - rhythm
-      - party
-
   - id: heave-ho
     name: Heave Ho
     genres:
@@ -2366,6 +2357,7 @@
     name: 一起来玩吧！Oink Games
     aliases:
       - Oink Games
+      - "Let's Play! Oink Games"
     genres:
       - card
       - party
@@ -2510,9 +2502,6 @@
       - Peglin
     genres:
       - roguelike
-
-  - id: peiqi-de-kuaile
-    name: 佩奇的快乐你想象不到
 
   - id: phantom-blade-zero
     name: 影之刃零
@@ -2834,7 +2823,10 @@
     genres:
       - rhythm
   - id: rhythm-royale
-    name: Rhythm Royale
+    name: 'Headbangers: Rhythm Royale'
+    aliases:
+      - Headbangers
+      - Rhythm Royale
     genres:
       - rhythm
       - party
@@ -3116,7 +3108,7 @@
       - casual
   - id: sos-fomt
     name: 牧场物语：重聚矿石镇
-    aliases: [牧场物语重聚矿石镇, 牧场物语矿石镇, 'Story of Seasons: Friends of Mineral Town', 牧场物语]
+    aliases: [牧场物语重聚矿石镇, 牧场物语矿石镇, 'Story of Seasons: Friends of Mineral Town']
     genres:
       - simulation
 
@@ -3956,9 +3948,6 @@
     genres:
       - arpg
 
-  - id: xunlong-jue
-    name: 寻龙诀
-    aliases: []
   - id: yanhua
     name: 烟火
     genres:
@@ -4071,12 +4060,6 @@
       - simulation
       - casual
 
-  - id: caihong-shenyuan
-    name: 彩虹深渊
-    genres:
-      - roguelike
-      - shooter
-
   - id: chixiang
     name: 吃香
     aliases:
@@ -4176,12 +4159,6 @@
     genres:
       - simulation
 
-  - id: linghuo-naoxueyuan
-    name: 灵活脑学院
-    genres:
-      - puzzle
-      - party
-
   - id: luoxuan-fengbao
     name: 螺旋风暴
     genres:
@@ -4227,16 +4204,6 @@
     genres:
       - visual-novel
       - puzzle
-
-  - id: quesheng
-    name: 雀圣
-    genres:
-      - card
-
-  - id: queshi
-    name: 雀士
-    genres:
-      - card
 
   - id: shendu-buliangtan
     name: 神都不良探
@@ -4515,6 +4482,8 @@
     name: 灵活脑学校
     aliases:
       - Big Brain Academy
+      - 'Big Brain Academy: Brain vs. Brain'
+      - 灵活脑学院
     genres:
       - puzzle
       - party
@@ -4725,11 +4694,6 @@
     genres:
       - puzzle
       - casual
-
-  - id: fitness-lab-switch
-    name: 体能实验室
-    genres:
-      - sports
 
   - id: flappy-bird
     name: Flappy Bird

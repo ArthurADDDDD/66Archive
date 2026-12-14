@@ -177,6 +177,10 @@ jobs:
       - name: Verify collection source landing parts
         run: npm run test:source-links
 
+      # 同一份投稿被几场分 P 共用时，每处引用都要写清自己占哪几 P，且不能两场指向同一段。
+      - name: Verify shared source part ranges
+        run: npm run test:shared-source-ranges
+
       - name: Verify mobile tap target expansion
         run: npm run test:tap-targets
 

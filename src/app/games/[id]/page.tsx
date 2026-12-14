@@ -22,6 +22,7 @@ import { gameFootageEntry } from '@/lib/game-footage'
 import { sharedSourceIds } from '@/lib/source-scope'
 import { gameDescription } from '@/lib/entry-description'
 import { eraColors } from '@/config/site'
+import { RETIRED_GAME_PAGES } from '@/lib/games'
 
 /**
  * 游戏详情（Slice B 核心）。
@@ -33,7 +34,8 @@ export const dynamicParams = false
 
 export function generateStaticParams() {
   const ds = getPublicDataset()
-  return allGameIds(ds).map((id) => ({ id }))
+  // 拿掉的游戏页旧地址也要生成一页，只做跳转（见 RETIRED_GAME_PAGES）。
+  return [...new Set([...allGameIds(ds), ...Object.keys(RETIRED_GAME_PAGES)])].map((id) => ({ id }))
 }
 
 /**
@@ -43,6 +45,8 @@ export function generateStaticParams() {
  */
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+  const retiredTarget = RETIRED_GAME_PAGES[id]
+  if (retiredTarget) return pageMetadata({ path: retiredTarget, title: '游戏', description: SITE_DESCRIPTION })
   const profileId = id === 'maplestory-classic' ? 'maplestory' : id
   const profile = getGameProfile(getPublicDataset(), toTimelineEntries(getPublicDataset()), profileId)
   return pageMetadata({
@@ -60,6 +64,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function GamePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   if (id === 'maplestory-classic') permanentRedirect('/games/maplestory/')
+  if (RETIRED_GAME_PAGES[id]) permanentRedirect(RETIRED_GAME_PAGES[id])
 
   const ds = getPublicDataset()
   const timeline = toTimelineEntries(ds)

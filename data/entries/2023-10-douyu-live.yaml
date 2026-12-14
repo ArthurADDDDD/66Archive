@@ -427,7 +427,7 @@
     confidence: high
     duration_min: 318
     cover: "https://i0.hdslb.com/bfs/archive/0f6853c349d156887d2beb4fea70e920fb39e8d7.jpg"
-    games: [headbangers]
+    games: [rhythm-royale]
     sources:
       - url: https://www.bilibili.com/video/BV1Hu411K7Wd
         kind: replay
@@ -453,7 +453,7 @@
         status: alive
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac42628951
+    note: "补入 A站互补回放：ac42628951 2026-12-14 核：Headbangers 与 Rhythm Royale 是同一款游戏《Headbangers: Rhythm Royale》的两半名字，截帧 B站 BV1Hu411K7Wd 约 3 小时 20 分处主菜单写着 HEAD BANGERS RHYTHM ROYALE，并入 rhythm-royale。"
 
   - id: 2023-10-13-live-01
     type: live

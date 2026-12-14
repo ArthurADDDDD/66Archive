@@ -110,7 +110,7 @@ export function buildSeries(
   return {
     id,
     name: getDisplayName(id, name),
-    countsEpisodes: !ARCHIVE_BUCKETS.has(id) && id !== 'together-see',
+    countsEpisodes: !ARCHIVE_BUCKETS.has(id) && !UNNUMBERED.has(id),
     /*
      * 描述直接用 data/series.yaml 里的那一句，不再由代码覆盖。
      *
@@ -134,6 +134,17 @@ export function buildSeries(
 
 /** 档案自己分出来的桶，不是她命名的节目。见 SeriesInfo.countsEpisodes。 */
 const ARCHIVE_BUCKETS = new Set(['night-talk', 'outdoor-live', 'press-events'])
+
+/**
+ * 她起过名字、但从没编过号的节目：一起 See 是「开着就一起看」，佩奇是唱歌的晚上。
+ * 节目单卡片不报期数，详情页按「场」数。
+ */
+const UNNUMBERED = new Set(['together-see', 'peiqi'])
+
+/** 详情页的计数单位：没编过号的节目按「场」，其余按「期」。 */
+export function seriesUnit(id: string): '场' | '期' {
+  return UNNUMBERED.has(id) ? '场' : '期'
+}
 
 /**
  * 展示名。导出是因为 `/series/[id]/` 的 generateMetadata 拿不到 buildSeries 的结果

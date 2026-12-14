@@ -94,7 +94,8 @@
     confidence: high
     duration_min: 280
     cover: "https://i0.hdslb.com/bfs/archive/eed87adaa192ddecdcb87e575f994cf58031f7b2.jpg"
-    games: [linghuo-naoxueyuan]
+    games: [brain-school]
+    note: "2026-12-14 核：「灵活脑学院」是《灵活脑学校》（Big Brain Academy: Brain vs. Brain，2021-12-03 发售）的误写，截帧 B站 BV1r341147Ns P2、P4 的 20 分钟处都是灵活脑学校的幽灵对战题目，与 12-04 那场是同一款，并入 brain-school。"
     segments:
       - at: "00:00:00"
         label: "游戏前聊10块钱的"

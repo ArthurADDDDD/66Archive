@@ -95,8 +95,9 @@
   group: milestone
   description: "从录播视频转向直播的过渡节点。"
 - name: 佩奇
-  group: content
-  description: "粉丝剪辑/家庭相关内容"
+  group: series
+  binds_series: peiqi
+  description: "她的唱歌节目：以唱歌、K 歌为主的场次，标题常写佩奇、歌友会。"
 
 - name: 户外
   group: series

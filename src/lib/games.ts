@@ -12,6 +12,25 @@ export const SPECIFIC_GAME_PARENTS: Record<string, string> = {
   'kongzhigongzhen': 'control-game',
 }
 
+/**
+ * 已从游戏库拿掉的游戏页旧地址 → 跳转去处（站内路径）。
+ * 拿掉只有两种原因：同一款游戏登记了两个 id（并到保留的那个，旧名留作别名）；
+ * 或者它根本不是游戏（直播间标题、节目名等，跳到它实际所属的节目页或那一场）。
+ * 旧地址只做跳转、canonical 指向去处，免得外面存过的链接变成死链。
+ * 键不能再出现在 games.yaml 里，去处必须存在——validate 守住这两条。
+ */
+export const RETIRED_GAME_PAGES: Record<string, string> = {
+  // 2026-12-14 游戏库逐款核对（docs/research/archive-review-2026-12/verification-douyu/game-library-audit-1214.csv）
+  'are-you-sleeping': '/e/2026-03-27-live-02/', // 「睡了吗」是那场《她的树：迷梦》的直播间标题
+  'peiqi-de-kuaile': '/series/peiqi/', // 「佩奇的快乐你想象不到」是佩奇唱歌节目的一场
+  'fitness-lab-switch': '/e/2022-05-02-live-01/', // 「体能实验室」是直播间标题，那场玩的是健身拳击2 与 Switch 运动
+  'caihong-shenyuan': '/games/neon-abyss/', // 「彩虹深渊」是霓虹深渊的误写
+  headbangers: '/games/rhythm-royale/', // 同一款《Headbangers: Rhythm Royale》
+  'linghuo-naoxueyuan': '/games/brain-school/', // 「灵活脑学院」是灵活脑学校的误写
+  quesheng: '/games/majsoul/', // 「雀圣」「雀士」是雀魂的段位名
+  queshi: '/games/majsoul/',
+}
+
 export function visibleGameIds(gameIds: string[]): string[] {
   const present = new Set(gameIds)
   return gameIds.filter((id) => {

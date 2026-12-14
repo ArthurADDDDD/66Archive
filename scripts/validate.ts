@@ -15,6 +15,7 @@ import {
   type Entry,
 } from '../src/lib/schema'
 import { checkGameTimelines } from '../src/lib/game-timeline-check'
+import { RETIRED_GAME_PAGES } from '../src/lib/games'
 
 const DATA = path.join(process.cwd(), 'data')
 const errors: string[] = []
@@ -153,6 +154,14 @@ for (const { file, items } of [...loadDir('entries'), ...loadDir('_demo')]) {
     }
     entries.push(e)
   }
+}
+
+// —— 拿掉的游戏页：旧 id 不能复活成游戏，跳转去处必须真实存在 ——
+for (const [oldId, target] of Object.entries(RETIRED_GAME_PAGES)) {
+  if (gameIds.has(oldId)) errors.push(`RETIRED_GAME_PAGES → "${oldId}" 仍在 games.yaml 里，不能同时是游戏和旧地址`)
+  const m = /^\/(games|series|e)\/([^/]+)\/$/.exec(target)
+  const exists = m && (m[1] === 'games' ? gameIds.has(m[2]) : m[1] === 'series' ? seriesIds.has(m[2]) : seenId.has(m[2]))
+  if (!exists) errors.push(`RETIRED_GAME_PAGES → "${oldId}" 跳转去处 ${target} 不存在（只认 /games/<id>/、/series/<id>/、/e/<id>/）`)
 }
 
 // —— 游戏时间轴：跳转与游戏环节时长共用的数据，必须和条目严丝合缝 ——

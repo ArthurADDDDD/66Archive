@@ -15,7 +15,7 @@ import { SiteFooter } from '@/components/primitives'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
 import { pageMetadata, SITE_DESCRIPTION } from '@/lib/page-metadata'
 import { recordingsForSeries } from '@/lib/game-recordings'
-import { buildSeries, seriesDisplayName } from '@/lib/series'
+import { buildSeries, seriesDisplayName, seriesUnit } from '@/lib/series'
 import { coverShareImage } from '@/lib/share-image'
 import { formatDuration } from '@/lib/ui'
 import { KeepDates } from '@/components/KeepDates'
@@ -75,7 +75,7 @@ export default async function SeriesDetailPage({ params }: { params: Promise<{ i
   const s = buildSeries(ds, timeline, id, def.name, def.description ?? '')
   const isPishuang = id === 'xinling-pishuang'
   const isTogetherSee = id === 'together-see'
-  const unit = id === 'together-see' ? '场' : '期'
+  const unit = seriesUnit(id)
   const color = s.category === 'video' ? eraColors.video : s.category === 'themed' ? eraColors.live : '#A78BFA'
   const dark = isPishuang
 
