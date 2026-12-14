@@ -452,6 +452,7 @@
     platform: douyu
     confidence: high
     duration_min: 222
+    cover: "https://sta-op.douyucdn.cn/vod-cover/2019/08/29/aef80798d59764ab5f0c3ad56711ba3b.jpg"
     games: [remnant-from-the-ashes]
     sources:
       - url: https://v.douyu.com/show/yVY8WwArdJr7LOz9

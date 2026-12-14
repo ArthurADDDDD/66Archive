@@ -16,6 +16,9 @@
 
   - id: 20migong
     name: 20个休闲迷宫
+    genres:
+      - puzzle
+      - casual
 
   - id: 23-4
     name: 使命召唤23：现代战争4
@@ -105,6 +108,8 @@
   - id: ai-escape-room
     name: AI密室逃脱
     aliases: []
+    genres:
+      - puzzle
   - id: alan-wake-2
     name: 心灵杀手2
     aliases:
@@ -292,6 +297,8 @@
       - casual
   - id: benzuo-dao-yao-kankan-ni-neng-huo-jitian
     name: 本座倒要看看你能活几天
+    genres:
+      - chengguang
 
   - id: biped
     name: Biped
@@ -984,6 +991,8 @@
 
   - id: ershiyi-shiji-shengming-kexue
     name: 二十一世纪是生命科学的世纪
+    genres:
+      - chengguang
 
   - id: escape-simulator
     name: 密室逃脱模拟器
@@ -1561,6 +1570,9 @@
     aliases:
       - How to Cook Everything
     note: 网页/Flash 料理小游戏；由本轮人工复核备注确认。
+    genres:
+      - simulation
+      - casual
 
   - id: hougong-sanqianren
     name: 后宫三千人
@@ -2732,6 +2744,8 @@
 
   - id: rento
     name: RENTO
+    genres:
+      - card
 
   - id: repair-story
     name: 维修物语
@@ -4439,6 +4453,9 @@
     name: 唤醒盒子
     aliases:
       - Awakening
+    genres:
+      - puzzle
+      - adventure
 
   - id: azada
     name: 阿扎达
@@ -4990,6 +5007,8 @@
     name: Persist
     aliases:
       - 坚持
+    genres:
+      - platformer
 
   - id: phoenitopia
     name: Phoenitopia
@@ -6228,6 +6247,8 @@
     name: 沉星之序
     aliases:
       - Order of the Sinking Star
+    genres:
+      - puzzle
 
   - id: duet
     name: Duet
@@ -6276,12 +6297,21 @@
 
   - id: the-legend-of-zelda-ocarina-of-time
     name: 塞尔达传说：时之笛 重制版
+    genres:
+      - adventure
+      - action
 
   - id: yongganzhezhishilian
     name: 勇敢者之试炼
+    genres:
+      - horror
+      - puzzle
 
   - id: zhujiannagong-forgetax
     name: 铸剑纳贡ForgeTax
+    genres:
+      - roguelike
+      - simulation
 
   - id: arc-raiders
     name: 弧光猎人

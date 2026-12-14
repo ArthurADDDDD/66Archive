@@ -507,14 +507,15 @@
     platform: douyu
     confidence: high
     duration_min: 242
-    games: [peiqi-de-kuaile]
+    games: []
+    tags: [唱歌]
     sources:
       - url: https://www.bilibili.com/video/BV1dh41127zZ
         kind: replay
         status: alive
         account: bili-fan-record-house
     contributed_by: data-agent
-    note: "「秘密录像屋」全量投稿扫描补入，页面时长 4:01:59。"
+    note: "「秘密录像屋」全量投稿扫描补入，页面时长 4:01:59。 2026-12-14 核：六个分P 截帧全是音乐播放器与 KTV 伴奏歌词，没有任何游戏画面，女流吧当日直播记录也写「唱歌」；「佩奇的快乐你想象不到」只是直播标题和布景（佩奇红夹克图），原先挂的同名游戏去掉，标为唱歌。"
 
   - id: 2021-04-20-live-01
     type: live
