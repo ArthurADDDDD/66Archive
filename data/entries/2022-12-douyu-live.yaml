@@ -1469,8 +1469,8 @@
         kind: replay
         status: alive
     contributed_by: data-agent
-    note: 斗鱼官方直播回看补入
-    games: [tiny-rogues]
+    note: "斗鱼官方直播回看补入 2026-12-14 核：录像 P1 是 Bits & Bops（试玩版设置与教程），P2 起到 P9 是 Crafty Survivors 的开阔地图割草对局，不是地牢房间式的 Tiny Rogues，女流吧当日直播记录也写这两款，游戏改为这两款。"
+    games: [bits-and-bops, crafty-survivors]
   - id: 2022-12-19-live-01
     type: live
     date: '2022-12-19'

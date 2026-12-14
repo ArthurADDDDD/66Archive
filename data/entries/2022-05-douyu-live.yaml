@@ -161,7 +161,7 @@
     confidence: high
     duration_min: 83
     cover: "https://i0.hdslb.com/bfs/archive/b0d548ebd6cd2461bc96940fbf24d3a8d2267b27.jpg"
-    games: [zhi-jiayi]
+    games: [zhi-jiayi, crayon-shinchan-summer]
     sources:
       - url: https://www.bilibili.com/video/BV1xY411A7zb
         kind: replay
@@ -172,6 +172,7 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-14 核：录像最后约 7 分钟（约 1:15～1:22）是蜡笔小新 我与博士的暑假 的实际游玩，女流吧当日直播记录也写蜡笔小新，补上标签。"
     contributed_by: data-agent
 
   - id: 2022-05-06-live-01

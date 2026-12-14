@@ -67,7 +67,7 @@
     confidence: high
     duration_min: 253
     cover: "https://i0.hdslb.com/bfs/archive/a1202ab5f6b4e664889354ac98051c88e565bb5f.png"
-    games: [gujian-qitan-3]
+    games: [doudizhu, gujian-qitan-3]
     segments:
       - at: "00:00:00"
         label: "今天有点进步"
@@ -94,6 +94,7 @@
       - url: https://v.douyu.com/show/yVY8WwXgb2VvLOz9
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像 P1 约 0:10～0:27 是欢乐斗地主牌局，之后才是古剑奇谭3，女流吧当日直播记录也写斗地主，补上标签。"
     contributed_by: data-agent
 
   - id: 2018-12-04-live-01

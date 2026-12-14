@@ -444,7 +444,7 @@
     confidence: high
     duration_min: 273
     cover: "https://i0.hdslb.com/bfs/archive/aabb6e21287ec1424986f81e946f07f59efcfdc6.jpg"
-    games: [xianjian-kezhan-2]
+    games: [xianjian-kezhan-2, four-souls]
     sources:
       - url: https://www.bilibili.com/video/BV1DY4y177ey
         kind: replay
@@ -464,6 +464,7 @@
       - url: https://v.douyu.com/show/Kp1QM8RnBorvk4bj
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像约 3:00 起到结束是桌游模拟器里的以撒的结合：四魂（¢硬币、塔罗牌、胶囊、怪物卡）；女流吧当日直播记录把它写成 Oink Games，补上四魂。"
     contributed_by: data-agent
 
   - id: 2022-07-16-live-01

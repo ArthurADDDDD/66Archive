@@ -657,7 +657,7 @@
     confidence: high
     duration_min: 276
     cover: "https://i0.hdslb.com/bfs/archive/f7ba89b9894af52ecf73f950c0c463c99c0d5d8a.jpg"
-    games: [jianjian-shijie]
+    games: [puyo-puyo-tetris, jianjian-shijie]
     segments:
       - at: "00:00:00"
         label: "Part2"
@@ -673,4 +673,5 @@
         parts: 2
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-14 核：录像 P1 约 0:50～1:05 是噗哟噗哟俄罗斯方块双人对战（分数在变、方块与噗哟两种模式都有），之后才是剪剪世界，女流吧当日直播记录也写噗哟噗哟俄罗斯方块，补上标签。"
     contributed_by: data-agent

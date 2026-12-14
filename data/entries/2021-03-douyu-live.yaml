@@ -36,7 +36,7 @@
     confidence: high
     duration_min: 308
     cover: "https://i0.hdslb.com/bfs/archive/f8f5f21da967d37b5d3f9248a08050256e2522b4.png"
-    games: [guigu-bahuang]
+    games: [sos-olive-town, guigu-bahuang]
     segments:
       - at: "00:00:00"
         label: "鬼谷八荒"
@@ -55,7 +55,7 @@
         status: alive
         account: acfun-fan-record-house
     contributed_by: data-agent
-    note: "2026-09-25 task-054：时长订正为 308 分钟，按已挂录像 BV1NK4y1D7hG 的纯净版全长（9 个分P，分P 名都是当天）；原值只算了其中一部分。"
+    note: "2026-09-25 task-054：时长订正为 308 分钟，按已挂录像 BV1NK4y1D7hG 的纯净版全长（9 个分P，分P 名都是当天）；原值只算了其中一部分。 2026-12-14 核：录像 P2 约 12 分钟是牧场物语 橄榄镇与希望的大地的农场游玩（之后退回 Switch 主页），P3 起是鬼谷八荒，女流吧当日直播记录也写橄榄镇，补上标签。"
 
   - id: 2021-03-03-live-01
     type: live

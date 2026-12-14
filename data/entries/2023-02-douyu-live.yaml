@@ -577,7 +577,7 @@
     confidence: high
     duration_min: 398
     cover: "https://i0.hdslb.com/bfs/archive/3d6cd68c0b09a330765e3518a2ffd7cf67d4b436.jpg"
-    games: [hogwarts-legacy]
+    games: [maplestory, hogwarts-legacy]
     sources:
       - url: https://www.bilibili.com/video/BV1d14y1c7k4
         kind: replay
@@ -652,6 +652,7 @@
         account: bili-fan-record-house
         label: "补段（同日另一份投稿）"
         note: "2026-12 补挂：逐个分 P 名里的日期与本条一致；投稿总长 105 分钟，未逐 P 验证播放。"
+    note: "2026-12-14 核：录像 P1～P3（约 15:06～16:40）是冒险岛游玩，之后才是霍格沃茨之遗，女流吧当日直播记录也写冒险岛，补上标签。"
     contributed_by: data-agent
 
   - id: 2023-02-13-live-01

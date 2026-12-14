@@ -429,7 +429,7 @@
     confidence: high
     duration_min: 264
     cover: "https://i0.hdslb.com/bfs/archive/8d73221fea8a4b046433d1c3f5ebadb538eb7d0c.png"
-    games: [a-dance-of-fire-and-ice]
+    games: [a-dance-of-fire-and-ice, project-winter]
     segments:
       - at: "00:00:00"
         label: "游戏前聊10块钱的"
@@ -460,6 +460,7 @@
       - url: https://v.douyu.com/show/8KxjMdJzxLovVLwb
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像 P4 约 3:10 起到结束是冬日计划雪地多人对局，女流吧当日直播记录也写冬日计划，补上标签。"
     contributed_by: data-agent
 
   - id: 2020-05-12-live-01

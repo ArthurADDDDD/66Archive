@@ -845,7 +845,7 @@
     confidence: high
     duration_min: 379
     cover: "https://i0.hdslb.com/bfs/archive/502eb4c661bd3700091113f07f0f6c371598db65.png"
-    games: [codenames]
+    games: [codenames, naraka-bladepoint]
     segments:
       - at: "00:00:00"
         label: "桌游模拟《截码战》"
@@ -879,6 +879,7 @@
       - url: https://v.douyu.com/show/yVY8WwP5PRBvLOz9
         kind: replay
         status: alive
+    note: "2026-12-14 核：斗鱼 19 点场封面是永劫无间实机画面（B站所挂 5 个分P只有截码战，不含这一段），女流吧当日直播记录也写永劫无间，补上标签。"
     contributed_by: data-agent
 
   - id: 2021-08-23-live-01
@@ -938,7 +939,7 @@
     confidence: high
     duration_min: 273
     cover: "https://i0.hdslb.com/bfs/archive/1736ab05bd7f102c64a0f4a008336e52e6c439d6.png"
-    games: [hoa]
+    games: [hoa, naraka-bladepoint]
     segments:
       - at: "00:00:00"
         label: "游戏前聊10块钱的"
@@ -970,6 +971,7 @@
       - url: https://v.douyu.com/show/NbwE7Zl5B4kWn5Zz
         kind: replay
         status: alive
+    note: "2026-12-14 核：斗鱼 19 点场封面是永劫无间对局中的观战画面（存活 41），B站所挂分P只到花之灵通关，女流吧当日直播记录也写永劫无间，补上标签。"
     contributed_by: data-agent
 
   - id: 2021-08-26-live-01
@@ -1199,8 +1201,8 @@
         status: alive
         note: "同一场次第 2/2 段（回看列表标题「【2021-08-14 16点场】女流66：今儿七夕，在《梦幻西游》手游约个会」，1:59:59）。斗鱼把长直播按约 2 小时切成多段回看，条目原先只挂了其中一段；2026-09-27 按斗鱼回看分段列表（getShowReplayList）补挂。"
     contributed_by: data-agent
-    note: 斗鱼官方直播回看补入
-    games: [menghuan-xiyou]
+    note: "斗鱼官方直播回看补入 2026-12-14 核：斗鱼 16 点场封面是永劫无间实机游玩画面（带她的镜头），女流吧当日直播记录也写永劫无间，补上标签。"
+    games: [menghuan-xiyou, naraka-bladepoint]
   - id: 2021-08-15-live-01
     type: live
     date: '2021-08-15'
@@ -1273,8 +1275,8 @@
         status: alive
         note: "同一场次第 4/4 段（回看列表标题「【2021-08-24 21点场】女流66：周二双倍亲密度已开启」，0:49:25）。斗鱼把长直播按约 2 小时切成多段回看，条目原先只挂了其中一段；2026-09-27 按斗鱼回看分段列表（getShowReplayList）补挂。"
     contributed_by: data-agent
-    note: 斗鱼官方直播回看补入
-    games: [the-room]
+    note: "斗鱼官方直播回看补入 2026-12-14 核：斗鱼 17、19 点场封面是 VR 解谜实机画面（VR 物品栏、古堡场景），是房间：黑暗物质（The Room VR），不是手机版未上锁的房间；女流吧当日直播记录写的就是「房间:黑暗物质」，游戏改为它。"
+    games: [the-room-vr]
   - id: 2021-08-31-live-01
     type: live
     date: '2021-08-31'

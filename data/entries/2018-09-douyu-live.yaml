@@ -79,7 +79,7 @@
     confidence: high
     duration_min: 275
     cover: "https://i0.hdslb.com/bfs/archive/22cf3aa0a294bf587873f8dbef944ebf16c8ad24.png"
-    games: [donut-county]
+    games: [donut-county, two-point-hospital]
     segments:
       - at: "00:00:00"
         label: "Part1"
@@ -99,6 +99,7 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-14 核：录像 P3 后半到 P4 全是双点医院经营游玩（资金、日期推进、建房、员工列表），分P名仍写甜甜圈都市，女流吧当日直播记录也写双点医院，补上标签。"
     contributed_by: data-agent
 
   - id: 2018-09-09-live-01

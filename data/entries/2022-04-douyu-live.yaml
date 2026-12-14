@@ -239,7 +239,7 @@
     confidence: high
     duration_min: 323
     cover: "https://i0.hdslb.com/bfs/archive/4aa7acd947f3794be3431a6b43efe9b076a169f2.jpg"
-    games: [outer-wilds]
+    games: [outer-wilds, vampire-survivors]
     sources:
       - url: https://www.bilibili.com/video/BV1Cr4y1p7mT
         kind: replay
@@ -259,6 +259,7 @@
       - url: https://v.douyu.com/show/yVmjvB5YVQ5WqkNb
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像约 2:30 起到结束是吸血鬼幸存者长时间对局，女流吧当日直播记录也写吸血鬼幸存者，补上标签。"
     contributed_by: data-agent
 
   - id: 2022-04-10-live-01

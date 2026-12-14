@@ -244,7 +244,7 @@
     confidence: high
     duration_min: 83
     cover: "https://i0.hdslb.com/bfs/archive/26ddb63c6e6bf9fc554a37a54883a75203ae06aa.jpg"
-    games: [cult-of-the-lamb]
+    games: [cult-of-the-lamb, fall-guys]
     sources:
       - url: https://www.bilibili.com/video/BV12W4y1a7pU
         kind: replay
@@ -259,6 +259,7 @@
         kind: replay
         status: alive
         label: "第1段约1:23:00前是这场"
+    note: "2026-12-14 核：录像约 1:05 起到结束是糖豆人对局（画面水印「游戏名：糖豆人」），女流吧当日直播记录也写糖豆人，补上标签。"
     contributed_by: data-agent
 
   - id: 2022-08-10-live-01
@@ -356,7 +357,7 @@
     confidence: high
     duration_min: 302
     cover: "https://i0.hdslb.com/bfs/archive/3bc832767420bddd17b59dedaa380a5f90dc5240.jpg"
-    games: [cult-of-the-lamb]
+    games: [cult-of-the-lamb, menghuan-xiyou]
     sources:
       - url: https://www.bilibili.com/video/BV12a411R7vJ
         kind: replay
@@ -376,6 +377,7 @@
       - url: https://v.douyu.com/show/X3JzMakndZVvPQro
         kind: replay
         status: alive
+    note: "2026-12-14 核：录像约 3:45 起到结束是梦幻西游客户端游玩，女流吧当日直播记录也写梦幻西游，补上标签。"
     contributed_by: data-agent
 
   - id: 2022-08-14-live-01

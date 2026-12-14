@@ -423,6 +423,15 @@
     genres:
       - platformer
 
+  - id: catan
+    name: 卡坦岛
+    aliases:
+      - Catan
+      - The Settlers of Catan
+      - 卡坦岛拓荒者
+    genres:
+      - strategy
+
   - id: celeste
     name: 蔚蓝
     aliases:
@@ -512,6 +521,12 @@
     genres:
       - survival
       - sandbox
+
+  - id: crafty-survivors
+    name: Crafty Survivors
+    genres:
+      - roguelike
+      - action
 
   - id: crayon-shinchan-summer
     name: 蜡笔小新：我与博士的暑假
@@ -1103,6 +1118,14 @@
     genres:
       - racing
       - open-world
+
+  - id: four-souls
+    name: 以撒的结合：四魂
+    aliases:
+      - 'The Binding of Isaac: Four Souls'
+      - 以撒四魂
+    genres:
+      - card
 
   - id: free-basketball
     name: 自由篮球
@@ -3294,6 +3317,15 @@
       - 未上锁的房间3
     genres:
       - puzzle
+
+  - id: the-room-vr
+    name: 房间：黑暗物质
+    aliases:
+      - 'The Room VR: A Dark Matter'
+      - 未上锁的房间VR
+    genres:
+      - puzzle
+      - adventure
 
   - id: the-wandering-village
     name: The Wandering Village
