@@ -468,21 +468,29 @@
     series: xinling-pishuang
     platform: douyu
     confidence: high
-    duration_min: 195
+    duration_min: 207
     cover: "https://i0.hdslb.com/bfs/archive/7f154120dbdb2995ad700ae4c95c19f56c6bf4fd.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开场聊天"
+      - at: "00:11:08"
         label: "P1-12.19-心灵砒霜-弹幕版"
-      - at: "01:03:01"
+      - at: "01:14:09"
         label: "P2-12.19-心灵砒霜-弹幕版"
-      - at: "02:13:02"
+      - at: "02:24:10"
         label: "P3-12.19-心灵砒霜-弹幕版"
     sources:
+      - url: https://www.bilibili.com/video/BV1Gs411a7x8
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开场聊天开始"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1js411a7CZ
         kind: replay
         status: alive
+        label: "弹幕版，开场聊天后约 11 分钟起"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac3343783"
         kind: replay
@@ -494,6 +502,7 @@
         status: alive
         account: youku-official
         note: "她本人优酷号《女流【心灵砒霜】得病之后的砒霜额外毒》，上传 2016-12-21 12:37，时长 194:20（2026-09-23 频道页实测）。归属依据：上传两天后，时长 194 分与档案 195 分一致。"
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1Gs411a7x8）从开场聊天开始，比原先挂的弹幕版多出开头约 11 分钟；音频比对显示弹幕版从那份第 1 段中间开始，此后两份连续重合到结尾。时长按两份合起来的范围由 195 改为 207 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2016-12-21-live-01

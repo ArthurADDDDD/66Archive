@@ -576,19 +576,27 @@
     title: "心灵砒霜"
     platform: douyu
     confidence: high
-    duration_min: 157
+    duration_min: 179
     cover: "https://i0.hdslb.com/bfs/archive/4e9f9d652634d52055c5392a35bc9a3ac75ef833.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开场聊天"
+      - at: "00:21:38"
         label: "P1"
-      - at: "00:00:07"
+      - at: "00:21:45"
         label: "P2"
     sources:
+      - url: https://www.bilibili.com/video/BV1rs411b7ZD
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开场聊天开始"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1Rs411b7sn
         kind: replay
         status: alive
+        label: "弹幕版，开场聊天后约 22 分钟起"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac3429201"
         kind: replay
@@ -601,7 +609,7 @@
         account: youku-official
         note: "她本人优酷号《【女流】女流教你怎么尬聊》，上传 2017-01-23 14:37，时长 157:05（2026-09-23 频道页实测）。归属依据：定位到 B站 1.22 心灵砒霜录像，时长 157:05 与其两段 80.0+77.2 分相符；2026-09-23 音频互相关三个窗口偏移一致（得分 0.6–1.1），次优候选 <0.5。"
     contributed_by: data-agent
-    note: "时长 2026-09-23 由 77 改为 157：B站录像两段 80.0 + 77.2 分，她本人优酷号同场《女流教你怎么尬聊》157:05，原先只算了一段。"
+    note: "时长 2026-09-23 由 77 改为 157：B站录像两段 80.0 + 77.2 分，她本人优酷号同场《女流教你怎么尬聊》157:05，原先只算了一段。 2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1rs411b7ZD）从开场聊天开始，比原先挂的弹幕版多出开头约 22 分钟；音频比对显示弹幕版从那份第 1 段中间开始，此后两份连续重合到结尾。时长按两份合起来的范围由 157 改为 179 分，分段时间相应后移。"
 
   - id: 2017-01-25-live-01
     type: live

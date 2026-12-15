@@ -457,25 +457,34 @@
     title: "女流的有声节目"
     platform: douyu
     confidence: high
-    duration_min: 148
+    duration_min: 159
     cover: "https://i0.hdslb.com/bfs/archive/b87e197107dd6beb0c1d4a69938cbfaca7233371.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开场聊天"
+      - at: "00:11:02"
         label: "P1-4.16-心灵砒霜-弹幕版"
-      - at: "01:22:38"
+      - at: "01:33:40"
         label: "P2-4.16-心灵砒霜-弹幕版"
     sources:
+      - url: https://www.bilibili.com/video/BV1Wx411D7Fg
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开场聊天开始"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1vx411D7SP
         kind: replay
         status: alive
+        label: "弹幕版，开场聊天后约 11 分钟起"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac3638083"
         kind: replay
         parts: 2
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1Wx411D7Fg）从开场聊天开始，比原先挂的弹幕版多出开头约 11 分钟；音频比对显示弹幕版从那份第 1 段中间开始，此后两份连续重合到结尾。时长按两份合起来的范围由 148 改为 159 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2017-04-16-live-02

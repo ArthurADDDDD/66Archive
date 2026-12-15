@@ -379,19 +379,27 @@
     title: "【心灵砒霜】大壮远程支援鹤顶红"
     platform: douyu
     confidence: high
-    duration_min: 148
+    duration_min: 174
     cover: "https://i0.hdslb.com/bfs/archive/67d56957a00937731036b5fcdd693224cc70e750.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开场"
+      - at: "00:25:48"
         label: "P1-砒霜11月20日弹幕版"
-      - at: "01:23:09"
+      - at: "01:48:57"
         label: "P2-砒霜11月20日弹幕版"
     sources:
+      - url: https://www.bilibili.com/video/BV1ks411W7Po
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开场开始"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1Cs411W7rH
         kind: replay
         status: alive
+        label: "弹幕版，开场后约 26 分钟起"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac3269864"
         kind: replay
@@ -403,6 +411,7 @@
         status: alive
         account: youku-official
         note: "她本人优酷号《女流【心灵砒霜】大壮远程鹤顶红支援》，上传 2016-11-21 04:23，时长 147:39（2026-09-23 频道页实测）。归属依据：同题。"
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1ks411W7Po）从开场开始，比原先挂的弹幕版多出开头约 26 分钟；音频比对显示弹幕版从那份第 1 段中间开始，此后两份连续重合到结尾。时长按两份合起来的范围由 148 改为 174 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2016-11-21-live-01
