@@ -1213,6 +1213,12 @@
     games: [naraka-bladepoint]
     cover: "https://sta-op.douyucdn.cn/vod-cover/2021/08/15/18a91548000155d6d3bb42b53776010d.png"
     sources:
+      - url: "https://www.acfun.cn/v/ac30703605"
+        kind: replay
+        parts: 5
+        status: alive
+        label: "心灵砒霜部分（约 186 分钟）"
+        account: acfun-fan-record-house
       - url: https://v.douyu.com/show/a4Jj7lVxR46WDk01
         kind: replay
         status: alive

@@ -760,6 +760,12 @@
         parts: 7
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac4321977"
+        kind: replay
+        parts: 8
+        status: alive
+        label: "不带弹幕的版本"
+        account: acfun-fan-record-house
     contributed_by: data-agent
 
   - id: 2018-04-23-live-01

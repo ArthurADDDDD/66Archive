@@ -350,6 +350,12 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac32127703"
+        kind: replay
+        parts: 7
+        status: alive
+        label: "心灵砒霜部分，不带弹幕的版本"
+        account: acfun-fan-record-house
       - url: "https://www.acfun.cn/v/ac32127983"
         kind: replay
         parts: 4
@@ -607,6 +613,18 @@
       - url: https://www.acfun.cn/v/ac32432797
         kind: replay
         status: alive
+        account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac32431880"
+        kind: replay
+        parts: 3
+        status: alive
+        label: "不带弹幕的版本，上半"
+        account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac32432340"
+        kind: replay
+        parts: 3
+        status: alive
+        label: "不带弹幕的版本，下半"
         account: acfun-fan-record-house
       - url: https://v.douyu.com/show/85BAvqrx2nb7G4Lm
         kind: replay

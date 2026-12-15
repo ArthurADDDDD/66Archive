@@ -252,6 +252,11 @@
     cover: "https://sta-op.douyucdn.cn/vod-cover/2020/12/10/31722bd01171ade5992b4c8f5a6b94af.jpg"
     games: [cyberpunk-2077]
     sources:
+      - url: "https://www.acfun.cn/v/ac20539178"
+        kind: replay
+        parts: 6
+        status: alive
+        account: acfun-fan-record-house
       - url: https://v.douyu.com/show/EO0XvNRyj9xvDrBd
         kind: replay
         status: alive
@@ -317,7 +322,13 @@
         kind: replay
         parts: 5
         status: alive
-        label: "只有前5段（约250分钟），缺最后一段"
+        label: "前 5 段（约 250 分钟）"
+        account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac20572438"
+        kind: replay
+        parts: 1
+        status: alive
+        label: "最后一段（第 6 段，约 50 分钟）"
         account: acfun-fan-record-house
       - url: https://v.douyu.com/show/0Q8mMY1mYoqM49Ad
         kind: replay
