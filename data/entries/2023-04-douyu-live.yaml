@@ -1850,4 +1850,9 @@
       - url: https://v.douyu.com/show/ZB5Kv9epnD9va93x
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1NM41137nZ
+        kind: replay
+        status: alive
+        label: "不带弹幕的版本"
+        account: bili-fan-record-house
     contributed_by: data-agent
