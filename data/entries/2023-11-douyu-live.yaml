@@ -467,6 +467,12 @@
       - url: https://v.douyu.com/show/JmbBMkgKEQKM40XA
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV17z4y1c7o8
+        kind: replay
+        status: alive
+        label: "约1:39:00起是这场"
+        account: bili-fan-record-house
+    note: "2026-12-15 核：补挂录像小屋当天的第二份录像 BV17z4y1c7o8（约 271 分），约 1:39 起是因果动物园，到结尾约 172 分钟，与本条时长相同。"
     contributed_by: data-agent
 
   - id: 2023-11-20-live-02
@@ -503,6 +509,12 @@
         kind: replay
         status: alive
         label: "第5段约0:21:00前是这场"
+      - url: https://www.bilibili.com/video/BV17z4y1c7o8
+        kind: replay
+        status: alive
+        label: "约1:39:00前是这场（大侠立志传后半）"
+        account: bili-fan-record-house
+    note: "2026-12-15 核：补挂录像小屋当天的第二份录像 BV17z4y1c7o8（约 271 分）。画面在约 1:38 时还是大侠立志传的结局字幕，约 1:40 已切到因果动物园的 Steam 页面；前约 99 分钟属于本场，与第一份里的约 117 分钟合计约 216 分。"
     contributed_by: data-agent
 
   - id: 2023-11-20-live-03
@@ -541,7 +553,7 @@
     title: "大侠立志传"
     platform: douyu
     confidence: high
-    duration_min: 455
+    duration_min: 542
     cover: "https://i0.hdslb.com/bfs/archive/8b0b3637db242dbb77f4f6dba6cce5c39e744a08.jpg"
     games: [daxia-lizhizhuan]
     sources:
@@ -571,6 +583,7 @@
       - url: https://v.douyu.com/show/Kp1QM8AqLNwWk4bj
         kind: replay
         status: alive
+        label: "回看缺开头约 87 分钟"
       - url: https://v.douyu.com/show/a4Jj7l8LZkb7Dk01
         kind: replay
         status: alive
@@ -587,7 +600,7 @@
         kind: replay
         status: alive
     contributed_by: data-agent
-    note: "补入 A站 P2/P3 互补回放：ac43023986、ac43023984。"
+    note: "补入 A站 P2/P3 互补回放：ac43023986、ac43023984。 2026-12-15 核：斗鱼这场开播时间是 12:40:34，回看每段 87 分钟，第一段回看却从 14:07:34 开始，正好少了开头一整段；现存 6 段回看首尾相接到 21:42。录像小屋两份合计约 514 分，比现存回看多约 59 分钟，结尾处游戏里的天数与最后一段回看封面相同。时长按 12:40 开播到 21:42 计，由 455 改为 542 分。"
 
   - id: 2023-11-22-live-01
     type: live
