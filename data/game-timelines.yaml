@@ -8671,3 +8671,24 @@
     evidence: thumbnails
   reviewed: '2026-12-15'
   note: '依据录像小屋不带弹幕的整场录像（4P）P1 每 30 秒到 2 分钟截帧：16:05 还是摄像头、16:35 八分音符酱登录页；31:30 到 34:00 看别人的视频（不到 5 分钟，并入八分音符酱）；36:35 还是摄像头、37:05 几何冲刺；47:35 还是几何冲刺菜单、48:05 回到摄像头，50:05 起是心灵砒霜来信，P2 起整段心灵砒霜。'
+- entry: 2022-11-14-live-01
+  basis: https://www.bilibili.com/video/BV1o84y1y7DH
+  coverage: complete
+  parts:
+  - page: 1
+    id: 892426411
+    duration_sec: 31367
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: part
+    evidence: thumbnails
+    note: 开场聊天
+  - page: 1
+    at: 01:04:00
+    game: god-of-war-ragnarok
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据录像小屋整场录像截帧：1:00、30:00、45:00、63:50 都是摄像头聊天（婚礼照片、素描），65:00 起是战神5。开场这段另有单独投稿 BV1y84y1v7Jr（64 分钟），画面与这里前 64 分钟一致。'

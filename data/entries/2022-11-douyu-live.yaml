@@ -194,6 +194,12 @@
       - url: https://v.douyu.com/show/ZB5Kv9eQEJ8va93x
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1y84y1v7Jr
+        kind: replay
+        status: alive
+        label: "开场聊天部分单独投稿（标题误写为双人成行）"
+        account: bili-fan-record-house
+    note: "开播后先聊了约一小时婚礼的事，录像小屋把这段单独投稿过一次，标题误写为「2022.11.14-双人成行」。2026-12-15 核：该投稿 64 分钟，画面（婚礼照片、署 2022.10.28 的素描、粉色毛衣）与整场录像 BV1o84y1y7DH 前 64 分钟一致，约 1:04 起进入战神5；转写里自述「才八天没播」「第一天就定目标白金」，与 11-05 之后到 11-14 首播战神5 吻合。B 站显示投稿时间为 11-08，与内容不符，按内容挂到 11-14。"
     contributed_by: data-agent
 
   - id: 2022-11-15-live-01
