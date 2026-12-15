@@ -375,7 +375,13 @@
         kind: replay
         parts: 6
         status: alive
-        label: "只有这场的前约 194 分钟"
+        label: "前约 194 分钟（P1–P6）"
+        account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac13663922"
+        kind: replay
+        parts: 4
+        status: alive
+        label: "后约 155 分钟（P7–P10）"
         account: acfun-fan-record-house
       - url: https://v.douyu.com/show/Qyz171mnXkJ7BJj9
         kind: replay
@@ -387,6 +393,7 @@
         kind: replay
         status: alive
     contributed_by: data-agent
+    note: "2026-12-15 核：录像小屋在 A站把这场拆成两份投稿，ac13667371 是 P1–P6（约 194 分），ac13663922 是 P7–P10（约 155 分），合计约 350 分。斗鱼回看列表这场 12:39 开播、回看总长 5:57:07，差的几分钟是开播到开录的间隔，357 不变。"
 
   - id: 2020-03-12-live-01
     type: live
@@ -611,10 +618,17 @@
         label: "仁王2"
         game: nioh-2
     sources:
+      - url: "https://www.acfun.cn/v/ac13921910"
+        kind: replay
+        parts: 5
+        status: alive
+        label: "前半段（P1–P5）"
+        account: acfun-fan-record-house
       - url: "https://www.acfun.cn/v/ac13922064"
         kind: replay
         parts: 5
         status: alive
+        label: "后半段（P6–P10）"
         account: acfun-fan-record-house
       - url: https://v.douyu.com/show/yVmjvB4Jr8RMqkNb
         kind: replay
@@ -629,6 +643,7 @@
         kind: replay
         status: alive
     contributed_by: data-agent
+    note: "2026-12-15 核：录像小屋在 A站把这场拆成两份投稿，ac13921910 是 P1–P5、ac13922064 是 P6–P10（之前只挂了后者），合计 436.8 分，与斗鱼回看列表这场 13:08 开播、回看总长 7:16:43 对上。"
 
   - id: 2020-03-17-live-01
     type: live
