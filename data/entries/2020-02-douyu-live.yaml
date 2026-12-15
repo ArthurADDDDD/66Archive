@@ -349,7 +349,7 @@
     platform: douyu
     confidence: high
     games: [rune-factory-4]
-    note: 按女流吧《2020年直播记录》（tieba 6423273786）与斗鱼官方回放 API 对账补入。当日贴吧记录：2.11 游戏：符文工房4。斗鱼回放标题：大能这一天忙忙活活
+    note: 按女流吧《2020年直播记录》（tieba 6423273786）与斗鱼官方回放 API 对账补入。当日贴吧记录：2.11 游戏：符文工房4。斗鱼回放标题：大能这一天忙忙活活。2026-12-15 核：A站录像小屋两份投稿（ac12855002、ac12855194）原挂在 02-12，实为这天 12:42 起的后半场——A站开头电脑任务栏显示 2020/2/11 12:42；A站开头第 10 分钟与 B 站这天 P2 第 10 分钟是同一张 Switch 主页（12:52、电量 87%），B 站 P2 正是 12:42 开始；两边结尾都停在 Switch 主页 19:06～19:07，画面一致。改挂到这天，时长按 B 站整场不改。
     cover: "https://sta-op.douyucdn.cn/vod-cover/2020/02/11/154500cb0657598e3ce9f4b8f85e2664.jpg"
     sources:
       - url: https://www.bilibili.com/video/BV1U741157Bv
@@ -377,6 +377,18 @@
             title: "斗鱼-女流66_2020-02-11 大能这一天忙忙活活DAY n 006"
             duration_sec: 2119
         note: "2026-09-10 经 B 站空间接口全量枚举该号投稿后补入；核对投稿标题中的直播日期、内容及分P元数据，总时长与条目 duration_min 吻合；未逐P验证播放与完整性。"
+      - url: "https://www.acfun.cn/v/ac12855002"
+        kind: replay
+        parts: 5
+        status: alive
+        label: "12:42 起的后半场，前一份（文件名 P1–P5）"
+        account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac12855194"
+        kind: replay
+        parts: 2
+        status: alive
+        label: "后半场，后一份（文件名 P6–P7）"
+        account: acfun-fan-record-house
       - url: https://v.douyu.com/show/DO84vrJEYZNvedGr
         kind: replay
         status: alive
@@ -395,32 +407,31 @@
   - id: 2020-02-12-live-01
     type: live
     date: "2020-02-12"
-    title: "符文工坊4模拟经营"
+    title: "聊天"
     platform: douyu
     confidence: high
     duration_min: 331
-    cover: "https://tx-free-imgs.acfun.cn/o_1e0vgrgmf1n981d6qq991ia61e9a0.jpeg?imageslim"
-    games: [rune-factory-4]
-    segments:
-      - at: "00:00:00"
-        label: "符文工坊4模拟经营"
-        game: rune-factory-4
-      - at: "02:00:42"
-        label: "符文工坊4模拟经营"
-        game: rune-factory-4
+    cover: "https://i0.hdslb.com/bfs/archive/b3afb8e3e92433a2ffc18161706a2e4b712e5994.jpg"
+    games: []
     sources:
-      - url: "https://www.acfun.cn/v/ac12855002"
+      - url: https://www.bilibili.com/video/BV1H7411V7v1
         kind: replay
-        parts: 5
         status: alive
-        label: "前一份，文件名 P1–P5"
-        account: acfun-fan-record-house
-      - url: "https://www.acfun.cn/v/ac12855194"
-        kind: replay
-        parts: 2
-        status: alive
-        label: "后一份，文件名 P6–P7"
-        account: acfun-fan-record-house
+        account: bili-fan-secret-house
+        parts: 4
+        part_details:
+          - page: 1
+            title: 斗鱼-女流66_2020-02-12 大能今天聊聊天  01
+            duration_sec: 5258
+          - page: 2
+            title: 斗鱼-女流66_2020-02-12 大能今天聊聊天  02
+            duration_sec: 5251
+          - page: 3
+            title: 斗鱼-女流66_2020-02-12 大能今天聊聊天  03
+            duration_sec: 5257
+          - page: 4
+            title: 斗鱼-女流66_2020-02-12 大能今天聊聊天  04
+            duration_sec: 4140
       - url: https://v.douyu.com/show/0Q8mMYkwAgNv49Ad
         kind: replay
         status: alive
@@ -431,6 +442,7 @@
         kind: replay
         status: alive
     contributed_by: data-agent
+    note: "这天开着摄像头聊了一整场，没有玩游戏。2026-12-15 核：斗鱼三段回看（12:43–18:14 首尾相接）每隔 15～30 分钟抽帧共 20 张，全是摄像头画面；第一段开头和约 17 分钟处的转写在聊脸型、健身环和家里；B 站秘密录像屋同日投稿题为「大能今天聊聊天」，4P 共 331 分，与斗鱼一致。原先挂的两份 A站录像和按它写的符文工坊4 标签、分段，实为 02-11 后半场的内容，已移到 02-11；封面一并换成这天的录像封面。"
 
   - id: 2020-02-13-live-01
     type: live
