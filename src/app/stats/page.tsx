@@ -24,6 +24,7 @@ import { fanName, eraColors, palette } from '@/config/site'
 import { getGameProfile } from '@/lib/narrative'
 import { buildSeriesList } from '@/lib/series'
 import { allGameIds } from '@/lib/narrative'
+import { rankGamesByRelatedFootage } from '@/lib/game-time-view'
 
 /** 标题、简介、canonical 与社交卡片都由 `pageMetadata()` 一次给齐（见该文件注释）。 */
 export const metadata: Metadata = pageMetadata({
@@ -51,7 +52,7 @@ export default async function StatsPage() {
     'stats',
     'stats-q-recorded',
     'stats-q-busiest-year',
-    'stats-q-longest-games',
+    'stats-q-related-footage',
     'stats-q-returning-games',
     'stats-q-eras',
     'stats-q-longest-series',
@@ -94,13 +95,10 @@ export default async function StatsPage() {
   const profiles = allGameIds(ds)
     .map((id) => getGameProfile(ds, timeline, id))
     .filter((p): p is NonNullable<typeof p> => p !== null)
-  // 按场次排，不按时长排：多游戏直播大量未拆分之前，按时长排出来的只是「已知录像」的名次
-  // （docs/game-time.md §4）。时长作为附属信息，用区间条画出不确定的那一截。
-  const longest = [...profiles]
-    .filter((p) => p.sessions > 0)
-    .sort((a, b) => b.sessions - a.sessions || b.timeView.associatedMinutes - a.timeView.associatedMinutes)
-    .slice(0, 8)
-  const maxMinutes = Math.max(1, ...longest.map((p) => p.timeView.upperMinutes))
+  // 按已归属的相关录像时长排序，不把未拆分时长算入排名。
+  // 相关录像并非纯游玩时长，口径见 docs/game-time.md §4。
+  const longest = rankGamesByRelatedFootage(profiles, 8)
+  const maxMinutes = Math.max(1, ...longest.map((p) => p.timeView.associatedMinutes))
 
   const revisited = profiles
     .filter((p) => p.entries.length > 0)
@@ -264,8 +262,8 @@ export default async function StatsPage() {
           </Observation>
         </Section>
 
-        {/* 02 哪些游戏陪得最久？ */}
-        <Section questionId="stats-q-longest-games" fallback="哪些游戏陪得最久？" accent={palette.today}>
+        {/* 02 哪些游戏的相关录像最长？ */}
+        <Section questionId="stats-q-related-footage" fallback="哪些游戏的相关录像最长？" accent={palette.today}>
           <div className="space-y-3">
             {longest.map((p, i) => (
               <Link prefetch={false} key={p.id} href={`/games/${p.id}/`} className="group block">
@@ -278,12 +276,8 @@ export default async function StatsPage() {
                     {p.sessions} 场 · 相关录像 {p.footageLabel}
                   </span>
                 </div>
-                {/* 区间条：实色 = 已归属的相关录像；浅色 = 还没拆分的场次最多可能再占的部分。读者只需看出大概长短，不配文字解释 */}
+                {/* 条形与排序采用同一个已归属录像时长，不叠加未拆分的估计上限。 */}
                 <div className="relative mt-1.5 h-[6px] overflow-hidden rounded-full bg-raised">
-                  <span
-                    className="absolute inset-y-0 left-0 rounded-full opacity-30"
-                    style={{ width: `${(p.timeView.upperMinutes / maxMinutes) * 100}%`, background: palette.today }}
-                  />
                   <span
                     className="absolute inset-y-0 left-0 rounded-full transition-[filter] group-hover:brightness-150"
                     style={{ width: `${(p.timeView.associatedMinutes / maxMinutes) * 100}%`, background: palette.today }}
@@ -293,9 +287,7 @@ export default async function StatsPage() {
             ))}
           </div>
           <Observation>
-            <SiteText id="stats-longest-sessions" vars={{ name: longest[0]?.name ?? '', sessions: longest[0]?.sessions ?? 0 }} />
-            {' '}
-            <SiteText id="stats-longest-footage-hint" />
+            <SiteText id="stats-related-footage-order-hint" />
           </Observation>
         </Section>
 
