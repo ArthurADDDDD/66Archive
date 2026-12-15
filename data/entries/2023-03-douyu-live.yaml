@@ -880,9 +880,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/79e977bb14894739fd7a9a8f4a1b88b0ae59e785.jpg"
     games: [resident-evil-2]
     sources:
+      - url: https://www.bilibili.com/video/BV1eM411H75f
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1JV4y197mw
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac40923395"
         kind: replay

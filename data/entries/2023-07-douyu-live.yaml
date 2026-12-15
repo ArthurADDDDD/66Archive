@@ -1072,9 +1072,15 @@
     games: []
     tags: [戏说封神]
     sources:
+      - url: https://www.bilibili.com/video/BV1dX4y1a7yS
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1iP411y7Qd
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac41839125"
         kind: replay

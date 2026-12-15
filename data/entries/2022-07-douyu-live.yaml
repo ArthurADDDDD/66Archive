@@ -660,6 +660,12 @@
       - url: https://www.bilibili.com/video/BV1jd4y1S7bk
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1qe4y19741
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac35852486"
         kind: replay

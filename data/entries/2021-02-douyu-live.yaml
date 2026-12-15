@@ -663,6 +663,15 @@
     cover: "https://sta-op.douyucdn.cn/vod-cover/2021/02/19/04b4a7c1bd627d5c2ae74f80722f640b.jpg"
     games: [guigu-bahuang]
     sources:
+      - url: https://www.bilibili.com/video/BV1eK4y1S7m6
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+      - url: "https://www.acfun.cn/v/ac25283260"
+        kind: replay
+        parts: 5
+        status: alive
+        account: acfun-fan-record-house
       - url: https://v.douyu.com/show/0Q8mMYl1Y5q749Ad
         kind: replay
         status: alive

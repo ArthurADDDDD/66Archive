@@ -167,6 +167,12 @@
       - url: https://www.bilibili.com/video/BV1Ac411F7ct
         kind: replay
         status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1e44y1w7ZR
+        kind: replay
+        status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42021085"
         kind: replay
@@ -221,6 +227,17 @@
       - url: https://www.bilibili.com/video/BV1Zj411r7m3
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1xm4y1s7qr
+        kind: replay
+        status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1Bk4y1g7V6
+        kind: replay
+        status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42034844"
         kind: replay
@@ -266,9 +283,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/6f200715c507f64a9c7087dca81e316af780510e.jpg"
     games: [baldurs-gate-3]
     sources:
+      - url: https://www.bilibili.com/video/BV1vF411f7A9
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1ru4y117r9
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42038614"
         kind: replay
@@ -337,9 +360,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/d2cf665bbb8d552011406b9aab9c95ef641276fb.jpg"
     games: [baldurs-gate-3]
     sources:
+      - url: https://www.bilibili.com/video/BV1hV4y1v7DD
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1Ur4y1o7oV
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42052362"
         kind: replay
@@ -458,6 +487,12 @@
       - url: https://www.bilibili.com/video/BV1Gu411J74f
         kind: replay
         status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1tu4y1q7td
+        kind: replay
+        status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42091677"
         kind: replay
@@ -540,9 +575,20 @@
     cover: "https://i0.hdslb.com/bfs/archive/fb8e67b177480a8871a496818934e772bd05962c.jpg"
     games: [baldurs-gate-3]
     sources:
+      - url: https://www.bilibili.com/video/BV1HP411s7nc
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV16u4y197df
+        kind: replay
+        status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1D14y1v7T8
         kind: replay
         status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42099064"
         kind: replay
@@ -883,9 +929,20 @@
     cover: "https://i0.hdslb.com/bfs/archive/1c0e364-18a1ad0df98.jpeg"
     games: [alt-f4]
     sources:
+      - url: https://www.bilibili.com/video/BV1tm4y1M7PG
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1rP411p72o
+        kind: replay
+        status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1aF411C7yF
         kind: replay
         status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42146492"
         kind: replay

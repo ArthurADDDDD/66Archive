@@ -13,6 +13,12 @@
       - url: https://www.bilibili.com/video/BV11G4y1m7kE
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1nd4y177Bf
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac40339717"
         kind: replay

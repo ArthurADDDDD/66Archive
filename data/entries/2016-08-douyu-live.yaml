@@ -262,6 +262,17 @@
       - url: https://www.bilibili.com/video/BV1gs411k7r2
         kind: replay
         status: alive
+        label: "P1：难死塔"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1gs411k7ib
+        kind: replay
+        status: alive
+        label: "P2–P3：星界边境"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1gs411k7q2
+        kind: replay
+        status: alive
+        label: "P4–P5：守望先锋"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac3029684"
         kind: replay

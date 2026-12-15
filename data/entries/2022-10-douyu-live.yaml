@@ -136,10 +136,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/9efde603662cf55c2c9b82a4382cac9b23a32ca8.jpg"
     games: [brotato]
     sources:
+      - url: https://www.bilibili.com/video/BV1nV4y1K7oY
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1fe4y1z7RD
         kind: replay
         status: alive
-        label: "只有这场的后半，约 347 分钟"
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac39081714"
         kind: replay
@@ -176,10 +181,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/9efde603662cf55c2c9b82a4382cac9b23a32ca8.jpg"
     games: [brotato]
     sources:
+      - url: https://www.bilibili.com/video/BV1Fe4y1674k
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1QT411P7xz
         kind: replay
         status: alive
-        label: "只有这场的后半，约 337 分钟"
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac39098269"
         kind: replay
@@ -336,6 +346,12 @@
       - url: https://www.bilibili.com/video/BV1AV4y1L7J4
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1Ce4y1U73Z
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: https://www.acfun.cn/v/ac39169940
         kind: replay
@@ -747,9 +763,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/df9ca72a5c478142807e12617074bd207c64585e.jpg"
     games: [resident-evil-8]
     sources:
+      - url: https://www.bilibili.com/video/BV1Je4y1t7oi
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1XV4y1g7jZ
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac39503951"
         kind: replay

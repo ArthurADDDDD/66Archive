@@ -8,9 +8,20 @@
     cover: "https://i0.hdslb.com/bfs/archive/d37cafc1e8647a7bd8d8c3eb212012a636946a36.jpg"
     games: [zelda-totk]
     sources:
+      - url: https://www.bilibili.com/video/BV1Sk4y1W7Wy
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV17k4y1s7Th
         kind: replay
         status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1824y1P7za
+        kind: replay
+        status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac41503160"
         kind: replay
@@ -130,6 +141,17 @@
       - url: https://www.bilibili.com/video/BV1RL411q78m
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1kN4111764
+        kind: replay
+        status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1mh4y1d72p
+        kind: replay
+        status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac41510625"
         kind: replay
@@ -1811,6 +1833,12 @@
       - url: https://www.bilibili.com/video/BV1HX4y1q7ao
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1EF411o7ze
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac41698726"
         kind: replay

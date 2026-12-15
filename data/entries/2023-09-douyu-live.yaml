@@ -688,6 +688,12 @@
       - url: https://www.bilibili.com/video/BV1tz4y1L78G
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1bN411H7TT
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42398618"
         kind: replay
@@ -870,9 +876,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/72d98d44b1f7428286f3c93ccde776a7a3df9b66.jpg"
     games: [resident-evil-4]
     sources:
+      - url: https://www.bilibili.com/video/BV19w41127Bk
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1ap4y1w7Dy
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42436285"
         kind: replay
@@ -979,9 +991,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/0f64bc7233ed348e4c5fc6e548a5f95ff141bf67.jpg"
     games: [cyberpunk-2077]
     sources:
+      - url: https://www.bilibili.com/video/BV1vj41187KE
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1Vm4y1V7hB
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42493961"
         kind: replay

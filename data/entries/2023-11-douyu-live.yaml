@@ -84,9 +84,20 @@
     cover: "https://i0.hdslb.com/bfs/archive/f74ed7325d7c676ff94da13bd6d26eebd507dbf5.jpg"
     games: [magicraft, goose-goose-duck, fall-guys]
     sources:
+      - url: https://www.bilibili.com/video/BV1Lc411X74W
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1VC4y1S7qQ
+        kind: replay
+        status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1kw411T7Sg
         kind: replay
         status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42909913"
         kind: replay
@@ -216,6 +227,12 @@
       - url: https://www.bilibili.com/video/BV1Bg4y1Q7Cp
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1fH4y1i7LW
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42944703"
         kind: replay
@@ -388,9 +405,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/3477ced7024b045d8baa5c5fec1e82e6ed11e825.jpg"
     games: [daxia-lizhizhuan]
     sources:
+      - url: https://www.bilibili.com/video/BV1n94y1H7yA
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1mH4y1q7WR
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac43013632"
         kind: replay
@@ -525,6 +548,12 @@
       - url: https://www.bilibili.com/video/BV1hQ4y1b7AJ
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1f34y1c7Nc
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac43023987"
         kind: replay
@@ -647,10 +676,20 @@
     cover: "https://i0.hdslb.com/bfs/archive/8b0b3637db242dbb77f4f6dba6cce5c39e744a08.jpg"
     games: [daxia-lizhizhuan]
     sources:
+      - url: https://www.bilibili.com/video/BV1BQ4y1t7Mo
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1wc411z7FS
         kind: replay
         status: alive
-        label: "只有这场中间一段，约 220 分钟"
+        label: "第 2 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1cw411H7u1
+        kind: replay
+        status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac43053478"
         kind: replay
@@ -696,6 +735,12 @@
       - url: https://www.bilibili.com/video/BV1tM411f7j8
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1MG411S7my
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac43062929"
         kind: replay

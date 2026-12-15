@@ -10,9 +10,15 @@
     games: []
     tags: [心灵砒霜]
     sources:
+      - url: https://www.bilibili.com/video/BV1G94y1a7zb
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1Yj411477Y
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42555168"
         kind: replay
@@ -307,9 +313,15 @@
         label: "刺客信条 幻景"
         game: assassins-creed-mirage
     sources:
+      - url: https://www.bilibili.com/video/BV1Cw411w7EW
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1gw411r7v9
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42617191"
         kind: replay
@@ -584,6 +596,12 @@
       - url: https://www.bilibili.com/video/BV1VM41197Ru
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1E84y1d7U6
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42693688"
         kind: replay
@@ -707,6 +725,12 @@
       - url: https://www.bilibili.com/video/BV1wj411i72W
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1BN4y1C7Bp
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42703217"
         kind: replay
@@ -925,6 +949,12 @@
       - url: https://www.bilibili.com/video/BV1cH4y1R7LU
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV13Q4y1W7iV
+        kind: replay
+        status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42749781"
         kind: replay
@@ -1045,9 +1075,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/d07cfe5b1b84f8e5aeadda194161c2f471ad5ff6.jpg"
     games: [alan-wake-2]
     sources:
+      - url: https://www.bilibili.com/video/BV1xM411X7yz
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1584y1X7FR
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42788790"
         kind: replay
@@ -1078,9 +1114,15 @@
     cover: "https://i0.hdslb.com/bfs/archive/d07cfe5b1b84f8e5aeadda194161c2f471ad5ff6.jpg"
     games: [alan-wake-2]
     sources:
+      - url: https://www.bilibili.com/video/BV1De411971P
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1Cc411f7du
         kind: replay
         status: alive
+        label: "第 2 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42795994"
         kind: replay
@@ -1114,9 +1156,20 @@
     cover: "https://i0.hdslb.com/bfs/archive/d07cfe5b1b84f8e5aeadda194161c2f471ad5ff6.jpg"
     games: [alan-wake-2]
     sources:
+      - url: https://www.bilibili.com/video/BV16Q4y1H78a
+        kind: replay
+        status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1zG411C7gD
         kind: replay
         status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV11C4y1n7Mu
+        kind: replay
+        status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42800225"
         kind: replay

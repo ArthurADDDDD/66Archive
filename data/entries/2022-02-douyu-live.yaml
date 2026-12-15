@@ -655,6 +655,17 @@
       - url: https://www.bilibili.com/video/BV1yF411t75n
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1FL411N7tm
+        kind: replay
+        status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1Aq4y147ZT
+        kind: replay
+        status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac33821985"
         kind: replay
@@ -710,6 +721,17 @@
       - url: https://www.bilibili.com/video/BV1rR4y157EA
         kind: replay
         status: alive
+        label: "第 1 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1HY411G7DY
+        kind: replay
+        status: alive
+        label: "第 2 段"
+        account: bili-fan-record-house
+      - url: https://www.bilibili.com/video/BV1s34y1k77v
+        kind: replay
+        status: alive
+        label: "第 3 段"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac33833148"
         kind: replay
