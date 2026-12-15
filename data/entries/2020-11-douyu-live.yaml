@@ -497,7 +497,7 @@
     title: "【心灵砒霜】在我小时候,打游戏这件事情是有\"门槛的\""
     platform: douyu
     confidence: high
-    duration_min: 212
+    duration_min: 268
     cover: "https://i0.hdslb.com/bfs/archive/3766bfa32a9090e9334f7f1d568f41cfaeabdbfa.png"
     games: []
     tags: [心灵砒霜]
@@ -520,6 +520,12 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac19724913"
+        kind: replay
+        parts: 4
+        status: alive
+        account: acfun-fan-record-house
+    note: "2026-12-15 核：A站另有纯净版 ac19724913（4 个分 P，含 P1「砒霜前聊10块钱的」63 分钟），此前只挂了弹幕版，补上。原 212 分钟是弹幕版的长度，没算开播聊天；时长按 B站纯净版 P1–P4 合计 4:27:40 与 A站纯净版合计 4:27:35 改为 268 分钟。"
     contributed_by: data-agent
 
   - id: 2020-11-16-live-01

@@ -603,7 +603,7 @@
     title: "最后生还者2"
     platform: douyu
     confidence: high
-    duration_min: 326
+    duration_min: 391
     cover: "https://i0.hdslb.com/bfs/archive/4544c00bd0736502196baf14c445016821e44c5c.png"
     games: [the-last-of-us-2]
     segments:
@@ -632,6 +632,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac16319677"
+        kind: replay
+        parts: 1
+        status: alive
+        account: acfun-fan-record-house
+    note: "2026-12-15 核：A站把本场拆成两份，最后一段 ac16319677（P6，3908 秒）此前没挂，补上。时长按 B站 6 个分 P 合计 6:30:47 与 A站两份合计 6:30:41，由 326 改为 391 分钟。"
     contributed_by: data-agent
 
   - id: 2020-06-23-live-01

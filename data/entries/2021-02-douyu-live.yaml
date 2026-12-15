@@ -746,7 +746,7 @@
     title: "鬼谷八荒"
     platform: douyu
     confidence: high
-    duration_min: 210
+    duration_min: 248
     cover: "https://i0.hdslb.com/bfs/archive/5880bbfb46fb8142915d31cee96b6ac2f811a2f0.png"
     games: [guigu-bahuang]
     segments:
@@ -772,6 +772,12 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac25664841"
+        kind: replay
+        parts: 1
+        status: alive
+        account: acfun-fan-record-house
+    note: "2026-12-15 核：A站把本场拆成两份，后半段 ac25664841（P7，2235 秒）此前没挂，补上。时长按 B站 7 个分 P 合计 4:07:32 与 A站两份合计 4:07:23，由 210 改为 248 分钟。"
     contributed_by: data-agent
 
   - id: 2021-02-24-live-01
@@ -780,7 +786,7 @@
     title: "痞子英雄"
     platform: douyu
     confidence: high
-    duration_min: 181
+    duration_min: 219
     cover: "https://i0.hdslb.com/bfs/archive/1948eecc7e18c84a9f2dc11f4445014952423060.png"
     games: [rogue-hero]
     segments:
@@ -804,6 +810,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac25773232"
+        kind: replay
+        parts: 1
+        status: alive
+        account: acfun-fan-record-house
+    note: "2026-12-15 核：A站把本场拆成两份，后半段 ac25773232（P6，2273 秒）此前没挂，补上。时长按 B站 6 个分 P 合计 3:39:01 与 A站两份合计 3:38:55，由 181 改为 219 分钟。"
     contributed_by: data-agent
 
   - id: 2021-02-25-live-01

@@ -54,8 +54,13 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac26177174"
+        kind: replay
+        parts: 6
+        status: alive
+        account: acfun-fan-record-house
     contributed_by: data-agent
-    note: "2026-09-25 task-054：时长订正为 308 分钟，按已挂录像 BV1NK4y1D7hG 的纯净版全长（9 个分P，分P 名都是当天）；原值只算了其中一部分。 2026-12-14 核：录像 P2 约 12 分钟是牧场物语 橄榄镇与希望的大地的农场游玩（之后退回 Switch 主页），P3 起是鬼谷八荒，女流吧当日直播记录也写橄榄镇，补上标签。"
+    note: "2026-09-25 task-054：时长订正为 308 分钟，按已挂录像 BV1NK4y1D7hG 的纯净版全长（9 个分P，分P 名都是当天）；原值只算了其中一部分。 2026-12-14 核：录像 P2 约 12 分钟是牧场物语 橄榄镇与希望的大地的农场游玩（之后退回 Switch 主页），P3 起是鬼谷八荒，女流吧当日直播记录也写橄榄镇，补上标签。 2026-12-15 核：A站把本场拆成两份，前半段 ac26177174（P1–P6，与 B站 P1–P6 逐个时长相符）此前没挂，补上；时长不变。"
 
   - id: 2021-03-03-live-01
     type: live
@@ -131,8 +136,13 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac26299429"
+        kind: replay
+        parts: 2
+        status: alive
+        account: acfun-fan-record-house
     contributed_by: data-agent
-    note: "2026-09-25 task-054：时长订正为 276 分钟，按已挂录像 BV1Br4y1A7TS 的纯净版全长（7 个分P，分P 名都是当天）；原值只算了其中一部分。"
+    note: "2026-09-25 task-054：时长订正为 276 分钟，按已挂录像 BV1Br4y1A7TS 的纯净版全长（7 个分P，分P 名都是当天）；原值只算了其中一部分。 2026-12-15 核：A站把本场拆成两份，后半段 ac26299429（P6–P7，2351/2350 秒，与 B站 P6–P7 相符）此前没挂，补上；时长不变。"
 
   - id: 2021-03-05-live-01
     type: live
@@ -585,7 +595,7 @@
     title: "Hades / The Room4"
     platform: douyu
     confidence: high
-    duration_min: 243
+    duration_min: 285
     cover: "https://i0.hdslb.com/bfs/archive/c7f24a8647fb3e46e3b243d8486e2a5c93f197c4.png"
     games:
       - hades
@@ -605,9 +615,9 @@
       - at: "02:11:32"
         label: "Hades"
         game: hades
-      - at: "02:50:00"
-        label: "Hades"
-        game: hades
+      - at: "02:47:00"
+        label: "The Room4"
+        game: the-room-4
     sources:
       - url: https://www.bilibili.com/video/BV13N411X7YQ
         kind: replay
@@ -618,21 +628,21 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
-      - url: "https://www.acfun.cn/v/ac27004130"
+      - url: "https://www.acfun.cn/v/ac26978543"
         kind: replay
-        parts: 1
+        parts: 2
         status: alive
         account: acfun-fan-record-house
     contributed_by: data-agent
 
-    note: A站将同一场按 P1-P7 拆为两个投稿，合并为一场。
+    note: "A站将同一场按 P1-P7 拆为两个投稿，合并为一场。 2026-12-15 核：原先挂的 A站 ac27004130「2021.3.18-The Room4」分 P 名是 P7、时长 2086 秒，与 3 月 19 日 B站录像 P7 逐秒相同，0:30/16:40/34:04 三处截帧也一样，是 19 日的最后一段、标题日期写错，已移到 3 月 19 日；本场 A站的后半段是 ac26978543（P7–P8，2306/2308 秒，与 B站 P7–P8 相同），补挂。时长按 B站 8 个分 P 合计 4:45:21 与 A站两份合计 4:45:20 改为 285 分钟（原 243 分钟误算进了 19 日那一段、又漏了本场 P7–P8）。分段订正：P5 约 35:30 起是 The Room4（B站 P6–P8 分 P 名沿用 Hades，画面是 The Room4，女流吧当日记录也写了两款）。"
   - id: 2021-03-19-live-01
     type: live
     date: "2021-03-19"
     title: "The Room4"
     platform: douyu
     confidence: high
-    duration_min: 200
+    duration_min: 235
     cover: "https://i0.hdslb.com/bfs/archive/b06927e5247606036f689cbc62bea305253e1141.png"
     games: [the-room-4]
     segments:
@@ -658,6 +668,13 @@
         parts: 6
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac27004130"
+        kind: replay
+        parts: 1
+        status: alive
+        account: acfun-fan-record-house
+        label: "标题写成了 3.18，其实是这一天的最后一段"
+    note: "2026-12-15 核：A站 ac27004130 标题写「2021.3.18-The Room4」，分 P 名是 P7、时长 2086 秒，与本场 B站录像 P7 逐秒相同，0:30/16:40/34:04 三处截帧一致，是本场最后一段，从 3 月 18 日移来。时长按 B站 7 个分 P 合计 3:54:59 与 A站两份合计 3:54:59，由 200 改为 235 分钟。"
     contributed_by: data-agent
 
   - id: 2021-03-20-live-01
