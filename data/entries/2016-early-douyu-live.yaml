@@ -1433,11 +1433,16 @@
         status: alive
         cover_unreliable: true
         account: bili-fan-single-yiyi
+      - url: https://www.bilibili.com/video/BV1Zs411v7z8
+        kind: replay
+        status: alive
+        label: "录像小屋版（约 120 分钟，不全）"
+        account: bili-fan-record-house
     contributed_by: data-agent
     tags:
       - 心灵砒霜
     series: xinling-pishuang
-    note: B站「影忆丶Yi」《女流之心灵砒霜-2016补档》对应分P。
+    note: "B站「影忆丶Yi」《女流之心灵砒霜-2016补档》对应分P。 2026-12-15 核：补挂录像小屋《女流-7.3-心灵砒霜》BV1Zs411v7z8（2016-07-04 00:58 发布，3 段共约 120 分钟），比上面合集那份短，时长仍按合集。"
   - id: 2016-07-04-live-01
     cover: "/images/covers/2016-07-04-live-01.jpg"
     type: live

@@ -480,6 +480,7 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "戏说聊斋部分，P2 为弹幕版"
       - url: "https://www.acfun.cn/v/ac4311550"
         kind: replay
         parts: 4
@@ -495,7 +496,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
-    note: "同一场（4.15 周日）拆 3 视频：聊斋第三期纯净版（ac4311550，P1）+ 聊斋弹幕版（ac4311943，P1，次日上传）+ 砒霜弹幕版（ac4311945，P2，网易云第 79 期《论中文语言的博大精深~》），P 编号连续，按一天一条原则合并"
+      - url: https://www.bilibili.com/video/BV12W411L7aD
+        kind: replay
+        status: alive
+        label: "心灵砒霜部分，P2 为弹幕版"
+        account: bili-fan-record-house
+    note: "同一场（4.15 周日）拆 3 视频：聊斋第三期纯净版（ac4311550，P1）+ 聊斋弹幕版（ac4311943，P1，次日上传）+ 砒霜弹幕版（ac4311945，P2，网易云第 79 期《论中文语言的博大精深~》），P 编号连续，按一天一条原则合并 2026-12-15 核：补挂录像小屋 BV12W411L7aD（2018-04-15 22:34 发布，《女流-2018.4.15-心灵砒霜》，纯净版 139 分、弹幕版 140 分）。原先挂的 B站 BV1mW411L7PL 只有戏说聊斋第三期（93 分）；两份合计约 232 分，与本条时长相合。"
     contributed_by: data-agent
   - id: 2018-04-16-live-01
     type: live

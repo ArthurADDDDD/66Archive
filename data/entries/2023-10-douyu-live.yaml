@@ -656,11 +656,19 @@
     confidence: high
     duration_min: 450
     cover: "https://i0.hdslb.com/bfs/archive/0510a35d4f568af7e2179bab5222666ca9c3a066.jpg"
-    games: [lords-of-the-fallen]
+    games: [lords-of-the-fallen, wo-bei-meinv-baoweile]
+    segments:
+      - at: "00:00:00"
+        label: "堕落之主"
+        game: lords-of-the-fallen
+      - at: "03:45:00"
+        label: "我被美女包围了"
+        game: wo-bei-meinv-baoweile
     sources:
       - url: https://www.bilibili.com/video/BV13j41147oc
         kind: replay
         status: alive
+        label: "《堕落之主》部分"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42692650"
         kind: replay
@@ -679,6 +687,12 @@
       - url: https://v.douyu.com/show/yVY8Wwdnq4BvLOz9
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1hw411w7Dx
+        kind: replay
+        status: alive
+        label: "《我被美女包围了》部分"
+        account: bili-fan-record-house
+    note: "2026-12-15 核：补游戏标签《我被美女包围了》，补挂录像小屋 BV1hw411w7Dx（224 分）。斗鱼四段回看各约 1 小时 53 分，前两段封面是《堕落之主》，后两段封面已是《我被美女包围了》的真人影像；录像小屋把两款游戏分成两份投稿（231 分 + 224 分）。换游戏的时间约在开播后 3 小时 45 分，分段按此写。"
     contributed_by: data-agent
 
   - id: 2023-10-19-live-01
