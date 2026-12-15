@@ -63,7 +63,9 @@ assert.deepEqual(history.map((entry) => entry.category), ['功能', '收录', '�
 const completeHistory = getUpdateHistory()
 const expectedFeatureCount = SITE_UPDATES.length + HISTORICAL_FEATURE_UPDATES.length
 const expectedArchiveCount = ARCHIVE_UPDATES.length + HISTORICAL_ARCHIVE_UPDATES.length
-assert.ok(HISTORICAL_FEATURE_UPDATES.length >= 35 && HISTORICAL_ARCHIVE_UPDATES.length >= 15, '历史不能只剩少数几条')
+assert.ok(HISTORICAL_FEATURE_UPDATES.length >= 20 && HISTORICAL_ARCHIVE_UPDATES.length >= 15, '历史仍覆盖主要功能与补档')
+assert.ok(!completeHistory.some(item => ['ed51b295', '32a34cfa', '05276fe2'].includes(item.source ?? '')), '普通修复不进入公开公告')
+assert.ok(completeHistory.some(item => item.source === '08a0a119'), '保留真正新增的照片与直播关联功能')
 assert.equal(completeHistory.filter(item => item.category === '功能').length, expectedFeatureCount)
 assert.equal(completeHistory.filter(item => item.category === '收录').length, expectedArchiveCount)
 const ids = new Set<string>()
