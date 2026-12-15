@@ -2040,8 +2040,13 @@
         kind: replay
         status: alive
         label: "斗鱼回看只含 18:30 至 19:49 约 79 分"
+      - url: https://www.bilibili.com/video/BV1ga4y1w7JP
+        kind: replay
+        status: alive
+        label: "后半段，投稿标题日期误写为 6.14"
+        account: bili-fan-record-house
     contributed_by: data-agent
-    note: 补入 A站互补回放：ac41724195
+    note: "补入 A站互补回放：ac41724195 2026-12-15 核：录像小屋《女流-2023.6.14-Street Fighter》（BV1ga4y1w7JP，192 分）是 06-30 23:09 投稿的，比当天前半段（BV1jF411o7tz，91 分）晚 34 分钟。前半段结尾和这份开头放的是同一段音乐视频，顶部滚动字幕都是「FF已完结，卧龙dlc昨天通关」（卧龙在 06-29），06-14 的录像里没有这行字；两份合计约 283 分，与本条时长相同。"
   - id: 2023-06-28-live-01
     type: live
     date: '2023-06-28'
