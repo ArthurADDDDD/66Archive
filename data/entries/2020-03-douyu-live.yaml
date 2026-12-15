@@ -1049,6 +1049,12 @@
         parts: 5
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac14278376"
+        kind: replay
+        parts: 3
+        status: alive
+        label: "P1–P2 是这场最后两段，第 3 段属于 03-27"
+        account: acfun-fan-record-house
     contributed_by: data-agent
     note: "2026-09-24 task-053：时长按已挂的录像小屋 7P 共 260 分钟订正。"
 
@@ -1081,6 +1087,11 @@
         kind: replay
         parts: 5
         status: alive
+        account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac14278376_3"
+        kind: replay
+        status: alive
+        label: "这场最后一段，混在 03-26 那份投稿里"
         account: acfun-fan-record-house
       - url: https://v.douyu.com/show/XqeO74ePx0PMxywG
         kind: replay
