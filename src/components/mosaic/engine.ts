@@ -1,57 +1,30 @@
 /**
- * 照片马赛克引擎（原生 WebGL2）。
+ * 照片马赛克引擎（原生 WebGL2），首页开屏与 /mosaic/ 页共用。
  *
  * 一次 drawArraysInstanced 画出全部方块（每块 12 个顶点：先落影、后照片），实例顺序就是贴的顺序，
  * 所以后贴的自然压在先贴的上面。放大镜所在的一小片格子在主批次里隐藏，按离鼠标由远到近另画一批，
  * 中心那张永远在最上层。入场动画、鼓起、落影全在着色器里算，JS 每帧只改几个 uniform。
  *
- * 引擎不碰 React：DOM 节点由组件传入，卡片内容由引擎直接写（和原独立版同一套逻辑），
- * 组件只负责挂载与 destroy()。
+ * 引擎不碰 React：DOM 节点由组件传入，卡片内容由引擎直接写，组件只负责挂载与 destroy()。
+ * 时间是一只虚拟时钟：倍速只改之后走多快，已经播过的部分不跳；暂停（标签页隐藏、滚出视口）时钟停住。
  *
- * 地址栏参数（都可选）：
+ * 系统开了减弱动态：不播入场，直接显示成品（交互照常）。
+ *
+ * /mosaic/ 页地址栏参数（都可选，开屏不读）：
  *   dur=14   贴满用的秒数          ease=0.6  节奏曲线指数 p（越小开头越慢）
  *   mix=0.5  日期与序号各占几成    mag=3     放大镜倍数
  *   sigma=2.2 放大镜半径（格）     push=1.6  周围方块被推开的程度
  *   rot=0    每张最终随机倾斜的最大角度
- *   layout=desktop|mobile 强制版式   still=1 直接看静态图   fps=1 显示帧率并挂调试钩子
+ *   layout=desktop|mobile 强制版式   still=1 直接看成品   fps=1 显示帧率并挂调试钩子
  */
 
-export type MosaicKind = 'live' | 'video' | 'photo'
+import type { MosaicData, MosaicItem, MosaicKind, MosaicLayout } from './data'
 
-interface MosaicItem {
-  id: string
-  d: string
-  t: string
-  k: MosaicKind
-  w: number
-  h: number
-}
-
-interface MosaicLayout {
-  cols: number
-  rows: number
-  count: number
-  cells: number[]
-  days: number[]
-}
-
-interface MosaicData {
-  tile: number
-  atlasSize: number
-  perRow: number
-  perAtlas: number
-  atlases: string[]
-  mobileTiles: number
-  items: MosaicItem[]
-  layouts: { desktop: MosaicLayout; mobile: MosaicLayout }
-}
-
-export type MosaicPhase = 'loading' | 'playing' | 'done'
+export type MosaicPhase = 'loading' | 'playing' | 'done' | 'failed'
 
 export interface MosaicDom {
   stage: HTMLElement
   canvas: HTMLCanvasElement
-  still: HTMLImageElement
   card: HTMLElement
   cardBox: HTMLElement
   cardPh: HTMLElement
@@ -59,26 +32,34 @@ export interface MosaicDom {
   cardDate: HTMLElement
   cardTitle: HTMLElement
   cardKind: HTMLElement
+  /** 卡片朝向照片那条边上的小尖角 */
+  cardCaret: HTMLElement
   fps: HTMLElement | null
 }
 
 export interface MosaicOptions {
   dom: MosaicDom
+  data: MosaicData
   /** 资源目录，带结尾斜杠，如 /mosaic/ */
   base: string
+  /** 调参（只有 /mosaic/ 页传地址栏参数；开屏传空的） */
   query: URLSearchParams
   /** 阴影底色（0–1 浮点 RGB），由站点色板转换而来 */
   shadowRgb: [number, number, number]
-  stillAlt: string
-  kindLabels: Record<MosaicKind, string>
+  kindLabel: (kind: MosaicKind) => string
   navigate: (href: string) => void
   onPhase: (phase: MosaicPhase) => void
+  /** 每帧报告进度（0..1，按已贴出的最后一块的日期在整段时间里的位置），播完正好是 1 */
+  onProgress?: (fraction: number) => void
+  /** 鼠标停在马赛克上、或手机点开了预览卡：true；离开 / 收起：false */
+  onEngage?: (active: boolean) => void
 }
 
 export interface MosaicHandle {
   destroy: () => void
   skip: () => void
   replay: () => void
+  setSpeed: (speed: number) => void
   setParam: (key: TunableKey, value: number) => void
 }
 
@@ -111,6 +92,15 @@ const TILE_GAP = 0.08
 const TILE_RADIUS = 0.12
 /** 相邻两格出现时刻的最大间隔（占整段时长的比例 = 8/N），免得时间线上有大段空档 */
 const MAX_STEP_CELLS = 8
+/** 预览卡图片框的宽高比范围：太扁、太高的图都按这个范围出框，图片本身 object-cover 不变形 */
+const CARD_RATIO_MIN = 0.75
+const CARD_RATIO_MAX = 1.9
+/** 预览卡离视口左右边缘、舞台上下边缘至少留的距离（px） */
+const CARD_EDGE = 12
+/** 小尖角的中线离卡片左右边至少这么远：圆角半径 12 + 尖角半对角线约 8.5 */
+const CARET_INSET = 21
+/** 鼠标在格子间移动时卡片跟过去的过渡时长（ms） */
+const CARD_FOLLOW_MS = 120
 
 const VS = `#version 300 es
 precision highp float;
@@ -268,8 +258,8 @@ export function paceCurve(days: number[], p: number, mix: number): Float64Array 
 }
 
 export function createMosaic(opts: MosaicOptions): MosaicHandle {
-  const { dom, base, query: qs, navigate, onPhase } = opts
-  const { stage, canvas, still, card, cardBox, cardPh, cardImg } = dom
+  const { dom, data: D, base, query: qs, navigate, onPhase } = opts
+  const { stage, canvas, card, cardBox, cardPh, cardImg } = dom
   const P = readParams(qs)
   const showFps = qs.get('fps') === '1'
   const cleanups: (() => void)[] = []
@@ -281,29 +271,33 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     ? forced === 'mobile'
     : innerWidth < 768 || (touch && Math.min(innerWidth, innerHeight) < 820)
   card.style.pointerEvents = touch ? 'auto' : 'none'
+  card.dataset.touch = touch ? 'true' : 'false'
   const reduced = qs.get('still') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  let D!: MosaicData
-  let L!: MosaicLayout
-  let N = 0
-  let cells: number[] = []
-  let grid = new Int32Array(0)
+  const L: MosaicLayout = D.layouts[mobile ? 'mobile' : 'desktop']
+  const cells = L.cells
+  const N = cells.length / 3
+  const grid = new Int32Array(L.cols * L.rows).fill(-1)
+  for (let k = 0; k < N; k++) grid[cells[k * 3 + 1] * L.cols + cells[k * 3]] = k
+  const daySpan = Math.max(1, L.days[N - 1] - L.days[0])
   let sw = 0, sh = 0, cell = 1, ox = 0, oy = 0, dpr = 1
-  let rectLeft = 0, rectTop = 0
 
   const on = <T extends EventTarget>(t: T, type: string, fn: (e: never) => void, o?: AddEventListenerOptions) => {
     t.addEventListener(type, fn as EventListener, o)
     cleanups.push(() => t.removeEventListener(type, fn as EventListener, o))
   }
 
+  let engaged = false
+  function setEngaged(v: boolean) {
+    if (v === engaged) return
+    engaged = v
+    opts.onEngage?.(v)
+  }
+
   // ---------- 布局：整个字形在舞台里 contain 居中 ----------
   let gl: WebGL2RenderingContext | null = null
 
   function fit() {
-    if (!L) return
-    const r = stage.getBoundingClientRect()
-    rectLeft = r.left
-    rectTop = r.top
     sw = stage.clientWidth
     sh = stage.clientHeight
     dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -314,11 +308,6 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       canvas.width = Math.round(sw * dpr)
       canvas.height = Math.round(sh * dpr)
     }
-    if (!still.hidden) {
-      Object.assign(still.style, {
-        left: ox + 'px', top: oy + 'px', width: L.cols * cell + 'px', height: L.rows * cell + 'px',
-      })
-    }
   }
 
   function hit(x: number, y: number) {
@@ -328,7 +317,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     return grid[r * L.cols + c]
   }
 
-  // ---------- 时间表：第 i 张在 t0[i] 秒开始贴 ----------
+  // ---------- 时间表：第 i 张在 t0[i] 秒（虚拟时钟）开始贴 ----------
   let t0 = new Float32Array(0)
   let adur = new Float32Array(0)
   let endTime = 0
@@ -373,14 +362,19 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     const pr = g.createProgram()
     if (!pr) return false
     prog = pr
-    g.attachShader(pr, compile(g, g.VERTEX_SHADER, VS))
-    g.attachShader(pr, compile(g, g.FRAGMENT_SHADER, FS))
+    const vs = compile(g, g.VERTEX_SHADER, VS)
+    const fs = compile(g, g.FRAGMENT_SHADER, FS)
+    g.attachShader(pr, vs)
+    g.attachShader(pr, fs)
     g.linkProgram(pr)
+    // 链接完着色器对象就没用了，标记删除（随程序一起释放）
+    g.deleteShader(vs)
+    g.deleteShader(fs)
     if (!g.getProgramParameter(pr, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(pr) ?? 'link')
     for (const n of UNIFORMS) U[n] = g.getUniformLocation(pr, n)
     on(canvas, 'webglcontextlost', (e: Event) => {
       e.preventDefault()
-      toStill()
+      fail()
     })
     return true
   }
@@ -429,10 +423,16 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     g.bufferData(g.ARRAY_BUFFER, inst, g.STATIC_DRAW)
   }
 
+  const atlasAbort = new AbortController()
+  cleanups.push(() => atlasAbort.abort())
+
   async function loadAtlases(g: WebGL2RenderingContext, count: number) {
     const bitmaps: (ImageBitmap | HTMLImageElement)[] = []
+    const urls: string[] = []
+    cleanups.push(() => urls.forEach((u) => URL.revokeObjectURL(u)))
     await Promise.all(D.atlases.slice(0, count).map(async (name, i) => {
-      const res = await fetch(base + name)
+      const res = await fetch(base + name, { signal: atlasAbort.signal })
+      if (!res.ok) throw new Error(`atlas ${res.status}`)
       const blob = await res.blob()
       let bmp: ImageBitmap | HTMLImageElement
       try {
@@ -442,14 +442,16 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       } catch {
         bmp = await new Promise<HTMLImageElement>((ok, bad) => {
           const im = new Image()
+          const url = URL.createObjectURL(blob)
+          urls.push(url)
           im.onload = () => ok(im)
           im.onerror = bad
-          im.src = URL.createObjectURL(blob)
+          im.src = url
         })
       }
       bitmaps[i] = bmp
     }))
-    if (destroyed) {
+    if (destroyed || gl !== g) {
       bitmaps.forEach((b) => { if (b && 'close' in b) b.close() })
       return false
     }
@@ -504,10 +506,18 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     g.bufferSubData(g.ARRAY_BUFFER, 0, arr)
   }
 
-  // ---------- 渲染循环 ----------
-  let clock0 = 0, pausedAt = 0, raf = 0, started = false, finished = false
+  // ---------- 虚拟时钟与渲染循环 ----------
+  // now() = vBase + 自 rBase 起的真实秒数 × speed；暂停时停在 vBase。
+  // 改倍速、暂停、恢复都先把当前虚拟时刻记进 vBase 再改，所以已经播过的部分不会跳。
+  let vBase = 0, rBase = 0, speed = 1
+  let raf = 0, started = false, finished = false
   const pauseReasons = new Set<string>()
-  const now = () => (performance.now() - clock0) / 1000
+  const running = () => started && pauseReasons.size === 0
+  const now = () => (running() ? vBase + ((performance.now() - rBase) / 1000) * speed : vBase)
+  function rebase() {
+    vBase = now()
+    rBase = performance.now()
+  }
 
   function draw(t: number) {
     const g = gl
@@ -546,16 +556,38 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     g.bindVertexArray(null)
   }
 
+  /** 已经开始贴的块数（t0 非递减，二分） */
+  function appearedCount(t: number) {
+    let lo = 0, hi = N
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1
+      if (t0[mid] <= t) lo = mid + 1
+      else hi = mid
+    }
+    return lo
+  }
+  let lastProgress = -1
+  function report(t: number) {
+    if (!opts.onProgress) return
+    const k = t >= endTime ? N : appearedCount(t)
+    const f = k >= N ? 1 : k === 0 ? 0 : (L.days[k - 1] - L.days[0]) / daySpan
+    if (f !== lastProgress) {
+      lastProgress = f
+      opts.onProgress(f)
+    }
+  }
+
   let fpsN = 0, fpsT = 0
   function frame(ts: number) {
     raf = 0
-    if (destroyed || pauseReasons.size) return
+    if (destroyed || !running()) return
     const t = now()
     mouse.x += (mouse.tx - mouse.x) * 0.32
     mouse.y += (mouse.ty - mouse.y) * 0.32
     mouse.s += (mouse.ts - mouse.s) * 0.14
     if (mouse.ts === 0 && mouse.s < 0.002) mouse.s = 0
     draw(t)
+    report(t)
     if (showFps && dom.fps) {
       fpsN++
       if (ts - fpsT > 500) {
@@ -569,38 +601,49 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       onPhase('done')
     }
     const moving = Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) > 0.3 || Math.abs(mouse.ts - mouse.s) > 0.002
+    // 播完且鼠标不动就停掉 rAF，等下一次事件再 kick
     if (t < endTime || moving || showFps) kick()
   }
   function kick() {
-    if (!raf && gl && started && !destroyed && !pauseReasons.size) raf = requestAnimationFrame(frame)
+    if (!raf && gl && running() && !destroyed) raf = requestAnimationFrame(frame)
   }
 
   function start() {
-    clock0 = performance.now()
-    if (pauseReasons.size) pausedAt = clock0 // 加载期间已被暂停：恢复时只补回暂停之后的那段
     started = true
-    finished = false
-    onPhase('playing')
+    rBase = performance.now()
+    // 减弱动态：不播入场，直接停在成品
+    vBase = reduced ? endTime : 0
+    finished = reduced
+    lastProgress = -1
+    onPhase(reduced ? 'done' : 'playing')
+    if (reduced) opts.onProgress?.(1)
     kick()
   }
   function skip() {
     if (!gl || !started) return
-    clock0 = performance.now() - endTime * 1000
+    vBase = Math.max(now(), endTime)
+    rBase = performance.now()
+    kick()
+  }
+  function setSpeed(v: number) {
+    if (!(v > 0)) return
+    rebase()
+    speed = v
     kick()
   }
 
   function setPaused(reason: string, paused: boolean) {
-    const was = pauseReasons.size > 0
+    const was = running()
+    const t = now()
     if (paused) pauseReasons.add(reason)
     else pauseReasons.delete(reason)
-    const is = pauseReasons.size > 0
-    if (!was && is) {
-      pausedAt = performance.now()
+    const is = running()
+    if (was && !is) {
+      vBase = t
       if (raf) cancelAnimationFrame(raf)
       raf = 0
-    } else if (was && !is) {
-      if (pausedAt) clock0 += performance.now() - pausedAt
-      pausedAt = 0
+    } else if (!was && is) {
+      rBase = performance.now()
       kick()
     }
   }
@@ -613,104 +656,145 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   cleanups.push(() => io.disconnect())
 
   // ---------- 预览卡 ----------
-  let curK = -1, shownK = -1, lastX = 0, lastY = 0
+  let curK = -1, shownK = -1
   let dwell: ReturnType<typeof setTimeout> | undefined
   let hideTimer: ReturnType<typeof setTimeout> | undefined
+  let showRaf = 0
   const prefetched = new Set<number>()
-  cleanups.push(() => { clearTimeout(dwell); clearTimeout(hideTimer) })
+  const prefetchImgs: HTMLImageElement[] = []
+  cleanups.push(() => {
+    clearTimeout(dwell)
+    clearTimeout(hideTimer)
+    cancelAnimationFrame(showRaf)
+    cardImg.onload = null
+    prefetchImgs.forEach((im) => { im.src = '' })
+  })
 
-  const appeared = (k: number) => !gl || (started && now() >= t0[k] + 0.15)
-  const midUrl = (tile: number) => `${base}mid/${tile}.webp`
+  const appeared = (k: number) => started && now() >= t0[k] + 0.15
+  const itemOf = (k: number): MosaicItem => D.items[cells[k * 3 + 2]]
   function prefetch(tile: number) {
-    if (prefetched.has(tile)) return
+    if (prefetched.has(tile) || prefetched.size > 160) return
     prefetched.add(tile)
     const im = new Image()
     im.decoding = 'async'
-    im.src = midUrl(tile)
+    im.src = D.items[tile].p
+    prefetchImgs.push(im)
   }
-  const hrefOf = (it: MosaicItem) => (it.k === 'photo' ? `/gallery/?photo=${encodeURIComponent(it.id)}` : `/e/${it.id}/`)
+  const hrefOf = (it: MosaicItem) =>
+    it.u || (it.k === 'photo' ? `/gallery/?photo=${encodeURIComponent(it.id)}` : `/e/${it.id}/`)
 
   function showCard(k: number) {
     const tile = cells[k * 3 + 2]
     const it = D.items[tile]
     shownK = k
-    const targetW = touch ? 108 : 220
-    const s = Math.min(targetW / it.w, (touch ? 150 : 260) / it.h)
-    cardBox.style.width = Math.round(it.w * s) + 'px'
-    cardBox.style.height = Math.round(it.h * s) + 'px'
-    if (gl) {
-      const layer = Math.floor(tile / D.perAtlas), slot = tile % D.perAtlas
-      const c = slot % D.perRow, r = Math.floor(slot / D.perRow)
-      cardPh.style.backgroundImage = `url(${base}${D.atlases[layer]})`
-      cardPh.style.backgroundSize = `${D.perRow * 100}% ${D.perRow * 100}%`
-      cardPh.style.backgroundPosition = `${(c / (D.perRow - 1)) * 100}% ${(r / (D.perRow - 1)) * 100}%`
-    } else {
-      cardPh.style.backgroundImage = ''
+    // 图片框按这张图的比例（夹在 0.75–1.9 之间）定尺寸；图片 object-cover，不会被拉伸
+    const ratio = Math.min(CARD_RATIO_MAX, Math.max(CARD_RATIO_MIN, it.r > 0 ? it.r : 1))
+    // 横向小卡：图在左、字在右，矮一些才放得进格子上方或下方的空当
+    const maxW = touch ? 120 : 200
+    const maxH = touch ? 100 : 150
+    let w = maxW
+    let h = w / ratio
+    if (h > maxH) {
+      h = maxH
+      w = h * ratio
     }
+    const bw = Math.round(w), bh = Math.round(h)
+    cardBox.style.width = bw + 'px'
+    cardBox.style.height = bh + 'px'
+    // 占位：图集里的方块是正方形，按「盖满」放成一块居中的正方形，超出部分被框裁掉，同样不变形
+    const side = Math.max(bw, bh)
+    const layer = Math.floor(tile / D.perAtlas), slot = tile % D.perAtlas
+    const c = slot % D.perRow, r = Math.floor(slot / D.perRow)
+    Object.assign(cardPh.style, {
+      left: (bw - side) / 2 + 'px',
+      top: (bh - side) / 2 + 'px',
+      width: side + 'px',
+      height: side + 'px',
+      backgroundImage: `url(${base}${D.atlases[layer]})`,
+      backgroundSize: `${D.perRow * 100}% ${D.perRow * 100}%`,
+      backgroundPosition: `${(c / (D.perRow - 1)) * 100}% ${(r / (D.perRow - 1)) * 100}%`,
+    })
     cardImg.dataset.loaded = 'false'
     cardImg.onload = () => { if (shownK === k) cardImg.dataset.loaded = 'true' }
-    cardImg.src = midUrl(tile)
+    cardImg.src = it.p
     if (cardImg.complete && cardImg.naturalWidth) cardImg.dataset.loaded = 'true'
     dom.cardDate.textContent = it.d || ''
     dom.cardTitle.textContent = it.t || ''
-    dom.cardKind.textContent = opts.kindLabels[it.k]
+    dom.cardKind.textContent = opts.kindLabel(it.k)
     clearTimeout(hideTimer)
+    cancelAnimationFrame(showRaf)
+    // 从隐藏状态出来：先不带位移过渡、直接落到这一格旁边再淡入；已经显示着：换内容、平滑跟过去
+    const fromHidden = card.style.display === 'none' || card.dataset.show !== 'true'
+    const follow = reduced ? '' : `, transform ${CARD_FOLLOW_MS}ms ease-out`
+    if (fromHidden) card.style.transition = 'opacity 150ms ease-out'
     card.style.display = 'flex'
     placeCard()
-    requestAnimationFrame(() => { if (shownK === k) card.dataset.show = 'true' })
-    // 预取周围 8 块的中图
+    showRaf = requestAnimationFrame(() => {
+      if (shownK !== k) return
+      card.dataset.show = 'true'
+      card.style.transition = `opacity 150ms ease-out${follow}`
+    })
+    if (touch) setEngaged(true)
+    // 预取周围 8 块的预览图
     const c0 = cells[k * 3], r0 = cells[k * 3 + 1]
     for (let dr = -1; dr <= 1; dr++) {
       for (let dc = -1; dc <= 1; dc++) {
-        const c = c0 + dc, r = r0 + dr
-        if ((dc || dr) && c >= 0 && r >= 0 && c < L.cols && r < L.rows) {
-          const kk = grid[r * L.cols + c]
+        const cc = c0 + dc, rr = r0 + dr
+        if ((dc || dr) && cc >= 0 && rr >= 0 && cc < L.cols && rr < L.rows) {
+          const kk = grid[rr * L.cols + cc]
           if (kk >= 0) prefetch(cells[kk * 3 + 2])
         }
       }
     }
   }
   function hideCard() {
+    const wasShown = shownK >= 0
     shownK = -1
     card.dataset.show = 'false'
     clearTimeout(dwell)
     clearTimeout(hideTimer)
+    cancelAnimationFrame(showRaf)
+    if (touch) setEngaged(false)
     // 等淡出结束再真正隐藏，免得透明的卡片挡住点击
-    hideTimer = setTimeout(() => { if (shownK < 0) card.style.display = 'none' }, 200)
-  }
-  function placeCard() {
-    if (touch) {
-      // 点的是下半屏就把卡片放到顶上，别挡住手指
-      card.style.left = '12px'
-      card.style.right = '12px'
-      if (lastY > innerHeight * 0.5) {
-        card.style.top = '12px'
-        card.style.bottom = 'auto'
-      } else {
-        card.style.top = 'auto'
-        card.style.bottom = 'calc(12px + env(safe-area-inset-bottom))'
-      }
-      return
+    if (wasShown || card.style.display !== 'none') {
+      hideTimer = setTimeout(() => { if (shownK < 0) card.style.display = 'none' }, 200)
     }
+  }
+  /**
+   * 卡片贴着当前这一格出现（桌面与手机同一套）：水平以格子中心为中线、夹在视口内；
+   * 优先放在格子上方，上方放不下（超出舞台顶，开屏时舞台顶就是顶部按钮下沿）就放下方，
+   * 两边都放不下选空间大的一侧。与格子之间空出放大镜鼓起的半径再加 12px。
+   * 位置用 transform 写，显示期间换格时由 CSS 过渡平滑跟过去。
+   */
+  function placeCard() {
+    if (shownK < 0) return
+    const sr = stage.getBoundingClientRect()
+    const ax = sr.left + ox + (cells[shownK * 3] + 0.5) * cell
+    const ay = sr.top + oy + (cells[shownK * 3 + 1] + 0.5) * cell
     const w = card.offsetWidth, h = card.offsetHeight
-    // 卡片放在放大镜鼓起范围之外，别挡住正在看的那片
-    const gap = Math.max(28, cell * P.sigma * (2.2 + P.push * 0.6)) + 12
-    let x = lastX + gap
-    if (x + w > innerWidth - 12) x = lastX - gap - w
-    const y = Math.max(12, Math.min(innerHeight - h - 12, lastY - h * 0.35))
-    card.style.right = 'auto'
-    card.style.bottom = 'auto'
-    card.style.left = Math.max(12, x) + 'px'
-    card.style.top = y + 'px'
+    const gap = cell * P.sigma * (2.2 + P.push * 0.6) + 12
+    const top = Math.max(sr.top, CARD_EDGE)
+    const bottom = Math.min(sr.bottom, innerHeight - CARD_EDGE)
+    const roomAbove = ay - gap - top
+    const roomBelow = bottom - (ay + gap)
+    const above = roomAbove >= h || (roomBelow < h && roomAbove >= roomBelow)
+    let y = above ? ay - gap - h : ay + gap
+    y = Math.max(top, Math.min(bottom - h, y))
+    const x = Math.max(CARD_EDGE, Math.min(innerWidth - CARD_EDGE - w, ax - w / 2))
+    card.dataset.side = above ? 'above' : 'below'
+    card.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`
+    // 尖角对准格子中心，夹在卡片圆角之内
+    const cx = Math.max(CARET_INSET, Math.min(w - CARET_INSET, ax - x))
+    dom.cardCaret.style.left = `${Math.round(cx - dom.cardCaret.offsetWidth / 2)}px`
   }
 
   function open(k: number) {
-    navigate(hrefOf(D.items[cells[k * 3 + 2]]))
+    navigate(hrefOf(itemOf(k)))
   }
 
   const inMosaic = (x: number, y: number, margin: number) =>
     x > ox - margin && y > oy - margin && x < ox + L.cols * cell + margin && y < oy + L.rows * cell + margin
-  const isCanvas = (t: EventTarget | null) => t === canvas || t === still
+  const isCanvas = (t: EventTarget | null) => t === canvas
 
   function bindPointer(target: Window | HTMLElement) {
     if (!touch) {
@@ -719,48 +803,47 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
           if (curK >= 0) { curK = -1; hideCard() }
           mouse.ts = 0
           canvas.style.cursor = ''
+          setEngaged(false)
           kick()
           return
         }
-        const r = stage.getBoundingClientRect()
-        rectLeft = r.left
-        rectTop = r.top
-        const x = e.clientX - rectLeft, y = e.clientY - rectTop
-        lastX = e.clientX
-        lastY = e.clientY
+        const rect = stage.getBoundingClientRect()
+        const x = e.clientX - rect.left, y = e.clientY - rect.top
         mouse.tx = x
         mouse.ty = y
         const inside = inMosaic(x, y, cell * 2)
         if (inside && mouse.s < 0.01) { mouse.x = x; mouse.y = y }
         mouse.ts = inside && gl ? 1 : 0
+        setEngaged(inside)
         kick()
         let k = hit(x, y)
         if (k >= 0 && !appeared(k)) k = -1
-        const cur = k >= 0 ? 'pointer' : ''
-        canvas.style.cursor = cur
-        still.style.cursor = cur
+        canvas.style.cursor = k >= 0 ? 'pointer' : ''
         if (k !== curK) {
           curK = k
           clearTimeout(dwell)
           if (k < 0) hideCard()
           else if (shownK >= 0) showCard(k) // 已经在看卡片时，换格直接换内容
           else dwell = setTimeout(() => { if (curK === k) showCard(k) }, 100)
-        } else if (shownK >= 0) placeCard()
+        }
       })
-      on(document.documentElement, 'pointerleave', () => { curK = -1; mouse.ts = 0; hideCard(); kick() })
+      on(document.documentElement, 'pointerleave', () => {
+        curK = -1
+        mouse.ts = 0
+        hideCard()
+        setEngaged(false)
+        kick()
+      })
       on(target, 'click', (e: MouseEvent) => { if (curK >= 0 && isCanvas(e.target)) open(curK) })
     } else {
       on(target, 'click', (e: MouseEvent) => {
         if (!isCanvas(e.target)) return
-        const r = stage.getBoundingClientRect()
-        rectLeft = r.left
-        rectTop = r.top
-        const x = e.clientX - rectLeft, y = e.clientY - rectTop
-        lastX = e.clientX
-        lastY = e.clientY
+        const rect = stage.getBoundingClientRect()
+        const x = e.clientX - rect.left, y = e.clientY - rect.top
         let k = hit(x, y)
         if (k >= 0 && !appeared(k)) k = -1
         if (k < 0) { hideCard(); mouse.ts = 0; kick(); return }
+        // 手机：第一下预览，同一块再点一下才跳转
         if (k === shownK) { open(k); return }
         const c = cells[k * 3], rr = cells[k * 3 + 1]
         mouse.tx = ox + (c + 0.5) * cell
@@ -770,57 +853,47 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
         kick()
         showCard(k)
       })
+      // 点到马赛克和卡片以外的地方就收起卡片（开屏的倒计时随之继续）
+      on(document, 'click', (e: MouseEvent) => {
+        if (shownK < 0 || isCanvas(e.target) || (e.target instanceof Node && card.contains(e.target))) return
+        hideCard()
+        mouse.ts = 0
+        kick()
+      })
     }
   }
 
-  // ---------- 静态图 ----------
-  function toStill() {
-    gl = null
+  // ---------- 失败：交给组件决定（开屏直接关掉） ----------
+  function fail() {
     if (raf) cancelAnimationFrame(raf)
     raf = 0
+    gl = null
     canvas.style.display = 'none'
-    still.hidden = false
-    still.alt = opts.stillAlt
-    still.src = base + (mobile ? 'static-mobile.webp' : 'static-desktop.webp')
-    onPhase('done')
-    fit()
+    if (!destroyed) onPhase('failed')
   }
 
   // ---------- 启动 ----------
   async function main() {
     onPhase('loading')
-    const res = await fetch(base + 'data.json')
-    const data = (await res.json()) as MosaicData
-    if (destroyed) return
-    D = data
-    L = D.layouts[mobile ? 'mobile' : 'desktop']
-    cells = L.cells
-    N = cells.length / 3
-    grid = new Int32Array(L.cols * L.rows).fill(-1)
-    for (let k = 0; k < N; k++) grid[cells[k * 3 + 1] * L.cols + cells[k * 3]] = k
     schedule()
     fit()
     bindPointer(touch ? stage : window)
     if (touch) on(card, 'click', () => { if (shownK >= 0) open(shownK) })
-    on(window, 'resize', () => { fit(); kick() })
+    on(window, 'resize', () => { fit(); placeCard(); kick() })
     on(window, 'scroll', () => {
-      const r = stage.getBoundingClientRect()
-      rectLeft = r.left
-      rectTop = r.top
-      // 滚动时指针没动但格子已经移走：撤掉放大镜与卡片，免得点到旧位置
+      // 滚动时指针没动但格子已经移走：桌面撤掉放大镜与卡片，免得点到旧位置；手机让卡片跟着那一格走
       if (!touch && curK >= 0) { curK = -1; hideCard() }
       if (!touch) { mouse.ts = 0; kick() }
+      else placeCard()
     }, { passive: true })
-    const ro = new ResizeObserver(() => { fit(); kick() })
+    const ro = new ResizeObserver(() => { fit(); placeCard(); kick() })
     ro.observe(stage)
     cleanups.push(() => ro.disconnect())
 
     let ok = false
-    if (!reduced) {
-      try { ok = initGL() } catch (e) { console.error(e); ok = false }
-    }
+    try { ok = initGL() } catch (e) { console.error(e); ok = false }
     if (!ok) {
-      toStill()
+      fail()
       return
     }
     fit()
@@ -868,12 +941,17 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     if (dom.fps) dom.fps.style.display = 'block'
   }
 
-  main().catch((e) => console.error(e))
+  main().catch((e) => {
+    if (destroyed) return
+    console.error(e)
+    fail()
+  })
 
   return {
     skip,
+    setSpeed,
     replay() {
-      if (!gl || !L) return
+      if (!gl) return
       schedule()
       buildInstances()
       start()
@@ -890,6 +968,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       raf = 0
       cleanups.forEach((fn) => fn())
       cleanups.length = 0
+      card.style.display = 'none'
       const g = gl
       if (g) {
         if (atlasTex) g.deleteTexture(atlasTex)
@@ -898,7 +977,8 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
         if (vaoMain) g.deleteVertexArray(vaoMain)
         if (vaoNear) g.deleteVertexArray(vaoNear)
         if (prog) g.deleteProgram(prog)
-        // 不主动 loseContext：StrictMode 下同一块 canvas 会立刻被重新挂载，丢失态的上下文无法复用
+        // 不主动 loseContext：StrictMode 下同一块 canvas 会立刻被重新挂载，丢失态的上下文无法复用。
+        // 组件真正卸载时 canvas 随之被回收，上下文由浏览器释放。
       }
       gl = null
     },

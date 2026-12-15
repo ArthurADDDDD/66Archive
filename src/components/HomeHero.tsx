@@ -6,6 +6,7 @@ import { RotatingAvatar } from './RotatingAvatar'
 import { useSiteCopy, useSiteText } from './LiveContentProvider'
 import dynamic from 'next/dynamic'
 import { eraColors } from '@/config/site'
+import { MosaicSplash } from './mosaic/MosaicSplash'
 
 /**
  * 就地订阅表单照常服务端渲染（首屏 HTML 里就有，不跳），但 JS 单独成块：
@@ -101,7 +102,7 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
           </div>
         </div>
 
-        <div className="ui-reveal ui-delay-1">
+        <div className="ui-reveal ui-delay-1 relative">
           <div
             className="home-hero__orbit relative mx-auto aspect-square w-full max-w-[300px] select-none sm:max-w-[440px]"
             data-pressed={pressed ? 'true' : 'false'}
@@ -131,6 +132,11 @@ export function HomeHero({ nowYear, historyYears }: { nowYear: string; historyYe
                 style={{ left, top, color, background: color }}
               />
             ))}
+          </div>
+          {/* 开屏：每个会话第一次进首页播一次。设了「下次自动跳过」的人，头像下方会多一个「重看开屏」。
+              绝对定位，按钮出现时不挤动首屏。 */}
+          <div className="pointer-events-none absolute inset-x-0 -bottom-2 flex justify-center">
+            <MosaicSplash className="pointer-events-auto" />
           </div>
         </div>
       </div>

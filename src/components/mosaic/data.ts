@@ -1,0 +1,87 @@
+/**
+ * 照片马赛克的数据格式与两个轻量工具（取 data.json、判断 WebGL2）。
+ *
+ * 单独成文件，是为了让首页的开屏开关（MosaicSplash）不必为了「要不要显示」就把整个
+ * WebGL 引擎打进首页的包里——引擎只在真的要播时才按需加载。
+ * 数据由 scripts/mosaic-build.ts 在构建期生成到 public/mosaic/。
+ */
+
+export type MosaicKind = 'live' | 'video' | 'photo'
+
+export interface MosaicItem {
+  id: string
+  /** 原样的日期字符串（照片可能只有年份） */
+  d: string
+  /** 标题 */
+  t: string
+  k: MosaicKind
+  /** 站内链接：条目 /e/<id>/，照片 /gallery/?photo=<id> */
+  u: string
+  /** 预览图地址（远程封面走站内统一的图片代理，本地图用已有的派生文件） */
+  p: string
+  /** 宽高比 w/h */
+  r: number
+}
+
+export interface MosaicLayout {
+  cols: number
+  rows: number
+  count: number
+  /** 每格三个数：列、行、方块序号；已按贴的先后排好 */
+  cells: number[]
+  /** 与 cells 同序的日期（2010-01-01 起的天数，非递减） */
+  days: number[]
+}
+
+export interface MosaicData {
+  version: string
+  tile: number
+  atlasSize: number
+  perRow: number
+  perAtlas: number
+  /** 文件名带内容哈希，可以长期缓存 */
+  atlases: string[]
+  /** 手机版只用前这么多块（只需加载前几张图集） */
+  mobileTiles: number
+  /** 最早一项到最新一条条目的天数（含首尾） */
+  nights: number
+  items: MosaicItem[]
+  layouts: { desktop: MosaicLayout; mobile: MosaicLayout }
+}
+
+/** 资源目录，带结尾斜杠 */
+export const MOSAIC_BASE = '/mosaic/'
+
+/**
+ * 取 data.json。文件名固定，所以每次都向服务器确认一下有没有更新（no-cache 会带上条件请求，
+ * 没变时只回 304）；图集文件名带哈希，不用操心。取不到、格式不对一律返回 null。
+ */
+export async function loadMosaicData(signal?: AbortSignal): Promise<MosaicData | null> {
+  try {
+    const res = await fetch(`${MOSAIC_BASE}data.json`, { cache: 'no-cache', signal })
+    if (!res.ok) return null
+    const data = (await res.json()) as MosaicData
+    const ok =
+      Array.isArray(data?.items) &&
+      data.items.length > 0 &&
+      Array.isArray(data.atlases) &&
+      data.atlases.length > 0 &&
+      Array.isArray(data.layouts?.desktop?.cells) &&
+      Array.isArray(data.layouts?.mobile?.cells)
+    return ok ? data : null
+  } catch {
+    return null
+  }
+}
+
+/** 浏览器能不能建 WebGL2 上下文。试建的那个随即释放，不占名额。 */
+export function supportsWebGL2(): boolean {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2')
+    if (!gl) return false
+    gl.getExtension('WEBGL_lose_context')?.loseContext()
+    return true
+  } catch {
+    return false
+  }
+}

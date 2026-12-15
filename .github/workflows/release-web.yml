@@ -53,6 +53,15 @@ jobs:
           echo "SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)" >> "$GITHUB_ENV"
           echo "CONTENT_BAKE_SHA256=$(cat .local/release/baked-content.json.sha256)" >> "$GITHUB_ENV"
           echo "WEB_IMAGE_REPOSITORY=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/66archive-web-releases" >> "$GITHUB_ENV"
+      # 首页开屏马赛克的方块缓存：scripts/mosaic-build.ts 先查缓存，缺的才去下载远程封面并写回这里。
+      # key 随条目与画廊清单变化；新 key 没命中时用最近一份打底，只补下新增的封面。
+      - name: Cache mosaic tiles
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/mosaic-tiles
+          key: mosaic-tiles-${{ hashFiles('data/entries/**', 'data/reports/gallery-photos.yaml') }}
+          restore-keys: |
+            mosaic-tiles-
       - name: Build production site from the frozen input only
         env:
           CONTENT_BAKE_FILE: ${{ github.workspace }}/.local/release/baked-content.json

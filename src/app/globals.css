@@ -1091,3 +1091,15 @@ button:not(:disabled):active,
   /* 年份未定：中性灰。给它一个时期色等于替它认领了一个时期。 */
   --era-unknown: #7c8296;
 }
+
+/* 首页开屏（components/mosaic/MosaicSplashOverlay）期间，整页被一层 backdrop-blur 盖住。
+   底下还在转的轨道、呼吸灯会让这层模糊每帧重算一遍整屏，所以先把底下的 CSS 动画停住；
+   开屏自己的动画照常。关掉开屏后属性移除，动画从原处继续。 */
+html[data-mosaic-splash] body * {
+  animation-play-state: paused !important;
+}
+
+html[data-mosaic-splash] [data-mosaic-splash-root],
+html[data-mosaic-splash] [data-mosaic-splash-root] * {
+  animation-play-state: running !important;
+}

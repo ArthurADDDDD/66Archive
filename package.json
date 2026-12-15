@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/icons/generate-site-icons.mjs && npm run index:popular && next dev",
-    "build": "node scripts/icons/generate-site-icons.mjs && npm run validate && npm run index:popular && npm run gallery:optimize && npm run covers:optimize && next build",
+    "build": "node scripts/icons/generate-site-icons.mjs && npm run validate && npm run index:popular && npm run gallery:optimize && npm run covers:optimize && npm run mosaic:build && next build",
     "index:popular": "tsx scripts/popular-index-build.ts",
     "start": "next start",
     "lint": "eslint .",
@@ -45,6 +45,7 @@
     "test:covers": "node --import tsx scripts/test-responsive-cover.tsx && python3 scripts/test-cover-resource-audit.py",
     "audit:covers": "python3 scripts/audit-cover-resources.py",
     "covers:optimize": "tsx scripts/entry-covers-optimize.ts",
+    "mosaic:build": "tsx scripts/mosaic-build.ts",
     "test:game-chapters": "node --import tsx scripts/test-game-chapters.ts",
     "test:game-footage": "node --import tsx scripts/test-game-footage.ts",
     "test:game-recordings": "node --import tsx scripts/test-game-recordings.ts",

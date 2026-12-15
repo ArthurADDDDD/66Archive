@@ -1,24 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { useRouter } from 'next/navigation'
-import { palette } from '@/config/site'
-import {
-  createMosaic,
-  readParams,
-  type MosaicHandle,
-  type MosaicPhase,
-  type TunableKey,
-} from './engine'
-
-const BASE = '/mosaic/'
-const KIND_LABELS = { live: '直播', video: '视频', photo: '画廊' } as const
-
-/** 站点色板里的十六进制色转成 0–1 浮点，传给着色器 */
-function rgbOf(hex: string): [number, number, number] {
-  const n = parseInt(hex.slice(1), 16)
-  return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
-}
+import { SiteText } from '@/components/SiteText'
+import { readParams, type MosaicHandle, type MosaicPhase, type TunableKey } from './engine'
+import { loadMosaicData, type MosaicData } from './data'
+import { MosaicView } from './MosaicView'
 
 const subscribeNone = () => () => {}
 const readSearch = () => window.location.search
@@ -97,119 +84,51 @@ function TunePanel({ handle }: { handle: MosaicHandle | null }) {
 }
 
 /**
- * 照片马赛克舞台：把 WebGL 引擎（engine.ts）挂进一块容器，容器高度由页面给定，
- * 字形在里面 contain 居中。卸载时引擎负责释放 rAF、监听器与 GL 资源。
+ * /mosaic/ 页的舞台：取 data.json 后挂上 MosaicView，容器高度由这里给定，字形在里面 contain 居中。
+ * 「跳过」直接跳到成品；地址栏加 tune=1 出现调参面板。首页开屏见 MosaicSplash。
  */
 export function MosaicStage({ label }: { label: string }) {
-  const stageRef = useRef<HTMLDivElement>(null)
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const stillRef = useRef<HTMLImageElement>(null)
-  const cardRef = useRef<HTMLDivElement>(null)
-  const cardBoxRef = useRef<HTMLDivElement>(null)
-  const cardPhRef = useRef<HTMLDivElement>(null)
-  const cardImgRef = useRef<HTMLImageElement>(null)
-  const cardDateRef = useRef<HTMLDivElement>(null)
-  const cardTitleRef = useRef<HTMLDivElement>(null)
-  const cardKindRef = useRef<HTMLSpanElement>(null)
-  const fpsRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
-  const routerRef = useRef(router)
+  const [data, setData] = useState<MosaicData | null>(null)
   const [handle, setHandle] = useState<MosaicHandle | null>(null)
   const [phase, setPhase] = useState<MosaicPhase>('loading')
   const search = useSyncExternalStore(subscribeNone, readSearch, () => '')
-  const tune = new URLSearchParams(search).get('tune') === '1'
+  const query = useMemo(() => new URLSearchParams(search), [search])
+  const tune = query.get('tune') === '1'
 
   useEffect(() => {
-    routerRef.current = router
-  }, [router])
-
-  useEffect(() => {
-    const stage = stageRef.current
-    const canvas = canvasRef.current
-    const still = stillRef.current
-    const card = cardRef.current
-    const cardBox = cardBoxRef.current
-    const cardPh = cardPhRef.current
-    const cardImg = cardImgRef.current
-    const cardDate = cardDateRef.current
-    const cardTitle = cardTitleRef.current
-    const cardKind = cardKindRef.current
-    if (!stage || !canvas || !still || !card || !cardBox || !cardPh || !cardImg || !cardDate || !cardTitle || !cardKind) return
-    const h = createMosaic({
-      dom: {
-        stage, canvas, still, card, cardBox, cardPh, cardImg, cardDate, cardTitle, cardKind, fps: fpsRef.current,
-      },
-      base: BASE,
-      query: new URLSearchParams(window.location.search),
-      shadowRgb: rgbOf(palette.base).map((v) => v * 0.3) as [number, number, number],
-      stillAlt: label,
-      kindLabels: KIND_LABELS,
-      navigate: (href) => routerRef.current.push(href),
-      onPhase: setPhase,
+    const ac = new AbortController()
+    loadMosaicData(ac.signal).then((d) => {
+      if (d) setData(d)
+      else setPhase('failed')
     })
-    setHandle(h)
-    return () => {
-      h.destroy()
-      setHandle(null)
-    }
-  }, [label])
+    return () => ac.abort()
+  }, [])
 
   return (
     <>
-      <div
-        ref={stageRef}
-        className="relative mx-auto h-[calc(100svh-9.5rem)] min-h-[20rem] w-full"
-      >
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label={label} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={stillRef} alt="" hidden className="absolute max-w-none" draggable={false} />
+      <div className="relative mx-auto h-[calc(100svh-9.5rem)] min-h-[20rem] w-full">
+        {data && (
+          <MosaicView
+            data={data}
+            label={label}
+            className="h-full w-full"
+            query={query}
+            onHandle={setHandle}
+            onPhase={setPhase}
+            onNavigate={(href) => router.push(href)}
+          />
+        )}
         {phase === 'playing' && (
           <button
             type="button"
-            aria-label="跳过"
             className="ui-press absolute bottom-0 right-0 rounded-full border border-line/80 bg-surface/90 px-4 py-2 text-meta text-muted shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur transition-colors hover:border-live/60 hover:text-live"
             onClick={() => handle?.skip()}
           >
-            跳过
+            <SiteText id="home-splash-skip" />
           </button>
         )}
       </div>
-
-      <div
-        ref={cardRef}
-        data-show="false"
-        style={{ display: 'none' }}
-        className="pointer-events-none fixed z-50 w-max max-w-[calc(100vw-24px)] gap-4 rounded-xl border border-line bg-surface/95 p-3 opacity-0 shadow-[0_18px_55px_rgba(0,0,0,0.35)] backdrop-blur transition-opacity duration-150 data-[show=true]:opacity-100"
-      >
-        <div ref={cardBoxRef} className="relative shrink-0 overflow-hidden rounded-lg bg-raised">
-          <div ref={cardPhRef} className="absolute inset-0" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            ref={cardImgRef}
-            alt=""
-            data-loaded="false"
-            className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-150 data-[loaded=true]:opacity-100"
-          />
-        </div>
-        <div className="flex min-w-0 w-40 flex-col justify-between gap-2 sm:w-48">
-          <div className="min-w-0">
-            <div ref={cardDateRef} className="font-mono text-meta text-muted" />
-            <div ref={cardTitleRef} className="mt-1 line-clamp-2 text-body text-ink" />
-          </div>
-          <div className="flex items-center justify-between text-meta text-faint">
-            <span ref={cardKindRef} />
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div
-        ref={fpsRef}
-        style={{ display: 'none' }}
-        className="fixed bottom-4 left-4 z-40 rounded-full border border-line/80 bg-surface/90 px-3 py-1 font-mono text-meta text-muted"
-      />
       {tune && <TunePanel handle={handle} />}
     </>
   )
