@@ -227,7 +227,7 @@
     series: xinling-pishuang
     platform: douyu
     confidence: high
-    duration_min: 183
+    duration_min: 210
     cover: "https://i0.hdslb.com/bfs/archive/0f83fa588e19dba7dcf63bfaccfcfa71590e4237.png"
     games: []
     tags: [心灵砒霜]
@@ -241,7 +241,14 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: "https://www.acfun.cn/v/ac11623266"
+        kind: replay
+        parts: 5
+        status: alive
+        label: "纯净版，开头多了约 32 分钟的开场聊天（P1）"
+        account: acfun-fan-record-house
     contributed_by: data-agent
+    note: "2026-12-15 核：时长由 183 改为 210。A站纯净版 ac11623266 比 B站多一段 P1「砒霜前聊10块钱的」（1928 秒），后面 P2–P5 与 B站纯净版 P1–P4 逐段对上（差 1～2 秒），合计 12598 秒；P1 结尾与 P2 开头、B站 P1 开头是同一画面（同一件衣服、同一条水友提问），是这场紧挨着的开场。原来的 183 是弹幕版长度，没有这段开场。"
 
   - id: 2019-11-13-live-01
     type: live
