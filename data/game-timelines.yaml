@@ -8630,3 +8630,44 @@
     evidence: part_title
   reviewed: '2026-12-15'
   note: '依据录像小屋整场录像（5P）：P1 游戏前聊天，P2 标「太空化学」、画面相符，P3 起是相扑人。'
+- entry: 2017-02-20-live-01
+  basis: https://www.bilibili.com/video/BV1Jx411y77c
+  coverage: complete
+  parts:
+  - page: 1
+    id: 14396439
+    duration_sec: 3212
+  - page: 2
+    id: 14396440
+    duration_sec: 5372
+  - page: 3
+    id: 14396441
+    duration_sec: 5103
+  - page: 4
+    id: 14396442
+    duration_sec: 4452
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: part
+    evidence: thumbnails
+    note: 开场聊天
+  - page: 1
+    at: 00:16:20
+    game: yasuhati
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 00:36:50
+    game: geometry-dash
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 00:47:50
+    kind: break
+    series: xinling-pishuang
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据录像小屋不带弹幕的整场录像（4P）P1 每 30 秒到 2 分钟截帧：16:05 还是摄像头、16:35 八分音符酱登录页；31:30 到 34:00 看别人的视频（不到 5 分钟，并入八分音符酱）；36:35 还是摄像头、37:05 几何冲刺；47:35 还是几何冲刺菜单、48:05 回到摄像头，50:05 起是心灵砒霜来信，P2 起整段心灵砒霜。'
