@@ -1,5 +1,5 @@
 import type { UpdateHistoryItem } from './update-notice'
-import { updateCopyId, type UpdateCategory } from './update-copy'
+import { resolveUpdateCopy, updateCopyId, type UpdateCategory } from './update-copy'
 
 /**
  * 更新记录的 Atom 订阅源（构建期生成，见 `app/updates/feed.xml/route.ts`）。
@@ -60,7 +60,7 @@ export function buildUpdatesFeed(input: UpdatesFeedInput): string {
   const feedUrl = `${origin}/updates/feed.xml`
   const text = (item: UpdateHistoryItem, field: 'title' | 'text') => {
     const edited = overrides.get(updateCopyId(categoryOf(item), item, field))?.trim()
-    return edited ? edited : item[field]
+    return resolveUpdateCopy(categoryOf(item), item, field, edited)
   }
   const newest = items.map((item) => feedTimestamp(item.date)).reduce((max, stamp) => (stamp > max ? stamp : max), '')
 
