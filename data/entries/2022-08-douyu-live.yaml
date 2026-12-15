@@ -801,12 +801,12 @@
     title: 【2022-08-27 17点场】女流66：【女流】156277直播间
     platform: douyu
     confidence: high
-    duration_min: 119
+    duration_min: 239
     cover: "https://sta-op.douyucdn.cn/vod-cover/2022/08/27/9f54d043519a05955f5b5d85c8ba7e02.png"
     sources:
       - url: https://v.douyu.com/show/X3JzMakPGzVvPQro
         kind: replay
         status: alive
     contributed_by: data-agent
-    note: 斗鱼官方直播回看补入
+    note: 斗鱼官方直播回看补入；2026-12-15 核：斗鱼场次记录 15:04 开播，唯一一段回看 17:04 起、长 118:52，开头正好缺一整段约 2 小时的切段；回看首帧是她正在看视频、弹幕滚动的中途画面，不是开场；前后两天也都是 15 点开播。时长按 15:04 至 19:03 计 239 分钟（原 119 只是这段回看的长度）。
     tags: [一起See]
