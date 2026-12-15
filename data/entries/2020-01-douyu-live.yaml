@@ -7,7 +7,7 @@
     duration_min: 247
     cover: "https://tx-free-imgs.acfun.cn/o_1dtj7oojl1h6d105v1he81r3i1j350.jpeg?imageslim"
     games: [shenmue-3]
-    note: "原标题为『游戏前聊10块钱的』。视频 P1 为直播前聊天（28分），P2~6 为《莎木3》主体内容（次日 01-02/01-03 亦为莎木3），标题按主游戏命名。"
+    note: "原标题为『游戏前聊10块钱的』。视频 P1 为直播前聊天（28分），P2~6 为《莎木3》主体内容（次日 01-02/01-03 亦为莎木3），标题按主游戏命名。 2026-12-15 核：补挂录像小屋 BV1GJ411j7b7。投稿标题写「2020.1.2」，6 个分P名都是「2020.1.1」，合计 247 分与本场相同；01-02 那场另有同号投稿 BV1uJ411j726（240 分，分P名 2020.1.2），且发布更早。"
     segments:
       - at: "00:00:00"
         label: "游戏前聊10块钱的"
@@ -41,6 +41,11 @@
       - url: https://v.douyu.com/show/Qyz171mr4R07BJj9
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1GJ411j7b7
+        kind: replay
+        status: alive
+        label: "投稿标题日期误写为 1.2"
+        account: bili-fan-record-house
     contributed_by: data-agent
 
   - id: 2020-01-02-live-01

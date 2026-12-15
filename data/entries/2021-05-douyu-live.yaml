@@ -573,10 +573,14 @@
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV1r64y1d7ME
+        kind: replay
+        status: alive
+        label: "投稿标题日期误写为 5.18"
+        account: bili-fan-record-house
     contributed_by: data-agent
 
-    note: A站页面标题写 2021-05-18，但 P1-P7 内部文件名均为 2021.5.17；结合上传时间，实际直播日期按 2021-05-17 处理。A站将同一场拆为上下两个回放：ac28925305（P1-P4，180.0min）+
-      ac28925578（P5-P7，165.0min），已合并为一场完整直播，时长相加，只计 1 场。
+    note: "A站页面标题写 2021-05-18，但 P1-P7 内部文件名均为 2021.5.17；结合上传时间，实际直播日期按 2021-05-17 处理。A站将同一场拆为上下两个回放：ac28925305（P1-P4，180.0min）+ ac28925578（P5-P7，165.0min），已合并为一场完整直播，时长相加，只计 1 场。 2026-12-15 核：补挂录像小屋 BV1r64y1d7ME。投稿标题写「2021.5.18」（发布当天），7 个分P名都是「2021.5.17」，内容是开场聊天加无尽旅途，合计 345 分与本场相同；05-18 那场是深海迷航。"
 
   - id: 2021-05-18-live-02
     type: live

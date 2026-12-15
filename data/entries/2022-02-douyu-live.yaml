@@ -784,8 +784,13 @@
         kind: replay
         status: alive
         note: "同一场次第 3/3 段（回看列表标题「【2022-02-14 19点场】女流66：怀旧MD经典【龙之弹珠台】」，0:05:16）。斗鱼把长直播按约 2 小时切成多段回看，条目原先只挂了其中一段；2026-09-27 按斗鱼回看分段列表（getShowReplayList）补挂。"
+      - url: https://www.bilibili.com/video/BV1BP4y1F7Vf
+        kind: replay
+        status: alive
+        label: "投稿标题年份误写为 2021"
+        account: bili-fan-record-house
     contributed_by: data-agent
-    note: "斗鱼官方直播回看补入 2026-12-14 核：女流吧当天的直播游戏专贴记的是「龙之弹珠台-革命版 Dragon's Revenge」和「小蛋大冒险 Fantastic Dizzy」两款；斗鱼第 2 段封面是弹珠台，第 3 段封面是小蛋在水下收集星星（右下 027950 分，已经玩了一阵），补上小蛋大冒险。"
+    note: "斗鱼官方直播回看补入 2026-12-14 核：女流吧当天的直播游戏专贴记的是「龙之弹珠台-革命版 Dragon's Revenge」和「小蛋大冒险 Fantastic Dizzy」两款；斗鱼第 2 段封面是弹珠台，第 3 段封面是小蛋在水下收集星星（右下 027950 分，已经玩了一阵），补上小蛋大冒险。 2026-12-15 核：补挂录像小屋 BV1BP4y1F7Vf。投稿标题写「2021.2.14」，但 2022-02-17 才发布，分P名是「2022.2.14-龙之弹珠台」，时长 245 分与本场相同，是这一场的录像。"
     games: [dragon-pinball, fantastic-dizzy]
   - id: 2022-02-26-live-01
     type: live

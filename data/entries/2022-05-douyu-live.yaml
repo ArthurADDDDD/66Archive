@@ -88,7 +88,12 @@
       - url: https://v.douyu.com/show/DrwnvzKZ5dm7PNaX
         kind: replay
         status: alive
-    note: "2026-12-14 核：录像开头约 1.5 小时是筑梦颂（六边形地块放置、得分与剩余板块在变），之后是一方灵田，女流吧当日直播记录也写筑梦颂，补上标签。"
+      - url: https://www.bilibili.com/video/BV1GL4y1c7tS
+        kind: replay
+        status: alive
+        label: "投稿标题年份误写为 2021"
+        account: bili-fan-record-house
+    note: "2026-12-14 核：录像开头约 1.5 小时是筑梦颂（六边形地块放置、得分与剩余板块在变），之后是一方灵田，女流吧当日直播记录也写筑梦颂，补上标签。 2026-12-15 核：补挂录像小屋 BV1GL4y1c7tS。投稿标题写「2021.5.3」，但 2022-05-03 23:49 才发布，分P名是「2022.5.3-一方灵田」，时长 311 分与本场相同，是这一场的录像。"
     contributed_by: data-agent
 
   - id: 2022-05-04-live-01
