@@ -68,7 +68,7 @@
     title: "ALTF4"
     platform: douyu
     confidence: high
-    duration_min: 203
+    duration_min: 240
     cover: "https://i0.hdslb.com/bfs/archive/9103a8a6d9f6d1a23288d4f21f859ee3dafa464b.png"
     games: [alt-f4]
     segments:
@@ -89,6 +89,9 @@
       - at: "02:46:08"
         label: "ALTF4"
         game: alt-f4
+      - at: "03:23:15"
+        label: "ALTF4"
+        game: alt-f4
     sources:
       - url: https://www.bilibili.com/video/BV1w5411K7Dd
         kind: replay
@@ -98,8 +101,10 @@
         kind: replay
         parts: 6
         status: alive
+        label: "少最后一段（B站 P7）"
         account: acfun-fan-record-house
     contributed_by: data-agent
+    note: "2026-12-15 核：时长由 203 改为 240。B站比 A站多最后一段 P7（2224 秒），切片长度与当天其他分 P 相同；游戏右上角的计时器在 B站 P6 结尾是 2:46:55、第 85 号骑士，P7 开头接着就是 2:46:55、85 号，一路走到 P7 结尾的 3:22:50、91 号，是同一局连着玩下来的。B站 7 段合计 240:19。"
 
   - id: 2021-03-04-live-01
     type: live
