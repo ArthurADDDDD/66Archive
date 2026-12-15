@@ -1,6 +1,6 @@
 """收集马赛克要用的图片：画廊照片 + 档案条目封面。
 
-每张图一条记录：key、kind、id、date、title、link，以及 local（仓库内文件）或 remote（要下载的地址）。
+每张图一条记录：key、kind、id、date、type（条目的 live / video，照片没有）、title、link，以及 local（仓库内文件）或 remote（要下载的地址）。
 同一张封面被多条条目共用时只保留日期最早的一条。
 """
 import glob
@@ -59,7 +59,7 @@ def collect():
             continue
         seen.add(norm)
         it = {'key': 'e:' + e['id'], 'kind': 'entry', 'id': e['id'], 'date': str(e['date']),
-              'title': e.get('title') or '', 'link': f"{SITE}/e/{e['id']}/"}
+              'type': e.get('type') or '', 'title': e.get('title') or '', 'link': f"{SITE}/e/{e['id']}/"}
         if c.startswith('/'):
             path = os.path.join(root, 'public', c.lstrip('/'))
             if not os.path.exists(path):

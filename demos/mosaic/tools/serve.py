@@ -10,7 +10,8 @@ import http.server
 import os
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'dist'))
+# 默认只服务 demos/mosaic/dist；第二个参数可指定别的目录（例如站点静态构建 out/，用来预览站内 /mosaic/ 页面）
+ROOT = os.path.realpath(sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'dist'))
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):

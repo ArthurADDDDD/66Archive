@@ -53,3 +53,6 @@ public/icons/site-*.png
 public/favicon.ico
 public/apple-touch-icon.png
 public/apple-touch-icon-precomposed.png
+
+# 照片马赛克页 /mosaic/ 的生成资源（demos/mosaic/tools/build.py --out public/mosaic），中图约 41MB，不进仓库
+/public/mosaic/
