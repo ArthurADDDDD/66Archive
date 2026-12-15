@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fbf8f2">
+<title>女流66</title>
+<link rel="stylesheet" href="mosaic.css">
+</head>
+<body>
+<div id="paper" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<img id="still" alt="" hidden>
+<p class="sr-only">由这些年直播封面和照片拼成的「女流66」四个字。</p>
+
+<div id="loading">正在铺纸<span class="dots"></span></div>
+
+<div id="card" hidden>
+  <div class="card-img"><div class="card-ph"></div><img alt=""></div>
+  <div class="card-meta">
+    <div class="card-date"></div>
+    <div class="card-title"></div>
+    <div class="card-hint"></div>
+  </div>
+</div>
+
+<button id="skip" type="button" hidden>跳过</button>
+<div id="hint" hidden></div>
+
+<button id="gear" type="button" aria-label="调节参数" title="调节参数">⚙︎</button>
+<form id="panel" hidden>
+  <label>贴满用时 <output id="o-dur"></output> 秒
+    <input id="i-dur" type="range" min="8" max="120" step="1">
+  </label>
+  <label>前慢后快 <output id="o-ease"></output>
+    <input id="i-ease" type="range" min="1" max="5" step="0.1">
+  </label>
+  <label>放大镜倍数 <output id="o-mag"></output>
+    <input id="i-mag" type="range" min="0.5" max="5" step="0.1">
+  </label>
+  <div class="row">
+    <button id="replay" type="button">重播</button>
+    <button id="close" type="button">收起</button>
+  </div>
+  <p class="note">用时和快慢改完点「重播」生效，放大镜倍数立即生效。参数会写进地址栏，复制链接就能带着这套参数打开。</p>
+</form>
+
+<div id="fps" hidden></div>
+<script src="mosaic.js"></script>
+</body>
+</html>
