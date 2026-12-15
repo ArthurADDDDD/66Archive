@@ -6320,3 +6320,11 @@
     genres:
       - shooter
       - horror
+
+  - id: spacechem
+    name: 太空化学 SpaceChem
+    aliases:
+      - SpaceChem
+      - 太空化学
+    genres:
+      - puzzle

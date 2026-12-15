@@ -8498,3 +8498,135 @@
     evidence: thumbnails
   reviewed: '2026-12-14'
   note: '依据巴拉蹦吧整场录像（3P）：P1 41:00 还在聊天、42:00 Pragmata 标题画面；P2 10:00 前后 Pragmata 试玩结束、11:00 啵点节奏。'
+- entry: 2017-08-20-live-01
+  basis: https://www.bilibili.com/video/BV1Nx411n71Q
+  coverage: complete
+  parts:
+  - page: 1
+    id: 22266035
+    duration_sec: 2551
+  - page: 2
+    id: 22266033
+    duration_sec: 5760
+  - page: 3
+    id: 22266031
+    duration_sec: 5761
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: spacechem
+    precision: part
+    evidence: part_title
+  - page: 2
+    at: 00:00:00
+    kind: break
+    series: xinling-pishuang
+    precision: part
+    evidence: part_title
+  reviewed: '2026-12-15'
+  note: '依据录像小屋不带弹幕的整场录像（3P）：P1 标「SpaceChem（太空化学）」，画面是她开摄像头玩太空化学；P2 起是心灵砒霜。'
+- entry: 2017-08-21-live-01
+  basis: https://www.bilibili.com/video/BV15x411b7Ea
+  coverage: complete
+  parts:
+  - page: 1
+    id: 22339009
+    duration_sec: 1265
+  - page: 2
+    id: 22339010
+    duration_sec: 5943
+  - page: 3
+    id: 22339008
+    duration_sec: 7210
+  - page: 4
+    id: 22339007
+    duration_sec: 2385
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: spacechem
+    precision: part
+    evidence: part_title
+  - page: 2
+    at: 00:00:00
+    game: human-resource-machine
+    precision: part
+    evidence: part_title
+  reviewed: '2026-12-15'
+  note: '依据录像小屋整场录像（4P）：P1 标「SpaceChem」、画面是太空化学；P2 起是人力资源机器。'
+- entry: 2017-08-25-live-01
+  basis: https://www.bilibili.com/video/BV1Tx41187u9
+  coverage: complete
+  parts:
+  - page: 1
+    id: 22599375
+    duration_sec: 444
+  - page: 2
+    id: 22599373
+    duration_sec: 1645
+  - page: 3
+    id: 22599376
+    duration_sec: 3814
+  - page: 4
+    id: 22599371
+    duration_sec: 5354
+  - page: 5
+    id: 22599378
+    duration_sec: 5354
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: part
+    evidence: part_title
+    note: 游戏前聊10块钱的
+  - page: 2
+    at: 00:00:00
+    game: spacechem
+    precision: part
+    evidence: part_title
+  - page: 3
+    at: 00:00:00
+    game: oxygen-not-included
+    precision: part
+    evidence: part_title
+  reviewed: '2026-12-15'
+  note: '依据录像小屋整场录像（5P）：P1 游戏前聊天，P2 标「太空化学」、画面相符，P3 起是缺氧。'
+- entry: 2017-08-30-live-01
+  basis: https://www.bilibili.com/video/BV1px411t7pd
+  coverage: complete
+  parts:
+  - page: 1
+    id: 22879530
+    duration_sec: 580
+  - page: 2
+    id: 22879533
+    duration_sec: 560
+  - page: 3
+    id: 22879531
+    duration_sec: 4960
+  - page: 4
+    id: 22879529
+    duration_sec: 5520
+  - page: 5
+    id: 22879532
+    duration_sec: 5521
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: part
+    evidence: part_title
+    note: 游戏前聊10块钱的
+  - page: 2
+    at: 00:00:00
+    game: spacechem
+    precision: part
+    evidence: part_title
+  - page: 3
+    at: 00:00:00
+    game: sumoman
+    precision: part
+    evidence: part_title
+  reviewed: '2026-12-15'
+  note: '依据录像小屋整场录像（5P）：P1 游戏前聊天，P2 标「太空化学」、画面相符，P3 起是相扑人。'

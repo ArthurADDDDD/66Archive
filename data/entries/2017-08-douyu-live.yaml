@@ -927,7 +927,7 @@
     confidence: high
     duration_min: 235
     cover: "https://i0.hdslb.com/bfs/archive/19ff4beb578fe26bd6ee2666f251ad26a47f6916.jpg"
-    games: []
+    games: [spacechem]
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
@@ -964,7 +964,7 @@
         parts: 8
         status: alive
         account: acfun-fan-record-house
-    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1Nx411n71Q）比原先挂的弹幕版多出开头约 42.5 分钟，画面是她开着摄像头玩 SpaceChem（太空化学）；音频比对显示弹幕版正好从那份的第 2 段开头开始、到同一处结束，两份前后完全重合。时长由 192 改为 235 分，分段时间相应后移。"
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1Nx411n71Q）比原先挂的弹幕版多出开头约 42.5 分钟，画面是她开着摄像头玩 SpaceChem（太空化学）；音频比对显示弹幕版正好从那份的第 2 段开头开始、到同一处结束，两份前后完全重合。时长由 192 改为 235 分，分段时间相应后移。 2026-12-15 核：开头约 42 分钟玩的是太空化学（SpaceChem），录像小屋分 P 标题与画面一致，补上游戏标签。"
     contributed_by: data-agent
 
   - id: 2017-08-21-live-01
@@ -975,7 +975,7 @@
     confidence: high
     duration_min: 280
     cover: "https://i0.hdslb.com/bfs/archive/568c187b3c5b0996f5de06998d114c463474690f.png"
-    games: [human-resource-machine]
+    games: [spacechem, human-resource-machine]
     segments:
       - at: "00:00:00"
         label: "P1-8.21-SpaceChem"
@@ -1011,6 +1011,7 @@
         parts: 12
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-15 核：录像小屋整场录像 P1「SpaceChem」那一段画面是太空化学（SpaceChem），补上游戏标签和时间轴。"
     contributed_by: data-agent
 
   - id: 2017-08-22-live-01
@@ -1097,7 +1098,7 @@
     confidence: high
     duration_min: 277
     cover: "https://i0.hdslb.com/bfs/archive/0d5155dcbc73d666c04aa58dd367b40f5bd77fa8.png"
-    games: [oxygen-not-included]
+    games: [spacechem, oxygen-not-included]
     segments:
       - at: "00:00:00"
         label: "P1-8.25-游戏前聊10块钱的"
@@ -1131,6 +1132,7 @@
         parts: 11
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-15 核：录像小屋整场录像 P2「太空化学」那一段画面是太空化学（SpaceChem），补上游戏标签和时间轴。"
     contributed_by: data-agent
 
   - id: 2017-08-26-live-01
@@ -1277,7 +1279,7 @@
     confidence: high
     duration_min: 285
     cover: "https://i0.hdslb.com/bfs/archive/a824c81974dee9e18566907bedbdc6c126494bd9.png"
-    games: [sumoman]
+    games: [spacechem, sumoman]
     segments:
       - at: "00:00:00"
         label: "P1-8.30-游戏前聊10块钱的"
@@ -1315,4 +1317,5 @@
         parts: 13
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-15 核：录像小屋整场录像 P2「太空化学」那一段画面是太空化学（SpaceChem），补上游戏标签和时间轴。"
     contributed_by: data-agent
