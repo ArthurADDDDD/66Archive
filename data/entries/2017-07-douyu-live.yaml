@@ -380,51 +380,60 @@
     series: xinling-pishuang
     platform: douyu
     confidence: high
-    duration_min: 213
+    duration_min: 235
     cover: "https://i0.hdslb.com/bfs/archive/19968a09e5a102747e10adb5f44b1fa281df9be1.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "砒霜前聊"
+      - at: "00:20:17"
         label: "P1-7.17-心灵砒霜弹幕版"
-      - at: "00:14:10"
+      - at: "00:34:27"
         label: "P2-7.17-心灵砒霜弹幕版"
-      - at: "00:28:20"
+      - at: "00:48:37"
         label: "P3-7.17-心灵砒霜弹幕版"
-      - at: "00:42:30"
+      - at: "01:02:47"
         label: "P4-7.17-心灵砒霜弹幕版"
-      - at: "00:56:40"
+      - at: "01:16:57"
         label: "P5-7.17-心灵砒霜弹幕版"
-      - at: "01:10:51"
+      - at: "01:31:08"
         label: "P6-7.17-心灵砒霜弹幕版"
-      - at: "01:25:01"
+      - at: "01:45:18"
         label: "P7-7.17-心灵砒霜弹幕版"
-      - at: "01:39:11"
+      - at: "01:59:28"
         label: "P8-7.17-心灵砒霜弹幕版"
-      - at: "01:53:22"
+      - at: "02:13:39"
         label: "P9-7.17-心灵砒霜弹幕版"
-      - at: "02:07:33"
+      - at: "02:27:50"
         label: "P10-7.17-心灵砒霜弹幕版"
-      - at: "02:21:45"
+      - at: "02:42:02"
         label: "P11-7.17-心灵砒霜弹幕版"
-      - at: "02:35:55"
+      - at: "02:56:12"
         label: "P12-7.17-心灵砒霜弹幕版"
-      - at: "02:50:06"
+      - at: "03:10:23"
         label: "P13-7.17-心灵砒霜弹幕版"
-      - at: "03:04:17"
+      - at: "03:24:34"
         label: "P14-7.17-心灵砒霜弹幕版"
-      - at: "03:18:29"
+      - at: "03:38:46"
         label: "P15-7.17-心灵砒霜弹幕版"
     sources:
+      - url: https://www.bilibili.com/video/BV1ix411B7mu
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开场聊天开始"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1cx411i7Ae
         kind: replay
         status: alive
+        label: "弹幕版，开场聊天后约 20 分钟起"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac3862468"
         kind: replay
         parts: 15
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1ix411B7mu，开场聊天 + 正片共约 235 分钟）比原先挂的弹幕版长约 22 分钟。音频比对显示弹幕版从那份开场聊天的第 20 分钟左右开始、一直连续到那份结束前约 2 分钟，中间完全重合。时长由 213 改为 235 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2017-07-18-live-01
