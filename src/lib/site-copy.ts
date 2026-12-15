@@ -209,7 +209,7 @@ export const SITE_COPY: SiteCopy = {
     // title 是页面上那一行提问；lede 留空（数据页每节自带图注，不需要引子）。
     { id: 'stats-q-recorded', eyebrow: '', title: '已收录直播有多少？', lede: '' },
     { id: 'stats-q-busiest-year', eyebrow: '', title: '哪一年留下的记录最多？', lede: '' },
-    { id: 'stats-q-longest-games', eyebrow: '', title: '哪些游戏陪得最久？', lede: '' },
+    { id: 'stats-q-related-footage', eyebrow: '', title: '哪些游戏的相关录像最长？', lede: '' },
     { id: 'stats-q-returning-games', eyebrow: '', title: '哪些游戏，隔了几年还会回来？', lede: '' },
     { id: 'stats-q-eras', eyebrow: '', title: '时代如何变化？', lede: '' },
     { id: 'stats-q-longest-series', eyebrow: '', title: '哪些节目坚持得最久？', lede: '' },
@@ -397,8 +397,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'stats-busiest-summary', group: '数据页', label: '哪一年最多 · 观察', vars: ['year', 'count'], text: '最多的一年是 {year} 年，留下了 {count} 条记录。' },
     { id: 'stats-busiest-gaps', group: '数据页', label: '哪一年最多 · 观察（有空白年份时接在后面）', vars: ['years'], text: '{years} 年目前没有保存下来的站内录像。' },
     { id: 'stats-busiest-full', group: '数据页', label: '哪一年最多 · 观察（每年都有记录时接在后面）', text: '档案覆盖到的每一年都至少留下了一条记录。' },
-    { id: 'stats-longest-sessions', group: '数据页', label: '陪得最久的游戏 · 观察（按场次）', vars: ['name', 'sessions'], text: '播得最多的是「{name}」，{sessions} 场。' },
-    { id: 'stats-longest-footage-hint', group: '数据页', label: '陪得最久的游戏 · 时长说明', text: '按场次排序，条形是相关录像的大致时长，包含聊天和休息。' },
+    { id: 'stats-related-footage-order-hint', group: '数据页', label: '游戏相关录像时长 · 排序说明', text: '按已归属的相关录像时长从长到短排列，包含聊天和休息，未拆分的时长不计入排名。' },
     { id: 'stats-eras-chart-title', group: '数据页', label: '时代变化 · 柱状图标题', text: '一年一根柱子，颜色就是当时的主场' },
     { id: 'stats-eras-summary', group: '数据页', label: '时代变化 · 观察', vars: ['douyuLast', 'douyinFirst'], text: '视频时期靠录像，斗鱼时期靠直播。斗鱼最后一场停在 {douyuLast}，抖音第一场是 {douyinFirst}；' },
     { id: 'stats-eras-interim', group: '数据页', label: '时代变化 · 观察（过渡期有 B 站场次时接在后面）', vars: ['count'], text: '中间隔了大半年，但那段时间并不是空的——档案里还留着 {count} 场 B 站的夜话和话疗。' },

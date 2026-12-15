@@ -25,6 +25,7 @@ assert.equal(notice.updates.length, 3, '一次聚合近 30 天的多个功能')
 assert.deepEqual(notice.tags, ['游戏', '录像', '提醒', '画廊'], '标签合并去重')
 assert.equal(shouldShowUpdateNotice(null, notice), true, '首次访问显示')
 assert.equal(shouldShowUpdateNotice(notice.version, notice), false, '同版本重复访问不再显示')
+assert.equal(shouldShowUpdateNotice('2026-10-20:removed-fix', notice), false, '删除较新的普通修复公告不会重新推送旧功能')
 
 const next = getUpdateNotice(new Date(2026, 9, 20), [
   { date: '2026-10-20', source: 'feature-3', title: '下一版功能', text: '已开放' },
@@ -63,7 +64,9 @@ assert.deepEqual(history.map((entry) => entry.category), ['功能', '收录', '�
 const completeHistory = getUpdateHistory()
 const expectedFeatureCount = SITE_UPDATES.length + HISTORICAL_FEATURE_UPDATES.length
 const expectedArchiveCount = ARCHIVE_UPDATES.length + HISTORICAL_ARCHIVE_UPDATES.length
-assert.ok(HISTORICAL_FEATURE_UPDATES.length >= 35 && HISTORICAL_ARCHIVE_UPDATES.length >= 15, '历史不能只剩少数几条')
+assert.ok(HISTORICAL_FEATURE_UPDATES.length >= 20 && HISTORICAL_ARCHIVE_UPDATES.length >= 15, '历史仍覆盖主要功能与补档')
+assert.ok(!completeHistory.some(item => ['ed51b295', '32a34cfa', '05276fe2'].includes(item.source ?? '')), '普通修复不进入公开公告')
+assert.ok(completeHistory.some(item => item.source === '08a0a119'), '保留真正新增的照片与直播关联功能')
 assert.equal(completeHistory.filter(item => item.category === '功能').length, expectedFeatureCount)
 assert.equal(completeHistory.filter(item => item.category === '收录').length, expectedArchiveCount)
 const ids = new Set<string>()

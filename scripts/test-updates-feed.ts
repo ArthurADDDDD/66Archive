@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { getUpdateHistory, type UpdateHistoryItem } from '../src/lib/update-notice'
-import { updateCopyId } from '../src/lib/update-copy'
+import { resolveUpdateCopy, updateCopyId } from '../src/lib/update-copy'
 import { buildUpdatesFeed, escapeXml, feedTimestamp, updateAnchor } from '../src/lib/updates-feed'
 
 /** 够用的良构检查：标签配对、属性引号、实体合法、无未转义的 < &。 */
@@ -75,3 +75,7 @@ const anchors = history.map(updateAnchor)
 assert.equal(new Set(anchors).size, anchors.length, '页面锚点必须唯一')
 assert.ok(anchors.every((a) => /^[A-Za-z0-9_-]+$/.test(a)))
 console.log(`updates-feed: ok (${history.length} entries)`)
+
+const revised = history.find(item => item.source?.startsWith('34eddfc5'))!
+assert.equal(resolveUpdateCopy('feature', revised, 'title', '新直播收得更快、更全'), revised.title, '旧基线不能覆盖本次校订')
+assert.equal(resolveUpdateCopy('feature', revised, 'title', '维护者自定义标题'), '维护者自定义标题', '保留不同于旧基线的现场编辑')

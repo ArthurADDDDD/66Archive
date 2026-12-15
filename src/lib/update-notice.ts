@@ -55,7 +55,12 @@ export function getUpdateNotice(
 
 /** Deterministic predicate for repeat visits and newer feature announcements. */
 export function shouldShowUpdateNotice(seenVersion: string | null, notice: UpdateNoticeData | null): boolean {
-  return notice !== null && seenVersion !== notice.version
+  if (notice === null || seenVersion === notice.version) return false
+  // 删除过去的修复公告不应把更早已读的功能重新推送给访客。
+  const seenDate = seenVersion?.split(':', 1)[0]
+  const noticeDate = notice.version.split(':', 1)[0]
+  if (seenDate && Number.isFinite(utcDay(seenDate)) && seenDate > noticeDate) return false
+  return true
 }
 
 /** The archive viewer includes every logged feature and collection update, even older than 30 days. */

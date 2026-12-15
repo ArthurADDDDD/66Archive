@@ -18,6 +18,7 @@ import {
 } from '../src/lib/game-time'
 import { visibleGameIds } from '../src/lib/games'
 import {
+  rankGamesByRelatedFootage,
   coverageLabel,
   footageApproxLabel,
   footageIncomplete,
@@ -381,3 +382,16 @@ assert.equal(GameTimeline.safeParse({ entry: 'e1', basis: BV, coverage: 'partial
 }
 
 console.log('OK  game-time 契约与计算测试通过')
+
+// 数据页排行：场次多但录像短不能排在录像长的前面，未知上限也不能改变排名。
+{
+  const profiles = [
+    { id: 'frequent', sessions: 50, timeView: { associatedMinutes: 60, upperMinutes: 900 } },
+    { id: 'long', sessions: 2, timeView: { associatedMinutes: 180, upperMinutes: 180 } },
+    { id: 'unknown', sessions: 80, timeView: { associatedMinutes: 0, upperMinutes: 5000 } },
+    { id: 'medium', sessions: 10, timeView: { associatedMinutes: 120, upperMinutes: 600 } },
+  ]
+  assert.deepEqual(rankGamesByRelatedFootage(profiles, 8).map(p => p.id), ['long', 'medium', 'frequent'])
+  assert.deepEqual(rankGamesByRelatedFootage(profiles, 2).map(p => p.id), ['long', 'medium'])
+  assert.equal(profiles[0].id, 'frequent', '排序不应修改原始数据')
+}

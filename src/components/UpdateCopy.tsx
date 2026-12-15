@@ -1,7 +1,7 @@
 'use client'
 
 import { useSiteText } from './LiveContentProvider'
-import { updateCopyId, type UpdateCategory, type UpdateCopyEntry, type UpdateField } from '@/lib/update-copy'
+import { resolveUpdateCopy, updateCopyId, type UpdateCategory, type UpdateCopyEntry, type UpdateField } from '@/lib/update-copy'
 
 /**
  * The update schedule (date, type, release identity) stays curated in code;
@@ -13,5 +13,5 @@ export function UpdateCopy({ category, entry, field }: {
   field: UpdateField
 }) {
   const text = useSiteText(updateCopyId(category, entry, field))
-  return <>{text}</>
+  return <>{resolveUpdateCopy(category, entry, field, text)}</>
 }
