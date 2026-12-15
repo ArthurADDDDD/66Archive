@@ -27,22 +27,25 @@
     series: xinling-pishuang
     platform: douyu
     confidence: high
-    duration_min: 201
+    duration_min: 204
     cover: "https://i0.hdslb.com/bfs/archive/21dd738c579b6f365c67cfbe46d9ecb2ab94608a.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开场聊天"
+      - at: "00:03:50"
         label: "P1-12.4-心灵砒霜-弹幕版"
-      - at: "00:56:05"
+      - at: "00:59:55"
         label: "P2-12.4-心灵砒霜-弹幕版"
-      - at: "02:13:27"
+      - at: "02:17:17"
         label: "P3-12.4-心灵砒霜-弹幕版"
     sources:
       - url: https://www.bilibili.com/video/BV1Bs411Y7by
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "弹幕版，开播后约 4 分钟起"
       - url: "https://www.acfun.cn/v/ac3305136"
         kind: replay
         parts: 3
@@ -53,6 +56,12 @@
         status: alive
         account: youku-official
         note: "她本人优酷号《女流【心灵砒霜】石家家谱更新至5.0》，上传 2016-12-05 08:56，时长 201:13（2026-09-23 频道页实测）。归属依据：同题，时长 201 分一致。"
+      - url: https://www.bilibili.com/video/BV11s411Y7kr
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开播开始"
+        account: bili-fan-record-house
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV11s411Y7kr，3 段共约 204 分钟）从开场聊天开始，比原先挂的弹幕版（BV1Bs411Y7by）多出开头约 4 分钟；音频比对显示弹幕版从那份第 1 段约 4 分钟处开始，此后两份连续重合到结尾，开头几分钟画面是她本人同一身衣服在聊天。时长按两份合起来的长度由 201 改为 204 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2016-12-05-live-01
@@ -265,20 +274,23 @@
     series: xinling-pishuang
     platform: douyu
     confidence: high
-    duration_min: 184
+    duration_min: 189
     cover: "https://i0.hdslb.com/bfs/archive/e44bb86b15fe23f0205430a0d20a83df0c5f5cb9.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开场聊天"
+      - at: "00:04:40"
         label: "P1-12.11-心灵砒霜-弹幕版"
-      - at: "01:39:30"
+      - at: "01:44:10"
         label: "P2-12.11-心灵砒霜-弹幕版"
     sources:
       - url: https://www.bilibili.com/video/BV1Gs411e7bh
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "弹幕版，开播后约 5 分钟起"
       - url: "https://www.acfun.cn/v/ac3324519"
         kind: replay
         parts: 2
@@ -289,6 +301,12 @@
         status: alive
         account: youku-official
         note: "她本人优酷号《女流【心灵砒霜】家谱附录曝光：事已至此》，上传 2016-12-12 09:06，时长 183:54（2026-09-23 频道页实测）。归属依据：上传次日，时长 184 分与档案一致。"
+      - url: https://www.bilibili.com/video/BV1us411e7up
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开播开始"
+        account: bili-fan-record-house
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1us411e7up，3 段共约 189 分钟）从开场聊天开始，比原先挂的弹幕版（BV1Gs411e7bh）多出开头约 5 分钟；音频比对显示弹幕版从那份第 1 段约 5 分钟处开始，此后两份连续重合，弹幕版结束时那份还多出不到 1 分钟，开头几分钟画面是她本人同一身衣服在聊天。时长按两份合起来的长度由 184 改为 189 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2016-12-12-live-02
@@ -502,7 +520,7 @@
         status: alive
         account: youku-official
         note: "她本人优酷号《女流【心灵砒霜】得病之后的砒霜额外毒》，上传 2016-12-21 12:37，时长 194:20（2026-09-23 频道页实测）。归属依据：上传两天后，时长 194 分与档案 195 分一致。"
-    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1Gs411a7x8）从开场聊天开始，比原先挂的弹幕版多出开头约 11 分钟；音频比对显示弹幕版从那份第 1 段中间开始，此后两份连续重合到结尾。时长按两份合起来的范围由 195 改为 207 分，分段时间相应后移。"
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1Gs411a7x8）从开场聊天开始，比原先挂的弹幕版多出开头约 11 分钟；音频比对显示弹幕版从那份第 1 段中间开始，此后两份连续重合，弹幕版结束时那份还多出约 2 分钟。时长按两份合起来的范围由 195 改为 207 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2016-12-21-live-01
@@ -627,22 +645,25 @@
     series: xinling-pishuang
     platform: douyu
     confidence: high
-    duration_min: 196
+    duration_min: 202
     cover: "https://i0.hdslb.com/bfs/archive/aa4afdcc8630eceb2118420293716fd7dc769e88.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开场聊天"
+      - at: "00:05:05"
         label: "P1-12.25-心灵砒霜-弹幕版"
-      - at: "01:06:38"
+      - at: "01:11:43"
         label: "P2-12.25-心灵砒霜-弹幕版"
-      - at: "02:10:29"
+      - at: "02:15:34"
         label: "P3-12.25-心灵砒霜-弹幕版"
     sources:
       - url: https://www.bilibili.com/video/BV11s411a7do
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "弹幕版，开播后约 5 分钟起"
       - url: "https://www.acfun.cn/v/ac3358586"
         kind: replay
         parts: 3
@@ -653,6 +674,12 @@
         status: alive
         account: youku-official
         note: "她本人优酷号《女流【心灵砒霜】大家圣诞快乐呀！》，上传 2017-10-31 17:14，时长 195:27（2026-09-23 频道页实测）。归属依据：圣诞砒霜，时长 195:27 与档案 196 分一致（2017-10-31 才上传）。"
+      - url: https://www.bilibili.com/video/BV1Cs411a7V7
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开播开始"
+        account: bili-fan-record-house
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1Cs411a7V7，3 段共约 202 分钟）从开场聊天开始，比原先挂的弹幕版（BV11s411a7do）多出开头约 5 分钟；音频比对显示弹幕版从那份第 1 段约 5 分钟处开始，此后两份连续重合，弹幕版结束时那份还多出约 2 分钟，开头几分钟画面是她本人同一身衣服在聊天。时长按两份合起来的长度由 196 改为 202 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2016-12-27-live-01

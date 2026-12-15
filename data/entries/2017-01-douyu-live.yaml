@@ -39,27 +39,36 @@
     title: "【心灵砒霜】新年第一剂"
     platform: douyu
     confidence: high
-    duration_min: 226
+    duration_min: 231
     cover: "https://i0.hdslb.com/bfs/archive/4564f5d43eca1424843622fd12ad36e5db13b8d3.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开场聊天"
+      - at: "00:04:40"
         label: "P1-1.2-心灵砒霜-弹幕版"
-      - at: "01:20:35"
+      - at: "01:25:15"
         label: "P2-1.2-心灵砒霜-弹幕版"
-      - at: "02:26:48"
+      - at: "02:31:28"
         label: "P3-1.2-心灵砒霜-弹幕版"
     sources:
       - url: https://www.bilibili.com/video/BV14s411Y7GT
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "弹幕版，开播后约 5 分钟起"
       - url: "https://www.acfun.cn/v/ac3378069"
         kind: replay
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV13s411Y7Gy
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开播开始"
+        account: bili-fan-record-house
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV13s411Y7Gy，3 段共约 231 分钟）从开场聊天开始，比原先挂的弹幕版（BV14s411Y7GT）多出开头约 5 分钟；音频比对显示弹幕版从那份第 1 段约 5 分钟处开始，此后两份连续重合到结尾，开头几分钟画面是她本人同一身衣服在聊天。时长按两份合起来的长度由 226 改为 231 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2017-01-03-live-01

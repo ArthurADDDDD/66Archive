@@ -161,27 +161,36 @@
     series: xinling-pishuang
     platform: douyu
     confidence: high
-    duration_min: 185
+    duration_min: 192
     cover: "https://i0.hdslb.com/bfs/archive/0814f3441f4f56dc8c3a02bef34355eec3bab555.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开场聊天"
+      - at: "00:05:18"
         label: "P1-5.7-心灵砒霜-弹幕版"
-      - at: "01:09:58"
+      - at: "01:15:16"
         label: "P2-5.7-心灵砒霜-弹幕版"
-      - at: "02:10:52"
+      - at: "02:16:10"
         label: "P3-5.7-心灵砒霜-弹幕版"
     sources:
       - url: https://www.bilibili.com/video/BV1kx411m7q9
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "弹幕版，开播后约 5 分钟起"
       - url: "https://www.acfun.cn/v/ac3686402"
         kind: replay
         parts: 3
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV1zx411m7Pr
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开播开始"
+        account: bili-fan-record-house
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1zx411m7Pr，3 段共约 192 分钟）从开场聊天开始，比原先挂的弹幕版（BV1kx411m7q9）多出开头约 5 分钟；音频比对显示弹幕版从那份第 1 段约 5 分钟处开始，此后两份连续重合，弹幕版结束时那份还多出约 2.5 分钟，开头几分钟画面是她本人同一身衣服在聊天。时长按两份合起来的长度由 185 改为 192 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2017-05-09-live-01
@@ -612,6 +621,12 @@
         parts: 4
         status: alive
         account: acfun-fan-record-house
+      - url: https://www.bilibili.com/video/BV1hx411Y7rB
+        kind: replay
+        status: alive
+        label: "不带弹幕的版本"
+        account: bili-fan-record-house
+    note: "2026-12-15 核：补挂录像小屋另一份不带弹幕的录像（BV1hx411Y7rB）。音频比对显示它与原先挂的弹幕版同一处开始，只在结尾多约 2 分钟，时长不改。"
     contributed_by: data-agent
 
   - id: 2017-05-24-live-01
