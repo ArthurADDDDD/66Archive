@@ -952,16 +952,18 @@
         kind: replay
         status: alive
         account: bili-fan-record-house
+        label: "最后 25 分（19:49 起到下播）"
       - url: "https://www.acfun.cn/v/ac40235986"
         kind: replay
         parts: 1
         status: alive
         account: acfun-fan-record-house
+        label: "17:22 起到下播"
       - url: https://v.douyu.com/show/3rob7jO1LypMgkZl
         kind: replay
         status: alive
         label: "斗鱼回看只剩 19:07 起最后约 67 分"
-    note: "2026-12-14 核：斗鱼这场 15:07 开播，回看只剩 19 点场一段（19:07–20:14）；封面与 A站、B站录像同款「游戏：深海迷航1」字样，是同一场的末段，已挂。"
+    note: "2026-12-14 核：斗鱼这场 15:07 开播，回看只剩 19 点场一段（19:07–20:14）；封面与 A站、B站录像同款「游戏：深海迷航1」字样，是同一场的末段，已挂。2026-12-16 核：斗鱼回看与 A站逐帧对上（A站秒数＝回看秒数＋6275；深度、氧气、基地电量读数和最后的「确定要退出游戏吗」对话框都一致），A站从 17:22:30 启动游戏一直录到 20:14:29 退回主菜单下播，不是被截断的末段；B站是 A站最后 25 分。15:07–17:22 约 135 分没有存世录像，开播时刻只有斗鱼场次记录一处来源，时长暂按 A站 172 分。"
     contributed_by: data-agent
 
   - id: 2022-12-23-live-01
