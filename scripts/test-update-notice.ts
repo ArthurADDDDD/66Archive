@@ -25,6 +25,7 @@ assert.equal(notice.updates.length, 3, '一次聚合近 30 天的多个功能')
 assert.deepEqual(notice.tags, ['游戏', '录像', '提醒', '画廊'], '标签合并去重')
 assert.equal(shouldShowUpdateNotice(null, notice), true, '首次访问显示')
 assert.equal(shouldShowUpdateNotice(notice.version, notice), false, '同版本重复访问不再显示')
+assert.equal(shouldShowUpdateNotice('2026-10-20:removed-fix', notice), false, '删除较新的普通修复公告不会重新推送旧功能')
 
 const next = getUpdateNotice(new Date(2026, 9, 20), [
   { date: '2026-10-20', source: 'feature-3', title: '下一版功能', text: '已开放' },
