@@ -405,27 +405,36 @@
     series: xinling-pishuang
     platform: douyu
     confidence: high
-    duration_min: 246
+    duration_min: 302
     cover: "https://i0.hdslb.com/bfs/archive/5b4cb8e6920e777cce358f1ecb8d5072f6bab05b.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开场聊天、八分音符酱"
+      - at: "00:53:32"
         label: "P1"
-      - at: "01:28:59"
+      - at: "02:22:31"
         label: "P2"
-      - at: "02:54:28"
+      - at: "03:48:00"
         label: "P3"
     sources:
+      - url: https://www.bilibili.com/video/BV1Jx411y77c
+        kind: replay
+        status: alive
+        label: "不带弹幕，含开头约 54 分钟"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1qx411y7gG
         kind: replay
         status: alive
+        label: "弹幕版，从心灵砒霜开始"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac3491948"
         kind: replay
         parts: 3
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1Jx411y77c，4 段共约 302 分钟）第 1 段约 54 分钟是心灵砒霜之前的部分：开场聊天，中间玩了八分音符酱（用声音控制的跳跃小游戏），最后切到心灵砒霜的文档页；第 2 段开头正是同一页文档。音频比对显示原先挂的弹幕版正好从第 2 段开头开始、到那份结束前约 2 分钟为止。时长由 246 改为 302 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2017-02-21-live-01
