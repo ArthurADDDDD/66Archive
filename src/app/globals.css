@@ -1091,3 +1091,65 @@ button:not(:disabled):active,
   /* 年份未定：中性灰。给它一个时期色等于替它认领了一个时期。 */
   --era-unknown: #7c8296;
 }
+
+/* 开屏（components/mosaic/MosaicSplashOverlay，不论挂在哪一页）期间，整页被一层 backdrop-blur 盖住。
+   底下页面里还在动的 CSS 动画（呼吸灯、提示之类）会让这层模糊每帧重算一遍整屏，所以先把它们停住；
+   开屏自己的动画照常。关掉开屏后属性移除，动画从原处继续。 */
+html[data-mosaic-splash] body * {
+  animation-play-state: paused !important;
+}
+
+html[data-mosaic-splash] [data-mosaic-splash-root],
+html[data-mosaic-splash] [data-mosaic-splash-root] * {
+  animation-play-state: running !important;
+}
+
+/* 开屏入口上的提示（components/mosaic/MosaicSplashHint，现挂在画廊「全直播合集」标签上，读者还没看过开屏时出现）：
+   标签外缘一圈很淡的冰青描边慢慢呼吸（同 ui-now-pulse 的做法），右上角几块马赛克碎片错落亮灭，
+   暗示「点开会拼出东西」。都是绝对定位，不占位、不引起布局抖动。
+   减弱动态：不动，只留静态的描边与碎片。 */
+.splash-hint-ring {
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px color-mix(in srgb, theme('colors.live') 45%, transparent);
+}
+
+.splash-hint-bit {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .splash-hint-ring {
+    animation: splash-hint-breathe 2.8s ease-in-out infinite;
+  }
+
+  .splash-hint-bit {
+    animation: splash-hint-bit 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes splash-hint-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, theme('colors.live') 22%, transparent),
+      0 0 0 0 color-mix(in srgb, theme('colors.live') 20%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, theme('colors.live') 55%, transparent),
+      0 0 0 5px color-mix(in srgb, theme('colors.live') 0%, transparent);
+  }
+}
+
+@keyframes splash-hint-bit {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.55);
+  }
+  35%,
+  65% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

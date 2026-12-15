@@ -1,0 +1,744 @@
+/**
+ * 照片马赛克（画廊「全直播合集」开场、/mosaic/ 页）的构建期素材。
+ *
+ * 素材 = 所有有封面的公开条目（封面按地址去重，留最早的那条）+ 画廊里所有不隐藏的照片。
+ * 每张切成 64px 方块，按档案日期排好，撒进预先算好的像素字形（scripts/mosaic/glyph-masks.json）。
+ * 新收录的条目、照片在下一次构建时自动进来；开场底部的收录数取画廊全直播合集的张数，也跟着变。
+ *
+ * 输出（public/mosaic/，不进仓库）：
+ *   atlas-<hash8>-<n>.webp   2048² 图集，每张 1024 块；手机版用到的那部分排在最前面
+ *   data.json                每块的 id、日期、标题、类型、站内链接、预览图地址、宽高比，
+ *                            两套字形格子（桌面一行「女流66」、手机一个大大的「6」）
+ *                            与每格日期，以及 nights
+ *
+ * 远程封面缩小后缓存在 .cache/mosaic-tiles/<sha1(地址)>.webp（不进仓库，CI 用 actions/cache 保存）。
+ * 先查这份缓存，再查旧版 Python 脚本留下的 demos/mosaic/.cache/covers/（存在时），都没有才联网。
+ *
+ * 这一步**绝不能让整站构建失败**：素材不足、网络失败只打印警告，退化成图更少的马赛克；
+ * 素材少于 MIN_ITEMS 张时不生成（并删掉旧的 data.json），开屏自然不出现。
+ *
+ * 用法：
+ *   npm run mosaic:build                   # 默认会联网补下缺的封面
+ *   MOSAIC_FETCH=0 npm run mosaic:build    # 不联网，只用缓存和仓库里的本地图
+ */
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import fsp from 'node:fs/promises'
+import path from 'node:path'
+import sharp from 'sharp'
+import { getPublicDataset } from '../src/lib/data'
+import { getGalleryPhotos } from '../src/lib/gallery-photos-manifest'
+import { galleryPhotoLabel, galleryThumbSources } from '../src/lib/gallery-photos'
+import { entryCoverSources } from '../src/lib/entry-covers'
+import { proxyImage } from '../src/lib/platforms'
+
+const ROOT = process.cwd()
+const PUBLIC = path.join(ROOT, 'public')
+const OUT_DIR = path.join(PUBLIC, 'mosaic')
+const CACHE_DIR = path.join(ROOT, '.cache/mosaic-tiles')
+/** 旧版 Python 脚本（demos/mosaic/tools/fetch_covers.py）的下载缓存：480w 原图，文件名 sha1(下载地址)[:16] */
+const LEGACY_CACHE_DIR = path.join(ROOT, 'demos/mosaic/.cache/covers')
+const GLYPH_FILE = path.join(ROOT, 'scripts/mosaic/glyph-masks.json')
+const FAILED_FILE = path.join(CACHE_DIR, 'failed.json')
+/** 上次生成时的输入指纹；放在 public/ 之外，免得被导出到站上 */
+const STAMP_FILE = path.join(ROOT, '.cache/mosaic-build.stamp')
+
+/** 改了生成逻辑就加一，让旧的输出作废 */
+const BUILD_VERSION = 4
+const TILE = 64
+const ATLAS = 2048
+const PER_ROW = ATLAS / TILE
+const PER_ATLAS = PER_ROW * PER_ROW
+const ATLAS_QUALITY = 70
+/** 缓存里存的缩小图：短边 96px，保留原比例（卡片按比例显示要用） */
+const SMALL = 96
+const MIN_ITEMS = 200
+const SEED = 66
+/**
+ * 手机只拼一个大大的「6」，按格子大小挑档，而不是按图片数（那样格子太小、手指点不中）：
+ * 375 宽的手机减去两侧安全边距（--page-pad = 13vw，各 48.75px）约 277px 宽；
+ * 可用高度取 812 减去开屏上下控件约 200px。挑每格最接近 6px 的一档（约 46 列），且不超出这个高度。
+ */
+const MOBILE_AVAIL_W = 375 - 2 * 375 * 0.13
+const MOBILE_AVAIL_H = 812 - 200
+const MOBILE_CELL_PX = 6
+const FETCH_CONCURRENCY = 4
+const FETCH_TIMEOUT_MS = 15_000
+/** 连续这么多张 403/412 就当成被风控，余下全部跳过 */
+const BLOCK_LIMIT = 20
+/** 下载总时长上限（秒），超过就把余下的跳过，免得拖住整站构建 */
+const FETCH_BUDGET_MS = (Number(process.env.MOSAIC_FETCH_BUDGET_SEC) || 480) * 1000
+/** 确认不存在（404/410）或下回来解不开的地址，这么久之内不再重试 */
+const GONE_RETRY_MS = 7 * 24 * 3600 * 1000
+/** -2 = 下载成功但不是能解码的图片 */
+const GONE = new Set([404, 410, -2])
+const FETCH_ENABLED = process.env.MOSAIC_FETCH !== '0'
+const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
+
+type Kind = 'live' | 'video' | 'photo'
+
+type Candidate = {
+  /** 稳定键：g:<照片 id> / e:<条目 id> */
+  key: string
+  id: string
+  /** 原样的日期字符串（照片可能只有年份，或带「（发布日）」之类的注记） */
+  date: string
+  title: string
+  kind: Kind
+  href: string
+  preview: string
+  local?: string
+  remote?: { raw: string; norm: string; cacheFile: string; legacyFile: string }
+}
+
+type TileSource = { file: string; small: boolean }
+
+type GlyphLevel = { rows: number; w: number; h: number; count: number; bits: string }
+
+type Layout = {
+  cols: number
+  rows: number
+  count: number
+  duplicates: number
+  unused: number
+  cells: number[]
+  days: number[]
+}
+
+const sha1 = (input: string | Buffer) => crypto.createHash('sha1').update(input).digest('hex')
+const exists = (file: string) => fs.existsSync(file)
+const kb = (bytes: number) => `${Math.round(bytes / 1024)} KB`
+
+function warn(message: string) {
+  console.warn(`mosaic: ⚠ ${message}`)
+}
+
+// ---------- 随机数（固定种子，同样输入产出同样结果） ----------
+
+function mulberry32(seed: number) {
+  let a = seed
+  return () => {
+    a |= 0
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+type Rng = ReturnType<typeof mulberry32>
+
+function shuffle<T>(arr: T[], rng: Rng) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1))
+    ;[arr[i], arr[j]] = [arr[j], arr[i]]
+  }
+  return arr
+}
+
+function sample<T>(arr: readonly T[], k: number, rng: Rng): T[] {
+  return shuffle([...arr], rng).slice(0, k)
+}
+
+// ---------- 日期 ----------
+
+const EPOCH = Date.UTC(2010, 0, 1)
+const FULL_DATE = /^\d{4}-\d{2}-\d{2}$/
+
+/** 2010-01-01 起的天数。只有年份按 7 月 1 日、只有年月按 1 日（只用来排先后，不显示）。 */
+function dayNumber(date: string): number | null {
+  const nums = (date.match(/\d+/g) ?? []).slice(0, 3).map(Number)
+  if (nums.length === 0) return null
+  const [y, m, d] = nums.length === 1 ? [nums[0], 7, 1] : [nums[0], nums[1], nums[2] ?? 1]
+  if (y < 1990 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null
+  return Math.round((Date.UTC(y, m - 1, d) - EPOCH) / 86_400_000)
+}
+
+// ---------- 素材清单 ----------
+
+const isHdslb = (url: string) => {
+  try {
+    return /(^|\.)hdslb\.com$/i.test(new URL(url).hostname)
+  } catch {
+    return false
+  }
+}
+
+/** 封面地址归一：与 lib/platforms.ts 的 proxyImage 同一套（https、i1/i2 归到 i0），再去掉 B 站图床的缩略参数 */
+function normalizeRemote(raw: string) {
+  let url = raw.trim()
+  if (url.startsWith('//')) url = `https:${url}`
+  url = url
+    .replace(/^http:\/\/((?:[a-z0-9-]+\.)?hdslb\.com)\//i, 'https://$1/')
+    .replace(/^http:\/\//i, 'https://')
+    .replace(/^https:\/\/i\d+\.hdslb\.com\//i, 'https://i0.hdslb.com/')
+  if (isHdslb(url)) url = url.split('@')[0]
+  return url
+}
+
+/** B 站图床按宽度取小图（只给宽度，保留原比例）；其他图床取原图再缩 */
+function fetchUrlOf(norm: string) {
+  return isHdslb(norm) ? `${norm}@240w.webp` : norm
+}
+
+/** 旧缓存的文件名：复刻 demos/mosaic/tools/sources.py 的 remote_fetch_url + sha1[:16] */
+function legacyCacheName(raw: string) {
+  let url = raw.trim()
+  if (url.startsWith('//')) url = `https:${url}`
+  url = url.replace('http://', 'https://')
+  const host = url.split('/')[2] ?? ''
+  if (host.endsWith('hdslb.com') && !url.includes('@')) url += '@480w.webp'
+  return sha1(url).slice(0, 16)
+}
+
+/** 站内本地图：/a/b.jpg?v=1 → public/a/b.jpg（不存在返回 null） */
+function localFile(url: string) {
+  const file = path.join(PUBLIC, url.split(/[?#]/)[0].replace(/^\/+/, ''))
+  return exists(file) ? file : null
+}
+
+/** srcset 里取 720w 那一档，且文件真的存在；否则 null */
+function pick720(srcset: string | undefined) {
+  const hit = srcset?.split(',').map((part) => part.trim()).find((part) => part.endsWith(' 720w'))
+  if (!hit) return null
+  const url = hit.slice(0, -' 720w'.length).trim()
+  return localFile(url) ? url : null
+}
+
+function collect(): { candidates: Candidate[]; lastEntryDate: string | null; photos: number; entries: number } {
+  const candidates: Candidate[] = []
+
+  // 画廊照片：getGalleryPhotos 已经滤掉隐藏的
+  let photos = 0
+  for (const photo of getGalleryPhotos()) {
+    const file = localFile(photo.src)
+    if (!file) continue
+    const preview = pick720(galleryThumbSources(photo.thumb)?.webp) ?? (localFile(photo.thumb) ? photo.thumb : photo.src)
+    candidates.push({
+      key: `g:${photo.id}`,
+      id: photo.id,
+      date: String(photo.date ?? photo.year ?? ''),
+      title: galleryPhotoLabel(photo),
+      kind: 'photo',
+      href: `/gallery/?photo=${encodeURIComponent(photo.id)}`,
+      preview,
+      local: file,
+    })
+    photos++
+  }
+
+  // 条目封面：按日期先后，同一张封面只留最早的那条
+  const entries = getPublicDataset().entries
+  const lastEntryDate = entries.map((e) => e.date).filter((d) => FULL_DATE.test(d)).sort().at(-1) ?? null
+  const covered = entries
+    .filter((e) => e.cover && e.cover.trim())
+    .sort((a, b) => (a.date === b.date ? a.id.localeCompare(b.id) : a.date.localeCompare(b.date)))
+  const seen = new Set<string>()
+  let entryCount = 0
+  for (const entry of covered) {
+    const raw = entry.cover!.trim()
+    const isLocal = raw.startsWith('/') && !raw.startsWith('//')
+    const dedupe = isLocal ? raw.split(/[?#]/)[0] : normalizeRemote(raw)
+    if (seen.has(dedupe)) continue
+    seen.add(dedupe)
+    const base = {
+      key: `e:${entry.id}`,
+      id: entry.id,
+      date: entry.date,
+      title: entry.title,
+      kind: entry.type,
+      href: `/e/${entry.id}/`,
+    }
+    if (isLocal) {
+      const file = localFile(raw)
+      if (!file) continue
+      candidates.push({ ...base, preview: pick720(entryCoverSources(raw)?.webp) ?? raw, local: file })
+    } else {
+      const norm = dedupe
+      candidates.push({
+        ...base,
+        preview: proxyImage(raw, 480) ?? norm,
+        remote: {
+          raw,
+          norm,
+          cacheFile: path.join(CACHE_DIR, `${sha1(norm)}.webp`),
+          legacyFile: path.join(LEGACY_CACHE_DIR, legacyCacheName(raw)),
+        },
+      })
+    }
+    entryCount++
+  }
+  return { candidates, lastEntryDate, photos, entries: entryCount }
+}
+
+// ---------- 图片处理 ----------
+
+/** 任意图 → 短边 SMALL 的 webp（纠正方向、透明处垫白），返回尺寸 */
+async function toSmall(input: Buffer | string) {
+  const { data, info } = await sharp(input, { failOn: 'none' })
+    .rotate()
+    .flatten({ background: { r: 255, g: 255, b: 255 } })
+    .resize({ width: SMALL, height: SMALL, fit: 'outside', withoutEnlargement: true })
+    .webp({ quality: 90 })
+    .toBuffer({ resolveWithObject: true })
+  return { data, width: info.width, height: info.height }
+}
+
+/** 缩小图 → 64×64 RGB 方块。竖图偏上取景，人像的脸更容易留在方块里（与旧版 build.py 一致）。 */
+async function toTile(small: Buffer | string, width: number, height: number) {
+  const side = Math.min(width, height)
+  const left = Math.floor((width - side) / 2)
+  const top = height > width * 1.1 ? Math.floor((height - side) * 0.32) : Math.floor((height - side) / 2)
+  const { data, info } = await sharp(small)
+    .extract({ left, top, width: side, height: side })
+    .resize(TILE, TILE, { kernel: 'lanczos3' })
+    .removeAlpha()
+    .toColourspace('srgb')
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  if (info.channels !== 3 || data.length !== TILE * TILE * 3) throw new Error(`unexpected tile ${info.width}x${info.height}x${info.channels}`)
+  return data
+}
+
+async function writeAtomic(file: string, data: Buffer | string) {
+  const tmp = `${file}.${process.pid}.tmp`
+  await fsp.writeFile(tmp, data)
+  await fsp.rename(tmp, file)
+}
+
+async function pool<T>(items: T[], size: number, fn: (item: T) => Promise<void>) {
+  let next = 0
+  await Promise.all(
+    Array.from({ length: Math.min(size, items.length) }, async () => {
+      while (next < items.length) await fn(items[next++])
+    }),
+  )
+}
+
+// ---------- 下载 ----------
+
+type FailedMap = Record<string, { status: number; at: number }>
+
+function readFailed(): FailedMap {
+  try {
+    return JSON.parse(fs.readFileSync(FAILED_FILE, 'utf8')) as FailedMap
+  } catch {
+    return {}
+  }
+}
+
+async function fetchOnce(url: string): Promise<{ buf: Buffer | null; status: number }> {
+  try {
+    const res = await fetch(url, {
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      headers: { 'User-Agent': UA, Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' },
+      redirect: 'follow',
+    })
+    if (!res.ok) return { buf: null, status: res.status }
+    const buf = Buffer.from(await res.arrayBuffer())
+    return buf.length > 200 ? { buf, status: res.status } : { buf: null, status: -1 }
+  } catch {
+    return { buf: null, status: 0 }
+  }
+}
+
+type FetchStats = { downloaded: number; failed: number; blocked: number; overBudget: number; gone: number }
+
+async function downloadMissing(todo: Candidate[]): Promise<FetchStats> {
+  const stats: FetchStats = { downloaded: 0, failed: 0, blocked: 0, overBudget: 0, gone: 0 }
+  if (todo.length === 0) return stats
+  const failed = readFailed()
+  const started = Date.now()
+  let consecutiveBlocked = 0
+  let blocked = false
+  let done = 0
+  const queue = todo.filter((item) => {
+    const prev = failed[item.remote!.norm]
+    if (prev && GONE.has(prev.status) && Date.now() - prev.at < GONE_RETRY_MS) {
+      stats.gone++
+      return false
+    }
+    return true
+  })
+  console.log(`mosaic: 下载 ${queue.length} 张缺的封面（并发 ${FETCH_CONCURRENCY}）…`)
+
+  await pool(queue, FETCH_CONCURRENCY, async (item) => {
+    const remote = item.remote!
+    if (blocked) {
+      stats.blocked++
+      return
+    }
+    if (Date.now() - started > FETCH_BUDGET_MS) {
+      stats.overBudget++
+      return
+    }
+    const url = fetchUrlOf(remote.norm)
+    let result = await fetchOnce(url)
+    if (!result.buf && result.status !== 404 && result.status !== 410) result = await fetchOnce(url)
+    let ok = false
+    if (result.buf) {
+      try {
+        const small = await toSmall(result.buf)
+        await writeAtomic(remote.cacheFile, small.data)
+        ok = true
+      } catch {
+        result.status = -2
+      }
+    }
+    if (ok) {
+      consecutiveBlocked = 0
+      delete failed[remote.norm]
+      stats.downloaded++
+    } else {
+      stats.failed++
+      failed[remote.norm] = { status: result.status, at: Date.now() }
+      if (result.status === 403 || result.status === 412) {
+        consecutiveBlocked++
+        if (consecutiveBlocked >= BLOCK_LIMIT && !blocked) {
+          blocked = true
+          warn(`连续 ${BLOCK_LIMIT} 张返回 403/412，停止下载，余下全部跳过`)
+        }
+      } else {
+        consecutiveBlocked = 0
+      }
+    }
+    done++
+    if (done % 100 === 0) console.log(`mosaic:   ${done}/${queue.length}（成功 ${stats.downloaded}、失败 ${stats.failed}）`)
+  })
+
+  if (stats.overBudget) warn(`下载超过 ${FETCH_BUDGET_MS / 1000} 秒，余下 ${stats.overBudget} 张跳过`)
+  try {
+    await writeAtomic(FAILED_FILE, JSON.stringify(failed))
+  } catch {
+    // 失败记录只是省得反复重试，写不进去不影响结果
+  }
+  return stats
+}
+
+// ---------- 字形与版式 ----------
+
+function readGlyphs(): { desktop: GlyphLevel[]; mobile: GlyphLevel[]; hash: string } {
+  const raw = fs.readFileSync(GLYPH_FILE, 'utf8')
+  const doc = JSON.parse(raw) as { layouts: { desktop: GlyphLevel[]; mobile: GlyphLevel[] } }
+  return { desktop: doc.layouts.desktop, mobile: doc.layouts.mobile, hash: sha1(raw) }
+}
+
+/** 格数最接近 target 的一档；差距相同时宁可略少几格（少用几张图）也不重复 */
+function pickLevel(levels: GlyphLevel[], target: number) {
+  const score = (l: GlyphLevel) => Math.abs(l.count - target) + (l.count > target ? 0.5 : 0)
+  return levels.reduce((best, l) => (score(l) < score(best) ? l : best))
+}
+
+/**
+ * 按格子大小挑档：在 availW × availH 里 contain 放下时每格的边长最接近 cellPx 的那一档
+ *（宽度说了算时就是约 availW / cellPx 列；高度不够时格子按高度缩小，自然离目标远、不会被挑中）。
+ * 一样接近时取格子多的（字更高、笔画更清楚）。
+ */
+function pickLevelByCell(levels: GlyphLevel[], availW: number, availH: number, cellPx: number) {
+  const cellOf = (l: GlyphLevel) => Math.min(availW / l.w, availH / l.h)
+  const score = (l: GlyphLevel) => Math.abs(cellOf(l) - cellPx)
+  return levels.reduce((best, l) => (score(l) < score(best) - 1e-9 || (Math.abs(score(l) - score(best)) <= 1e-9 && l.count > best.count) ? l : best))
+}
+
+/** 按行展开的位图（np.packbits 大端序）→ 被点亮的格子，行优先 */
+function glyphCells(level: GlyphLevel): [number, number][] {
+  const bytes = Buffer.from(level.bits, 'base64')
+  const out: [number, number][] = []
+  for (let r = 0; r < level.h; r++) {
+    for (let c = 0; c < level.w; c++) {
+      const i = r * level.w + c
+      if ((bytes[i >> 3] >> (7 - (i & 7))) & 1) out.push([c, r])
+    }
+  }
+  if (out.length !== level.count) throw new Error(`glyph ${level.w}x${level.h}: ${out.length} cells, expected ${level.count}`)
+  return out
+}
+
+/**
+ * 照搬 demos/mosaic/tools/build.py 的 layout：把 tileIds 随机撒到字形格子里，按日期先后排出贴的顺序，
+ * 并给每格附上日期（非递减）。格子比图少时随机少用几张；比图多时随机重复几张（插在时间线中间）。
+ */
+function layout(level: GlyphLevel, tileIds: number[], rank: number[], tileDay: number[], rng: Rng): Layout {
+  const cells = shuffle(glyphCells(level), rng)
+  const extra = cells.length - tileIds.length
+  let pool = [...tileIds]
+  if (extra < 0) {
+    const dropped = new Set(sample(pool, -extra, rng))
+    pool = pool.filter((t) => !dropped.has(t))
+  } else {
+    for (let i = 0; i < extra; i++) pool.push(tileIds[Math.floor(rng() * tileIds.length)])
+  }
+  const originals = pool.length - Math.max(extra, 0)
+  // 重复的几张随机插进「这一版实际用到的图」的名次范围里。手机版只用一部分图，
+  // 它们的名次仍是全体排序里的名次，所以范围要按这批图自己算，不能用 0..tileIds.length。
+  let lo = Infinity
+  let hi = -Infinity
+  for (let i = 0; i < originals; i++) {
+    lo = Math.min(lo, rank[pool[i]])
+    hi = Math.max(hi, rank[pool[i]])
+  }
+  const keyed = pool.map((t, i) => ({ key: i < originals ? rank[t] : lo + rng() * (hi - lo), i, t, dup: i >= originals }))
+  keyed.sort((a, b) => a.key - b.key || a.i - b.i)
+  const flat: number[] = []
+  const days: number[] = []
+  // 每格的日期 = 到这一格为止贴过的「原图」里最晚的日期。重复的图不推高日期：
+  // 否则一张 2024 年的图被插到 2015 年的位置，后面整段时间线的日期都会被顶到 2024，节奏和天数一起错。
+  let last = tileDay[keyed.find((k) => !k.dup)?.t ?? keyed[0].t]
+  cells.forEach(([c, r], i) => {
+    const { t, dup } = keyed[i]
+    flat.push(c, r, t)
+    if (!dup) last = Math.max(last, tileDay[t])
+    days.push(last)
+  })
+  return {
+    cols: level.w,
+    rows: level.h,
+    count: cells.length,
+    duplicates: Math.max(extra, 0),
+    unused: Math.max(-extra, 0),
+    cells: flat,
+    days,
+  }
+}
+
+// ---------- 输出 ----------
+
+async function removeOutputs(keep: Set<string>) {
+  let entries: string[] = []
+  try {
+    entries = await fsp.readdir(OUT_DIR)
+  } catch {
+    return
+  }
+  for (const name of entries) {
+    if (keep.has(name)) continue
+    // 只清自己（和旧版 Python 脚本）生成的东西：图集、data.json、旧的中图与静态图
+    const ours = /^atlas-.*\.webp$/.test(name) || name === 'data.json' || name === '.stamp' || name === 'mid' || /^static-(desktop|mobile)\.webp$/.test(name)
+    if (ours) await fsp.rm(path.join(OUT_DIR, name), { recursive: true, force: true })
+  }
+}
+
+async function main() {
+  const t0 = Date.now()
+  await fsp.mkdir(CACHE_DIR, { recursive: true })
+  const { candidates, lastEntryDate, photos, entries } = collect()
+  const legacy = exists(LEGACY_CACHE_DIR)
+
+  // 1) 每张找方块来源：本地文件 → 自己的缓存 → 旧缓存（顺手转进自己的缓存）→ 待下载
+  const sources = new Map<string, TileSource>()
+  let local = 0
+  let cacheHit = 0
+  let legacyHit = 0
+  const missing: Candidate[] = []
+  const legacyTodo: Candidate[] = []
+  for (const item of candidates) {
+    if (item.local) {
+      sources.set(item.key, { file: item.local, small: false })
+      local++
+    } else if (item.remote) {
+      if (exists(item.remote.cacheFile)) {
+        sources.set(item.key, { file: item.remote.cacheFile, small: true })
+        cacheHit++
+      } else if (legacy && exists(item.remote.legacyFile) && fs.statSync(item.remote.legacyFile).size > 500) {
+        legacyTodo.push(item)
+      } else {
+        missing.push(item)
+      }
+    }
+  }
+  await pool(legacyTodo, 8, async (item) => {
+    const remote = item.remote!
+    try {
+      const small = await toSmall(remote.legacyFile)
+      await writeAtomic(remote.cacheFile, small.data)
+      sources.set(item.key, { file: remote.cacheFile, small: true })
+      legacyHit++
+    } catch {
+      missing.push(item)
+    }
+  })
+
+  // 2) 缺的联网补
+  let fetchStats: FetchStats = { downloaded: 0, failed: 0, blocked: 0, overBudget: 0, gone: 0 }
+  let offline = 0
+  if (FETCH_ENABLED) {
+    fetchStats = await downloadMissing(missing)
+    for (const item of missing) if (exists(item.remote!.cacheFile)) sources.set(item.key, { file: item.remote!.cacheFile, small: true })
+  } else {
+    offline = missing.length
+  }
+  const skipped = candidates.length - sources.size
+  console.log(
+    `mosaic: 素材 ${candidates.length}（画廊照片 ${photos}、条目封面 ${entries}）；本地图 ${local}、命中缓存 ${cacheHit + legacyHit}` +
+      `（其中旧缓存 ${legacyHit}）、新下载 ${fetchStats.downloaded}、跳过 ${skipped}` +
+      `（下载失败 ${fetchStats.failed}、已知失效 ${fetchStats.gone}、风控熔断 ${fetchStats.blocked}、超时预算 ${fetchStats.overBudget}、未联网 ${offline}）`,
+  )
+
+  const usable = candidates.filter((item) => sources.has(item.key))
+  if (usable.length < MIN_ITEMS) {
+    warn(`可用素材只有 ${usable.length} 张（少于 ${MIN_ITEMS}），不生成马赛克，开屏不会出现`)
+    await removeOutputs(new Set())
+    await fsp.rm(STAMP_FILE, { force: true })
+    return
+  }
+
+  // 3) 输入没变就不重做（重复跑 npm run build 时省掉几十秒）
+  const glyphs = readGlyphs()
+  const fingerprint = sha1(
+    JSON.stringify({
+      v: BUILD_VERSION,
+      glyph: glyphs.hash,
+      items: usable.map((item) => {
+        const src = sources.get(item.key)!
+        const st = fs.statSync(src.file)
+        return [item.key, item.date, item.title, item.kind, item.href, item.preview, src.file.slice(ROOT.length), st.size, Math.round(st.mtimeMs)]
+      }),
+      lastEntryDate,
+    }),
+  )
+  try {
+    // 指纹之外还要对上现有 data.json 的版本：输出被别的方式改过（手动删、另一次构建覆盖）就照常重做
+    const [stamp, stampVersion] = fs.readFileSync(STAMP_FILE, 'utf8').trim().split(' ')
+    const data = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'data.json'), 'utf8')) as {
+      version: string
+      atlases: string[]
+      nights: number
+      items: unknown[]
+    }
+    if (stamp === fingerprint && stampVersion === data.version && data.atlases.every((name) => exists(path.join(OUT_DIR, name)))) {
+      console.log(`mosaic: 输入没变，沿用现有输出（${data.items.length} 张、${data.atlases.length} 张图集、nights ${data.nights}）`)
+      return
+    }
+  } catch {
+    // 没有旧输出或读不懂：照常生成
+  }
+
+  // 4) 切方块（坏图跳过）
+  const tiles = new Map<string, { raw: Buffer; ratio: number }>()
+  let broken = 0
+  await pool(usable, 8, async (item) => {
+    const src = sources.get(item.key)!
+    try {
+      let width: number
+      let height: number
+      let input: Buffer | string
+      if (src.small) {
+        const meta = await sharp(src.file).metadata()
+        width = meta.width ?? 0
+        height = meta.height ?? 0
+        input = src.file
+      } else {
+        const small = await toSmall(src.file)
+        width = small.width
+        height = small.height
+        input = small.data
+      }
+      if (!width || !height) throw new Error('empty image')
+      tiles.set(item.key, { raw: await toTile(input, width, height), ratio: Math.round((width / height) * 1000) / 1000 })
+    } catch {
+      broken++
+    }
+  })
+  if (broken) warn(`${broken} 张图读不了，已跳过`)
+  const items = usable.filter((item) => tiles.has(item.key))
+  const n = items.length
+  if (n < MIN_ITEMS) {
+    warn(`可用素材只有 ${n} 张（少于 ${MIN_ITEMS}），不生成马赛克，开屏不会出现`)
+    await removeOutputs(new Set())
+    await fsp.rm(STAMP_FILE, { force: true })
+    return
+  }
+
+  // 5) 时间顺序：没日期的照片随机借一个已有日期，散在时间线里
+  const rng = mulberry32(SEED)
+  const parsed = items.map((item) => dayNumber(item.date))
+  const dated = parsed.filter((d): d is number => d !== null).sort((a, b) => a - b)
+  const sortKeys = parsed.map((d) => [d ?? dated[Math.floor(rng() * dated.length)] ?? 0, rng()] as const)
+  const chrono = items.map((_, i) => i).sort((a, b) => sortKeys[a][0] - sortKeys[b][0] || sortKeys[a][1] - sortKeys[b][1])
+
+  // 6) 字形：桌面一行「女流66」用全部图；手机一个大大的「6」，按格子大小挑档，用的图按时间均匀抽，
+  //    排在图集最前面——手机只需加载图集的前一两张。
+  const desktopLevel = pickLevel(glyphs.desktop, n)
+  const mobileLevel = pickLevelByCell(glyphs.mobile, MOBILE_AVAIL_W, MOBILE_AVAIL_H, MOBILE_CELL_PX)
+  const mobileN = Math.min(n, mobileLevel.count)
+  const mobileSet = new Set<number>()
+  for (let i = 0; i < mobileN; i++) mobileSet.add(chrono[Math.min(n - 1, Math.floor((i * n) / mobileN))])
+  const order = [...chrono.filter((k) => mobileSet.has(k)), ...chrono.filter((k) => !mobileSet.has(k))]
+  const newIndex = new Array<number>(n)
+  order.forEach((old, idx) => (newIndex[old] = idx))
+  const rank = new Array<number>(n)
+  chrono.forEach((old, r) => (rank[newIndex[old]] = r))
+  const tileDay = new Array<number>(n)
+  items.forEach((_, old) => (tileDay[newIndex[old]] = sortKeys[old][0]))
+  const allTiles = Array.from({ length: n }, (_, i) => i)
+  const mobileTiles = Array.from({ length: mobileSet.size }, (_, i) => i)
+  const desktop = layout(desktopLevel, allTiles, rank, tileDay, rng)
+  const mobile = layout(mobileLevel, mobileTiles, rank, tileDay, rng)
+
+  // 7) 图集
+  await fsp.mkdir(OUT_DIR, { recursive: true })
+  const atlases: string[] = []
+  let atlasBytes = 0
+  for (let ai = 0; ai * PER_ATLAS < n; ai++) {
+    const sheet = Buffer.alloc(ATLAS * ATLAS * 3)
+    for (let slot = 0; slot < PER_ATLAS; slot++) {
+      const t = ai * PER_ATLAS + slot
+      if (t >= n) break
+      const raw = tiles.get(items[order[t]].key)!.raw
+      const x0 = (slot % PER_ROW) * TILE
+      const y0 = Math.floor(slot / PER_ROW) * TILE
+      for (let y = 0; y < TILE; y++) raw.copy(sheet, ((y0 + y) * ATLAS + x0) * 3, y * TILE * 3, (y + 1) * TILE * 3)
+    }
+    const webp = await sharp(sheet, { raw: { width: ATLAS, height: ATLAS, channels: 3 } }).webp({ quality: ATLAS_QUALITY }).toBuffer()
+    const name = `atlas-${sha1(webp).slice(0, 8)}-${ai}.webp`
+    const file = path.join(OUT_DIR, name)
+    if (!exists(file)) await writeAtomic(file, webp)
+    atlases.push(name)
+    atlasBytes += webp.length
+  }
+
+  // 8) data.json：nights = 素材清单里最早一项（有完整日期的）到最新一条条目，含首尾。
+  //    按清单算、不按这次切出了方块的算：某张封面暂时没下下来，天数也不跟着变。
+  const firstDate = candidates.map((item) => item.date).filter((d) => FULL_DATE.test(d)).sort()[0] ?? null
+  const nights = firstDate && lastEntryDate ? Math.max(1, dayNumber(lastEntryDate)! - dayNumber(firstDate)! + 1) : 0
+  const payload = {
+    tile: TILE,
+    atlasSize: ATLAS,
+    perRow: PER_ROW,
+    perAtlas: PER_ATLAS,
+    atlases,
+    mobileTiles: mobileTiles.length,
+    nights,
+    first: firstDate,
+    last: lastEntryDate,
+    items: order.map((old) => {
+      const item = items[old]
+      return { id: item.id, d: item.date, t: item.title, k: item.kind, u: item.href, p: item.preview, r: tiles.get(item.key)!.ratio }
+    }),
+    layouts: { desktop, mobile },
+  }
+  const version = sha1(JSON.stringify(payload)).slice(0, 8)
+  const json = JSON.stringify({ version, ...payload })
+  await writeAtomic(path.join(OUT_DIR, 'data.json'), json)
+  await removeOutputs(new Set([...atlases, 'data.json']))
+  await writeAtomic(STAMP_FILE, `${fingerprint} ${version}`)
+
+  console.log(
+    `mosaic: 字形 桌面 ${desktop.cols}×${desktop.rows}（字高 ${desktopLevel.rows} 格，${desktop.count} 格；重复 ${desktop.duplicates}、少用 ${desktop.unused}）`,
+  )
+  const mobileCellPx = Math.min(MOBILE_AVAIL_W / mobile.cols, MOBILE_AVAIL_H / mobile.rows)
+  console.log(
+    `mosaic: 字形 手机「6」 ${mobile.cols}×${mobile.rows}（字高 ${mobileLevel.rows} 格，${mobile.count} 格；重复 ${mobile.duplicates}、少用 ${mobile.unused}；` +
+      `375×812 上约 ${mobileCellPx.toFixed(1)}px/格）`,
+  )
+  console.log(`mosaic: nights ${nights}（${firstDate} → ${lastEntryDate}）`)
+  console.log(
+    `mosaic: 写出 ${n} 张方块、${atlases.length} 张图集共 ${kb(atlasBytes)}，data.json ${kb(Buffer.byteLength(json))}（version ${version}），` +
+      `用时 ${((Date.now() - t0) / 1000).toFixed(1)} 秒`,
+  )
+}
+
+main().catch((error) => {
+  // 绝不让整站构建失败：退化为没有开屏
+  warn(`生成失败，跳过（${error instanceof Error ? error.message : String(error)}）`)
+  process.exitCode = 0
+})

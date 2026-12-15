@@ -164,6 +164,17 @@ jobs:
       - name: Verify archive edit core
         run: npm run archive:test
 
+      # 开场照片马赛克的方块缓存（scripts/mosaic-build.ts）。这条流水线只读不存、也不联网取封面
+      # （MOSAIC_FETCH=0）：有发布流水线存下的缓存就用，没有就只用仓库里的本地图，图少一些照样能构建。
+      # 只用 restore，免得和发布流水线抢同一个 key、把一份不全的缓存先存进去。
+      - name: Restore mosaic tile cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/mosaic-tiles
+          key: mosaic-tiles-${{ hashFiles('data/entries/**', 'data/reports/gallery-photos.yaml') }}
+          restore-keys: |
+            mosaic-tiles-
+
       # 这条流水线只做校验，产物不发布，所以关掉构建期的内容烤入。
       # 开着的话，每次 push 的构建都要求线上站点此刻可达且三份内容都取得到，
       # 取不到就中止构建——于是站点侧的任何波动都会让 CI 变红，
@@ -172,6 +183,7 @@ jobs:
       - name: Validate data and build static site
         env:
           CONTENT_BAKE_ORIGIN: 'off'
+          MOSAIC_FETCH: '0'
         run: npm run build
 
       - name: Verify collection source landing parts

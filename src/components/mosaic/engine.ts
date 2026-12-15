@@ -1,0 +1,1080 @@
+/**
+ * 照片马赛克引擎（原生 WebGL2），开屏（现挂在画廊「全直播合集」）与 /mosaic/ 页共用。
+ *
+ * 一次 drawArraysInstanced 画出全部方块（每块 12 个顶点：先落影、后照片），实例顺序就是贴的顺序，
+ * 所以后贴的自然压在先贴的上面。放大镜所在的一小片格子在主批次里隐藏，按离鼠标由远到近另画一批，
+ * 中心那张永远在最上层。入场动画、鼓起、落影全在着色器里算，JS 每帧只改几个 uniform。
+ *
+ * 引擎不碰 React：DOM 节点由组件传入，卡片内容由引擎直接写，组件只负责挂载与 destroy()。
+ * 时间是一只虚拟时钟：倍速只改之后走多快，已经播过的部分不跳；暂停（标签页隐藏、滚出视口）时钟停住。
+ *
+ * 系统开了减弱动态：不播入场，直接显示成品（交互照常）。
+ *
+ * /mosaic/ 页地址栏参数（都可选，开屏不读）：
+ *   dur=14   贴满用的秒数          ease=0.6  节奏曲线指数 p（越小开头越慢）
+ *   mix=0.5  日期与序号各占几成    mag=3     放大镜倍数
+ *   sigma=2.2 放大镜半径（格）     push=1.6  周围方块被推开的程度
+ *   rot=0    每张最终随机倾斜的最大角度
+ *   layout=desktop|mobile 强制版式   still=1 直接看成品   fps=1 显示帧率并挂调试钩子
+ */
+
+import type { MosaicData, MosaicItem, MosaicKind, MosaicLayout } from './data'
+
+export type MosaicPhase = 'loading' | 'playing' | 'done' | 'failed'
+
+export interface MosaicDom {
+  stage: HTMLElement
+  canvas: HTMLCanvasElement
+  card: HTMLElement
+  cardBox: HTMLElement
+  cardPh: HTMLElement
+  cardImg: HTMLImageElement
+  cardDate: HTMLElement
+  cardTitle: HTMLElement
+  cardKind: HTMLElement
+  /** 卡片朝向照片那条边上的小尖角 */
+  cardCaret: HTMLElement
+  fps: HTMLElement | null
+}
+
+export interface MosaicOptions {
+  dom: MosaicDom
+  data: MosaicData
+  /** 资源目录，带结尾斜杠，如 /mosaic/ */
+  base: string
+  /** 调参（只有 /mosaic/ 页传地址栏参数；开屏传空的） */
+  query: URLSearchParams
+  /** 阴影底色（0–1 浮点 RGB），由站点色板转换而来 */
+  shadowRgb: [number, number, number]
+  kindLabel: (kind: MosaicKind) => string
+  navigate: (href: string) => void
+  onPhase: (phase: MosaicPhase) => void
+  /** 每帧报告进度（0..1，按已贴出的最后一块的日期在整段时间里的位置），播完正好是 1 */
+  onProgress?: (fraction: number) => void
+  /** 鼠标停在马赛克上、或手机点开了预览卡：true；离开 / 收起：false */
+  onEngage?: (active: boolean) => void
+}
+
+export interface MosaicHandle {
+  destroy: () => void
+  skip: () => void
+  replay: () => void
+  setSpeed: (speed: number) => void
+  setParam: (key: TunableKey, value: number) => void
+}
+
+export type TunableKey = 'dur' | 'ease' | 'mix' | 'mag' | 'rot'
+
+export const DEFAULT_PARAMS = {
+  dur: 14,
+  ease: 0.6,
+  mix: 0.5,
+  delay: 0.5,
+  rot: 0,
+  sigma: 2.2,
+  mag: 3,
+  push: 1.6,
+  shadow: 0.45,
+}
+export type MosaicParams = typeof DEFAULT_PARAMS
+
+/**
+ * 手机版的节奏：触屏上很少有人一格一格点着看，整段开场（贴满 + 播完后的倒计时）控制在 7 秒以内
+ *（站长 12-16：「大概 7 秒钟就有点多了」）。地址栏显式给了 dur / delay 时以地址栏为准。
+ * 倒计时秒数见 MosaicSplashOverlay 的 MOBILE_COUNTDOWN_SECONDS。
+ */
+export const MOBILE_PARAMS = { dur: 3.5, delay: 0.3 }
+
+/** 用不用手机版式：与 createMosaic 里的判断同一条（地址栏 layout= 可强制） */
+export function mosaicUsesMobileLayout(qs: URLSearchParams): boolean {
+  const forced = qs.get('layout')
+  if (forced) return forced === 'mobile'
+  const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches
+  return innerWidth < 768 || (touch && Math.min(innerWidth, innerHeight) < 820)
+}
+
+export function readParams(qs: URLSearchParams): MosaicParams {
+  const out = { ...DEFAULT_PARAMS }
+  ;(Object.keys(out) as (keyof MosaicParams)[]).forEach((k) => {
+    const v = parseFloat(qs.get(k) ?? '')
+    if (Number.isFinite(v)) out[k] = v
+  })
+  return out
+}
+
+/** 方块外观：格间缝占格宽的 8%，圆角占格宽的 12% */
+const TILE_GAP = 0.08
+const TILE_RADIUS = 0.12
+/** 相邻两格出现时刻的最大间隔（占整段时长的比例 = 8/N），免得时间线上有大段空档 */
+const MAX_STEP_CELLS = 8
+/** 预览卡图片框的宽高比范围：太扁、太高的图都按这个范围出框，图片本身 object-cover 不变形 */
+const CARD_RATIO_MIN = 0.75
+const CARD_RATIO_MAX = 1.9
+/**
+ * 预览卡离视口上下边缘至少留的距离（px）。左右不用它：卡片夹在舞台的左右沿以内，
+ * 而舞台放在 site-container-wide px-page 里，左右沿就是全站的安全线（导航左右两端所在的那条线）。
+ */
+const CARD_EDGE = 12
+/** 手机上卡片的宽度上限；同时不超过两条安全线之间的宽度 */
+const CARD_TOUCH_MAX_W = 360
+/** 小尖角的中线离卡片左右边至少这么远：圆角半径 12 + 尖角半对角线约 8.5 */
+const CARET_INSET = 21
+/** 鼠标在格子间移动时卡片跟过去的过渡时长（ms） */
+const CARD_FOLLOW_MS = 120
+/**
+ * 放大镜的下限（CSS 像素）。手机上每格只有 4～6px，按格数算的半径和倍数鼓起来也看不清：
+ * 高斯半径至少 LENS_MIN_SIGMA_PX，中心那张放大后至少 LENS_MIN_TILE_PX 见方；
+ * 半径因此变大时，周围被推开的程度按同样的比例加大（最多两倍），免得一圈照片全叠在中心那张底下。
+ * 桌面每格 8px 以上，这几个下限都不起作用。
+ */
+const LENS_MIN_SIGMA_PX = 14
+const LENS_MIN_TILE_PX = 30
+
+const VS = `#version 300 es
+precision highp float;
+layout(location=0) in vec4 aA;   // col, row, tile, unused
+layout(location=1) in vec4 aB;   // t0, animDur, rot, seed
+uniform vec2 uView;
+uniform vec2 uOrigin;
+uniform float uCell;
+uniform float uTime;
+uniform vec3 uMouse;   // x, y, 鼓起强度 0..1
+uniform vec3 uLens;    // sigma(格), 放大倍数, 推开程度
+uniform vec4 uNear;    // 主批次要跳过的格子范围
+uniform float uPerRow;
+uniform float uPerAtlas;
+uniform float uDpr;
+uniform float uGap;
+uniform float uRadius;
+out vec2 vLocal;
+flat out vec2 vHalf;
+flat out float vAlpha;
+flat out float vShadow;
+flat out float vBlur;
+flat out float vSA;
+flat out float vR;
+flat out float vLayer;
+flat out vec2 vCR;
+const vec2 CORNERS[6] = vec2[6](vec2(-1.,-1.), vec2(1.,-1.), vec2(-1.,1.), vec2(-1.,1.), vec2(1.,-1.), vec2(1.,1.));
+void main() {
+  bool shadow = gl_VertexID < 6;
+  vec2 corner = CORNERS[gl_VertexID % 6];
+  vec2 cellPos = aA.xy;
+  float age = (uTime - aB.x) / aB.y;
+  bool skip = uNear.x >= 0. && cellPos.x >= uNear.x && cellPos.x <= uNear.z && cellPos.y >= uNear.y && cellPos.y <= uNear.w;
+  if (age <= 0. || skip) { gl_Position = vec4(2., 2., 2., 1.); return; }
+  float k = clamp(age, 0., 1.);
+  float e = 1. - pow(1. - k, 3.);
+  float kb = k - 1.;
+  float back = 1. + 2.2 * kb * kb * kb + 1.2 * kb * kb;
+  float scale = mix(1.18, 1., back);
+  float alpha = smoothstep(0., 0.3, k);
+  float rot = aB.z + (1. - e) * (aB.w - 0.5) * 0.2;
+  float lift = 1. - e;
+
+  vec2 center = uOrigin + (cellPos + 0.5) * uCell;
+  vec2 dv = (center - uMouse.xy) / uCell;
+  float d = length(dv);
+  float R = uLens.x * 3.;
+  float g = uMouse.z * exp(-d * d / (2. * uLens.x * uLens.x)) * (1. - smoothstep(R * 0.72, R, d));
+  center = uMouse.xy + (center - uMouse.xy) * (1. + uLens.z * g);
+  scale *= 1. + uLens.y * g;
+  lift += g * 1.3;
+  rot *= 1. - g * 0.7;
+
+  float hh = uCell * 0.5 * (1. - uGap) * scale;
+  float rr = uCell * uRadius * scale;
+  float blur = uCell * (0.03 + 0.16 * lift) + 0.5;
+  vec2 off = vec2(0., 0.5) * uCell * (0.02 + 0.2 * lift);
+  float ext = shadow ? hh + blur * 2. + length(off) : hh + 1.5 / uDpr;
+  vec2 local = corner * ext;
+  float cs = cos(rot), sn = sin(rot);
+  vec2 p = center + vec2(cs * local.x - sn * local.y, sn * local.x + cs * local.y) + (shadow ? off : vec2(0.));
+  gl_Position = vec4(p.x / uView.x * 2. - 1., 1. - p.y / uView.y * 2., 0., 1.);
+
+  vLocal = local;
+  vHalf = vec2(hh);
+  vAlpha = alpha;
+  vShadow = shadow ? 1. : 0.;
+  vBlur = blur;
+  vSA = clamp(0.12 + 0.88 * lift, 0., 1.);
+  vR = rr;
+  float t = aA.z;
+  float layer = floor(t / uPerAtlas);
+  float slot = t - layer * uPerAtlas;
+  vLayer = layer;
+  vCR = vec2(mod(slot, uPerRow), floor(slot / uPerRow));
+}`
+
+const FS = `#version 300 es
+precision highp float;
+precision highp sampler2DArray;
+uniform sampler2DArray uTex;
+uniform float uPerRow;
+uniform float uInset;
+uniform float uDpr;
+uniform float uShadowA;
+uniform vec3 uShadowCol;
+in vec2 vLocal;
+flat in vec2 vHalf;
+flat in float vAlpha;
+flat in float vShadow;
+flat in float vBlur;
+flat in float vSA;
+flat in float vR;
+flat in float vLayer;
+flat in vec2 vCR;
+out vec4 o;
+float sdRound(vec2 p, vec2 b, float r) {
+  vec2 q = abs(p) - (b - r);
+  return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r;
+}
+void main() {
+  float d = sdRound(vLocal, vHalf, vR);
+  if (vShadow > 0.5) {
+    float a = (1. - smoothstep(-vBlur, vBlur, d)) * uShadowA * vSA * vAlpha;
+    o = vec4(uShadowCol * a, a);
+    return;
+  }
+  float px = 1. / uDpr;
+  float cov = clamp(0.5 - d / px, 0., 1.);
+  if (cov <= 0.) discard;
+  vec2 uv01 = clamp(vLocal / vHalf * 0.5 + 0.5, 0., 1.);
+  vec2 uv = (vCR + uInset + uv01 * (1. - 2. * uInset)) / uPerRow;
+  vec3 col = texture(uTex, vec3(uv, vLayer)).rgb;
+  float a = cov * vAlpha;
+  o = vec4(col * a, a);
+}`
+
+const UNIFORMS = [
+  'uView', 'uOrigin', 'uCell', 'uTime', 'uMouse', 'uLens', 'uNear', 'uPerRow', 'uPerAtlas',
+  'uDpr', 'uTex', 'uInset', 'uShadowA', 'uShadowCol', 'uGap', 'uRadius',
+] as const
+
+function mulberry32(seed: number) {
+  let a = seed
+  return () => {
+    a |= 0
+    a = (a + 0x6d2b79f5) | 0
+    let t = Math.imul(a ^ (a >>> 15), 1 | a)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+/** 第 i 格的出现时刻（0..1）：日期和序号各占 mix，再过 p 次幂；相邻间隔截断后重新归一。 */
+export function paceCurve(days: number[], p: number, mix: number): Float64Array {
+  const n = days.length
+  const out = new Float64Array(n)
+  if (n < 2) return out
+  const span = Math.max(1, days[n - 1] - days[0])
+  const pp = Math.max(0.05, p)
+  const raw = new Float64Array(n)
+  for (let i = 0; i < n; i++) {
+    const u = Math.min(1, Math.max(0, (days[i] - days[0]) / span))
+    raw[i] = mix * Math.pow(u, pp) + (1 - mix) * Math.pow(i / (n - 1), pp)
+  }
+  const cap = MAX_STEP_CELLS / n
+  let acc = 0
+  for (let i = 1; i < n; i++) {
+    acc += Math.min(Math.max(0, raw[i] - raw[i - 1]), cap)
+    out[i] = acc
+  }
+  if (acc > 0) for (let i = 1; i < n; i++) out[i] /= acc
+  else for (let i = 0; i < n; i++) out[i] = i / (n - 1)
+  return out
+}
+
+export function createMosaic(opts: MosaicOptions): MosaicHandle {
+  const { dom, data: D, base, query: qs, navigate, onPhase } = opts
+  const { stage, canvas, card, cardBox, cardPh, cardImg } = dom
+  const P = readParams(qs)
+  const showFps = qs.get('fps') === '1'
+  const cleanups: (() => void)[] = []
+  let destroyed = false
+
+  const touch = !matchMedia('(hover: hover) and (pointer: fine)').matches
+  const mobile = mosaicUsesMobileLayout(qs)
+  if (mobile) {
+    if (!qs.has('dur')) P.dur = MOBILE_PARAMS.dur
+    if (!qs.has('delay')) P.delay = MOBILE_PARAMS.delay
+  }
+  card.style.pointerEvents = touch ? 'auto' : 'none'
+  card.dataset.touch = touch ? 'true' : 'false'
+  const reduced = qs.get('still') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const L: MosaicLayout = D.layouts[mobile ? 'mobile' : 'desktop']
+  const cells = L.cells
+  const N = cells.length / 3
+  const grid = new Int32Array(L.cols * L.rows).fill(-1)
+  for (let k = 0; k < N; k++) grid[cells[k * 3 + 1] * L.cols + cells[k * 3]] = k
+  const daySpan = Math.max(1, L.days[N - 1] - L.days[0])
+  let sw = 0, sh = 0, cell = 1, ox = 0, oy = 0, dpr = 1
+
+  const on = <T extends EventTarget>(t: T, type: string, fn: (e: never) => void, o?: AddEventListenerOptions) => {
+    t.addEventListener(type, fn as EventListener, o)
+    cleanups.push(() => t.removeEventListener(type, fn as EventListener, o))
+  }
+
+  let engaged = false
+  function setEngaged(v: boolean) {
+    if (v === engaged) return
+    engaged = v
+    opts.onEngage?.(v)
+  }
+
+  // ---------- 布局：整个字形在舞台里 contain 居中 ----------
+  let gl: WebGL2RenderingContext | null = null
+
+  function fit() {
+    sw = stage.clientWidth
+    sh = stage.clientHeight
+    dpr = Math.min(window.devicePixelRatio || 1, 2)
+    cell = Math.max(1, Math.min(sw / L.cols, sh / L.rows))
+    ox = (sw - L.cols * cell) / 2
+    oy = (sh - L.rows * cell) / 2
+    if (gl) {
+      canvas.width = Math.round(sw * dpr)
+      canvas.height = Math.round(sh * dpr)
+    }
+  }
+
+  function hit(x: number, y: number) {
+    const c = Math.floor((x - ox) / cell)
+    const r = Math.floor((y - oy) / cell)
+    if (c < 0 || r < 0 || c >= L.cols || r >= L.rows) return -1
+    return grid[r * L.cols + c]
+  }
+
+  /** 放大镜此刻实际用的参数（随格子大小变；/mosaic/ 页调的是 P 里的基准值） */
+  function lens() {
+    const sigma = Math.max(P.sigma, LENS_MIN_SIGMA_PX / cell)
+    const mag = Math.max(P.mag, LENS_MIN_TILE_PX / (cell * (1 - TILE_GAP)) - 1)
+    const push = P.push * Math.min(2, sigma / Math.max(0.1, P.sigma))
+    return { sigma, mag, push }
+  }
+
+  /** 与顶点着色器同一个公式：离放大镜中心 d 格处的鼓起强度 */
+  function bulge(d: number, sigma: number) {
+    const R = sigma * 3
+    const t = Math.min(1, Math.max(0, (d - R * 0.72) / (R * 0.28)))
+    return mouse.s * Math.exp((-d * d) / (2 * sigma * sigma)) * (1 - t * t * (3 - 2 * t))
+  }
+
+  /**
+   * 按画面上实际看到的位置认格子：放大镜鼓起时周围的照片被放大、推开，手指点到的那张
+   * 不一定是它原来那一格。从离中心近的往外找（近的画在上层），找不到再按原格子认。
+   * 手机格子小，这样第二下点在放大后的那张上就能跳转，不必正好点回原来那 4px。
+   */
+  function hitLens(x: number, y: number) {
+    if (mouse.s < 0.01) return hit(x, y)
+    const { sigma, mag, push } = lens()
+    const reach = Math.ceil(sigma * 3) + 1
+    const mc = Math.floor((mouse.x - ox) / cell)
+    const mr = Math.floor((mouse.y - oy) / cell)
+    let best = -1
+    let bestD = Infinity
+    for (let r = Math.max(0, mr - reach); r <= Math.min(L.rows - 1, mr + reach); r++) {
+      for (let c = Math.max(0, mc - reach); c <= Math.min(L.cols - 1, mc + reach); c++) {
+        const k = grid[r * L.cols + c]
+        if (k < 0) continue
+        const cx = ox + (c + 0.5) * cell
+        const cy = oy + (r + 0.5) * cell
+        const d = Math.hypot(cx - mouse.x, cy - mouse.y) / cell
+        if (d >= bestD) continue
+        const g = bulge(d, sigma)
+        const px = mouse.x + (cx - mouse.x) * (1 + push * g)
+        const py = mouse.y + (cy - mouse.y) * (1 + push * g)
+        const half = cell * 0.5 * (1 - TILE_GAP) * (1 + mag * g)
+        if (Math.abs(x - px) <= half && Math.abs(y - py) <= half) {
+          best = k
+          bestD = d
+        }
+      }
+    }
+    return best >= 0 ? best : hit(x, y)
+  }
+
+  // ---------- 时间表：第 i 张在 t0[i] 秒（虚拟时钟）开始贴 ----------
+  let t0 = new Float32Array(0)
+  let adur = new Float32Array(0)
+  let endTime = 0
+  function schedule() {
+    t0 = new Float32Array(N)
+    adur = new Float32Array(N)
+    const k = paceCurve(L.days, P.ease, Math.min(1, Math.max(0, P.mix)))
+    for (let i = 0; i < N; i++) {
+      t0[i] = P.delay + P.dur * k[i]
+      // 早期每块贴得慢一些（约 0.9s），后期干脆（约 0.45s）
+      adur[i] = 0.9 - 0.45 * k[i]
+    }
+    endTime = P.delay + P.dur + 0.6
+  }
+
+  // ---------- WebGL ----------
+  let prog: WebGLProgram | null = null
+  const U: Partial<Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>> = {}
+  let vaoMain: WebGLVertexArrayObject | null = null
+  let vaoNear: WebGLVertexArrayObject | null = null
+  let bufMain: WebGLBuffer | null = null
+  let bufNear: WebGLBuffer | null = null
+  let atlasTex: WebGLTexture | null = null
+  let inst = new Float32Array(0)
+  let nearMax = 0
+
+  function compile(g: WebGL2RenderingContext, type: number, src: string) {
+    const s = g.createShader(type)
+    if (!s) throw new Error('createShader failed')
+    g.shaderSource(s, src)
+    g.compileShader(s)
+    if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s) ?? 'shader')
+    return s
+  }
+
+  function initGL() {
+    const g = canvas.getContext('webgl2', {
+      alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance',
+    })
+    if (!g) return false
+    gl = g
+    const pr = g.createProgram()
+    if (!pr) return false
+    prog = pr
+    const vs = compile(g, g.VERTEX_SHADER, VS)
+    const fs = compile(g, g.FRAGMENT_SHADER, FS)
+    g.attachShader(pr, vs)
+    g.attachShader(pr, fs)
+    g.linkProgram(pr)
+    // 链接完着色器对象就没用了，标记删除（随程序一起释放）
+    g.deleteShader(vs)
+    g.deleteShader(fs)
+    if (!g.getProgramParameter(pr, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(pr) ?? 'link')
+    for (const n of UNIFORMS) U[n] = g.getUniformLocation(pr, n)
+    on(canvas, 'webglcontextlost', (e: Event) => {
+      e.preventDefault()
+      fail()
+    })
+    return true
+  }
+
+  function makeVao(g: WebGL2RenderingContext, buf: WebGLBuffer | null) {
+    const vao = g.createVertexArray()
+    g.bindVertexArray(vao)
+    g.bindBuffer(g.ARRAY_BUFFER, buf)
+    g.enableVertexAttribArray(0)
+    g.vertexAttribPointer(0, 4, g.FLOAT, false, 32, 0)
+    g.vertexAttribDivisor(0, 1)
+    g.enableVertexAttribArray(1)
+    g.vertexAttribPointer(1, 4, g.FLOAT, false, 32, 16)
+    g.vertexAttribDivisor(1, 1)
+    g.bindVertexArray(null)
+    return vao
+  }
+
+  function buildInstances() {
+    const g = gl
+    if (!g) return
+    inst = new Float32Array(N * 8)
+    const rnd = mulberry32(66)
+    const maxRot = (P.rot * Math.PI) / 180
+    for (let i = 0; i < N; i++) {
+      const o = i * 8
+      inst[o] = cells[i * 3]
+      inst[o + 1] = cells[i * 3 + 1]
+      inst[o + 2] = cells[i * 3 + 2]
+      inst[o + 4] = t0[i]
+      inst[o + 5] = adur[i]
+      inst[o + 6] = (rnd() * 2 - 1) * maxRot
+      inst[o + 7] = rnd()
+    }
+    if (!bufMain) {
+      bufMain = g.createBuffer()
+      vaoMain = makeVao(g, bufMain)
+    }
+    g.bindBuffer(g.ARRAY_BUFFER, bufMain)
+    g.bufferData(g.ARRAY_BUFFER, inst, g.STATIC_DRAW)
+    ensureNear(g, lens().sigma)
+  }
+
+  /** 放大镜那一批的缓冲：半径（格）变大时（格子变小、调参）重新分配，保证装得下整片 */
+  function ensureNear(g: WebGL2RenderingContext, sigma: number) {
+    const R = Math.ceil(Math.max(sigma, 4) * 3) + 1
+    const need = (2 * R + 3) * (2 * R + 3)
+    if (bufNear && need <= nearMax) return
+    if (vaoNear) g.deleteVertexArray(vaoNear)
+    if (bufNear) g.deleteBuffer(bufNear)
+    nearMax = need
+    bufNear = g.createBuffer()
+    g.bindBuffer(g.ARRAY_BUFFER, bufNear)
+    g.bufferData(g.ARRAY_BUFFER, nearMax * 32, g.DYNAMIC_DRAW)
+    vaoNear = makeVao(g, bufNear)
+  }
+
+  const atlasAbort = new AbortController()
+  cleanups.push(() => atlasAbort.abort())
+
+  async function loadAtlases(g: WebGL2RenderingContext, count: number) {
+    const bitmaps: (ImageBitmap | HTMLImageElement)[] = []
+    const urls: string[] = []
+    cleanups.push(() => urls.forEach((u) => URL.revokeObjectURL(u)))
+    await Promise.all(D.atlases.slice(0, count).map(async (name, i) => {
+      const res = await fetch(base + name, { signal: atlasAbort.signal })
+      if (!res.ok) throw new Error(`atlas ${res.status}`)
+      const blob = await res.blob()
+      let bmp: ImageBitmap | HTMLImageElement
+      try {
+        bmp = await createImageBitmap(blob, {
+          imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none',
+        })
+      } catch {
+        bmp = await new Promise<HTMLImageElement>((ok, bad) => {
+          const im = new Image()
+          const url = URL.createObjectURL(blob)
+          urls.push(url)
+          im.onload = () => ok(im)
+          im.onerror = bad
+          im.src = url
+        })
+      }
+      bitmaps[i] = bmp
+    }))
+    if (destroyed || gl !== g) {
+      bitmaps.forEach((b) => { if (b && 'close' in b) b.close() })
+      return false
+    }
+    const S = D.atlasSize
+    atlasTex = g.createTexture()
+    g.activeTexture(g.TEXTURE0)
+    g.bindTexture(g.TEXTURE_2D_ARRAY, atlasTex)
+    g.texStorage3D(g.TEXTURE_2D_ARRAY, Math.log2(S) + 1, g.RGBA8, S, S, count)
+    g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false)
+    bitmaps.forEach((b, i) => g.texSubImage3D(g.TEXTURE_2D_ARRAY, 0, 0, 0, i, S, S, 1, g.RGBA, g.UNSIGNED_BYTE, b))
+    g.generateMipmap(g.TEXTURE_2D_ARRAY)
+    g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR)
+    g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_MAG_FILTER, g.LINEAR)
+    g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE)
+    g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE)
+    bitmaps.forEach((b) => { if ('close' in b) b.close() })
+    return true
+  }
+
+  // ---------- 放大镜 ----------
+  const mouse = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4, s: 0, ts: 0 }
+  let nearRect: number[] | null = null
+  let nearCount = 0
+  const nearData: [number, number][] = []
+
+  function updateNear(g: WebGL2RenderingContext, sigma: number) {
+    nearRect = null
+    nearCount = 0
+    if (mouse.s < 0.002) return
+    ensureNear(g, sigma)
+    const R = Math.ceil(sigma * 3) + 1
+    const mc = Math.floor((mouse.x - ox) / cell)
+    const mr = Math.floor((mouse.y - oy) / cell)
+    const c0 = Math.max(0, mc - R), c1 = Math.min(L.cols - 1, mc + R)
+    const r0 = Math.max(0, mr - R), r1 = Math.min(L.rows - 1, mr + R)
+    if (c0 > c1 || r0 > r1) return
+    nearRect = [c0, r0, c1, r1]
+    nearData.length = 0
+    for (let r = r0; r <= r1; r++) {
+      for (let c = c0; c <= c1; c++) {
+        const k = grid[r * L.cols + c]
+        if (k < 0) continue
+        const dx = ox + (c + 0.5) * cell - mouse.x
+        const dy = oy + (r + 0.5) * cell - mouse.y
+        nearData.push([dx * dx + dy * dy, k])
+      }
+    }
+    nearData.sort((a, b) => b[0] - a[0])
+    nearCount = Math.min(nearData.length, nearMax)
+    const arr = new Float32Array(nearCount * 8)
+    for (let i = 0; i < nearCount; i++) arr.set(inst.subarray(nearData[i][1] * 8, nearData[i][1] * 8 + 8), i * 8)
+    g.bindBuffer(g.ARRAY_BUFFER, bufNear)
+    g.bufferSubData(g.ARRAY_BUFFER, 0, arr)
+  }
+
+  // ---------- 虚拟时钟与渲染循环 ----------
+  // now() = vBase + 自 rBase 起的真实秒数 × speed；暂停时停在 vBase。
+  // 改倍速、暂停、恢复都先把当前虚拟时刻记进 vBase 再改，所以已经播过的部分不会跳。
+  let vBase = 0, rBase = 0, speed = 1
+  let raf = 0, started = false, finished = false
+  const pauseReasons = new Set<string>()
+  const running = () => started && pauseReasons.size === 0
+  const now = () => (running() ? vBase + ((performance.now() - rBase) / 1000) * speed : vBase)
+  function rebase() {
+    vBase = now()
+    rBase = performance.now()
+  }
+
+  function draw(t: number) {
+    const g = gl
+    if (!g || !prog) return
+    g.viewport(0, 0, canvas.width, canvas.height)
+    g.clearColor(0, 0, 0, 0)
+    g.clear(g.COLOR_BUFFER_BIT)
+    g.enable(g.BLEND)
+    g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA)
+    g.useProgram(prog)
+    g.uniform2f(U.uView ?? null, sw, sh)
+    g.uniform2f(U.uOrigin ?? null, ox, oy)
+    g.uniform1f(U.uCell ?? null, cell)
+    g.uniform1f(U.uTime ?? null, t)
+    g.uniform3f(U.uMouse ?? null, mouse.x, mouse.y, mouse.s)
+    const ln = lens()
+    g.uniform3f(U.uLens ?? null, ln.sigma, ln.mag, ln.push)
+    g.uniform1f(U.uPerRow ?? null, D.perRow)
+    g.uniform1f(U.uPerAtlas ?? null, D.perAtlas)
+    g.uniform1f(U.uDpr ?? null, dpr)
+    g.uniform1i(U.uTex ?? null, 0)
+    g.uniform1f(U.uInset ?? null, 3 / D.tile)
+    g.uniform1f(U.uShadowA ?? null, P.shadow)
+    g.uniform3f(U.uShadowCol ?? null, opts.shadowRgb[0], opts.shadowRgb[1], opts.shadowRgb[2])
+    g.uniform1f(U.uGap ?? null, TILE_GAP)
+    g.uniform1f(U.uRadius ?? null, TILE_RADIUS)
+    updateNear(g, ln.sigma)
+    if (nearRect) g.uniform4f(U.uNear ?? null, nearRect[0], nearRect[1], nearRect[2], nearRect[3])
+    else g.uniform4f(U.uNear ?? null, -1, -1, -1, -1)
+    g.bindVertexArray(vaoMain)
+    g.drawArraysInstanced(g.TRIANGLES, 0, 12, N)
+    if (nearCount) {
+      g.uniform4f(U.uNear ?? null, -1, -1, -1, -1)
+      g.bindVertexArray(vaoNear)
+      g.drawArraysInstanced(g.TRIANGLES, 0, 12, nearCount)
+    }
+    g.bindVertexArray(null)
+  }
+
+  /** 已经开始贴的块数（t0 非递减，二分） */
+  function appearedCount(t: number) {
+    let lo = 0, hi = N
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1
+      if (t0[mid] <= t) lo = mid + 1
+      else hi = mid
+    }
+    return lo
+  }
+  let lastProgress = -1
+  function report(t: number) {
+    if (!opts.onProgress) return
+    const k = t >= endTime ? N : appearedCount(t)
+    const f = k >= N ? 1 : k === 0 ? 0 : (L.days[k - 1] - L.days[0]) / daySpan
+    if (f !== lastProgress) {
+      lastProgress = f
+      opts.onProgress(f)
+    }
+  }
+
+  let fpsN = 0, fpsT = 0
+  function frame(ts: number) {
+    raf = 0
+    if (destroyed || !running()) return
+    const t = now()
+    mouse.x += (mouse.tx - mouse.x) * 0.32
+    mouse.y += (mouse.ty - mouse.y) * 0.32
+    mouse.s += (mouse.ts - mouse.s) * 0.14
+    if (mouse.ts === 0 && mouse.s < 0.002) mouse.s = 0
+    draw(t)
+    report(t)
+    if (showFps && dom.fps) {
+      fpsN++
+      if (ts - fpsT > 500) {
+        dom.fps.textContent = `${Math.round((fpsN * 1000) / (ts - fpsT))} fps · ${N}`
+        fpsN = 0
+        fpsT = ts
+      }
+    }
+    if (!finished && t >= endTime) {
+      finished = true
+      onPhase('done')
+    }
+    const moving = Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) > 0.3 || Math.abs(mouse.ts - mouse.s) > 0.002
+    // 播完且鼠标不动就停掉 rAF，等下一次事件再 kick
+    if (t < endTime || moving || showFps) kick()
+  }
+  function kick() {
+    if (!raf && gl && running() && !destroyed) raf = requestAnimationFrame(frame)
+  }
+
+  function start() {
+    started = true
+    rBase = performance.now()
+    // 减弱动态：不播入场，直接停在成品
+    vBase = reduced ? endTime : 0
+    finished = reduced
+    lastProgress = -1
+    onPhase(reduced ? 'done' : 'playing')
+    if (reduced) opts.onProgress?.(1)
+    kick()
+  }
+  function skip() {
+    if (!gl || !started) return
+    vBase = Math.max(now(), endTime)
+    rBase = performance.now()
+    kick()
+  }
+  function setSpeed(v: number) {
+    if (!(v > 0)) return
+    rebase()
+    speed = v
+    kick()
+  }
+
+  function setPaused(reason: string, paused: boolean) {
+    const was = running()
+    const t = now()
+    if (paused) pauseReasons.add(reason)
+    else pauseReasons.delete(reason)
+    const is = running()
+    if (was && !is) {
+      vBase = t
+      if (raf) cancelAnimationFrame(raf)
+      raf = 0
+    } else if (!was && is) {
+      rBase = performance.now()
+      kick()
+    }
+  }
+  on(document, 'visibilitychange', () => setPaused('hidden', document.hidden))
+  const io = new IntersectionObserver((entries) => {
+    const e = entries[entries.length - 1]
+    if (e) setPaused('offscreen', !e.isIntersecting)
+  })
+  io.observe(stage)
+  cleanups.push(() => io.disconnect())
+
+  // ---------- 预览卡 ----------
+  let curK = -1, shownK = -1
+  let dwell: ReturnType<typeof setTimeout> | undefined
+  let hideTimer: ReturnType<typeof setTimeout> | undefined
+  let showRaf = 0
+  const prefetched = new Set<number>()
+  const prefetchImgs: HTMLImageElement[] = []
+  cleanups.push(() => {
+    clearTimeout(dwell)
+    clearTimeout(hideTimer)
+    cancelAnimationFrame(showRaf)
+    cardImg.onload = null
+    prefetchImgs.forEach((im) => { im.src = '' })
+  })
+
+  const appeared = (k: number) => started && now() >= t0[k] + 0.15
+  const itemOf = (k: number): MosaicItem => D.items[cells[k * 3 + 2]]
+  function prefetch(tile: number) {
+    if (prefetched.has(tile) || prefetched.size > 160) return
+    prefetched.add(tile)
+    const im = new Image()
+    im.decoding = 'async'
+    im.src = D.items[tile].p
+    prefetchImgs.push(im)
+  }
+  const hrefOf = (it: MosaicItem) =>
+    it.u || (it.k === 'photo' ? `/gallery/?photo=${encodeURIComponent(it.id)}` : `/e/${it.id}/`)
+
+  function showCard(k: number) {
+    const tile = cells[k * 3 + 2]
+    const it = D.items[tile]
+    shownK = k
+    // 图片框按这张图的比例（夹在 0.75–1.9 之间）定尺寸；图片 object-cover，不会被拉伸
+    const ratio = Math.min(CARD_RATIO_MAX, Math.max(CARD_RATIO_MIN, it.r > 0 ? it.r : 1))
+    // 横向小卡：图在左、字在右，矮一些才放得进格子上方或下方的空当
+    const maxW = touch ? 120 : 200
+    const maxH = touch ? 100 : 150
+    let w = maxW
+    let h = w / ratio
+    if (h > maxH) {
+      h = maxH
+      w = h * ratio
+    }
+    const bw = Math.round(w), bh = Math.round(h)
+    cardBox.style.width = bw + 'px'
+    cardBox.style.height = bh + 'px'
+    // 占位：图集里的方块是正方形，按「盖满」放成一块居中的正方形，超出部分被框裁掉，同样不变形
+    const side = Math.max(bw, bh)
+    const layer = Math.floor(tile / D.perAtlas), slot = tile % D.perAtlas
+    const c = slot % D.perRow, r = Math.floor(slot / D.perRow)
+    Object.assign(cardPh.style, {
+      left: (bw - side) / 2 + 'px',
+      top: (bh - side) / 2 + 'px',
+      width: side + 'px',
+      height: side + 'px',
+      backgroundImage: `url(${base}${D.atlases[layer]})`,
+      backgroundSize: `${D.perRow * 100}% ${D.perRow * 100}%`,
+      backgroundPosition: `${(c / (D.perRow - 1)) * 100}% ${(r / (D.perRow - 1)) * 100}%`,
+    })
+    cardImg.dataset.loaded = 'false'
+    cardImg.onload = () => { if (shownK === k) cardImg.dataset.loaded = 'true' }
+    cardImg.src = it.p
+    if (cardImg.complete && cardImg.naturalWidth) cardImg.dataset.loaded = 'true'
+    dom.cardDate.textContent = it.d || ''
+    dom.cardTitle.textContent = it.t || ''
+    dom.cardKind.textContent = opts.kindLabel(it.k)
+    clearTimeout(hideTimer)
+    cancelAnimationFrame(showRaf)
+    // 从隐藏状态出来：先不带位移过渡、直接落到这一格旁边再淡入；已经显示着：换内容、平滑跟过去
+    const fromHidden = card.style.display === 'none' || card.dataset.show !== 'true'
+    const follow = reduced ? '' : `, transform ${CARD_FOLLOW_MS}ms ease-out`
+    if (fromHidden) card.style.transition = 'opacity 150ms ease-out'
+    card.style.display = 'flex'
+    placeCard()
+    showRaf = requestAnimationFrame(() => {
+      if (shownK !== k) return
+      card.dataset.show = 'true'
+      card.style.transition = `opacity 150ms ease-out${follow}`
+    })
+    if (touch) setEngaged(true)
+    // 预取周围 8 块的预览图
+    const c0 = cells[k * 3], r0 = cells[k * 3 + 1]
+    for (let dr = -1; dr <= 1; dr++) {
+      for (let dc = -1; dc <= 1; dc++) {
+        const cc = c0 + dc, rr = r0 + dr
+        if ((dc || dr) && cc >= 0 && rr >= 0 && cc < L.cols && rr < L.rows) {
+          const kk = grid[rr * L.cols + cc]
+          if (kk >= 0) prefetch(cells[kk * 3 + 2])
+        }
+      }
+    }
+  }
+  function hideCard() {
+    const wasShown = shownK >= 0
+    shownK = -1
+    card.dataset.show = 'false'
+    clearTimeout(dwell)
+    clearTimeout(hideTimer)
+    cancelAnimationFrame(showRaf)
+    if (touch) setEngaged(false)
+    // 等淡出结束再真正隐藏，免得透明的卡片挡住点击
+    if (wasShown || card.style.display !== 'none') {
+      hideTimer = setTimeout(() => { if (shownK < 0) card.style.display = 'none' }, 200)
+    }
+  }
+  /**
+   * 卡片贴着当前这一格出现（桌面与手机同一套）：水平以格子中心为中线、夹在舞台左右沿（全站安全线）以内；
+   * 优先放在格子上方，上方放不下（超出舞台顶，开屏时舞台顶就是顶部按钮下沿）就放下方，
+   * 两边都放不下选空间大的一侧。与格子之间空出放大镜鼓起的半径再加 12px。
+   * 手机上卡宽 = min(360px, 两条安全线之间)；桌面卡片按内容定宽，最宽不超过舞台。
+   * 位置用 transform 写，显示期间换格时由 CSS 过渡平滑跟过去。
+   */
+  function placeCard() {
+    if (shownK < 0) return
+    const sr = stage.getBoundingClientRect()
+    const span = Math.max(0, Math.floor(sr.width))
+    if (touch) card.style.width = `${Math.min(CARD_TOUCH_MAX_W, span)}px`
+    else card.style.maxWidth = `${span}px`
+    const ax = sr.left + ox + (cells[shownK * 3] + 0.5) * cell
+    const ay = sr.top + oy + (cells[shownK * 3 + 1] + 0.5) * cell
+    const w = card.offsetWidth, h = card.offsetHeight
+    const ln = lens()
+    const gap = cell * ln.sigma * (2.2 + ln.push * 0.6) + 12
+    const top = Math.max(sr.top, CARD_EDGE)
+    const bottom = Math.min(sr.bottom, innerHeight - CARD_EDGE)
+    const roomAbove = ay - gap - top
+    const roomBelow = bottom - (ay + gap)
+    const above = roomAbove >= h || (roomBelow < h && roomAbove >= roomBelow)
+    let y = above ? ay - gap - h : ay + gap
+    y = Math.max(top, Math.min(bottom - h, y))
+    const x = Math.max(sr.left, Math.min(sr.right - w, ax - w / 2))
+    card.dataset.side = above ? 'above' : 'below'
+    card.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`
+    // 尖角对准格子中心，夹在卡片圆角之内
+    const cx = Math.max(CARET_INSET, Math.min(w - CARET_INSET, ax - x))
+    dom.cardCaret.style.left = `${Math.round(cx - dom.cardCaret.offsetWidth / 2)}px`
+  }
+
+  function open(k: number) {
+    navigate(hrefOf(itemOf(k)))
+  }
+
+  const inMosaic = (x: number, y: number, margin: number) =>
+    x > ox - margin && y > oy - margin && x < ox + L.cols * cell + margin && y < oy + L.rows * cell + margin
+  const isCanvas = (t: EventTarget | null) => t === canvas
+
+  function bindPointer(target: Window | HTMLElement) {
+    if (!touch) {
+      on(target, 'pointermove', (e: PointerEvent) => {
+        if (!isCanvas(e.target)) {
+          if (curK >= 0) { curK = -1; hideCard() }
+          mouse.ts = 0
+          canvas.style.cursor = ''
+          setEngaged(false)
+          kick()
+          return
+        }
+        const rect = stage.getBoundingClientRect()
+        const x = e.clientX - rect.left, y = e.clientY - rect.top
+        mouse.tx = x
+        mouse.ty = y
+        const inside = inMosaic(x, y, cell * 2)
+        if (inside && mouse.s < 0.01) { mouse.x = x; mouse.y = y }
+        mouse.ts = inside && gl ? 1 : 0
+        setEngaged(inside)
+        kick()
+        let k = hit(x, y)
+        if (k >= 0 && !appeared(k)) k = -1
+        canvas.style.cursor = k >= 0 ? 'pointer' : ''
+        if (k !== curK) {
+          curK = k
+          clearTimeout(dwell)
+          if (k < 0) hideCard()
+          else if (shownK >= 0) showCard(k) // 已经在看卡片时，换格直接换内容
+          else dwell = setTimeout(() => { if (curK === k) showCard(k) }, 100)
+        }
+      })
+      on(document.documentElement, 'pointerleave', () => {
+        curK = -1
+        mouse.ts = 0
+        hideCard()
+        setEngaged(false)
+        kick()
+      })
+      on(target, 'click', (e: MouseEvent) => { if (curK >= 0 && isCanvas(e.target)) open(curK) })
+    } else {
+      on(target, 'click', (e: MouseEvent) => {
+        if (!isCanvas(e.target)) return
+        const rect = stage.getBoundingClientRect()
+        const x = e.clientX - rect.left, y = e.clientY - rect.top
+        let k = hitLens(x, y)
+        if (k >= 0 && !appeared(k)) k = -1
+        if (k < 0) { hideCard(); mouse.ts = 0; kick(); return }
+        // 手机：第一下预览，同一块再点一下才跳转
+        if (k === shownK) { open(k); return }
+        const c = cells[k * 3], rr = cells[k * 3 + 1]
+        mouse.tx = ox + (c + 0.5) * cell
+        mouse.ty = oy + (rr + 0.5) * cell
+        if (mouse.s < 0.01) { mouse.x = mouse.tx; mouse.y = mouse.ty }
+        mouse.ts = gl && !reduced ? 1 : 0
+        kick()
+        showCard(k)
+      })
+      // 点到马赛克和卡片以外的地方就收起卡片（开屏的倒计时随之继续）
+      on(document, 'click', (e: MouseEvent) => {
+        if (shownK < 0 || isCanvas(e.target) || (e.target instanceof Node && card.contains(e.target))) return
+        hideCard()
+        mouse.ts = 0
+        kick()
+      })
+    }
+  }
+
+  // ---------- 失败：交给组件决定（开屏直接关掉） ----------
+  function fail() {
+    if (raf) cancelAnimationFrame(raf)
+    raf = 0
+    gl = null
+    canvas.style.display = 'none'
+    if (!destroyed) onPhase('failed')
+  }
+
+  // ---------- 启动 ----------
+  async function main() {
+    onPhase('loading')
+    schedule()
+    fit()
+    bindPointer(touch ? stage : window)
+    if (touch) on(card, 'click', () => { if (shownK >= 0) open(shownK) })
+    on(window, 'resize', () => { fit(); placeCard(); kick() })
+    on(window, 'scroll', () => {
+      // 滚动时指针没动但格子已经移走：桌面撤掉放大镜与卡片，免得点到旧位置；手机让卡片跟着那一格走
+      if (!touch && curK >= 0) { curK = -1; hideCard() }
+      if (!touch) { mouse.ts = 0; kick() }
+      else placeCard()
+    }, { passive: true })
+    const ro = new ResizeObserver(() => { fit(); placeCard(); kick() })
+    ro.observe(stage)
+    cleanups.push(() => ro.disconnect())
+
+    let ok = false
+    try { ok = initGL() } catch (e) { console.error(e); ok = false }
+    if (!ok) {
+      fail()
+      return
+    }
+    fit()
+    const g = gl as WebGL2RenderingContext | null
+    if (!g) return
+    const tiles = mobile ? D.mobileTiles : D.items.length
+    if (!(await loadAtlases(g, Math.ceil(tiles / D.perAtlas)))) return
+    buildInstances()
+    start()
+  }
+
+  // 调试：?fps=1 时暴露透镜定位和基准测试，每帧 readPixels 强制等 GPU 画完，测每帧真实耗时
+  if (showFps) {
+    const w = window as unknown as Record<string, unknown>
+    w.__mosaicLens = (fx: number, fy: number) => {
+      mouse.x = mouse.tx = ox + L.cols * cell * fx
+      mouse.y = mouse.ty = oy + L.rows * cell * fy
+      mouse.s = mouse.ts = 1
+      draw(now())
+      return [mouse.x, mouse.y]
+    }
+    w.__mosaicBench = (frames = 120, withLens = true) => {
+      const g = gl
+      if (!g) return 'no webgl'
+      const t = endTime + 1
+      const saved = { ...mouse }
+      if (withLens) {
+        mouse.x = mouse.tx = ox + L.cols * cell * 0.3
+        mouse.y = mouse.ty = oy + L.rows * cell * 0.5
+        mouse.s = mouse.ts = 1
+      }
+      g.finish()
+      const a = performance.now()
+      const px = new Uint8Array(4)
+      for (let i = 0; i < frames; i++) {
+        mouse.x += 0.7
+        draw(t)
+        g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px)
+      }
+      const ms = (performance.now() - a) / frames
+      Object.assign(mouse, saved)
+      return { msPerFrame: +ms.toFixed(3), tiles: N, near: nearCount, canvas: [canvas.width, canvas.height] }
+    }
+    cleanups.push(() => { delete w.__mosaicLens; delete w.__mosaicBench })
+    if (dom.fps) dom.fps.style.display = 'block'
+  }
+
+  main().catch((e) => {
+    if (destroyed) return
+    console.error(e)
+    fail()
+  })
+
+  return {
+    skip,
+    setSpeed,
+    replay() {
+      if (!gl) return
+      schedule()
+      buildInstances()
+      start()
+    },
+    setParam(key, value) {
+      P[key] = value
+      qs.set(key, String(value))
+      history.replaceState(null, '', '?' + qs.toString())
+      kick()
+    },
+    destroy() {
+      destroyed = true
+      if (raf) cancelAnimationFrame(raf)
+      raf = 0
+      cleanups.forEach((fn) => fn())
+      cleanups.length = 0
+      card.style.display = 'none'
+      const g = gl
+      if (g) {
+        if (atlasTex) g.deleteTexture(atlasTex)
+        if (bufMain) g.deleteBuffer(bufMain)
+        if (bufNear) g.deleteBuffer(bufNear)
+        if (vaoMain) g.deleteVertexArray(vaoMain)
+        if (vaoNear) g.deleteVertexArray(vaoNear)
+        if (prog) g.deleteProgram(prog)
+        // 不主动 loseContext：StrictMode 下同一块 canvas 会立刻被重新挂载，丢失态的上下文无法复用。
+        // 组件真正卸载时 canvas 随之被回收，上下文由浏览器释放。
+      }
+      gl = null
+    },
+  }
+}
