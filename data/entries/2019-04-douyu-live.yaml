@@ -659,6 +659,7 @@
         kind: replay
         status: alive
     contributed_by: data-agent
+    note: "2026-12-15 核：开场约 0:24:55–1:17:26 是戏说封神第2期，录像小屋另有单独投稿，挂在 2019-04-23-video-01。"
 
   - id: 2019-04-23-video-01
     series: xishuo-fengshen
@@ -683,7 +684,7 @@
         account: acfun-fan-record-house
     contributed_by: data-agent
 
-    note: 按人工规则：单P短录像，先按切片处理，不计入直播场次；与武士零开场封神段的关系待点片确认。
+    note: "按人工规则：单P短录像，不计入直播场次。2026-12-15 核：音频逐段比对，本条 53 分钟整段就是同日武士零那场开场聊封神的一段，对上 B站 BV1tb411G7AG 的 P1 24:55 起到 P2 结尾（那场的约 0:24:55–1:17:26），12 处取样都吻合、中间没有剪辑。这段时长已算在 2019-04-23-live-03 的 404 分钟里，所以本条仍不单算一场。"
   - id: 2019-04-24-live-01
     cover: "https://i0.hdslb.com/bfs/archive/3108a5486767d784f6146732ee1ef8a87d6e2f16.png"
     type: live
