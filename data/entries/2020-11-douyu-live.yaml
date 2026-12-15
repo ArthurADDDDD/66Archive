@@ -818,10 +818,21 @@
     date: "2020-11-24"
     title: "恶魔之魂"
     platform: douyu
-    confidence: low
-    no_public_replay: true
+    confidence: high
+    duration_min: 270
+    cover: "https://i0.hdslb.com/bfs/archive/cb6bb7d426a067aa74a0c11062817200b5e48629.png"
     games: [demons-souls]
-    note: "女流吧的逐日记录写这一天也玩了恶魔之魂，但斗鱼回看里没有这一天的场次。此前挂在这里的两份录像对比后是 11-25 那场，已移过去；这一天暂时没有找到录像，条目先保留。"
+    sources:
+      - url: https://www.bilibili.com/video/BV18y4y167Na
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+      - url: "https://www.acfun.cn/v/ac20028351"
+        kind: replay
+        parts: 5
+        status: alive
+        account: acfun-fan-record-house
+    note: "女流吧的逐日记录写这一天也玩了恶魔之魂，但斗鱼回看里没有这一天的场次。此前挂在这里的两份录像对比后是 11-25 那场，已移过去。2026-12-15 核：找到这一天自己的录像：录像小屋 B站 BV18y4y167Na（11-24 23:01 投稿）和 A站 ac20028351（同日投稿），都是开场「佩奇又见佩奇」约 40 分钟加恶魔之魂 4 段，5 个分 P 逐段对上（差 1～2 秒），合计 270 分；分段长度 3441 秒，与 11-23（3937 秒）、11-25（3671 秒）都不同，是单独一场。"
     contributed_by: data-agent
 
   - id: 2020-11-25-live-01
