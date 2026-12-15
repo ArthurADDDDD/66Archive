@@ -533,25 +533,34 @@
     title: "心灵砒霜"
     platform: douyu
     confidence: high
-    duration_min: 160
+    duration_min: 186
     cover: "https://i0.hdslb.com/bfs/archive/615319e54b325c37193cc313d233635d1ed306f6.jpg"
     games: []
     tags: [心灵砒霜]
     segments:
       - at: "00:00:00"
+        label: "开头约 25 分钟"
+      - at: "00:24:56"
         label: "P1-3.26-心灵砒霜-弹幕版"
-      - at: "01:22:08"
+      - at: "01:47:04"
         label: "P2-3.26-心灵砒霜-弹幕版"
     sources:
+      - url: https://www.bilibili.com/video/BV1Bx411k7BJ
+        kind: replay
+        status: alive
+        label: "不带弹幕，从开播开始"
+        account: bili-fan-record-house
       - url: https://www.bilibili.com/video/BV1fx411D7m6
         kind: replay
         status: alive
+        label: "弹幕版，开头少约 25 分钟"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac3584867"
         kind: replay
         parts: 2
         status: alive
         account: acfun-fan-record-house
+    note: "2026-12-15 核：录像小屋另一份不带弹幕的录像（BV1Bx411k7BJ，4 段共约 186 分钟）比原先挂的弹幕版长约 26 分钟。音频比对显示弹幕版从那份第 1 段的第 25 分钟左右开始、到那份结束前约 40 秒为止，中间完全重合。时长由 160 改为 186 分，分段时间相应后移。"
     contributed_by: data-agent
 
   - id: 2017-03-29-live-01
