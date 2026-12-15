@@ -118,8 +118,6 @@
         label: "20:38 第五章-问天命"
       - at: "03:00:08"
         label: "21:08 第五章-问天命"
-      - at: "03:31:07"
-        label: "18:08~21:39完整直播录像"
     sources:
       - url: "https://www.bilibili.com/video/BV1eQSEBPEuT"
         kind: replay

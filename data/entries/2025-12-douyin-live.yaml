@@ -151,8 +151,6 @@
         label: "TGA2025【上】"
       - at: "02:00:01"
         label: "TGA2025【下】已修复"
-      - at: "03:25:42"
-        label: "无弹幕【完整】"
     sources:
       - url: "https://www.bilibili.com/video/BV1wRmjBqEQC"
         kind: replay
