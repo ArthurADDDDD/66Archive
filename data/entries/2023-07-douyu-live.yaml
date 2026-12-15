@@ -11,6 +11,7 @@
       - url: https://www.bilibili.com/video/BV12X4y1n7QD
         kind: replay
         status: alive
+        label: "《潜水员戴夫》部分"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac41731896"
         kind: replay
@@ -69,6 +70,12 @@
       - url: https://v.douyu.com/show/XqeO74D2w9n7xywG
         kind: replay
         status: alive
+      - url: https://www.bilibili.com/video/BV1oM4y177R2
+        kind: replay
+        status: alive
+        label: "另一段：试用 AI 变声（约 114 分钟）"
+        account: bili-fan-record-house
+    note: "2026-12-15 核：补挂录像小屋《女流-2023.7.1-AI变声》（BV1oM4y177R2，114 分，07-03 11:20 发布）。画面是她在网页和软件里试各种 AI 变声。斗鱼回看（约 331 分）和 KassyTan 14:51～20:15 的连续录像都只有潜水员戴夫，没有这一段，所以它在这个时段之外；在开播前还是戴夫之后定不了，时长仍只按戴夫部分计。"
     contributed_by: data-agent
 
   - id: 2023-07-02-live-01

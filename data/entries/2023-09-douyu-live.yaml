@@ -928,6 +928,7 @@
       - url: https://www.bilibili.com/video/BV1kV411c7tu
         kind: replay
         status: alive
+        label: "《收获日3》部分"
         account: bili-fan-record-house
       - url: "https://www.acfun.cn/v/ac42455226"
         kind: replay
@@ -942,9 +943,14 @@
         kind: replay
         status: alive
         label: "斗鱼回看只剩前约 1 小时 53 分"
+      - url: https://www.bilibili.com/video/BV1Y34y1A7aC
+        kind: replay
+        status: alive
+        label: "另一段：虚拟形象唱歌（约 110 分钟）"
+        account: bili-fan-record-house
     contributed_by: data-agent
 
-    note: 补入 A站互补回放：ac42455227
+    note: "补入 A站互补回放：ac42455227 2026-12-15 核：补挂录像小屋《女流-2023.9.23-新出道女歌手》（BV1Y34y1A7aC，110 分，09-24 09:26 发布，晚于同号收获日3 那份）。画面是虚拟形象配歌词播放器，整段在唱歌。斗鱼这天只有一段回看（约 338 分），与收获日3 那份长度相当，里面没有唱歌这段；唱歌在收获日3 之前还是之后定不了，时长仍只按收获日3 部分计。"
 
   - id: 2023-09-24-live-01
     type: live
