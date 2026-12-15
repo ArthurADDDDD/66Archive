@@ -1,3 +1,4 @@
+import { streamerName } from '../config/site'
 import { ARCHIVE_UPDATES, SITE_UPDATES } from './site-updates'
 import { HISTORICAL_ARCHIVE_UPDATES, HISTORICAL_FEATURE_UPDATES } from './curated-update-history'
 
@@ -72,7 +73,7 @@ const PREVIOUS_UPDATE_COPY: Readonly<Record<string, string>> = {
   "updates-archive-20261213-8c91b267-title": "一千两百多场直播补上了斗鱼回看",
   "updates-archive-20261213-8c91b267-text": "给一千两百多场直播补挂了斗鱼官方回看，一共三千七百多段。有的场次回看只剩开头几小时或后半段，页面上会写明这一段是哪一截；一天开了好几场的，也按画面把每段放回了它该在的那一场。",
   "updates-archive-20261212-812b68ca-title": "女流录像小屋的 50 份录像挂上了",
-  "updates-archive-20261212-812b68ca-text": "「女流录像小屋」在 B 站传的 50 份 2016 到 2023 年的录像，挂到了对应的直播下面，整场的、只录到一截的都有。女流66 自己 B 站号上的 3 份录像，也按分 P 写的日期挂到了 7 场直播下。",
+  "updates-archive-20261212-812b68ca-text": `「女流录像小屋」在 B 站传的 50 份 2016 到 2023 年的录像，挂到了对应的直播下面，整场的、只录到一截的都有。${streamerName} 自己 B 站号上的 3 份录像，也按分 P 写的日期挂到了 7 场直播下。`,
   "updates-archive-20261130-8444f3df-title": "补回漏掉的 12 场直播",
   "updates-archive-20261130-8444f3df-text": "11 月 21 日到 26 日玩 GTA6 的 8 场、影之刃零首播那几天的 3 场，还有 10 月 11 日在小号开的那场《沉星之序》，之前都没进档案，现在连录像一起补上了。",
   "updates-archive-20261130-3be410dc-title": "又对上了 61 段录像",
