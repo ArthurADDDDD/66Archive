@@ -93,3 +93,10 @@ export function footageTitle(v: GameTimeView): string {
 export function footageIncomplete(v: GameTimeView): boolean {
   return v.sessions > 0 && v.unattributedSessions * 2 >= v.sessions
 }
+
+/** 数据页相关录像时长排行；未知上限不参与排序，同长按场次及 ID 稳定排序。 */
+export function rankGamesByRelatedFootage<T extends { id: string; sessions: number; timeView: Pick<GameTimeView, 'associatedMinutes'> }>(profiles: readonly T[], limit: number): T[] {
+  return profiles.filter(p => p.sessions > 0 && p.timeView.associatedMinutes > 0)
+    .sort((a, b) => b.timeView.associatedMinutes - a.timeView.associatedMinutes || b.sessions - a.sessions || a.id.localeCompare(b.id))
+    .slice(0, limit)
+}
