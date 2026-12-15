@@ -8692,3 +8692,23 @@
     evidence: thumbnails
   reviewed: '2026-12-15'
   note: '依据录像小屋整场录像截帧：1:00、30:00、45:00、63:50 都是摄像头聊天（婚礼照片、素描），65:00 起是战神5。开场这段另有单独投稿 BV1y84y1v7Jr（64 分钟），画面与这里前 64 分钟一致。'
+- entry: 2023-08-17-live-03
+  basis: https://www.acfun.cn/v/ac42122767
+  coverage: complete
+  parts:
+  - page: 1
+    id: '31753010'
+    duration_sec: 12817
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: pubg
+    precision: approx
+    evidence: other
+  - page: 1
+    at: 02:43:54
+    game: fall-guys
+    precision: approx
+    evidence: other
+  reviewed: '2026-12-15'
+  note: 'A站整场录像（12817 秒）与斗鱼 21:23 场三段回看合计 213.6 分一致。录像小屋把这场拆成两份：绝地求生 9834 秒（末尾已载入糖豆人）+ 糖豆人 2972 秒，两份相加等于整场，切换点取 9834 秒处；斗鱼第 3 段封面的糖豆人关卡码与糖豆人录像约 42 分处相同。'
