@@ -8712,3 +8712,314 @@
     evidence: other
   reviewed: '2026-12-15'
   note: 'A站整场录像（12817 秒）与斗鱼 21:23 场三段回看合计 213.6 分一致。录像小屋把这场拆成两份：绝地求生 9834 秒（末尾已载入糖豆人）+ 糖豆人 2972 秒，两份相加等于整场，切换点取 9834 秒处；斗鱼第 3 段封面的糖豆人关卡码与糖豆人录像约 42 分处相同。'
+- entry: 2022-06-13-live-01
+  basis: https://www.bilibili.com/video/BV1qS4y1e7Jr
+  coverage: complete
+  parts:
+  - page: 1
+    id: 746279868
+    duration_sec: 18832
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "开场"
+  - page: 1
+    at: 00:16:00
+    game: necesse
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 03:32:00
+    game: chongfan-diguo
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：Necesse 为像素俯视生存建造，底部带「游戏: Necesse」字样；重返帝国画面带帝国时代联名蓝色边框、手游策略大地图与二维码'
+- entry: 2022-10-08-live-01
+  basis: https://www.bilibili.com/video/BV1RD4y1k7RE
+  coverage: complete
+  parts:
+  - page: 1
+    id: 857750554
+    duration_sec: 13793
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: trombone-champ
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 01:22:00
+    game: brotato
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：长号冠军有标志性的 Trombone Champ 标题、选曲/评分 UI 与拿长号的指挥家；Brotato 有 BROTATO 标题画面、土豆竞技场与商店/升级界面'
+- entry: 2022-07-15-live-01
+  basis: https://www.bilibili.com/video/BV1DY4y177ey
+  coverage: complete
+  parts:
+  - page: 1
+    id: 774281450
+    duration_sec: 16375
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "开场聊天"
+  - page: 1
+    at: 00:38:00
+    game: xianjian-kezhan-2
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 02:30:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "换游戏"
+  - page: 1
+    at: 02:36:00
+    game: four-souls
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：仙剑客栈2 有标题画面与客栈经营俯视界面，左下角水印『游戏名: 仙剑客栈2』；四魂为桌游模拟器风格木桌与以撒卡牌'
+- entry: 2022-08-09-live-02
+  basis: https://www.bilibili.com/video/BV12W4y1a7pU
+  coverage: complete
+  parts:
+  - page: 1
+    id: 798640544
+    duration_sec: 4953
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "开场（雀魂大厅、看网页）"
+  - page: 1
+    at: 00:12:00
+    game: cult-of-the-lamb
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 00:56:00
+    game: fall-guys
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：咩咩启示录有『咩咩启示录』标题动画、红黑邪教俯视画面，右下水印『游戏名: 咩咩启示录』；糖豆人有明显的糖豆人角色、障碍赛道与『游戏名: 糖豆人』水印'
+- entry: 2022-08-13-live-01
+  basis: https://www.bilibili.com/video/BV12a411R7vJ
+  coverage: complete
+  parts:
+  - page: 1
+    id: 803598045
+    duration_sec: 18101
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: cult-of-the-lamb
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 03:48:00
+    game: menghuan-xiyou
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：咩咩启示录有标题菜单、红绿俯视战斗与『游戏名: 咩咩启示录』水印；梦幻西游为传统 Q 版 2D 网游界面，右侧有摄像头画面（黄衣女主播）'
+- entry: 2022-08-20-live-01
+  basis: https://www.bilibili.com/video/BV1TG41147wz
+  coverage: complete
+  parts:
+  - page: 1
+    id: 809487614
+    duration_sec: 20297
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "开场看《黑神话：悟空》视频"
+  - page: 1
+    at: 01:06:00
+    game: cursed-to-golf
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 01:42:00
+    game: jiyi-bianjing
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：诅咒高尔夫是像素横版高尔夫，水印『游戏: cursed to golf』且有 the champ 标题；记忆边境为暗色写实 3D 动作，水印『游戏: 记忆边境』，有 Memory Interrupted 字样'
+- entry: 2022-02-14-live-01
+  basis: https://www.bilibili.com/video/BV1BP4y1F7Vf
+  coverage: complete
+  parts:
+  - page: 1
+    id: 511162458
+    duration_sec: 14703
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "开场"
+  - page: 1
+    at: 00:09:03
+    game: dragon-pinball
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 03:30:48
+    game: fantastic-dizzy
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：龙之弹珠台是 Dragon’s Revenge 弹珠台，有 TENGEN 版权页、High Scores 与成对女战士/树怪过场图；小蛋大冒险有 Fantastic Dizzy 标题与蛋形主角横版平台画面'
+- entry: 2022-05-02-live-01
+  basis: https://www.bilibili.com/video/BV15Y4y1h7f6
+  coverage: complete
+  parts:
+  - page: 1
+    id: 711228985
+    duration_sec: 14405
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "开场"
+  - page: 1
+    at: 00:12:00
+    game: fitness-boxing-2
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 01:30:00
+    game: nintendo-switch-sports
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 01:36:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "信号中断"
+  - page: 1
+    at: 01:42:00
+    game: nintendo-switch-sports
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：健身拳击2 有黄衣教练、Lounge/Daily Workout 界面与节奏拳击场景；Nintendo Switch 运动有 Nintendo Switch Sports 标题、Spocco Square 的排球/保龄球/网球/羽毛球等小人场景'
+- entry: 2022-05-03-live-01
+  basis: https://www.bilibili.com/video/BV1GL4y1c7tS
+  coverage: complete
+  parts:
+  - page: 1
+    id: 711251856
+    duration_sec: 18643
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: dorfromantik
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 01:26:00
+    game: yifang-lingtian
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：筑梦颂为六边形地块拼接的俯视休闲游戏（橙米色背景、六边形格、『解锁新特殊地景』弹窗）；一方灵田为国风种田，有背包/仓库红色边框 UI、农田与山水过场图'
+- entry: 2022-05-05-live-02
+  basis: https://www.bilibili.com/video/BV1xY411A7zb
+  coverage: complete
+  parts:
+  - page: 1
+    id: 713665089
+    duration_sec: 4961
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "开场"
+  - page: 1
+    at: 00:14:35
+    game: zhi-jiayi
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 01:15:00
+    game: crayon-shinchan-summer
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：纸嫁衣为暗红中式恐怖解谜（红灯笼、红嫁衣、解谜面板、水印『游戏』栏）；蜡笔小新为明亮卡通 3D，有读取存档界面、野原一家人物'
+- entry: 2022-04-09-live-01
+  basis: https://www.bilibili.com/video/BV1Cr4y1p7mT
+  coverage: complete
+  parts:
+  - page: 1
+    id: 572673979
+    duration_sec: 19357
+  spans:
+  - page: 1
+    at: 00:00:00
+    game: outer-wilds
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 02:30:00
+    game: vampire-survivors
+    precision: approx
+    evidence: thumbnails
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：星际拓荒有 OUTER WILDS: Echoes of the Eye 标题与菜单、飞船/宇宙探索画面，结尾为制作人员名单；吸血鬼幸存者有 VAMPIRE SURVIVORS 标题、升级选卡面板与弹幕式刷怪画面'
+- entry: 2022-04-22-live-02
+  basis: https://www.bilibili.com/video/BV14S4y1c7Cg
+  coverage: complete
+  parts:
+  - page: 1
+    id: 582574840
+    duration_sec: 13203
+  spans:
+  - page: 1
+    at: 00:00:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "开场"
+  - page: 1
+    at: 00:02:00
+    game: retirement-simulator
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 01:22:00
+    game: neon-abyss
+    precision: approx
+    evidence: thumbnails
+  - page: 1
+    at: 03:34:00
+    kind: break
+    precision: approx
+    evidence: thumbnails
+    note: "结尾聊天"
+  reviewed: '2026-12-15'
+  note: '依据 B站整段录像的缩略图（约每 2 分钟一格）判读切换点：退休模拟器为手绘漫画风文字/卡牌人生模拟，有『周末/平日』季节过场、选项云泡和『恭喜通关』结算；霓虹深渊为横版像素弹幕 roguelike，水印『（本游戏）霓虹深渊』并有神像、霓虹房间'
