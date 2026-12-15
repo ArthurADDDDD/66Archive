@@ -65,6 +65,23 @@
     note: "2026-12-15 核：补挂 A站纯净版 ac4757048（正片 2:36:59）。B站 BV1xt411D7wi 开头另有「砒霜前聊10块钱的」38 分钟（P1.1，2311 秒），A站两份都没有这一段。再核：P1.1 结尾与 P1.2 开头、A站纯净版开头是同一画面（同一件条纹毛衣、同一个房间），是这场紧挨着的开场，时长由 157 改为 196（2311+9421 秒）。"
     contributed_by: data-agent
 
+  - id: 2018-12-02-live-02
+    type: live
+    date: "2018-12-02"
+    title: "欢乐斗地主"
+    platform: douyu
+    confidence: medium
+    duration_min: 91
+    cover: "https://i0.hdslb.com/bfs/archive/9f2cc962d34f81340b3663b1b96f58c85c825743.png"
+    games: [doudizhu]
+    sources:
+      - url: https://www.bilibili.com/video/BV1Yt411D7KR
+        kind: replay
+        status: alive
+        account: bili-fan-record-house
+    contributed_by: data-agent
+    note: "2026-12-15 核：录像小屋《女流-2018.12.2-请叫我女流55》（BV1Yt411D7KR，91 分），整段是欢乐斗地主（经典新手挑战赛，片尾第 5 名）。投稿标题和分P名都写 2018.12.2，12-03 09:16 发布，晚于同号当天心灵砒霜那份（12-02 22:17），按标题记为 12-02 砒霜之后另开的一场。画面里她穿红白星星毛衣，与当天心灵砒霜的条纹毛衣不同，倒与 12-01 那场相同；但 12-01 的斗鱼回看是完整一场（269 分，开头只有约 39 分钟斗地主），没有这一段，所以不记在 12-01。"
+
   - id: 2018-12-03-live-01
     type: live
     date: "2018-12-03"
