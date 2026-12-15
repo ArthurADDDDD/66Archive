@@ -951,6 +951,10 @@
         parts: 1
         status: alive
         account: acfun-fan-record-house
+      - url: https://v.douyu.com/show/Bjq4Me0pobA75Ea8
+        kind: replay
+        status: alive
+        label: "开播前的待机画面，约 11 分钟"
       - url: https://v.douyu.com/show/qJgOWxmNk8KvkVzL
         kind: replay
         status: alive
@@ -959,6 +963,7 @@
         status: alive
         label: "第3段约1:33:00前是这场"
     contributed_by: data-agent
+    note: "2026-12-15 核：斗鱼这场 15:12 开播，回看第 1 段（10:47）封面是开播前的待机插画，角标已写「游戏：inside the backroom」，是这场的开头，补挂；时长仍按录像不改。"
 
   - id: 2022-07-30-live-02
     type: live
