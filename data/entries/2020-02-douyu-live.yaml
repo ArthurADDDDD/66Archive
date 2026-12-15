@@ -409,10 +409,17 @@
         label: "符文工坊4模拟经营"
         game: rune-factory-4
     sources:
+      - url: "https://www.acfun.cn/v/ac12855002"
+        kind: replay
+        parts: 5
+        status: alive
+        label: "前一份，文件名 P1–P5"
+        account: acfun-fan-record-house
       - url: "https://www.acfun.cn/v/ac12855194"
         kind: replay
         parts: 2
         status: alive
+        label: "后一份，文件名 P6–P7"
         account: acfun-fan-record-house
       - url: https://v.douyu.com/show/0Q8mMYkwAgNv49Ad
         kind: replay
