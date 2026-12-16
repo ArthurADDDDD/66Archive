@@ -24,7 +24,7 @@ const TOOL =
   'ui-press inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-meta transition-colors hover:text-live disabled:pointer-events-none disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-live'
 const ZOOM_STEP = 1.6
 
-function ToolIcon({ name }: { name: 'lens' | 'hand' | 'minus' | 'plus' }) {
+function ToolIcon({ name }: { name: 'lens' | 'hand' | 'minus' | 'plus' | 'fit' }) {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       {name === 'lens' && (
@@ -42,6 +42,9 @@ function ToolIcon({ name }: { name: 'lens' | 'hand' | 'minus' | 'plus' }) {
       )}
       {name === 'minus' && <path d="M5 12h14" strokeLinecap="round" />}
       {name === 'plus' && <path d="M5 12h14M12 5v14" strokeLinecap="round" />}
+      {name === 'fit' && (
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" strokeLinecap="round" strokeLinejoin="round" />
+      )}
     </svg>
   )
 }
@@ -215,15 +218,9 @@ export default function GalleryMosaic({
             >
               <ToolIcon name="minus" />
             </button>
-            <button
-              type="button"
-              aria-label={t('gallery-mosaic-zoom-reset')}
-              disabled={!zoomed}
-              onClick={() => handleRef.current?.resetView()}
-              className={`${TOOL} min-w-[3.25rem] font-mono tnum ${zoomed ? 'text-ink' : 'text-muted'}`}
-            >
+            <span className={`min-w-[3.25rem] px-1 text-center font-mono text-meta tnum ${zoomed ? 'text-ink' : 'text-faint'}`}>
               {Math.round(view.zoom * 100)}%
-            </button>
+            </span>
             <button
               type="button"
               aria-label={t('gallery-mosaic-zoom-in')}
@@ -238,6 +235,21 @@ export default function GalleryMosaic({
               <ToolIcon name="plus" />
             </button>
           </div>
+          {/* 回到整个字形（设计软件里常见的「适应画面」）：单独一颗，放大后才亮 */}
+          <button
+            type="button"
+            aria-label={t('gallery-mosaic-zoom-reset')}
+            title={t('gallery-mosaic-zoom-reset')}
+            disabled={!zoomed}
+            onClick={() => {
+              handleRef.current?.resetView()
+              // 回到整个字形就没得挪了：手机切回放大镜
+              if (touch) chooseTool('lens')
+            }}
+            className={`${TOOL} h-9 w-9 border border-line/80 bg-surface/50 text-muted`}
+          >
+            <ToolIcon name="fit" />
+          </button>
         </div>
       )}
       <div

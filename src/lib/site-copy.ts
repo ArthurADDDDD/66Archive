@@ -467,7 +467,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'gallery-mosaic-tool-hand', group: '画廊 · 拼图', label: '手机工具条 · 抓手按钮的无障碍名称', text: '抓手：放大后拖动挪画面' },
     { id: 'gallery-mosaic-zoom-in', group: '画廊 · 拼图', label: '工具条 · 放大按钮的无障碍名称', text: '放大' },
     { id: 'gallery-mosaic-zoom-out', group: '画廊 · 拼图', label: '工具条 · 缩小按钮的无障碍名称', text: '缩小' },
-    { id: 'gallery-mosaic-zoom-reset', group: '画廊 · 拼图', label: '工具条 · 百分比按钮（点了复原）的无障碍名称', text: '复原到整个字形' },
+    { id: 'gallery-mosaic-zoom-reset', group: '画廊 · 拼图', label: '工具条 · 适应画面按钮（四角框图标，放大后回到整个字形）的悬停提示与无障碍名称', text: '看整个字形' },
     { id: 'gallery-mosaic-years', group: '画廊 · 拼图', label: '年份筛选这一组的无障碍名称', text: '按年份看' },
     { id: 'gallery-mosaic-year-all', group: '画廊 · 拼图', label: '年份筛选 · 第一颗（看全部）', text: '全部' },
     { id: 'gallery-mosaic-year-any', group: '画廊 · 拼图', label: '年份筛选 · 手机胶囊上没选年份时的字', text: '全部年份' },
