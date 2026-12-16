@@ -85,8 +85,8 @@ export interface MosaicHandle {
   /** 回到整个字形刚好放进舞台 */
   resetView: () => void
   setTool: (tool: MosaicTool) => void
-  /** 只看某一年（别的年份压暗、点不到）；null 看全部 */
-  setYear: (year: number | null) => void
+  /** 只看这几年（别的年份压暗、点不到）；空数组看全部 */
+  setYears: (years: number[]) => void
 }
 
 export type TunableKey = 'dur' | 'ease' | 'mix' | 'mag' | 'rot'
@@ -159,6 +159,10 @@ const LENS_MIN_TILE_PX = 30
  * 真想看清楚的读者有预览卡（按需加载的大图）。
  */
 const ZOOM_MAX_TILE_PX = 56
+/** 年份筛选按位存：第 i 位 = 这一年 + i（着色器里同一个数） */
+const YEAR_BASE = 2010
+/** 预览卡的大图（走图片代理）这么久还没到，就先换上本站的备份图 */
+const BACKUP_AFTER_MS = 2500
 
 const VS = `#version 300 es
 precision highp float;
@@ -176,7 +180,7 @@ uniform float uPerAtlas;
 uniform float uDpr;
 uniform float uGap;
 uniform float uRadius;
-uniform float uYear;    // 只看某一年：别的年份压暗；0 = 全部
+uniform int uYearMask;  // 只看这几年：第 i 位 = 2010 + i 年；0 = 全部。别的年份压暗
 out vec2 vLocal;
 flat out vec2 vHalf;
 flat out float vAlpha;
@@ -187,6 +191,7 @@ flat out float vR;
 flat out float vLayer;
 flat out vec2 vCR;
 const float YEAR_DIM = 0.13;
+const int YEAR_BASE = 2010;
 const vec2 CORNERS[6] = vec2[6](vec2(-1.,-1.), vec2(1.,-1.), vec2(-1.,1.), vec2(-1.,1.), vec2(1.,-1.), vec2(1.,1.));
 void main() {
   bool shadow = gl_VertexID < 6;
@@ -226,7 +231,9 @@ void main() {
 
   vLocal = local;
   vHalf = vec2(hh);
-  vAlpha = alpha * (uYear > 0. && abs(aA.w - uYear) > .5 ? YEAR_DIM : 1.);
+  int yi = int(aA.w + .5) - YEAR_BASE;
+  bool yearOn = uYearMask == 0 || (yi >= 0 && yi < 31 && ((uYearMask >> yi) & 1) == 1);
+  vAlpha = alpha * (yearOn ? 1. : YEAR_DIM);
   vShadow = shadow ? 1. : 0.;
   vBlur = blur;
   vSA = clamp(0.12 + 0.88 * lift, 0., 1.);
@@ -280,7 +287,7 @@ void main() {
 
 const UNIFORMS = [
   'uView', 'uOrigin', 'uCell', 'uTime', 'uMouse', 'uLens', 'uNear', 'uPerRow', 'uPerAtlas',
-  'uDpr', 'uTex', 'uInset', 'uShadowA', 'uShadowCol', 'uGap', 'uRadius', 'uYear',
+  'uDpr', 'uTex', 'uInset', 'uShadowA', 'uShadowCol', 'uGap', 'uRadius', 'uYearMask',
 ] as const
 
 function mulberry32(seed: number) {
@@ -346,11 +353,12 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   // 一切命中、放大镜、卡片定位都只读 ox / oy / cell，所以缩放不用另外处理它们。
   let baseCell = 1, zoom = 1, maxZoom = 1
   let tool: MosaicTool = 'lens'
-  // 年份筛选：只看某一年时，别的年份压暗、点不到（0 = 全部）
-  let year = 0
+  // 年份筛选（可多选）：选中的年份按位记在 yearMask（第 i 位 = 2010 + i 年），别的年份压暗、点不到；0 = 全部
+  let yearMask = 0
   const yearOf = new Float32Array(N)
   for (let i = 0; i < N; i++) yearOf[i] = Number.parseInt(D.items[cells[i * 3 + 2]].d.slice(0, 4), 10) || 0
-  const inYear = (k: number) => year === 0 || yearOf[k] === year
+  const yearBit = (y: number) => (y >= YEAR_BASE && y < YEAR_BASE + 31 ? 1 << (y - YEAR_BASE) : 0)
+  const inYear = (k: number) => yearMask === 0 || (yearMask & yearBit(yearOf[k])) !== 0
 
   const on = <T extends EventTarget>(t: T, type: string, fn: (e: never) => void, o?: AddEventListenerOptions) => {
     t.addEventListener(type, fn as EventListener, o)
@@ -740,7 +748,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     g.uniform3f(U.uShadowCol ?? null, opts.shadowRgb[0], opts.shadowRgb[1], opts.shadowRgb[2])
     g.uniform1f(U.uGap ?? null, TILE_GAP)
     g.uniform1f(U.uRadius ?? null, TILE_RADIUS)
-    g.uniform1f(U.uYear ?? null, year)
+    g.uniform1i(U.uYearMask ?? null, yearMask)
     updateNear(g, ln.sigma)
     if (nearRect) g.uniform4f(U.uNear ?? null, nearRect[0], nearRect[1], nearRect[2], nearRect[3])
     else g.uniform4f(U.uNear ?? null, -1, -1, -1, -1)
@@ -1060,6 +1068,39 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   const hrefOf = (it: MosaicItem) =>
     it.u || (it.k === 'photo' ? `/gallery/?photo=${encodeURIComponent(it.id)}` : `/e/${it.id}/`)
 
+  let backupTimer: ReturnType<typeof setTimeout> | undefined
+  cleanups.push(() => clearTimeout(backupTimer))
+  /** 本站备份：先试高清 avif，浏览器不认 avif（或高清切片取不到）再用轻量 webp；载好了才换上，不闪空白 */
+  function showBackup(k: number, it: MosaicItem, bw: number, bh: number) {
+    const wall = D.wall
+    if (!wall || !it.w) return
+    const sheet = wall.sheets[it.w[0]]
+    if (!sheet) return
+    const cols = wall.cols, rows = sheet.rows
+    const c = it.w[1] % cols, r = Math.floor(it.w[1] / cols)
+    const apply = (url: string) => {
+      if (shownK !== k || cardImg.dataset.loaded === 'true') return
+      Object.assign(cardPh.style, {
+        left: '0px',
+        top: '0px',
+        width: bw + 'px',
+        height: bh + 'px',
+        backgroundImage: `url(${url})`,
+        backgroundSize: `${cols * 100}% ${rows * 100}%`,
+        backgroundPosition: `${cols > 1 ? (c / (cols - 1)) * 100 : 0}% ${rows > 1 ? (r / (rows - 1)) * 100 : 0}%`,
+      })
+    }
+    const hd = new Image()
+    hd.onload = () => apply(sheet.hd)
+    hd.onerror = () => {
+      if (sheet.lite === sheet.hd) return
+      const lite = new Image()
+      lite.onload = () => apply(sheet.lite)
+      lite.src = sheet.lite
+    }
+    hd.src = sheet.hd
+  }
+
   function showCard(k: number) {
     const tile = cells[k * 3 + 2]
     const it = D.items[tile]
@@ -1092,11 +1133,23 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       backgroundPosition: `${(c / (D.perRow - 1)) * 100}% ${(r / (D.perRow - 1)) * 100}%`,
     })
     cardImg.dataset.loaded = 'false'
-    cardImg.onload = () => { if (shownK === k) cardImg.dataset.loaded = 'true' }
-    // 没有封面的条目：卡片上就是图集里这一格（上面已经垫好），不去要大图
-    if (it.p) cardImg.src = it.p
-    else cardImg.removeAttribute('src')
-    if (it.p && cardImg.complete && cardImg.naturalWidth) cardImg.dataset.loaded = 'true'
+    clearTimeout(backupTimer)
+    cardImg.onload = () => {
+      if (shownK !== k) return
+      cardImg.dataset.loaded = 'true'
+      clearTimeout(backupTimer)
+    }
+    // 大图走图片代理（外部服务）。代理报错或 BACKUP_AFTER_MS 还没到，就改用本站的备份：
+    // 全直播合集切片里这一条的画面。没有封面的条目直接用备份。都没有时就停在图集里这一格。
+    cardImg.onerror = () => { if (shownK === k) showBackup(k, it, bw, bh) }
+    if (it.p) {
+      cardImg.src = it.p
+      if (cardImg.complete && cardImg.naturalWidth) cardImg.dataset.loaded = 'true'
+      else backupTimer = setTimeout(() => { if (shownK === k && cardImg.dataset.loaded !== 'true') showBackup(k, it, bw, bh) }, BACKUP_AFTER_MS)
+    } else {
+      cardImg.removeAttribute('src')
+      showBackup(k, it, bw, bh)
+    }
     dom.cardDate.textContent = it.d || ''
     dom.cardTitle.textContent = it.t || ''
     dom.cardKind.textContent = opts.kindLabel(it.k)
@@ -1565,10 +1618,10 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     resetView() {
       setZoom(1, sw / 2, sh / 2)
     },
-    setYear(next) {
-      const y = next ?? 0
-      if (y === year) return
-      year = y
+    setYears(next) {
+      const mask = next.reduce((m, y) => m | yearBit(y), 0)
+      if (mask === yearMask) return
+      yearMask = mask
       if (shownK >= 0 && !inYear(shownK)) {
         curK = -1
         hideCard()

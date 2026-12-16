@@ -24,6 +24,14 @@ const TOOL =
   'ui-press inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-meta transition-colors hover:text-live disabled:pointer-events-none disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-live'
 const ZOOM_STEP = 1.6
 
+function XIcon() {
+  return (
+    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 function ToolIcon({ name }: { name: 'lens' | 'hand' | 'minus' | 'plus' | 'fit' }) {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -90,11 +98,28 @@ export default function GalleryMosaic({
     handleRef.current?.setTool(next)
   }
   const zoomed = view.zoom > 1.001
-  const [year, setYear] = useState<number | null>(null)
-  const chooseYear = (next: number | null) => {
-    setYear(next)
-    handleRef.current?.setYear(next)
+  // 年份筛选可多选（站长 12-17）：点一下选上、再点一下取消；一个都没选就是全部
+  const [picked, setPicked] = useState<number[]>([])
+  const applyYears = (next: number[]) => {
+    const sorted = [...next].sort((a, b) => a - b)
+    setPicked(sorted)
+    handleRef.current?.setYears(sorted)
   }
+  const toggleYear = (y: number) => applyYears(picked.includes(y) ? picked.filter((v) => v !== y) : [...picked, y])
+  const [pickerOpen, setPickerOpen] = useState(false)
+  const pickerRef = useRef<HTMLDivElement | null>(null)
+  useEffect(() => {
+    if (!pickerOpen) return
+    const close = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !pickerRef.current?.contains(e.target as Node)) setPickerOpen(false)
+    }
+    document.addEventListener('pointerdown', close)
+    document.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('pointerdown', close)
+      document.removeEventListener('keydown', close)
+    }
+  }, [pickerOpen])
 
   useEffect(() => {
     markMosaicOpened()
@@ -298,47 +323,101 @@ export default function GalleryMosaic({
       </div>
       {years.length > 1 && phase !== 'loading' && (
         <>
-          {/* 电脑：小药丸全部列出，宽度够（约 1150px 以上）就是一排；窄一点的笔记本折成两排，不越过左右安全边距 */}
+          {/* 电脑：小药丸全部列出，宽度够（约 1150px 以上）就是一排；窄一点的笔记本折成两排，不越过左右安全边距。
+              可多选：选上的年份带一个 ×，再点一下取消；「全部」清空 */}
           <div className="mt-4 hidden flex-wrap justify-center gap-1 lg:flex" role="group" aria-label={t('gallery-mosaic-years')}>
-            {[null, ...years.map(([y]) => y)].map((y) => {
-              const on = year === y
+            <button
+              type="button"
+              onClick={() => applyYears([])}
+              aria-pressed={picked.length === 0}
+              className={`ui-press shrink-0 rounded-full border px-2.5 py-1 text-meta transition-colors ${
+                picked.length === 0 ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted hover:text-ink'
+              }`}
+            >
+              <SiteText id="gallery-mosaic-year-all" />
+            </button>
+            {years.map(([y]) => {
+              const on = picked.includes(y)
               return (
                 <button
-                  key={y ?? 'all'}
+                  key={y}
                   type="button"
-                  onClick={() => chooseYear(y)}
+                  onClick={() => toggleYear(y)}
                   aria-pressed={on}
-                  className={`ui-press shrink-0 rounded-full border px-2.5 py-1 font-mono text-meta tnum transition-colors ${
-                    on ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted hover:text-ink'
+                  className={`ui-press inline-flex shrink-0 items-center gap-1 rounded-full border py-1 font-mono text-meta tnum transition-colors ${
+                    on ? 'border-today/70 bg-today/10 pl-2.5 pr-2 text-today' : 'border-line/80 px-2.5 text-muted hover:text-ink'
                   }`}
                 >
-                  {y === null ? <SiteText id="gallery-mosaic-year-all" /> : y}
+                  {y}
+                  {on && <XIcon />}
                 </button>
               )
             })}
           </div>
-          {/* 手机、平板：和左上角导航同一种胶囊，点开是系统自带的选择器 */}
-          <div className="mt-4 flex justify-center lg:hidden">
-            <label className="ui-press relative flex h-11 items-center gap-1.5 rounded-full border border-line/80 bg-surface/70 px-4 text-meta text-muted transition-colors focus-within:border-muted/70 focus-within:text-ink">
-              <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${year === null ? 'bg-live' : 'bg-today'}`} />
-              <span aria-hidden className="font-mono tnum">
-                {year === null ? t('gallery-mosaic-year-any') : year}
+          {/* 手机、平板：和左上角导航同一种胶囊；点开是一小块年份面板（可多选），选了年份时旁边多一个 × 一键清空 */}
+          <div ref={pickerRef} className="relative mt-4 flex items-center justify-center gap-2 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setPickerOpen((v) => !v)}
+              aria-expanded={pickerOpen}
+              aria-label={t('gallery-mosaic-years')}
+              className="ui-press flex h-11 min-w-0 items-center gap-1.5 rounded-full border border-line/80 bg-surface/70 px-4 text-meta text-muted transition-colors hover:border-muted/70 hover:text-ink"
+            >
+              <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${picked.length ? 'bg-today' : 'bg-live'}`} />
+              <span className="truncate tnum">
+                {picked.length === 0
+                  ? t('gallery-mosaic-year-any')
+                  : picked.length <= 2
+                    ? t('gallery-mosaic-year-few', { years: picked.join('、') })
+                    : t('gallery-mosaic-year-many', { first: picked[0], count: picked.length })}
               </span>
-              <span aria-hidden className="text-faint">⌄</span>
-              <select
-                value={year ?? ''}
-                onChange={(e) => chooseYear(e.target.value ? Number(e.target.value) : null)}
-                aria-label={t('gallery-mosaic-years')}
-                className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full opacity-0"
+              <span aria-hidden className={`text-faint transition-transform duration-200 ${pickerOpen ? 'rotate-180' : ''}`}>
+                ⌄
+              </span>
+            </button>
+            {picked.length > 0 && (
+              <button
+                type="button"
+                onClick={() => applyYears([])}
+                aria-label={t('gallery-mosaic-year-clear')}
+                className="ui-press flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line/80 bg-surface/70 text-muted transition-colors hover:text-ink"
               >
-                <option value="">{t('gallery-mosaic-year-any')}</option>
-                {years.map(([y, n]) => (
-                  <option key={y} value={y}>
-                    {t('gallery-mosaic-year-option', { year: y, count: n })}
-                  </option>
-                ))}
-              </select>
-            </label>
+                <XIcon />
+              </button>
+            )}
+            {pickerOpen && (
+              <div className="ui-sheet-in absolute inset-x-0 top-full z-20 mx-auto mt-2 w-full max-w-xs rounded-2xl border border-line bg-base p-2 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+                <div className="grid grid-cols-4 gap-1.5" role="group" aria-label={t('gallery-mosaic-years')}>
+                  <button
+                    type="button"
+                    onClick={() => applyYears([])}
+                    aria-pressed={picked.length === 0}
+                    className={`ui-press col-span-4 rounded-full border py-2 text-meta transition-colors ${
+                      picked.length === 0 ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted'
+                    }`}
+                  >
+                    <SiteText id="gallery-mosaic-year-any" />
+                  </button>
+                  {years.map(([y]) => {
+                    const on = picked.includes(y)
+                    return (
+                      <button
+                        key={y}
+                        type="button"
+                        onClick={() => toggleYear(y)}
+                        aria-pressed={on}
+                        className={`ui-press inline-flex items-center justify-center gap-0.5 rounded-full border py-2 font-mono text-meta tnum transition-colors ${
+                          on ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted'
+                        }`}
+                      >
+                        {y}
+                        {on && <XIcon />}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </>
       )}

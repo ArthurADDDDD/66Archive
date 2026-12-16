@@ -21,6 +21,8 @@ export interface MosaicItem {
   p: string
   /** 宽高比 w/h */
   r: number
+  /** 条目在全直播合集切片里的位置 [切片序号, 切片内序号]：预览卡大图的本站备份（见 MosaicData.wall） */
+  w?: [number, number]
 }
 
 export interface MosaicLayout {
@@ -48,6 +50,11 @@ export interface MosaicData {
   items: MosaicItem[]
   /** desktop 一行「女流66」、mobile 一个大大的「6」 */
   layouts: { desktop: MosaicLayout; mobile: MosaicLayout }
+  /**
+   * 全直播合集的切片（都在本站）：每行 cols 格；hd 是 avif 高清版，lite 是 webp 轻量版。
+   * 预览卡的大图走图片代理，取不到或太慢时从这里裁出这一条的画面，不依赖任何外部服务。
+   */
+  wall?: { cols: number; sheets: { hd: string; lite: string; rows: number }[] }
 }
 
 /** 资源目录，带结尾斜杠 */

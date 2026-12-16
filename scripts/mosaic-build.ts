@@ -44,7 +44,7 @@ const FAILED_FILE = path.join(CACHE_DIR, 'failed.json')
 const STAMP_FILE = path.join(ROOT, '.cache/mosaic-build.stamp')
 
 /** 改了生成逻辑就加一，让旧的输出作废 */
-const BUILD_VERSION = 5
+const BUILD_VERSION = 6
 const TILE = 64
 const ATLAS = 2048
 const PER_ROW = ATLAS / TILE
@@ -92,7 +92,9 @@ type Candidate = {
   wall?: WallCrop
 }
 
-type WallCrop = { file: string; index: number; cols: number; rows: number }
+type WallCrop = { file: string; index: number; cols: number; rows: number; sheet: number }
+/** 预览卡的本站备份图：全直播合集的高清切片（avif）与轻量切片（webp），按 WallCrop.sheet 取 */
+type WallSheet = { hd: string; lite: string; rows: number }
 type TileSource = { file: string; small: boolean; crop?: WallCrop }
 
 type GlyphLevel = { rows: number; w: number; h: number; count: number; bits: string }
@@ -207,26 +209,33 @@ function pick720(srcset: string | undefined) {
 }
 
 /** 全直播合集清单：每条的 id 和它在哪张切片的第几格（用轻量版 webp 切片，与合集首屏同一张图） */
-function readLiveWall(): { id: string; crop: WallCrop }[] | null {
+function readLiveWall(): { tiles: { id: string; crop: WallCrop }[]; cols: number; sheets: WallSheet[] } | null {
   const manifestFile = path.join(PUBLIC, 'gallery', 'live-wall', 'index.json')
   if (!exists(manifestFile)) return null
   const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8')) as {
     cols: number
-    slices: { liteWebp?: string; lite: string; first: number; count: number }[]
+    slices: { hd: string; liteWebp?: string; lite: string; first: number; count: number }[]
     tiles: [string, ...unknown[]][]
   }
   const out: { id: string; crop: WallCrop }[] = []
+  const sheets: WallSheet[] = []
   for (const slice of manifest.slices) {
-    const file = localFile(slice.liteWebp ?? slice.lite)
+    const lite = slice.liteWebp ?? slice.lite
+    const file = localFile(lite)
     if (!file) continue
     const rows = Math.ceil(slice.count / manifest.cols)
+    const sheet = sheets.length
+    sheets.push({ hd: localFile(slice.hd) ? slice.hd : lite, lite, rows })
     for (let i = 0; i < slice.count; i++) {
       const tile = manifest.tiles[slice.first + i]
-      if (tile) out.push({ id: tile[0], crop: { file, index: i, cols: manifest.cols, rows } })
+      if (tile) out.push({ id: tile[0], crop: { file, index: i, cols: manifest.cols, rows, sheet } })
     }
   }
-  return out.length ? out : null
+  return out.length ? { tiles: out, cols: manifest.cols, sheets } : null
 }
+
+/** 预览卡备份图用的切片表（collect 读合集时填上；合集没生成就是 null） */
+let wallInfo: { cols: number; sheets: WallSheet[] } | null = null
 
 function collect(): { candidates: Candidate[]; lastEntryDate: string | null; photos: number; entries: number } {
   const candidates: Candidate[] = []
@@ -264,7 +273,8 @@ function collect(): { candidates: Candidate[]; lastEntryDate: string | null; pho
   }
   const wall = readLiveWall()
   if (wall) {
-    for (const tile of wall) {
+    wallInfo = { cols: wall.cols, sheets: wall.sheets }
+    for (const tile of wall.tiles) {
       const entry = byId.get(tile.id)
       if (!entry) continue // 已隐藏或已不在档案里：合集那边也不出格子
       candidates.push({
@@ -783,8 +793,11 @@ async function main() {
     last: lastEntryDate,
     items: order.map((old) => {
       const item = items[old]
-      return { id: item.id, d: item.date, t: item.title, k: item.kind, u: item.href, p: item.preview, r: tiles.get(item.key)!.ratio }
+      const base = { id: item.id, d: item.date, t: item.title, k: item.kind, u: item.href, p: item.preview, r: tiles.get(item.key)!.ratio }
+      return item.wall ? { ...base, w: [item.wall.sheet, item.wall.index] } : base
     }),
+    // 预览卡大图的本站备份：图片代理取不到（或太慢）时，卡片改从这些切片里裁出这一条的画面
+    ...(wallInfo ? { wall: wallInfo } : {}),
     layouts: { desktop, mobile },
   }
   const version = sha1(JSON.stringify(payload)).slice(0, 8)
