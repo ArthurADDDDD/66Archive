@@ -1,9 +1,9 @@
 # 照片马赛克
 
 历年直播封面和画廊照片切成小方块，按档案时间先后一块块出现，排成站名字形。
-站内用作画廊「全直播合集」的开场（读者从别的版本点进全直播合集时播一次），另有演示页 `/mosaic/`；`web/` 下的是旧独立版，保留不删。
+站内是画廊的「拼图」模块（全直播合集的交互版，和三个版本平级，入口是标签行最右端会转的小方块图标，地址 `/gallery/?view=mosaic`），另有演示页 `/mosaic/`；`web/` 下的是旧独立版，保留不删。
 
-## 站内：画廊开场与 /mosaic/
+## 站内：画廊拼图与 /mosaic/
 
 素材在构建期由 `scripts/mosaic-build.ts` 生成（`npm run build` 里自动跑一次，也可以单独 `npm run mosaic:build`），
 随新收录的条目和画廊照片自动更新，不再需要下面的 Python 脚本：
@@ -16,15 +16,16 @@ MOSAIC_FETCH=0 npm run mosaic:build   # 不联网，只用缓存与仓库里的�
 - 远程封面缩小后缓存在仓库根的 `.cache/mosaic-tiles/`；本地第一次构建会先复用旧版 Python 脚本留下的 `demos/mosaic/.cache/covers/`（存在时）。
 - 输出到 `public/mosaic/`（不进 git）：`atlas-<hash>-<n>.webp` 图集与 `data.json`（含每块的站内链接 `u`、预览图 `p`、宽高比 `r`，以及 `nights`）。
   不再生成中图和静态图：预览卡直接用站内已有的封面派生图与图片代理。
-- 素材少于 200 张时不生成，开场自动不出现。
+- 素材少于 200 张时不生成，拼图模块显示「暂时没有加载成功」，并给回全直播合集的链接。
 - 字形（`scripts/mosaic/glyph-masks.json`）要本机的 Noto Sans JP 字体，CI 上没有，所以预先算好随仓库提交；
   改字形时在本机跑 `python3 scripts/mosaic/glyph-masks.py`（`--check` 只核对现有档位能否逐位复现）。
   两套版式：`desktop` 一行「女流66」、`mobile` 手机一个大大的「6」（站长 12-16 定）。
   桌面按图片数挑档；手机按格子大小挑（375 宽手机去掉两侧安全边距后每格约 6px）。
 
 页面代码在 `src/components/mosaic/`：`engine.ts` 是 WebGL2 引擎，`MosaicView.tsx` 挂舞台和预览卡，
-`MosaicSplash.tsx` 是「在哪儿、什么时候播」的薄层（`useMosaicSplash()`，现由 `GalleryBoard` 挂在「全直播合集」标签上；
-改挂到别处只需在那一页调用它），`MosaicSplashOverlay.tsx` 是覆盖层本身，`MosaicSplashHint.tsx` 是入口上的提示，
+`GalleryMosaic.tsx` 是画廊里的拼图模块（由 `GalleryBoard` 按需加载；每次切进来从头拼，拼完停住随便看，
+没有倒计时、跳过、自动关闭；手机按住拖动，放大镜跟着手指走），`MosaicEntryIcon.tsx` 是标签行上的入口图标
+（读者没打开过时会转、会闪，打开过就静止，记录见 `opened.ts`），
 `MosaicStage.tsx` 是 `/mosaic/` 页（不进导航、站点地图，meta 为 noindex）。
 点击照片在本站跳到 `/e/<id>/`（直播、视频）或 `/gallery/?photo=<id>`（画廊；在画廊里直接开灯箱）。
 

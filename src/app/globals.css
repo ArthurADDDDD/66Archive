@@ -1092,38 +1092,32 @@ button:not(:disabled):active,
   --era-unknown: #7c8296;
 }
 
-/* 开屏（components/mosaic/MosaicSplashOverlay，不论挂在哪一页）期间，整页被一层 backdrop-blur 盖住。
-   底下页面里还在动的 CSS 动画（呼吸灯、提示之类）会让这层模糊每帧重算一遍整屏，所以先把它们停住；
-   开屏自己的动画照常。关掉开屏后属性移除，动画从原处继续。 */
-html[data-mosaic-splash] body * {
-  animation-play-state: paused !important;
-}
-
-html[data-mosaic-splash] [data-mosaic-splash-root],
-html[data-mosaic-splash] [data-mosaic-splash-root] * {
-  animation-play-state: running !important;
-}
-
-/* 开屏入口上的提示（components/mosaic/MosaicSplashHint，现挂在画廊「全直播合集」标签上，读者还没看过开屏时出现）：
-   标签外缘一圈很淡的冰青描边慢慢呼吸（同 ui-now-pulse 的做法），右上角几块马赛克碎片错落亮灭，
-   暗示「点开会拼出东西」。都是绝对定位，不占位、不引起布局抖动。
-   减弱动态：不动，只留静态的描边与碎片。 */
-.splash-hint-ring {
+/* 画廊「拼图」入口（components/mosaic/MosaicEntryIcon，在版本标签行的最右端，不写字）：
+   读者还没打开过拼图时，按钮外缘一圈很淡的冰青描边慢慢呼吸、里面的小方块整体慢慢转、各块错落亮灭，
+   暗示「点开会拼出东西」；打开过一次就停下，安安静静留在那儿。都不占位、不引起布局抖动。
+   减弱动态：不动，只留静态的描边与方块。 */
+.mosaic-entry-ring {
   border-radius: inherit;
   box-shadow: 0 0 0 1px color-mix(in srgb, theme('colors.live') 45%, transparent);
 }
 
-.splash-hint-bit {
-  opacity: 0.8;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .splash-hint-ring {
+  .mosaic-entry-ring {
     animation: splash-hint-breathe 2.8s ease-in-out infinite;
   }
 
-  .splash-hint-bit {
+  .mosaic-entry-spin {
+    animation: mosaic-entry-spin 7s linear infinite;
+  }
+
+  .mosaic-entry-spin > .mosaic-entry-bit {
     animation: splash-hint-bit 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes mosaic-entry-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

@@ -164,7 +164,7 @@ jobs:
       - name: Verify archive edit core
         run: npm run archive:test
 
-      # 开场照片马赛克的方块缓存（scripts/mosaic-build.ts）。这条流水线只读不存、也不联网取封面
+      # 画廊拼图（照片马赛克）的方块缓存（scripts/mosaic-build.ts）。这条流水线只读不存、也不联网取封面
       # （MOSAIC_FETCH=0）：有发布流水线存下的缓存就用，没有就只用仓库里的本地图，图少一些照样能构建。
       # 只用 restore，免得和发布流水线抢同一个 key、把一份不全的缓存先存进去。
       - name: Restore mosaic tile cache

@@ -1,9 +1,9 @@
 /**
- * 照片马赛克（画廊「全直播合集」开场、/mosaic/ 页）的构建期素材。
+ * 照片马赛克（画廊的拼图模块、/mosaic/ 页）的构建期素材。
  *
  * 素材 = 所有有封面的公开条目（封面按地址去重，留最早的那条）+ 画廊里所有不隐藏的照片。
  * 每张切成 64px 方块，按档案日期排好，撒进预先算好的像素字形（scripts/mosaic/glyph-masks.json）。
- * 新收录的条目、照片在下一次构建时自动进来；开场底部的收录数取画廊全直播合集的张数，也跟着变。
+ * 新收录的条目、照片在下一次构建时自动进来；拼图下方的收录数取画廊全直播合集的张数，也跟着变。
  *
  * 输出（public/mosaic/，不进仓库）：
  *   atlas-<hash8>-<n>.webp   2048² 图集，每张 1024 块；手机版用到的那部分排在最前面
@@ -15,7 +15,7 @@
  * 先查这份缓存，再查旧版 Python 脚本留下的 demos/mosaic/.cache/covers/（存在时），都没有才联网。
  *
  * 这一步**绝不能让整站构建失败**：素材不足、网络失败只打印警告，退化成图更少的马赛克；
- * 素材少于 MIN_ITEMS 张时不生成（并删掉旧的 data.json），开屏自然不出现。
+ * 素材少于 MIN_ITEMS 张时不生成（并删掉旧的 data.json），拼图显示「暂时没有加载成功」并给回全直播合集的链接。
  *
  * 用法：
  *   npm run mosaic:build                   # 默认会联网补下缺的封面
@@ -57,7 +57,7 @@ const SEED = 66
 /**
  * 手机只拼一个大大的「6」，按格子大小挑档，而不是按图片数（那样格子太小、手指点不中）：
  * 375 宽的手机减去两侧安全边距（--page-pad = 13vw，各 48.75px）约 277px 宽；
- * 可用高度取 812 减去开屏上下控件约 200px。挑每格最接近 6px 的一档（约 46 列），且不超出这个高度。
+ * 可用高度取 812 减去页面上下的控件约 200px。挑每格最接近 6px 的一档（约 46 列），且不超出这个高度。
  */
 const MOBILE_AVAIL_W = 375 - 2 * 375 * 0.13
 const MOBILE_AVAIL_H = 812 - 200
@@ -575,7 +575,7 @@ async function main() {
 
   const usable = candidates.filter((item) => sources.has(item.key))
   if (usable.length < MIN_ITEMS) {
-    warn(`可用素材只有 ${usable.length} 张（少于 ${MIN_ITEMS}），不生成马赛克，开屏不会出现`)
+    warn(`可用素材只有 ${usable.length} 张（少于 ${MIN_ITEMS}），不生成马赛克`)
     await removeOutputs(new Set())
     await fsp.rm(STAMP_FILE, { force: true })
     return
@@ -642,7 +642,7 @@ async function main() {
   const items = usable.filter((item) => tiles.has(item.key))
   const n = items.length
   if (n < MIN_ITEMS) {
-    warn(`可用素材只有 ${n} 张（少于 ${MIN_ITEMS}），不生成马赛克，开屏不会出现`)
+    warn(`可用素材只有 ${n} 张（少于 ${MIN_ITEMS}），不生成马赛克`)
     await removeOutputs(new Set())
     await fsp.rm(STAMP_FILE, { force: true })
     return
@@ -738,7 +738,7 @@ async function main() {
 }
 
 main().catch((error) => {
-  // 绝不让整站构建失败：退化为没有开屏
+  // 绝不让整站构建失败：退化为没有拼图
   warn(`生成失败，跳过（${error instanceof Error ? error.message : String(error)}）`)
   process.exitCode = 0
 })

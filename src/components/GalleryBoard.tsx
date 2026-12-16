@@ -3,6 +3,8 @@
 import { createContext, Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
+import { useRouter } from 'next/navigation'
 import { streamerShortName } from '@/config/site'
 import { bucketOf, galleryFullSource, type GalleryPhoto, type GalleryQuality, galleryThumbBackground, galleryThumbSourcesAt, sortBucket, UNDATED, UNDATED_LABEL } from '@/lib/gallery-photos'
 import { fetchGalleryLikes, toggleGalleryLike as toggleGalleryLikeApi } from '@/lib/gallery-likes-api'
@@ -15,8 +17,7 @@ import { SiteText } from './SiteText'
 import { useSiteText, useSiteTexts } from './LiveContentProvider'
 import { splitSiteText } from '@/lib/site-copy'
 import { GalleryLiveWall } from './GalleryLiveWall'
-import { mosaicSplashInviting, useMosaicSplash } from './mosaic/MosaicSplash'
-import { MosaicSplashHint } from './mosaic/MosaicSplashHint'
+import { MosaicEntryIcon } from './mosaic/MosaicEntryIcon'
 
 /**
  * 画廊改版：总览优先的「年份底片架」。
@@ -33,7 +34,13 @@ import { MosaicSplashHint } from './mosaic/MosaicSplashHint'
 
 type ViewMode = 'natural' | 'uniform'
 type Density = 'loose' | 'normal' | 'dense'
-type CollectionMode = 'featured' | 'all' | 'live'
+type CollectionMode = 'featured' | 'all' | 'live' | 'mosaic'
+
+// 拼图模块（全直播合集的交互版）：WebGL 引擎与素材只在读者切进来时才加载，不进画廊首屏包
+const GalleryMosaic = dynamic(() => import('./mosaic/GalleryMosaic'), {
+  ssr: false,
+  loading: () => <div className="h-[min(calc(100svh-10rem),34rem)] min-h-[18rem]" aria-hidden="true" />,
+})
 
 /** 「全直播合集」不走照片墙；用同一个空数组，免得每次渲染都让下游 useMemo 失效。 */
 const NO_PHOTOS: GalleryPhoto[] = []
@@ -280,10 +287,10 @@ export function GalleryBoard({
     return counts
   }, [photos])
 
-  // 照片墙在切到「全直播合集」时会整块卸载、切回来再重新挂上，所以这里要跟着 isLive 重新量：
+  // 照片墙在切到「全直播合集」或拼图时会整块卸载、切回来再重新挂上，所以这里要跟着 wallHidden 重新量：
   // 只在挂载时量一次的话，ResizeObserver 还盯着那个已经卸载的旧节点，量出来是 0，
   // 切回全量版 / 纪念版后整面墙按 0 宽排版，照片全被挤没了。宽度为 0 的读数一律不收。
-  const isLive = collection === 'live'
+  const wallHidden = collection === 'live' || collection === 'mosaic'
   useEffect(() => {
     const node = boardRef.current
     if (!node) return
@@ -302,7 +309,7 @@ export function GalleryBoard({
       ro.disconnect()
       window.removeEventListener('resize', measure)
     }
-  }, [isLive])
+  }, [wallHidden])
 
   // 和录播室「搜索全部记录」同一套规则：全半角、大小写、空格和标点不影响；写成日期样子的词按拍摄日期比
   //（「2019.7.9」「2019年7月」「7月9日」）。每张照片的索引只算一次。
@@ -371,13 +378,16 @@ export function GalleryBoard({
 
   const filtered = q.trim().length > 0 || tag !== null
 
-  // 分享出去的「全直播合集」链接：`?view=live`，或只带了某一年的锚点。静态导出读不到
-  // searchParams，只能挂载后在客户端认一次。
+  // 分享出去的「全直播合集」链接：`?view=live`，或只带了某一年的锚点；拼图是 `?view=mosaic`。
+  // 静态导出读不到 searchParams，只能挂载后在客户端认一次。
   useEffect(() => {
     if (!liveWall) return
-    if (new URLSearchParams(window.location.search).get('view') === 'live' || window.location.hash.startsWith('#live-wall-')) {
-      // 一次性的地址恢复，只在带了合集参数时才触发（同 Timeline 的做法）。
+    const view = new URLSearchParams(window.location.search).get('view')
+    if (view === 'mosaic') {
+      // 一次性的地址恢复，只在带了参数时才触发（同 Timeline 的做法）。
       // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCollection('mosaic')
+    } else if (view === 'live' || window.location.hash.startsWith('#live-wall-')) {
       setCollection('live')
     }
   }, [liveWall])
@@ -418,15 +428,17 @@ export function GalleryBoard({
     window.history.replaceState(null, '', url)
   }, [])
 
-  // 开场（照片拼成的名字，见 mosaic/MosaicSplash）：读者从别的版本点进「全直播合集」时播一次，
-  // 盖在画廊上、底下模糊，合集照常在底下加载，播完停在全直播合集。
-  // 覆盖层里点到画廊照片，就切到全量版直接开灯箱——同一页换个 ?photo= 不会重新挂载，读不到参数；
-  // 合集里没有画廊照片，不切过去灯箱打不开。
-  const openPhotoFromSplash = (href: string) => {
+  // 拼图里点到一格：画廊照片就切到全量版直接开灯箱——同一页换个 ?photo= 不会重新挂载，读不到参数；
+  // 拼图里没有灯箱。条目照常走路由。
+  const router = useRouter()
+  const openFromMosaic = (href: string) => {
     const match = /^\/gallery\/\?photo=([^&#]+)/.exec(href)
-    if (!match) return false
+    if (!match) {
+      router.push(href)
+      return
+    }
     const id = decodeURIComponent(match[1])
-    if (collection !== 'all') chooseCollection('all')
+    chooseCollection('all')
     setTag(null)
     setQ('')
     if (allPhotos?.some((photo) => photo.id === id)) {
@@ -435,22 +447,7 @@ export function GalleryBoard({
       pendingPhoto.current = id
       onWantAll?.()
     }
-    return true
   }
-  const splash = useMosaicSplash({ onNavigate: openPhotoFromSplash, total: liveWall?.count })
-
-  // 「全直播合集」标签上的提示：还没看过开场的读者，进画廊约 1.2 秒后标签外缘的描边开始呼吸、右上角几块
-  // 马赛克碎片错落闪烁——不写字，闪着就知道点开有东西（站长 12-16 定）。
-  // 看过一次就不再显示（标签照常）：提示只负责请人点第一下，常驻的标记看久了就是噪音；
-  // 想再看的人有「重看开场」（设了自动跳过时）或下个会话再点一次全直播合集。
-  const [splashHint, setSplashHint] = useState(false)
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      if (mosaicSplashInviting()) setSplashHint(true)
-    }, QUALITY_HINT_DELAY_MS)
-    return () => window.clearTimeout(timer)
-  }, [])
-  const showSplashHint = splashHint && !splash.played && collection !== 'live'
 
   const chooseCollection = (next: CollectionMode) => {
     if (next === 'all') onWantAll?.()
@@ -461,8 +458,10 @@ export function GalleryBoard({
     setOpenId(null)
     // 标签也写进地址：只有合集有自己的参数，切走时连同选中的那一格、年份锚点一起清掉。
     const url = new URL(window.location.href)
-    if (next === 'live') {
-      url.searchParams.set('view', 'live')
+    if (next === 'live' || next === 'mosaic') {
+      url.searchParams.set('view', next)
+      url.searchParams.delete('d')
+      if (next === 'mosaic' && url.hash.startsWith('#live-wall-')) url.hash = ''
     } else {
       url.searchParams.delete('view')
       url.searchParams.delete('d')
@@ -471,29 +470,6 @@ export function GalleryBoard({
     window.history.replaceState(null, '', url)
   }
 
-  const openLiveFromTab = () => {
-    if (collection !== 'live') splash.play()
-    chooseCollection('live')
-  }
-  const replaySplash = () => {
-    splash.play({ replay: true })
-    chooseCollection('live')
-  }
-  // 设了「下次自动跳过」的读者找回开场的入口：桌面在版本切换胶囊右边，手机在画质那一行的右端
-  const splashReplay =
-    splash.autoSkip === true ? (
-      <button
-        type="button"
-        onClick={replaySplash}
-        className="ui-press inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line/80 bg-surface/50 px-3 py-1.5 text-meta text-muted transition-colors hover:border-live/60 hover:text-live"
-      >
-        <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" />
-        </svg>
-        <SiteText id="gallery-splash-replay" />
-      </button>
-    ) : null
-
   return (
     <GalleryLikesProvider>
     <GalleryQualityContext.Provider value={quality}>
@@ -501,7 +477,7 @@ export function GalleryBoard({
         {/* 手机上三个标签平分一整行：以前是一条横滑的胶囊，360px 宽的屏幕上第三个标签只露出
             一半，看不出后面还有。每个标签固定两行——名字在上、张数在下（见 TabLabel），
             胶囊随之改成圆角矩形。sm 起恢复成一条「名字 · 张数」的胶囊。 */}
-        <div className={`grid w-full ${liveWall ? 'grid-cols-3' : 'grid-cols-2'} items-stretch gap-1 rounded-2xl border border-line/80 bg-surface/50 p-1 sm:flex sm:w-fit sm:max-w-full sm:items-center sm:rounded-full`} role="tablist" aria-label="画廊版本">
+        <div className={`grid w-full ${liveWall ? 'grid-cols-[repeat(3,minmax(0,1fr))_auto]' : 'grid-cols-2'} items-stretch gap-1 rounded-2xl border border-line/80 bg-surface/50 p-1 sm:flex sm:w-fit sm:max-w-full sm:items-center sm:rounded-full`} role="tablist" aria-label="画廊版本">
           <button
             type="button"
             role="tab"
@@ -529,22 +505,36 @@ export function GalleryBoard({
               type="button"
               role="tab"
               aria-selected={collection === 'live'}
-              onPointerDown={collection === 'live' ? undefined : splash.prefetch}
-              onClick={openLiveFromTab}
-              className={`ui-press relative min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-full sm:px-4 sm:py-2 sm:text-control ${
+              onClick={() => chooseCollection('live')}
+              className={`ui-press min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-full sm:px-4 sm:py-2 sm:text-control ${
                 collection === 'live' ? 'bg-ink font-medium text-base' : 'text-muted hover:text-ink'
-              } ${showSplashHint ? 'z-10' : ''}`}
+              }`}
             >
               <TabLabel id="gallery-tab-live" count={liveWall.count} />
-              {showSplashHint && <MosaicSplashHint align="end" />}
+            </button>
+          )}
+          {/* 拼图：全直播合集的交互版，和三个版本平级。不写字，只有一个会转、会闪的小方块图标；
+              读者打开过一次就安静下来，但一直留在这里（见 mosaic/MosaicEntryIcon）。 */}
+          {liveWall && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={collection === 'mosaic'}
+              aria-label={t('gallery-mosaic-tab')}
+              title={t('gallery-mosaic-tab')}
+              onClick={() => chooseCollection('mosaic')}
+              className={`ui-press relative flex min-w-[2.75rem] items-center justify-center rounded-xl px-2.5 transition-colors sm:h-9 sm:min-w-9 sm:shrink-0 sm:rounded-full sm:px-0 ${
+                collection === 'mosaic' ? 'bg-ink' : 'hover:bg-raised/70'
+              }`}
+            >
+              <MosaicEntryIcon />
             </button>
           )}
         </div>
-        {splashReplay && <div className="ml-2 hidden shrink-0 items-center sm:flex">{splashReplay}</div>}
 
         {/* 控件回到文档流：原先它们住在一条可拖拽的浮层里，挡图、抢手势，
             还要记住自己被拖到哪儿。手机端不给这一排——小屏上翻图就够了。 */}
-        <div className={`ml-auto hidden shrink-0 items-center gap-2 ${collection === 'live' ? '' : 'sm:flex'}`}>
+        <div className={`ml-auto hidden shrink-0 items-center gap-2 ${wallHidden ? '' : 'sm:flex'}`}>
           <SearchField
             value={q}
             onChange={setQ}
@@ -586,10 +576,7 @@ export function GalleryBoard({
 
       {/* 手机上上面那排控件整体不显示，画质开关单独给一行——小屏最在意流量，也最该能选。
           三个栏目都给；桌面上全直播合集没有这排工具栏，开关放在合集自己的控件行里。 */}
-      <div className="mb-4 flex items-center gap-2 sm:hidden">
-        {qualityControl}
-        {splashReplay && <div className="ml-auto">{splashReplay}</div>}
-      </div>
+      {collection !== 'mosaic' && <div className="mb-4 flex items-center gap-2 sm:hidden">{qualityControl}</div>}
 
       {/* 切画质后的提示：新档的图要重新下载，墙上会有一会儿新旧混着出来。
           第一次进画廊时也借这里说一句画质开关在哪（同时开关本身亮一圈）。 */}
@@ -603,7 +590,9 @@ export function GalleryBoard({
         {qualityToast}
       </p>
 
-      {collection === 'live' && liveWall ? (
+      {collection === 'mosaic' && liveWall ? (
+        <GalleryMosaic total={liveWall.count} onNavigate={openFromMosaic} onShowWall={() => chooseCollection('live')} />
+      ) : collection === 'live' && liveWall ? (
         <GalleryLiveWall
           hiddenIds={liveWall.hiddenIds}
           manifestUrl={liveWall.manifestUrl}
@@ -760,7 +749,6 @@ export function GalleryBoard({
         )}
       </>
       )}
-      {splash.element}
     </GalleryQualityContext.Provider>
     </GalleryLikesProvider>
   )

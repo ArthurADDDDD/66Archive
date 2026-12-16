@@ -85,7 +85,7 @@ function TunePanel({ handle }: { handle: MosaicHandle | null }) {
 
 /**
  * /mosaic/ 页的舞台：取 data.json 后挂上 MosaicView，容器高度由这里给定，字形在里面 contain 居中。
- * 「跳过」直接跳到成品；地址栏加 tune=1 出现调参面板。开屏见 MosaicSplash。
+ * 「直接拼完」跳到成品；地址栏加 tune=1 出现调参面板。画廊里的拼图模块见 GalleryMosaic。
  */
 export function MosaicStage({ label }: { label: string }) {
   const router = useRouter()
@@ -125,7 +125,7 @@ export function MosaicStage({ label }: { label: string }) {
             className="ui-press absolute bottom-0 right-0 rounded-full border border-line/80 bg-surface/90 px-4 py-2 text-meta text-muted shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur transition-colors hover:border-live/60 hover:text-live"
             onClick={() => handle?.skip()}
           >
-            <SiteText id="gallery-splash-skip" />
+            <SiteText id="gallery-mosaic-skip" />
           </button>
         )}
       </div>

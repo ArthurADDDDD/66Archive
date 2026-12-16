@@ -1,5 +1,5 @@
 /**
- * 照片马赛克引擎（原生 WebGL2），开屏（现挂在画廊「全直播合集」）与 /mosaic/ 页共用。
+ * 照片马赛克引擎（原生 WebGL2），画廊的拼图模块（GalleryMosaic）与 /mosaic/ 页共用。
  *
  * 一次 drawArraysInstanced 画出全部方块（每块 12 个顶点：先落影、后照片），实例顺序就是贴的顺序，
  * 所以后贴的自然压在先贴的上面。放大镜所在的一小片格子在主批次里隐藏，按离鼠标由远到近另画一批，
@@ -10,7 +10,7 @@
  *
  * 系统开了减弱动态：不播入场，直接显示成品（交互照常）。
  *
- * /mosaic/ 页地址栏参数（都可选，开屏不读）：
+ * /mosaic/ 页地址栏参数（都可选，画廊模块不读）：
  *   dur=14   贴满用的秒数          ease=0.6  节奏曲线指数 p（越小开头越慢）
  *   mix=0.5  日期与序号各占几成    mag=3     放大镜倍数
  *   sigma=2.2 放大镜半径（格）     push=1.6  周围方块被推开的程度
@@ -42,8 +42,13 @@ export interface MosaicOptions {
   data: MosaicData
   /** 资源目录，带结尾斜杠，如 /mosaic/ */
   base: string
-  /** 调参（只有 /mosaic/ 页传地址栏参数；开屏传空的） */
+  /** 调参（只有 /mosaic/ 页传地址栏参数；画廊模块传空的） */
   query: URLSearchParams
+  /**
+   * 预览卡上沿最高能到视口的哪里（px）。不给：卡片夹在舞台上下沿以内；
+   * 给了：卡片可以伸出舞台，只是不高过这条线（画廊模块给导航下沿，舞台不必为卡片留白）。
+   */
+  cardTop?: number
   /** 阴影底色（0–1 浮点 RGB），由站点色板转换而来 */
   shadowRgb: [number, number, number]
   kindLabel: (kind: MosaicKind) => string
@@ -51,7 +56,7 @@ export interface MosaicOptions {
   onPhase: (phase: MosaicPhase) => void
   /** 每帧报告进度（0..1，按已贴出的最后一块的日期在整段时间里的位置），播完正好是 1 */
   onProgress?: (fraction: number) => void
-  /** 鼠标停在马赛克上、或手机点开了预览卡：true；离开 / 收起：false */
+  /** 鼠标停在马赛克上、或手机上手指按住 / 预览卡开着：true；离开 / 收起：false */
   onEngage?: (active: boolean) => void
 }
 
@@ -79,9 +84,8 @@ export const DEFAULT_PARAMS = {
 export type MosaicParams = typeof DEFAULT_PARAMS
 
 /**
- * 手机版的节奏：触屏上很少有人一格一格点着看，整段开场（贴满 + 播完后的倒计时）控制在 7 秒以内
- *（站长 12-16：「大概 7 秒钟就有点多了」）。地址栏显式给了 dur / delay 时以地址栏为准。
- * 倒计时秒数见 MosaicSplashOverlay 的 MOBILE_COUNTDOWN_SECONDS。
+ * 手机版的节奏：贴满约 4 秒（站长 12-16：「大概 7 秒钟就有点多了」）。
+ * 地址栏显式给了 dur / delay 时以地址栏为准。
  */
 export const MOBILE_PARAMS = { dur: 3.5, delay: 0.3 }
 
@@ -671,8 +675,10 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     raf = 0
     if (destroyed || !running()) return
     const t = now()
-    mouse.x += (mouse.tx - mouse.x) * 0.32
-    mouse.y += (mouse.ty - mouse.y) * 0.32
+    // 手指拖动时跟得更紧一些，放大镜贴着指尖走
+    const follow = touch ? 0.55 : 0.32
+    mouse.x += (mouse.tx - mouse.x) * follow
+    mouse.y += (mouse.ty - mouse.y) * follow
     mouse.s += (mouse.ts - mouse.s) * 0.14
     if (mouse.ts === 0 && mouse.s < 0.002) mouse.s = 0
     draw(t)
@@ -851,7 +857,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   }
   /**
    * 卡片贴着当前这一格出现（桌面与手机同一套）：水平以格子中心为中线、夹在舞台左右沿（全站安全线）以内；
-   * 优先放在格子上方，上方放不下（超出舞台顶，开屏时舞台顶就是顶部按钮下沿）就放下方，
+   * 优先放在格子上方，上方放不下（超出舞台顶，或给了 cardTop 时高过那条线）就放下方，
    * 两边都放不下选空间大的一侧。与格子之间空出放大镜鼓起的半径再加 12px。
    * 手机上卡宽 = min(360px, 两条安全线之间)；桌面卡片按内容定宽，最宽不超过舞台。
    * 位置用 transform 写，显示期间换格时由 CSS 过渡平滑跟过去。
@@ -867,8 +873,8 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     const w = card.offsetWidth, h = card.offsetHeight
     const ln = lens()
     const gap = cell * ln.sigma * (2.2 + ln.push * 0.6) + 12
-    const top = Math.max(sr.top, CARD_EDGE)
-    const bottom = Math.min(sr.bottom, innerHeight - CARD_EDGE)
+    const top = opts.cardTop === undefined ? Math.max(sr.top, CARD_EDGE) : Math.max(opts.cardTop, CARD_EDGE)
+    const bottom = opts.cardTop === undefined ? Math.min(sr.bottom, innerHeight - CARD_EDGE) : innerHeight - CARD_EDGE
     const roomAbove = ay - gap - top
     const roomBelow = bottom - (ay + gap)
     const above = roomAbove >= h || (roomBelow < h && roomAbove >= roomBelow)
@@ -928,36 +934,120 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
         setEngaged(false)
         kick()
       })
-      on(target, 'click', (e: MouseEvent) => { if (curK >= 0 && isCanvas(e.target)) open(curK) })
-    } else {
       on(target, 'click', (e: MouseEvent) => {
         if (!isCanvas(e.target)) return
-        const rect = stage.getBoundingClientRect()
-        const x = e.clientX - rect.left, y = e.clientY - rect.top
-        let k = hitLens(x, y)
-        if (k >= 0 && !appeared(k)) k = -1
-        if (k < 0) { hideCard(); mouse.ts = 0; kick(); return }
-        // 手机：第一下预览，同一块再点一下才跳转
-        if (k === shownK) { open(k); return }
-        const c = cells[k * 3], rr = cells[k * 3 + 1]
-        mouse.tx = ox + (c + 0.5) * cell
-        mouse.ty = oy + (rr + 0.5) * cell
-        if (mouse.s < 0.01) { mouse.x = mouse.tx; mouse.y = mouse.ty }
-        mouse.ts = gl && !reduced ? 1 : 0
-        kick()
-        showCard(k)
+        if (curK >= 0) open(curK)
+        else if (!finished) skip() // 还在拼：点空白处直接拼完
       })
-      // 点到马赛克和卡片以外的地方就收起卡片（开屏的倒计时随之继续）
-      on(document, 'click', (e: MouseEvent) => {
-        if (shownK < 0 || isCanvas(e.target) || (e.target instanceof Node && card.contains(e.target))) return
-        hideCard()
-        mouse.ts = 0
-        kick()
-      })
+    } else {
+      bindTouch()
     }
   }
 
-  // ---------- 失败：交给组件决定（开屏直接关掉） ----------
+  /**
+   * 手机（触屏）：按住马赛克拖动，放大镜跟着手指走，预览卡随手指下的那一格换；松手后放大镜和卡片留在原处，
+   * 点卡片或再点同一格跳转。只有按在照片上（或紧挨着照片）才接管这次触摸、不让页面滚动；
+   * 按在字形外、「6」的空心里，页面照常滚。两指（缩放）一律不接管。
+   * 还在拼的时候，点一下（不拖）就直接拼完。
+   */
+  function bindTouch() {
+    let drag: { x0: number; y0: number; moved: boolean; before: number } | null = null
+    const local = (t: Touch) => {
+      const r = stage.getBoundingClientRect()
+      return [t.clientX - r.left, t.clientY - r.top] as const
+    }
+    const nearTile = (x: number, y: number) => {
+      if (!inMosaic(x, y, cell)) return false
+      const c = Math.floor((x - ox) / cell), r = Math.floor((y - oy) / cell)
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          const cc = c + dc, rr = r + dr
+          if (cc >= 0 && rr >= 0 && cc < L.cols && rr < L.rows && grid[rr * L.cols + cc] >= 0) return true
+        }
+      }
+      return false
+    }
+    const lensTo = (x: number, y: number, snap: boolean) => {
+      mouse.tx = x
+      mouse.ty = y
+      if (snap || mouse.s < 0.01) { mouse.x = x; mouse.y = y }
+      mouse.ts = gl && !reduced ? 1 : 0
+      kick()
+    }
+    const pick = (x: number, y: number) => {
+      let k = hit(x, y)
+      if (k >= 0 && !appeared(k)) k = -1
+      if (k >= 0 && k !== shownK) showCard(k)
+      return k
+    }
+    const release = () => {
+      hideCard()
+      mouse.ts = 0
+      kick()
+    }
+
+    on(canvas, 'touchstart', (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        drag = null
+        return
+      }
+      const [x, y] = local(e.touches[0])
+      // 松手后留着的放大镜：按在它鼓起的那一片上，按看到的位置认格子
+      const k0 = mouse.s > 0.01 ? hitLens(x, y) : hit(x, y)
+      if (k0 < 0 && !nearTile(x, y)) return
+      e.preventDefault()
+      drag = { x0: x, y0: y, moved: false, before: shownK }
+      setEngaged(true)
+      if (!finished) return
+      if (k0 >= 0 && k0 === shownK) return // 点的是正开着卡片的那一格：松手时跳转，放大镜先别动
+      lensTo(x, y, true)
+      pick(x, y)
+    }, { passive: false })
+
+    on(canvas, 'touchmove', (e: TouchEvent) => {
+      if (!drag) return
+      if (e.touches.length !== 1) {
+        drag = null
+        return
+      }
+      e.preventDefault()
+      const [x, y] = local(e.touches[0])
+      if (!drag.moved && Math.hypot(x - drag.x0, y - drag.y0) > 6) drag.moved = true
+      if (!drag.moved) return
+      lensTo(x, y, false)
+      pick(x, y)
+    }, { passive: false })
+
+    const end = (e: TouchEvent) => {
+      const d = drag
+      drag = null
+      if (!d) return
+      if (e.cancelable) e.preventDefault()
+      if (!finished) {
+        if (!d.moved) skip()
+        return
+      }
+      if (d.moved) return // 拖完松手：放大镜和卡片留在原处
+      const k = mouse.s > 0.01 ? hitLens(d.x0, d.y0) : hit(d.x0, d.y0)
+      if (k >= 0 && k === d.before && appeared(k)) { open(k); return }
+      if (k < 0 && shownK < 0) release()
+    }
+    on(canvas, 'touchend', end, { passive: false })
+    on(canvas, 'touchcancel', () => { drag = null })
+
+    // 按在字形外的空白处（这次触摸没被接管，浏览器照常合成 click）：还在拼就拼完，拼完了就收起卡片
+    on(canvas, 'click', () => {
+      if (!finished) skip()
+      else if (shownK >= 0 || mouse.ts > 0) release()
+    })
+    // 点到马赛克和卡片以外的地方也收起
+    on(document, 'click', (e: MouseEvent) => {
+      if (shownK < 0 || isCanvas(e.target) || (e.target instanceof Node && card.contains(e.target))) return
+      release()
+    })
+  }
+
+  // ---------- 失败：交给组件决定（画廊模块给回全直播合集的链接） ----------
   function fail() {
     if (raf) cancelAnimationFrame(raf)
     raf = 0

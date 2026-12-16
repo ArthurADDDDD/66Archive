@@ -20,8 +20,10 @@ export interface MosaicViewProps {
   label: string
   /** 舞台的尺寸由外面给（字形在里面 contain 居中） */
   className?: string
-  /** 调参（/mosaic/ 页传地址栏参数；开屏不传） */
+  /** 调参（/mosaic/ 页传地址栏参数；画廊模块不传） */
   query?: URLSearchParams
+  /** 预览卡上沿最高到视口哪里（见 engine 的 cardTop）；不给就夹在舞台以内 */
+  cardTop?: number
   onHandle?: (handle: MosaicHandle | null) => void
   onPhase?: (phase: MosaicPhase) => void
   onProgress?: (fraction: number) => void
@@ -30,7 +32,7 @@ export interface MosaicViewProps {
 }
 
 /**
- * 马赛克舞台 + 悬停 / 点按预览卡。开屏与 /mosaic/ 页共用。
+ * 马赛克舞台 + 悬停 / 拖动预览卡。画廊拼图模块与 /mosaic/ 页共用。
  * 舞台要放在 site-container-wide px-page 里：预览卡左右夹在舞台的左右沿，也就是全站的安全线上。
  * 引擎（engine.ts）按 data 创建一次；回调经 ref 转交，换了回调不会重建引擎。
  * 卸载时引擎负责释放 rAF、监听器与 GL 资源。
@@ -40,6 +42,7 @@ export function MosaicView({
   label,
   className = '',
   query,
+  cardTop,
   onHandle,
   onPhase,
   onProgress,
@@ -60,9 +63,9 @@ export function MosaicView({
 
   const t = useSiteTexts()
   const kindLabels: Record<MosaicKind, string> = {
-    live: t('gallery-splash-kind-live'),
-    video: t('gallery-splash-kind-video'),
-    photo: t('gallery-splash-kind-photo'),
+    live: t('gallery-mosaic-kind-live'),
+    video: t('gallery-mosaic-kind-video'),
+    photo: t('gallery-mosaic-kind-photo'),
   }
   const callbacks = useRef({ onHandle, onPhase, onProgress, onEngage, onNavigate, kindLabels })
   useEffect(() => {
@@ -86,6 +89,7 @@ export function MosaicView({
       data,
       base: MOSAIC_BASE,
       query: query ?? EMPTY_QUERY,
+      cardTop,
       shadowRgb: rgbOf(palette.base).map((v) => v * 0.3) as [number, number, number],
       kindLabel: (kind) => callbacks.current.kindLabels[kind],
       navigate: (href) => callbacks.current.onNavigate(href),
@@ -98,12 +102,14 @@ export function MosaicView({
       handle.destroy()
       callbacks.current.onHandle?.(null)
     }
+    // cardTop 只在建引擎时读一次，变了也不必重建
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, query])
 
   return (
     <>
       <div ref={stageRef} className={`relative ${className}`}>
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" role="img" aria-label={label} />
+        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full select-none [-webkit-touch-callout:none]" role="img" aria-label={label} />
       </div>
 
       {/* 位置由引擎用 transform 写（left/top 固定为 0）。宽度也由引擎按舞台写：

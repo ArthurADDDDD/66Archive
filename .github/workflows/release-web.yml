@@ -53,7 +53,7 @@ jobs:
           echo "SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)" >> "$GITHUB_ENV"
           echo "CONTENT_BAKE_SHA256=$(cat .local/release/baked-content.json.sha256)" >> "$GITHUB_ENV"
           echo "WEB_IMAGE_REPOSITORY=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/66archive-web-releases" >> "$GITHUB_ENV"
-      # 开场照片马赛克的方块缓存：scripts/mosaic-build.ts 先查缓存，缺的才去下载远程封面并写回这里。
+      # 画廊拼图（照片马赛克）的方块缓存：scripts/mosaic-build.ts 先查缓存，缺的才去下载远程封面并写回这里。
       # key 随条目与画廊清单变化；新 key 没命中时用最近一份打底，只补下新增的封面。
       - name: Cache mosaic tiles
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
