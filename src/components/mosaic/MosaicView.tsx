@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { palette } from '@/config/site'
 import { useSiteTexts } from '@/components/LiveContentProvider'
-import { createMosaic, type MosaicHandle, type MosaicPhase } from './engine'
+import { createMosaic, type MosaicHandle, type MosaicPhase, type MosaicView as MosaicViewState } from './engine'
 import { MOSAIC_BASE, type MosaicData, type MosaicKind } from './data'
 
 /** 站点色板里的十六进制色转成 0–1 浮点，传给着色器 */
@@ -28,6 +28,7 @@ export interface MosaicViewProps {
   onPhase?: (phase: MosaicPhase) => void
   onProgress?: (fraction: number) => void
   onEngage?: (active: boolean) => void
+  onView?: (view: MosaicViewState) => void
   onNavigate: (href: string) => void
 }
 
@@ -47,6 +48,7 @@ export function MosaicView({
   onPhase,
   onProgress,
   onEngage,
+  onView,
   onNavigate,
 }: MosaicViewProps) {
   const stageRef = useRef<HTMLDivElement>(null)
@@ -67,9 +69,9 @@ export function MosaicView({
     video: t('gallery-mosaic-kind-video'),
     photo: t('gallery-mosaic-kind-photo'),
   }
-  const callbacks = useRef({ onHandle, onPhase, onProgress, onEngage, onNavigate, kindLabels })
+  const callbacks = useRef({ onHandle, onPhase, onProgress, onEngage, onView, onNavigate, kindLabels })
   useEffect(() => {
-    callbacks.current = { onHandle, onPhase, onProgress, onEngage, onNavigate, kindLabels }
+    callbacks.current = { onHandle, onPhase, onProgress, onEngage, onView, onNavigate, kindLabels }
   })
 
   useEffect(() => {
@@ -96,6 +98,7 @@ export function MosaicView({
       onPhase: (phase) => callbacks.current.onPhase?.(phase),
       onProgress: (fraction) => callbacks.current.onProgress?.(fraction),
       onEngage: (active) => callbacks.current.onEngage?.(active),
+      onView: (view) => callbacks.current.onView?.(view),
     })
     callbacks.current.onHandle?.(handle)
     return () => {

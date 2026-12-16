@@ -10,6 +10,10 @@
  *
  * 系统开了减弱动态：不播入场，直接显示成品（交互照常）。
  *
+ * 没有 WebGL2（比如 Chrome 关了硬件加速——新版 Chrome 不再给 WebGL 软件兜底）就退回 Canvas 2D：
+ * 同一套时间表、入场曲线、放大镜公式，用 drawImage 逐块画。已经贴好的块只画一次进底图缓存，
+ * 每帧只重画还在入场的那些和放大镜底下那一片，软件合成也跑得动。地址栏 render=2d 可强制走这条路。
+ *
  * /mosaic/ 页地址栏参数（都可选，画廊模块不读）：
  *   dur=14   贴满用的秒数          ease=0.6  节奏曲线指数 p（越小开头越慢）
  *   mix=0.5  日期与序号各占几成    mag=3     放大镜倍数
@@ -58,7 +62,17 @@ export interface MosaicOptions {
   onProgress?: (fraction: number) => void
   /** 鼠标停在马赛克上、或手机上手指按住 / 预览卡开着：true；离开 / 收起：false */
   onEngage?: (active: boolean) => void
+  /** 缩放变了（含尺寸变化后上限变了）：当前倍数与这块舞台能放到的最大倍数 */
+  onView?: (view: MosaicView) => void
 }
+
+export interface MosaicView {
+  zoom: number
+  maxZoom: number
+}
+
+/** 手机上单指的用途：放大镜（默认）或挪画面（放大后才有得挪） */
+export type MosaicTool = 'lens' | 'hand'
 
 export interface MosaicHandle {
   destroy: () => void
@@ -66,6 +80,13 @@ export interface MosaicHandle {
   replay: () => void
   setSpeed: (speed: number) => void
   setParam: (key: TunableKey, value: number) => void
+  /** 以舞台中心为准放大 / 缩小 factor 倍（夹在 1 到上限之间） */
+  zoomBy: (factor: number) => void
+  /** 回到整个字形刚好放进舞台 */
+  resetView: () => void
+  setTool: (tool: MosaicTool) => void
+  /** 只看某一年（别的年份压暗、点不到）；null 看全部 */
+  setYear: (year: number | null) => void
 }
 
 export type TunableKey = 'dur' | 'ease' | 'mix' | 'mag' | 'rot'
@@ -133,10 +154,15 @@ const CARD_FOLLOW_MS = 120
  */
 const LENS_MIN_SIGMA_PX = 14
 const LENS_MIN_TILE_PX = 30
+/**
+ * 放大的上限：每格放到约这么大（CSS 像素）为止。图集里每块 64px，再大就只是糊着放大；
+ * 真想看清楚的读者有预览卡（按需加载的大图）。
+ */
+const ZOOM_MAX_TILE_PX = 56
 
 const VS = `#version 300 es
 precision highp float;
-layout(location=0) in vec4 aA;   // col, row, tile, unused
+layout(location=0) in vec4 aA;   // col, row, tile, 年份
 layout(location=1) in vec4 aB;   // t0, animDur, rot, seed
 uniform vec2 uView;
 uniform vec2 uOrigin;
@@ -150,6 +176,7 @@ uniform float uPerAtlas;
 uniform float uDpr;
 uniform float uGap;
 uniform float uRadius;
+uniform float uYear;    // 只看某一年：别的年份压暗；0 = 全部
 out vec2 vLocal;
 flat out vec2 vHalf;
 flat out float vAlpha;
@@ -159,6 +186,7 @@ flat out float vSA;
 flat out float vR;
 flat out float vLayer;
 flat out vec2 vCR;
+const float YEAR_DIM = 0.13;
 const vec2 CORNERS[6] = vec2[6](vec2(-1.,-1.), vec2(1.,-1.), vec2(-1.,1.), vec2(-1.,1.), vec2(1.,-1.), vec2(1.,1.));
 void main() {
   bool shadow = gl_VertexID < 6;
@@ -198,7 +226,7 @@ void main() {
 
   vLocal = local;
   vHalf = vec2(hh);
-  vAlpha = alpha;
+  vAlpha = alpha * (uYear > 0. && abs(aA.w - uYear) > .5 ? YEAR_DIM : 1.);
   vShadow = shadow ? 1. : 0.;
   vBlur = blur;
   vSA = clamp(0.12 + 0.88 * lift, 0., 1.);
@@ -252,7 +280,7 @@ void main() {
 
 const UNIFORMS = [
   'uView', 'uOrigin', 'uCell', 'uTime', 'uMouse', 'uLens', 'uNear', 'uPerRow', 'uPerAtlas',
-  'uDpr', 'uTex', 'uInset', 'uShadowA', 'uShadowCol', 'uGap', 'uRadius',
+  'uDpr', 'uTex', 'uInset', 'uShadowA', 'uShadowCol', 'uGap', 'uRadius', 'uYear',
 ] as const
 
 function mulberry32(seed: number) {
@@ -314,6 +342,15 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   for (let k = 0; k < N; k++) grid[cells[k * 3 + 1] * L.cols + cells[k * 3]] = k
   const daySpan = Math.max(1, L.days[N - 1] - L.days[0])
   let sw = 0, sh = 0, cell = 1, ox = 0, oy = 0, dpr = 1
+  // 缩放与平移：cell = baseCell × zoom；ox / oy 是字形左上角在舞台里的位置，放大后由拖动改。
+  // 一切命中、放大镜、卡片定位都只读 ox / oy / cell，所以缩放不用另外处理它们。
+  let baseCell = 1, zoom = 1, maxZoom = 1
+  let tool: MosaicTool = 'lens'
+  // 年份筛选：只看某一年时，别的年份压暗、点不到（0 = 全部）
+  let year = 0
+  const yearOf = new Float32Array(N)
+  for (let i = 0; i < N; i++) yearOf[i] = Number.parseInt(D.items[cells[i * 3 + 2]].d.slice(0, 4), 10) || 0
+  const inYear = (k: number) => year === 0 || yearOf[k] === year
 
   const on = <T extends EventTarget>(t: T, type: string, fn: (e: never) => void, o?: AddEventListenerOptions) => {
     t.addEventListener(type, fn as EventListener, o)
@@ -329,18 +366,78 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
 
   // ---------- 布局：整个字形在舞台里 contain 居中 ----------
   let gl: WebGL2RenderingContext | null = null
+  /** Canvas 2D 退路（见文件头）；和 gl 二选一 */
+  let c2d: CanvasRenderingContext2D | null = null
+  const live = () => gl !== null || c2d !== null
 
   function fit() {
+    // 尺寸变了：记住舞台中心正对着字形的哪一点，换算完再对回去
+    const fx = sw > 0 ? (sw / 2 - ox) / (L.cols * cell) : 0.5
+    const fy = sh > 0 ? (sh / 2 - oy) / (L.rows * cell) : 0.5
     sw = stage.clientWidth
     sh = stage.clientHeight
-    dpr = Math.min(window.devicePixelRatio || 1, 2)
-    cell = Math.max(1, Math.min(sw / L.cols, sh / L.rows))
-    ox = (sw - L.cols * cell) / 2
-    oy = (sh - L.rows * cell) / 2
-    if (gl) {
+    // 2D 全靠 CPU 画：像素密度最多 1.5，画面差别不大，每帧要搬的像素少将近一半
+    dpr = Math.min(window.devicePixelRatio || 1, c2d ? 1.5 : 2)
+    baseCell = Math.max(1, Math.min(sw / L.cols, sh / L.rows))
+    maxZoom = Math.max(2, ZOOM_MAX_TILE_PX / baseCell)
+    zoom = Math.min(zoom, maxZoom)
+    cell = baseCell * zoom
+    ox = sw / 2 - fx * L.cols * cell
+    oy = sh / 2 - fy * L.rows * cell
+    clampPan()
+    opts.onView?.({ zoom, maxZoom })
+    if (gl || c2d) {
       canvas.width = Math.round(sw * dpr)
       canvas.height = Math.round(sh * dpr)
     }
+    if (c2d) reset2d()
+  }
+
+  /** 字形比舞台小的那个方向居中；比舞台大的方向不许拖出空边（字形边缘最多到舞台边） */
+  function clampPan() {
+    const W = L.cols * cell, H = L.rows * cell
+    ox = W <= sw ? (sw - W) / 2 : Math.min(0, Math.max(sw - W, ox))
+    oy = H <= sh ? (sh - H) / 2 : Math.min(0, Math.max(sh - H, oy))
+  }
+
+  /** 缩放到 z 倍，(ax, ay)（舞台坐标）底下那一点不动 */
+  function setZoom(z: number, ax: number, ay: number) {
+    const nz = Math.min(maxZoom, Math.max(1, z))
+    if (Math.abs(nz - zoom) < 1e-4) return
+    const k = nz / zoom
+    ox = ax - (ax - ox) * k
+    oy = ay - (ay - oy) * k
+    zoom = nz
+    cell = baseCell * zoom
+    clampPan()
+    viewChanged()
+  }
+
+  /** 平移；返回实际挪了没有（到边了就没挪，滚轮好把滚动还给页面） */
+  function panBy(dx: number, dy: number) {
+    const x0 = ox, y0 = oy
+    ox += dx
+    oy += dy
+    clampPan()
+    const moved = Math.abs(ox - x0) + Math.abs(oy - y0) > 0.01
+    if (moved) viewChanged()
+    return moved
+  }
+
+  function viewChanged() {
+    if (c2d) reset2d()
+    // 卡片跟着那一格走；那一格被挪出舞台就收起
+    if (shownK >= 0) {
+      const cx = ox + (cells[shownK * 3] + 0.5) * cell, cy = oy + (cells[shownK * 3 + 1] + 0.5) * cell
+      if (cx < 0 || cy < 0 || cx > sw || cy > sh) {
+        curK = -1
+        hideCard()
+      } else {
+        placeCard()
+      }
+    }
+    opts.onView?.({ zoom, maxZoom })
+    kick()
   }
 
   function hit(x: number, y: number) {
@@ -352,8 +449,9 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
 
   /** 放大镜此刻实际用的参数（随格子大小变；/mosaic/ 页调的是 P 里的基准值） */
   function lens() {
-    const sigma = Math.max(P.sigma, LENS_MIN_SIGMA_PX / cell)
-    const mag = Math.max(P.mag, LENS_MIN_TILE_PX / (cell * (1 - TILE_GAP)) - 1)
+    // 放大以后每格已经变大，放大镜跟着收小、放得少一些，免得一鼓就盖住半个舞台
+    const sigma = Math.max(P.sigma / Math.sqrt(zoom), LENS_MIN_SIGMA_PX / cell)
+    const mag = Math.max(P.mag / zoom, LENS_MIN_TILE_PX / (cell * (1 - TILE_GAP)) - 1, 0)
     const push = P.push * Math.min(2, sigma / Math.max(0.1, P.sigma))
     return { sigma, mag, push }
   }
@@ -486,6 +584,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       inst[o] = cells[i * 3]
       inst[o + 1] = cells[i * 3 + 1]
       inst[o + 2] = cells[i * 3 + 2]
+      inst[o + 3] = yearOf[i]
       inst[o + 4] = t0[i]
       inst[o + 5] = adur[i]
       inst[o + 6] = (rnd() * 2 - 1) * maxRot
@@ -517,7 +616,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   const atlasAbort = new AbortController()
   cleanups.push(() => atlasAbort.abort())
 
-  async function loadAtlases(g: WebGL2RenderingContext, count: number) {
+  async function fetchAtlases(count: number) {
     const bitmaps: (ImageBitmap | HTMLImageElement)[] = []
     const urls: string[] = []
     cleanups.push(() => urls.forEach((u) => URL.revokeObjectURL(u)))
@@ -542,6 +641,11 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       }
       bitmaps[i] = bmp
     }))
+    return bitmaps
+  }
+
+  async function loadAtlases(g: WebGL2RenderingContext, count: number) {
+    const bitmaps = await fetchAtlases(count)
     if (destroyed || gl !== g) {
       bitmaps.forEach((b) => { if (b && 'close' in b) b.close() })
       return false
@@ -636,6 +740,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     g.uniform3f(U.uShadowCol ?? null, opts.shadowRgb[0], opts.shadowRgb[1], opts.shadowRgb[2])
     g.uniform1f(U.uGap ?? null, TILE_GAP)
     g.uniform1f(U.uRadius ?? null, TILE_RADIUS)
+    g.uniform1f(U.uYear ?? null, year)
     updateNear(g, ln.sigma)
     if (nearRect) g.uniform4f(U.uNear ?? null, nearRect[0], nearRect[1], nearRect[2], nearRect[3])
     else g.uniform4f(U.uNear ?? null, -1, -1, -1, -1)
@@ -681,7 +786,8 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     mouse.y += (mouse.ty - mouse.y) * follow
     mouse.s += (mouse.ts - mouse.s) * 0.14
     if (mouse.ts === 0 && mouse.s < 0.002) mouse.s = 0
-    draw(t)
+    if (c2d) draw2d(t)
+    else draw(t)
     report(t)
     if (showFps && dom.fps) {
       fpsN++
@@ -700,7 +806,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     if (t < endTime || moving || showFps) kick()
   }
   function kick() {
-    if (!raf && gl && running() && !destroyed) raf = requestAnimationFrame(frame)
+    if (!raf && live() && running() && !destroyed) raf = requestAnimationFrame(frame)
   }
 
   function start() {
@@ -715,7 +821,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     kick()
   }
   function skip() {
-    if (!gl || !started) return
+    if (!live() || !started) return
     vBase = Math.max(now(), endTime)
     rBase = performance.now()
     kick()
@@ -750,6 +856,181 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   io.observe(stage)
   cleanups.push(() => io.disconnect())
 
+  // ---------- Canvas 2D 退路 ----------
+  let atlasImgs: (ImageBitmap | HTMLImageElement)[] = []
+  let base2d: HTMLCanvasElement | null = null
+  let bctx: CanvasRenderingContext2D | null = null
+  /** 第 k 块是否已经画进底图（贴好了、不再动） */
+  let baked = new Uint8Array(0)
+  /** 这之前的块都已画进底图 */
+  let bakeFrom = 0
+  let rots = new Float32Array(0)
+  let seeds = new Float32Array(0)
+  const near2d: [number, number][] = []
+  const shadowCss = `rgb(${opts.shadowRgb.map((v) => Math.round(v * 255)).join(',')})`
+
+  function init2d() {
+    const c = canvas.getContext('2d')
+    if (!c) return false
+    base2d = document.createElement('canvas')
+    bctx = base2d.getContext('2d')
+    if (!bctx) return false
+    c2d = c
+    return true
+  }
+
+  /** 与 buildInstances 同一串随机数：两条路画出来的倾斜一样 */
+  function build2d() {
+    rots = new Float32Array(N)
+    seeds = new Float32Array(N)
+    const rnd = mulberry32(66)
+    const maxRot = (P.rot * Math.PI) / 180
+    for (let i = 0; i < N; i++) {
+      rots[i] = (rnd() * 2 - 1) * maxRot
+      seeds[i] = rnd()
+    }
+    reset2d()
+  }
+
+  /** 尺寸变了、重播：底图清空，下一帧把已贴好的重新画进去 */
+  function reset2d() {
+    if (baked.length === N) baked.fill(0)
+    else baked = new Uint8Array(N)
+    bakeFrom = 0
+    if (base2d && bctx) {
+      if (base2d.width !== canvas.width || base2d.height !== canvas.height) {
+        base2d.width = canvas.width
+        base2d.height = canvas.height
+      }
+      bctx.setTransform(1, 0, 0, 1, 0, 0)
+      bctx.clearRect(0, 0, base2d.width, base2d.height)
+    }
+  }
+
+  /**
+   * 按着色器的公式画第 k 块（入场的回弹缩放、淡入、轻微摆动，放大镜的推开、放大、抬起）。
+   * 落影不做模糊，只是抬起时在下方垫一块半透明的影子；放大后够大的块才裁圆角（小块的圆角不到 1px）。
+   */
+  function drawTile2d(ctx: CanvasRenderingContext2D, k: number, t: number, lensOn: boolean, ln: { sigma: number; mag: number; push: number }) {
+    const age = (t - t0[k]) / adur[k]
+    if (!(age > 0)) return
+    const kk = Math.min(1, age)
+    const e = 1 - (1 - kk) ** 3
+    const kb = kk - 1
+    const back = 1 + 2.2 * kb * kb * kb + 1.2 * kb * kb
+    let scale = 1.18 + (1 - 1.18) * back
+    const a0 = Math.min(1, kk / 0.3)
+    const alpha = a0 * a0 * (3 - 2 * a0) * (inYear(k) ? 1 : 0.13)
+    let rot = rots[k] + (1 - e) * (seeds[k] - 0.5) * 0.2
+    let lift = 1 - e
+    let cx = ox + (cells[k * 3] + 0.5) * cell
+    let cy = oy + (cells[k * 3 + 1] + 0.5) * cell
+    if (lensOn) {
+      const d = Math.hypot(cx - mouse.x, cy - mouse.y) / cell
+      const g = bulge(d, ln.sigma)
+      cx = mouse.x + (cx - mouse.x) * (1 + ln.push * g)
+      cy = mouse.y + (cy - mouse.y) * (1 + ln.push * g)
+      scale *= 1 + ln.mag * g
+      lift += g * 1.3
+      rot *= 1 - g * 0.7
+    }
+    const hh = cell * 0.5 * (1 - TILE_GAP) * scale
+    // 放大后大部分块在舞台外：不画
+    if (cx + hh * 1.5 < 0 || cy + hh * 1.5 < 0 || cx - hh * 1.5 > sw || cy - hh * 1.5 > sh) return
+    if (lift > 0.04) {
+      ctx.globalAlpha = P.shadow * Math.min(1, 0.12 + 0.88 * lift) * alpha * 0.7
+      ctx.fillStyle = shadowCss
+      const off = cell * 0.5 * (0.02 + 0.2 * lift)
+      const grow = cell * (0.03 + 0.16 * lift)
+      ctx.fillRect(cx - hh - grow, cy - hh - grow + off, 2 * (hh + grow), 2 * (hh + grow))
+    }
+    const tile = cells[k * 3 + 2]
+    const img = atlasImgs[Math.floor(tile / D.perAtlas)]
+    if (!img) return
+    const slot = tile % D.perAtlas
+    const T = D.atlasSize / D.perRow
+    const ins = (3 / D.tile) * T
+    const sx = (slot % D.perRow) * T + ins
+    const sy = Math.floor(slot / D.perRow) * T + ins
+    const ss = T - 2 * ins
+    ctx.globalAlpha = alpha
+    const round = hh * dpr > 9 && typeof ctx.roundRect === 'function'
+    if (Math.abs(rot) < 0.002 && !round) {
+      ctx.drawImage(img, sx, sy, ss, ss, cx - hh, cy - hh, 2 * hh, 2 * hh)
+      return
+    }
+    ctx.save()
+    ctx.translate(cx, cy)
+    if (Math.abs(rot) >= 0.002) ctx.rotate(rot)
+    if (round) {
+      ctx.beginPath()
+      ctx.roundRect(-hh, -hh, 2 * hh, 2 * hh, cell * TILE_RADIUS * scale)
+      ctx.clip()
+    }
+    ctx.drawImage(img, sx, sy, ss, ss, -hh, -hh, 2 * hh, 2 * hh)
+    ctx.restore()
+  }
+
+  function draw2d(t: number) {
+    const ctx = c2d
+    const bc = bctx
+    if (!ctx || !bc || !base2d) return
+    const n = appearedCount(t)
+    const ln = lens()
+    // 1) 贴好的块画进底图（只画一次）
+    bc.setTransform(dpr, 0, 0, dpr, 0, 0)
+    bc.imageSmoothingQuality = 'high'
+    for (let k = bakeFrom; k < n; k++) {
+      if (baked[k] || t < t0[k] + adur[k]) continue
+      drawTile2d(bc, k, Infinity, false, ln)
+      baked[k] = 1
+    }
+    while (bakeFrom < n && baked[bakeFrom]) bakeFrom++
+    // 2) 底图 + 还在入场的块
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.globalAlpha = 1
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
+    ctx.drawImage(base2d, 0, 0)
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.imageSmoothingQuality = 'low'
+    const lensOn = mouse.s >= 0.002
+    const R = ln.sigma * 3
+    const reach = (R + 1) * cell
+    for (let k = bakeFrom; k < n; k++) {
+      if (baked[k]) continue
+      if (lensOn) {
+        const cx = ox + (cells[k * 3] + 0.5) * cell, cy = oy + (cells[k * 3 + 1] + 0.5) * cell
+        if (Math.hypot(cx - mouse.x, cy - mouse.y) <= reach) continue
+      }
+      drawTile2d(ctx, k, t, false, ln)
+    }
+    // 3) 放大镜：先挖掉底图上那一圈，再把这一片由远到近重画（近的压在上面）
+    if (lensOn) {
+      ctx.save()
+      ctx.beginPath()
+      ctx.arc(mouse.x, mouse.y, R * cell, 0, Math.PI * 2)
+      ctx.clip()
+      ctx.clearRect(mouse.x - R * cell, mouse.y - R * cell, 2 * R * cell, 2 * R * cell)
+      ctx.restore()
+      const span = Math.ceil(R) + 1
+      const mc = Math.floor((mouse.x - ox) / cell), mr = Math.floor((mouse.y - oy) / cell)
+      near2d.length = 0
+      for (let r = Math.max(0, mr - span); r <= Math.min(L.rows - 1, mr + span); r++) {
+        for (let c = Math.max(0, mc - span); c <= Math.min(L.cols - 1, mc + span); c++) {
+          const k = grid[r * L.cols + c]
+          if (k < 0 || k >= n) continue
+          const dx = ox + (c + 0.5) * cell - mouse.x, dy = oy + (r + 0.5) * cell - mouse.y
+          const dd = dx * dx + dy * dy
+          if (dd <= reach * reach) near2d.push([dd, k])
+        }
+      }
+      near2d.sort((a, b) => b[0] - a[0])
+      ctx.imageSmoothingQuality = 'medium'
+      for (const [, k] of near2d) drawTile2d(ctx, k, t, true, ln)
+    }
+    ctx.globalAlpha = 1
+  }
+
   // ---------- 预览卡 ----------
   let curK = -1, shownK = -1
   let dwell: ReturnType<typeof setTimeout> | undefined
@@ -765,7 +1046,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     prefetchImgs.forEach((im) => { im.src = '' })
   })
 
-  const appeared = (k: number) => started && now() >= t0[k] + 0.15
+  const appeared = (k: number) => started && now() >= t0[k] + 0.15 && inYear(k)
   const itemOf = (k: number): MosaicItem => D.items[cells[k * 3 + 2]]
   function prefetch(tile: number) {
     if (prefetched.has(tile) || prefetched.size > 160) return
@@ -896,9 +1177,64 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     x > ox - margin && y > oy - margin && x < ox + L.cols * cell + margin && y < oy + L.rows * cell + margin
   const isCanvas = (t: EventTarget | null) => t === canvas
 
+  /**
+   * 缩放手势（桌面与触屏都有）：Ctrl / ⌘ + 滚轮、触控板双指捏合（浏览器把它报成带 ctrlKey 的滚轮）按指针位置缩放；
+   * 放大以后普通滚轮挪画面，挪到边了就把滚动还给页面。
+   */
+  function bindWheel() {
+    on(canvas, 'wheel', (e: WheelEvent) => {
+      const r = stage.getBoundingClientRect()
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? sh : 1
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault()
+        // 触控板捏合每次只报几个像素，鼠标滚轮一格就是 100：每次最多放大 / 缩小约 1.35 倍，一格不至于跳到底
+        const dz = Math.max(-30, Math.min(30, e.deltaY * unit))
+        setZoom(zoom * Math.exp(-dz * 0.01), e.clientX - r.left, e.clientY - r.top)
+        return
+      }
+      if (zoom > 1.001 && panBy(-e.deltaX * unit, -e.deltaY * unit)) e.preventDefault()
+    }, { passive: false })
+  }
+
   function bindPointer(target: Window | HTMLElement) {
+    bindWheel()
     if (!touch) {
+      // 放大以后按住拖动挪画面（像设计软件里的抓手）；拖过了就不算点击
+      let pan: { x: number; y: number; moved: boolean; id: number } | null = null
+      let swallowClick = false
+      on(canvas, 'pointerdown', (e: PointerEvent) => {
+        if (e.button !== 0 || zoom <= 1.001) return
+        pan = { x: e.clientX, y: e.clientY, moved: false, id: e.pointerId }
+      })
+      on(window, 'pointermove', (e: PointerEvent) => {
+        if (!pan || e.pointerId !== pan.id) return
+        const dx = e.clientX - pan.x, dy = e.clientY - pan.y
+        if (!pan.moved && Math.hypot(dx, dy) < 4) return
+        if (!pan.moved) {
+          pan.moved = true
+          try { canvas.setPointerCapture(pan.id) } catch { /* 指针已经抬起 */ }
+          curK = -1
+          hideCard()
+          mouse.ts = 0
+        }
+        canvas.style.cursor = 'grabbing'
+        pan.x = e.clientX
+        pan.y = e.clientY
+        panBy(dx, dy)
+      })
+      const endPan = () => {
+        if (pan?.moved) swallowClick = true
+        pan = null
+      }
+      on(window, 'pointerup', endPan)
+      on(window, 'pointercancel', endPan)
+      on(canvas, 'click', (e: MouseEvent) => {
+        if (!swallowClick) return
+        swallowClick = false
+        e.stopImmediatePropagation()
+      }, { capture: true })
       on(target, 'pointermove', (e: PointerEvent) => {
+        if (pan?.moved) return
         if (!isCanvas(e.target)) {
           if (curK >= 0) { curK = -1; hideCard() }
           mouse.ts = 0
@@ -913,12 +1249,12 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
         mouse.ty = y
         const inside = inMosaic(x, y, cell * 2)
         if (inside && mouse.s < 0.01) { mouse.x = x; mouse.y = y }
-        mouse.ts = inside && gl ? 1 : 0
+        mouse.ts = inside && live() ? 1 : 0
         setEngaged(inside)
         kick()
         let k = hit(x, y)
         if (k >= 0 && !appeared(k)) k = -1
-        canvas.style.cursor = k >= 0 ? 'pointer' : ''
+        canvas.style.cursor = k >= 0 ? 'pointer' : zoom > 1.001 ? 'grab' : ''
         if (k !== curK) {
           curK = k
           clearTimeout(dwell)
@@ -951,7 +1287,8 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
    * 还在拼的时候，点一下（不拖）就直接拼完。
    */
   function bindTouch() {
-    let drag: { x0: number; y0: number; moved: boolean; before: number } | null = null
+    let drag: { x0: number; y0: number; moved: boolean; before: number; pan: boolean; lx: number; ly: number } | null = null
+    let pinch: { d0: number; mx: number; my: number; z0: number; ox0: number; oy0: number } | null = null
     const local = (t: Touch) => {
       const r = stage.getBoundingClientRect()
       return [t.clientX - r.left, t.clientY - r.top] as const
@@ -971,7 +1308,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       mouse.tx = x
       mouse.ty = y
       if (snap || mouse.s < 0.01) { mouse.x = x; mouse.y = y }
-      mouse.ts = gl && !reduced ? 1 : 0
+      mouse.ts = live() && !reduced ? 1 : 0
       kick()
     }
     const pick = (x: number, y: number) => {
@@ -986,17 +1323,43 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       kick()
     }
 
+    // 两指都按在拼图上：捏合缩放 + 一起挪（两指中点底下那一点跟着手指走），不让页面跟着缩放
+    const startPinch = (e: TouchEvent) => {
+      const [a, b] = [local(e.targetTouches[0]), local(e.targetTouches[1])]
+      pinch = {
+        d0: Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1])),
+        mx: (a[0] + b[0]) / 2,
+        my: (a[1] + b[1]) / 2,
+        z0: zoom,
+        ox0: ox,
+        oy0: oy,
+      }
+      drag = null
+      release()
+    }
+
     on(canvas, 'touchstart', (e: TouchEvent) => {
+      if (e.targetTouches.length === 2) {
+        e.preventDefault()
+        startPinch(e)
+        return
+      }
       if (e.touches.length !== 1) {
         drag = null
         return
       }
       const [x, y] = local(e.touches[0])
+      // 抓手：放大以后单指挪画面，按在哪里都算（放大前没得挪，照放大镜处理）
+      if (tool === 'hand' && zoom > 1.001) {
+        e.preventDefault()
+        drag = { x0: x, y0: y, moved: false, before: shownK, pan: true, lx: x, ly: y }
+        return
+      }
       // 松手后留着的放大镜：按在它鼓起的那一片上，按看到的位置认格子
       const k0 = mouse.s > 0.01 ? hitLens(x, y) : hit(x, y)
       if (k0 < 0 && !nearTile(x, y)) return
       e.preventDefault()
-      drag = { x0: x, y0: y, moved: false, before: shownK }
+      drag = { x0: x, y0: y, moved: false, before: shownK, pan: false, lx: x, ly: y }
       setEngaged(true)
       if (!finished) return
       if (k0 >= 0 && k0 === shownK) return // 点的是正开着卡片的那一格：松手时跳转，放大镜先别动
@@ -1005,6 +1368,22 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     }, { passive: false })
 
     on(canvas, 'touchmove', (e: TouchEvent) => {
+      if (pinch) {
+        if (e.targetTouches.length < 2) return
+        e.preventDefault()
+        const [a, b] = [local(e.targetTouches[0]), local(e.targetTouches[1])]
+        const d = Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1]))
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2
+        const nz = Math.min(maxZoom, Math.max(1, (pinch.z0 * d) / pinch.d0))
+        const k = nz / pinch.z0
+        zoom = nz
+        cell = baseCell * zoom
+        ox = mx - (pinch.mx - pinch.ox0) * k
+        oy = my - (pinch.my - pinch.oy0) * k
+        clampPan()
+        viewChanged()
+        return
+      }
       if (!drag) return
       if (e.touches.length !== 1) {
         drag = null
@@ -1014,11 +1393,22 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       const [x, y] = local(e.touches[0])
       if (!drag.moved && Math.hypot(x - drag.x0, y - drag.y0) > 6) drag.moved = true
       if (!drag.moved) return
+      if (drag.pan) {
+        panBy(x - drag.lx, y - drag.ly)
+        drag.lx = x
+        drag.ly = y
+        return
+      }
       lensTo(x, y, false)
       pick(x, y)
     }, { passive: false })
 
     const end = (e: TouchEvent) => {
+      if (pinch) {
+        if (e.cancelable) e.preventDefault()
+        if (e.targetTouches.length === 0) pinch = null
+        return
+      }
       const d = drag
       drag = null
       if (!d) return
@@ -1028,12 +1418,27 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
         return
       }
       if (d.moved) return // 拖完松手：放大镜和卡片留在原处
+      if (d.pan) {
+        // 抓手模式下轻点：看这一格（不开放大镜），再点同一格跳转
+        let k = hit(d.x0, d.y0)
+        if (k >= 0 && !appeared(k)) k = -1
+        if (k >= 0 && k === d.before) open(k)
+        else if (k >= 0) showCard(k)
+        else release()
+        return
+      }
       const k = mouse.s > 0.01 ? hitLens(d.x0, d.y0) : hit(d.x0, d.y0)
       if (k >= 0 && k === d.before && appeared(k)) { open(k); return }
       if (k < 0 && shownK < 0) release()
     }
     on(canvas, 'touchend', end, { passive: false })
-    on(canvas, 'touchcancel', () => { drag = null })
+    // iOS Safari 的捏合还会另报 gesture 事件：拼图上的捏合归拼图，不让整页跟着缩放
+    on(canvas, 'gesturestart', (e: Event) => e.preventDefault())
+    on(canvas, 'gesturechange', (e: Event) => e.preventDefault())
+    on(canvas, 'touchcancel', () => {
+      drag = null
+      pinch = null
+    })
 
     // 按在字形外的空白处（这次触摸没被接管，浏览器照常合成 click）：还在拼就拼完，拼完了就收起卡片
     on(canvas, 'click', () => {
@@ -1052,6 +1457,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     if (raf) cancelAnimationFrame(raf)
     raf = 0
     gl = null
+    c2d = null
     canvas.style.display = 'none'
     if (!destroyed) onPhase('failed')
   }
@@ -1075,17 +1481,33 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     cleanups.push(() => ro.disconnect())
 
     let ok = false
-    try { ok = initGL() } catch (e) { console.error(e); ok = false }
-    if (!ok) {
+    if (qs.get('render') !== '2d') {
+      try { ok = initGL() } catch (e) { console.error(e); ok = false }
+    }
+    const tiles = mobile ? D.mobileTiles : D.items.length
+    const count = Math.ceil(tiles / D.perAtlas)
+    if (ok) {
+      fit()
+      const g = gl as WebGL2RenderingContext | null
+      if (!g) return
+      if (!(await loadAtlases(g, count))) return
+      buildInstances()
+      start()
+      return
+    }
+    // 没有 WebGL2：换 Canvas 2D。上下文已经建成 webgl2（建了但着色器出错）的画布要不到 2d，只能放弃
+    if (gl || !init2d()) {
       fail()
       return
     }
     fit()
-    const g = gl as WebGL2RenderingContext | null
-    if (!g) return
-    const tiles = mobile ? D.mobileTiles : D.items.length
-    if (!(await loadAtlases(g, Math.ceil(tiles / D.perAtlas)))) return
-    buildInstances()
+    const bitmaps = await fetchAtlases(count)
+    if (destroyed || !c2d) {
+      bitmaps.forEach((b) => { if (b && 'close' in b) b.close() })
+      return
+    }
+    atlasImgs = bitmaps
+    build2d()
     start()
   }
 
@@ -1134,10 +1556,35 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   return {
     skip,
     setSpeed,
+    zoomBy(factor) {
+      setZoom(zoom * factor, sw / 2, sh / 2)
+    },
+    resetView() {
+      setZoom(1, sw / 2, sh / 2)
+    },
+    setYear(next) {
+      const y = next ?? 0
+      if (y === year) return
+      year = y
+      if (shownK >= 0 && !inYear(shownK)) {
+        curK = -1
+        hideCard()
+      }
+      if (c2d) reset2d()
+      kick()
+    },
+    setTool(next) {
+      tool = next
+      if (next === 'hand') {
+        mouse.ts = 0
+        kick()
+      }
+    },
     replay() {
-      if (!gl) return
+      if (!live()) return
       schedule()
-      buildInstances()
+      if (c2d) build2d()
+      else buildInstances()
       start()
     },
     setParam(key, value) {
@@ -1165,6 +1612,9 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
         // 组件真正卸载时 canvas 随之被回收，上下文由浏览器释放。
       }
       gl = null
+      c2d = null
+      atlasImgs.forEach((b) => { if ('close' in b) b.close() })
+      atlasImgs = []
     },
   }
 }

@@ -75,6 +75,18 @@ export async function loadMosaicData(signal?: AbortSignal): Promise<MosaicData |
   }
 }
 
+/**
+ * 这个浏览器画不画得了拼图：有 WebGL2 最好，没有（比如 Chrome 关了硬件加速）引擎会退回 Canvas 2D，
+ * 所以只要能建 2D 画布就行——几乎所有浏览器都能。
+ */
+export function supportsMosaic(): boolean {
+  try {
+    return supportsWebGL2() || document.createElement('canvas').getContext('2d') !== null
+  } catch {
+    return false
+  }
+}
+
 /** 浏览器能不能建 WebGL2 上下文。试建的那个随即释放，不占名额。 */
 export function supportsWebGL2(): boolean {
   try {

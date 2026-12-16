@@ -1,11 +1,11 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { streamerName } from '@/config/site'
 import { SiteText } from '@/components/SiteText'
 import { useSiteTexts } from '@/components/LiveContentProvider'
-import { mosaicUsesMobileLayout, type MosaicHandle, type MosaicPhase } from './engine'
-import { loadMosaicData, supportsWebGL2, type MosaicData } from './data'
+import { mosaicUsesMobileLayout, type MosaicHandle, type MosaicPhase, type MosaicTool, type MosaicView as MosaicViewState } from './engine'
+import { loadMosaicData, supportsMosaic, type MosaicData } from './data'
 import { MosaicView } from './MosaicView'
 import { markMosaicOpened } from './opened'
 
@@ -19,12 +19,42 @@ const PILL =
 
 type Status = 'loading' | 'ready' | 'unsupported' | 'failed'
 
+/** 工具条上的小圆钮（与倍速同一套边框和悬停色，小一号） */
+const TOOL =
+  'ui-press inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-meta transition-colors hover:text-live disabled:pointer-events-none disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-live'
+const ZOOM_STEP = 1.6
+
+function ToolIcon({ name }: { name: 'lens' | 'hand' | 'minus' | 'plus' }) {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      {name === 'lens' && (
+        <>
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m15.5 15.5 5 5" strokeLinecap="round" />
+        </>
+      )}
+      {name === 'hand' && (
+        <path
+          d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5V4a1.5 1.5 0 0 1 3 0v7m0-5.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4.3 15a1.6 1.6 0 0 1 2.4-2.1L8 14"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
+      {name === 'minus' && <path d="M5 12h14" strokeLinecap="round" />}
+      {name === 'plus' && <path d="M5 12h14M12 5v14" strokeLinecap="round" />}
+    </svg>
+  )
+}
+
 /**
  * 画廊的「拼图」模块：全直播合集的交互版。和纪念版 / 全量版 / 全直播合集平级，就在页面里（导航、页脚照常），
  * 不是盖在页面上的开屏——没有倒计时、跳过、自动关闭，切到别的标签就离开（站长 12-16 定）。
  *
  * 每次切进来从头拼一遍，拼完停在那儿随便看：桌面悬停看是哪一天、点进去；手机按住拖动，放大镜跟着手指走。
- * 还在拼的时候点一下（或倍速）就直接拼完；拼完后可以「再拼一次」。
+ * 像设计软件一样能放大、挪画面（站长 12-16）：工具条的 − / + 、Ctrl + 滚轮或触控板捏合、手机两指捏合；
+ * 放大后桌面按住拖动、手机切到「抓手」单指拖动。缩放只发生在舞台里面，舞台本身夹在全站左右安全线以内。
+ * 还在拼的时候点一下（或倍速）就直接拼完。底下一行只写收录数，再下一行是年份药丸（站长 12-16：不写操作提示、
+ * 不要「再拼一次」）；选了某一年，别的年份压暗、点不到。
  * 底部的数随拼图涨到全直播合集的张数（与标签上的数一致）。
  *
  * 只在客户端挂（GalleryBoard 用 next/dynamic 按需加载）：WebGL 引擎和 data.json 不进画廊首屏。
@@ -50,12 +80,24 @@ export default function GalleryMosaic({
   // 只在客户端渲染，这里读视口与指针类型没有水合问题
   const [mobile] = useState(() => mosaicUsesMobileLayout(EMPTY_QUERY))
   const [touch] = useState(() => !window.matchMedia('(hover: hover) and (pointer: fine)').matches)
+  const [view, setView] = useState<MosaicViewState>({ zoom: 1, maxZoom: 1 })
+  const [tool, setTool] = useState<MosaicTool>('lens')
+  const chooseTool = (next: MosaicTool) => {
+    setTool(next)
+    handleRef.current?.setTool(next)
+  }
+  const zoomed = view.zoom > 1.001
+  const [year, setYear] = useState<number | null>(null)
+  const chooseYear = (next: number | null) => {
+    setYear(next)
+    handleRef.current?.setYear(next)
+  }
 
   useEffect(() => {
     markMosaicOpened()
     // 标签行往往在首屏下面：切进来时把拼图带进视野
     sectionRef.current?.scrollIntoView({ block: 'nearest' })
-    if (!supportsWebGL2()) {
+    if (!supportsMosaic()) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setStatus('unsupported')
       return
@@ -106,10 +148,21 @@ export default function GalleryMosaic({
     setSpeed(next)
     handleRef.current?.setSpeed(next)
   }
-  const replay = () => {
-    showCount(0)
-    handleRef.current?.replay()
-  }
+  // 年份筛选：按这块屏幕实际用的版式数（手机的「6」装不下全部，数字跟着它走），同一条只算一次
+  const years = useMemo(() => {
+    if (!data) return []
+    const cells = data.layouts[mobile ? 'mobile' : 'desktop'].cells
+    const seen = new Set<number>()
+    const counts = new Map<number, number>()
+    for (let i = 2; i < cells.length; i += 3) {
+      const idx = cells[i]
+      if (seen.has(idx)) continue
+      seen.add(idx)
+      const y = Number.parseInt(data.items[idx]?.d.slice(0, 4) ?? '', 10)
+      if (y) counts.set(y, (counts.get(y) ?? 0) + 1)
+    }
+    return [...counts.entries()].sort((a, b) => a[0] - b[0])
+  }, [data, mobile])
 
   if (status === 'unsupported' || status === 'failed') {
     return (
@@ -125,8 +178,61 @@ export default function GalleryMosaic({
   return (
     <section ref={sectionRef} aria-label={t('gallery-mosaic-section-label')} className="pb-4">
       {/* 字形在舞台里 contain 居中：手机一个大「6」，高度按屏幕留够；桌面一行「女流66」，按宽度铺开 */}
+      {phase !== 'loading' && (
+        <div className="mb-2 flex items-center justify-end gap-2">
+          {touch && (
+            <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/50 p-0.5" role="group" aria-label={t('gallery-mosaic-tools')}>
+              {(['lens', 'hand'] as const).map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={tool === name}
+                  aria-label={name === 'lens' ? t('gallery-mosaic-tool-lens') : t('gallery-mosaic-tool-hand')}
+                  onClick={() => chooseTool(name)}
+                  className={`${TOOL} ${tool === name ? 'bg-ink text-base hover:text-base' : 'text-muted'}`}
+                >
+                  <ToolIcon name={name} />
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/50 p-0.5">
+            <button
+              type="button"
+              aria-label={t('gallery-mosaic-zoom-out')}
+              disabled={!zoomed}
+              onClick={() => handleRef.current?.zoomBy(1 / ZOOM_STEP)}
+              className={`${TOOL} text-muted`}
+            >
+              <ToolIcon name="minus" />
+            </button>
+            <button
+              type="button"
+              aria-label={t('gallery-mosaic-zoom-reset')}
+              disabled={!zoomed}
+              onClick={() => handleRef.current?.resetView()}
+              className={`${TOOL} min-w-[3.25rem] font-mono tnum ${zoomed ? 'text-ink' : 'text-muted'}`}
+            >
+              {Math.round(view.zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              aria-label={t('gallery-mosaic-zoom-in')}
+              disabled={view.zoom >= view.maxZoom - 0.001}
+              onClick={() => {
+                handleRef.current?.zoomBy(ZOOM_STEP)
+                // 手机上放大后多半是想挪着看：顺手切到抓手（放大镜随时能切回来）
+                if (touch && !zoomed) chooseTool('hand')
+              }}
+              className={`${TOOL} text-muted`}
+            >
+              <ToolIcon name="plus" />
+            </button>
+          </div>
+        </div>
+      )}
       <div
-        className={`relative w-full ${
+        className={`relative w-full overflow-hidden ${
           mobile ? 'h-[min(calc(100svh-10rem),34rem)] min-h-[18rem]' : 'h-[min(calc(100svh-12rem),max(30rem,30vw))] min-h-[20rem]'
         }`}
       >
@@ -139,6 +245,7 @@ export default function GalleryMosaic({
             onHandle={onHandle}
             onPhase={onPhase}
             onProgress={onProgress}
+            onView={setView}
             onNavigate={onNavigate}
           />
         )}
@@ -164,18 +271,27 @@ export default function GalleryMosaic({
             {speed}×
           </button>
         )}
-        {phase === 'done' && (
-          <button type="button" onClick={replay} className={`${PILL} text-muted`}>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-              <path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <SiteText id="gallery-mosaic-replay" />
-          </button>
-        )}
       </div>
-      <p className="mt-2 text-center text-meta text-faint">
-        {touch ? <SiteText id="gallery-mosaic-hint-touch" /> : <SiteText id="gallery-mosaic-hint-pointer" />}
-      </p>
+      {years.length > 1 && phase !== 'loading' && (
+        <div className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-1.5 sm:gap-2" role="group" aria-label={t('gallery-mosaic-years')}>
+          {[null, ...years.map(([y]) => y)].map((y) => {
+            const on = year === y
+            return (
+              <button
+                key={y ?? 'all'}
+                type="button"
+                onClick={() => chooseYear(y)}
+                aria-pressed={on}
+                className={`ui-press shrink-0 rounded-full border px-3 py-1.5 font-mono text-meta tnum transition-colors sm:px-3.5 sm:py-2 sm:text-control ${
+                  on ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted hover:text-ink'
+                }`}
+              >
+                {y === null ? <SiteText id="gallery-mosaic-year-all" /> : y}
+              </button>
+            )
+          })}
+        </div>
+      )}
     </section>
   )
 }

@@ -22,9 +22,12 @@ MOSAIC_FETCH=0 npm run mosaic:build   # 不联网，只用缓存与仓库里的�
   两套版式：`desktop` 一行「女流66」、`mobile` 手机一个大大的「6」（站长 12-16 定）。
   桌面按图片数挑档；手机按格子大小挑（375 宽手机去掉两侧安全边距后每格约 6px）。
 
-页面代码在 `src/components/mosaic/`：`engine.ts` 是 WebGL2 引擎，`MosaicView.tsx` 挂舞台和预览卡，
+页面代码在 `src/components/mosaic/`：`engine.ts` 是渲染引擎（优先 WebGL2；Chrome 关了硬件加速等拿不到 WebGL2 时
+自动退回 Canvas 2D，`/mosaic/?render=2d` 可强制），`MosaicView.tsx` 挂舞台和预览卡，
 `GalleryMosaic.tsx` 是画廊里的拼图模块（由 `GalleryBoard` 按需加载；每次切进来从头拼，拼完停住随便看，
-没有倒计时、跳过、自动关闭；手机按住拖动，放大镜跟着手指走），`MosaicEntryIcon.tsx` 是标签行上的入口图标
+没有倒计时、跳过、自动关闭；手机按住拖动，放大镜跟着手指走；能像设计软件一样放大、挪画面：工具条 − / ＋、Ctrl + 滚轮或触控板捏合、
+手机两指捏合，放大后桌面按住拖、手机切抓手拖，缩放只在舞台里、不越过全站左右安全边距；底下一行收录数，
+再下面是年份药丸，选某一年时其余年份压暗、点不到；站长 12-16 定：不写操作提示、不要「再拼一次」），`MosaicEntryIcon.tsx` 是标签行上的入口图标
 （读者没打开过时会转、会闪，打开过就静止，记录见 `opened.ts`），
 `MosaicStage.tsx` 是 `/mosaic/` 页（不进导航、站点地图，meta 为 noindex）。
 点击照片在本站跳到 `/e/<id>/`（直播、视频）或 `/gallery/?photo=<id>`（画廊；在画廊里直接开灯箱）。
