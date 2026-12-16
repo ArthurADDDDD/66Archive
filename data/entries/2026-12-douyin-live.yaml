@@ -337,8 +337,9 @@
       account: bili-fan-clean-replay
     - url: "https://www.bilibili.com/video/BV1xTCHzFE96"
       kind: replay
-      status: alive
+      status: dead
       account: bili-fan-bulanbot
+      note: "2026-12-16 核：B站接口回「稿件不可见」，列表里显示「已失效视频」（原 4 个分 P、约 151 分钟）。同一账号另有一份弹幕版 BV1pgC9z7EtT（约 150 分钟，两个分 P）仍在线。"
     - url: "https://www.bilibili.com/video/BV1AUCJzWE4b"
       kind: replay
       status: alive
