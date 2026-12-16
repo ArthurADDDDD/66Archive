@@ -18,6 +18,7 @@ import { useSiteText, useSiteTexts } from './LiveContentProvider'
 import { splitSiteText } from '@/lib/site-copy'
 import { GalleryLiveWall } from './GalleryLiveWall'
 import { MosaicEntryIcon } from './mosaic/MosaicEntryIcon'
+import { openMosaicLink } from './mosaic/data'
 
 /**
  * 画廊改版：总览优先的「年份底片架」。
@@ -431,7 +432,10 @@ export function GalleryBoard({
   // 拼图里点到一格：画廊照片就切到全量版直接开灯箱——同一页换个 ?photo= 不会重新挂载，读不到参数；
   // 拼图里没有灯箱。条目照常走路由。
   const router = useRouter()
-  const openFromMosaic = (href: string) => {
+  // 拼图里点开一格：新标签页打开（条目 /e/<id>/、照片 /gallery/?photo=<id> 都行，画廊会按地址开灯箱）；
+  // 弹窗被拦时才在本页处理：条目照常跳转，照片切到全量版直接开灯箱
+  const openFromMosaic = (href: string) => openMosaicLink(href, openFromMosaicHere)
+  const openFromMosaicHere = (href: string) => {
     const match = /^\/gallery\/\?photo=([^&#]+)/.exec(href)
     if (!match) {
       router.push(href)

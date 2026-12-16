@@ -105,3 +105,17 @@ export function supportsWebGL2(): boolean {
     return false
   }
 }
+
+/**
+ * 拼图里点开一格：在新标签页打开（站长 12-16：拼图是用来来回翻找的，
+ * 在本页跳走就得退回来重新找）。浏览器拦了弹窗（返回 null）时才退回 fallback（本页打开）。
+ * 不用 'noopener' 特性串：那样 window.open 恒返回 null，分不出是不是被拦了；打开后手动切断 opener。
+ */
+export function openMosaicLink(href: string, fallback: (href: string) => void) {
+  const tab = window.open(href, '_blank')
+  if (tab) {
+    tab.opener = null
+    return
+  }
+  fallback(href)
+}

@@ -17,7 +17,7 @@ import {
 
 /**
  * Recent feature highlights are announced once per browser version.
- * Visitors first get a small pill, so nothing covers the page. Where it sits (站长 12-17：原来叠在
+ * Visitors first get a small pill, so nothing covers the page. Where it sits (站长 12-16：原来叠在
  * 音乐按钮正上方，两颗浮钮挤在一起很丑):
  * - 宽屏（≥1024）：并进左下角的音乐胶囊里（BgmPlayer 留的 #site-dock-slot），跟着它一起避让页脚；
  * - 手机、平板：底部已经有音乐钮、「接着上次」、目录胶囊，挤不下，改到顶部右侧：和导航胶囊同高同样式、

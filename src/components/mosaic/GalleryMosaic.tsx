@@ -98,7 +98,7 @@ export default function GalleryMosaic({
     handleRef.current?.setTool(next)
   }
   const zoomed = view.zoom > 1.001
-  // 年份筛选可多选（站长 12-17）：点一下选上、再点一下取消；一个都没选就是全部
+  // 年份筛选可多选（站长 12-16）：点一下选上、再点一下取消；一个都没选就是全部
   const [picked, setPicked] = useState<number[]>([])
   const applyYears = (next: number[]) => {
     const sorted = [...next].sort((a, b) => a - b)

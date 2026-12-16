@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { useRouter } from 'next/navigation'
 import { SiteText } from '@/components/SiteText'
 import { readParams, type MosaicHandle, type MosaicPhase, type TunableKey } from './engine'
-import { loadMosaicData, type MosaicData } from './data'
+import { loadMosaicData, openMosaicLink, type MosaicData } from './data'
 import { MosaicView } from './MosaicView'
 
 const subscribeNone = () => () => {}
@@ -116,7 +116,7 @@ export function MosaicStage({ label }: { label: string }) {
             query={query}
             onHandle={setHandle}
             onPhase={setPhase}
-            onNavigate={(href) => router.push(href)}
+            onNavigate={(href) => openMosaicLink(href, (to) => router.push(to))}
           />
         )}
         {phase === 'playing' && (
