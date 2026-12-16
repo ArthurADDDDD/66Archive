@@ -6013,6 +6013,104 @@ photos:
     caption: 这是皮套6的第二套皮肤首次出现的节点。
     source: https://www.bilibili.com/video/BV1pK4y1F7hD/?t=35
     hidden: false
+  - id: skin-20230915-01
+    src: /gallery/photos/skin-20230915-01.jpg
+    thumb: /gallery/photos/skin-20230915-01.thumb.jpg
+    width: 768
+    height: 634
+    year: '2023'
+    date: '2023-09-15'
+    time: null
+    seq: null
+    sourceRef: null
+    title: 白猫形象
+    caption: 挂皮套的头一天，开场先是一只白猫
+    source: https://www.bilibili.com/video/BV1SP411t76x/?t=60（B站《女流-2023.9.15-We Were Here Expeditions》（女流录像小屋）1:00 录像画面）
+    hidden: false
+  - id: skin-20230923-01
+    src: /gallery/photos/skin-20230923-01.jpg
+    thumb: /gallery/photos/skin-20230923-01.thumb.jpg
+    width: 845
+    height: 918
+    year: '2023'
+    date: '2023-09-23'
+    time: null
+    seq: null
+    sourceRef: null
+    title: 棕发短发皮套
+    caption: 唱歌场开头的棕色短发皮套，戴着发夹
+    source: https://www.bilibili.com/video/BV1Y34y1A7aC/?t=30（B站《女流-2023.9.23-新出道女歌手》（女流录像小屋）0:30 录像画面）
+    hidden: false
+  - id: skin-20230923-02
+    src: /gallery/photos/skin-20230923-02.jpg
+    thumb: /gallery/photos/skin-20230923-02.thumb.jpg
+    width: 845
+    height: 918
+    year: '2023'
+    date: '2023-09-23'
+    time: null
+    seq: null
+    sourceRef: null
+    title: 白发短发皮套
+    caption: 同一场换成白发配色
+    source: https://www.bilibili.com/video/BV1Y34y1A7aC/?t=2790（B站《女流-2023.9.23-新出道女歌手》（女流录像小屋）46:30 录像画面）
+    hidden: false
+  - id: skin-20230923-03
+    src: /gallery/photos/skin-20230923-03.jpg
+    thumb: /gallery/photos/skin-20230923-03.thumb.jpg
+    width: 845
+    height: 918
+    year: '2023'
+    date: '2023-09-23'
+    time: null
+    seq: null
+    sourceRef: null
+    title: 粉发短发皮套
+    caption: 后半段换成粉发配色，一直唱到下播
+    source: https://www.bilibili.com/video/BV1Y34y1A7aC/?t=4710（B站《女流-2023.9.23-新出道女歌手》（女流录像小屋）1:18:30 录像画面）
+    hidden: false
+  - id: skin-20230924-01
+    src: /gallery/photos/skin-20230924-01.jpg
+    thumb: /gallery/photos/skin-20230924-01.thumb.jpg
+    width: 1190
+    height: 1058
+    year: '2023'
+    date: '2023-09-24'
+    time: null
+    seq: null
+    sourceRef: null
+    title: 金发皮套特写
+    caption: 「新出道女歌手」第二天，镜头拉近的金发皮套
+    source: https://www.bilibili.com/video/BV16C4y1Z7Fc/?t=3180（B站《女流-2023.9.24-新出道女歌手》（女流录像小屋）53:00 录像画面）
+    hidden: false
+  - id: skin-20230924-02
+    src: /gallery/photos/skin-20230924-02.jpg
+    thumb: /gallery/photos/skin-20230924-02.thumb.jpg
+    width: 1190
+    height: 1080
+    year: '2023'
+    date: '2023-09-24'
+    time: null
+    seq: null
+    sourceRef: null
+    title: 两个同款皮套
+    caption: 绿底上并排站着两个一样的皮套
+    source: https://www.bilibili.com/video/BV16C4y1Z7Fc/?t=5820（B站《女流-2023.9.24-新出道女歌手》（女流录像小屋）1:37:00 录像画面）
+    hidden: false
+  - id: skin-20231019-01
+    src: /gallery/photos/skin-20231019-01.jpg
+    thumb: /gallery/photos/skin-20231019-01.thumb.jpg
+    width: 922
+    height: 864
+    year: '2023'
+    date: '2023-10-19'
+    time: null
+    seq: null
+    sourceRef: null
+    title: 金发皮套（猫尾巴）
+    caption: 「佩奇6」开场，金发皮套站在纯黑背景上，身后露出猫尾巴
+    source: https://www.bilibili.com/video/BV1nN411t7oc/?t=60（B站《【女流】2023年10月19日录播《佩奇6》》（女流录像小屋）1:00 录像画面）
+    hidden: false
   - id: archive-2023-03
     src: /gallery/photos/archive-2023-03.jpg
     thumb: /gallery/photos/archive-2023-03.thumb.jpg
