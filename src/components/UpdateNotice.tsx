@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { UpdateTag } from './UpdateTag'
@@ -16,7 +17,12 @@ import {
 
 /**
  * Recent feature highlights are announced once per browser version.
- * Visitors first get a small pill above the music button, so nothing covers the page;
+ * Visitors first get a small pill, so nothing covers the page. Where it sits (站长 12-17：原来叠在
+ * 音乐按钮正上方，两颗浮钮挤在一起很丑):
+ * - 宽屏（≥1024）：并进左下角的音乐胶囊里（BgmPlayer 留的 #site-dock-slot），跟着它一起避让页脚；
+ * - 手机、平板：底部已经有音乐钮、「接着上次」、目录胶囊，挤不下，改到顶部右侧：和导航胶囊同高同样式、
+ *   右边对齐页面安全边距。页首时贴在导航按钮下方；往下滚、导航收成左上角的浮动胶囊后，
+ *   它停在同一排的右边（top-3 / sm:top-4，与浮动导航一致），一左一右、一样大。
  * tapping it opens the full card (mobile: centered dialog, desktop: non-blocking card).
  * The live-edit preview opens the card directly.
  * Full history lives on /updates/ and opens in a separate tab.
@@ -29,6 +35,8 @@ export function UpdateNotice() {
   const [notice, setNotice] = useState<UpdateNoticeData | null>(null)
   const [expanded, setExpanded] = useState(false)
   const [mobile, setMobile] = useState(false)
+  const [dockSlot, setDockSlot] = useState<HTMLElement | null>(null)
+  const topPillRef = useRef<HTMLDivElement>(null)
   const cardRef = useRef<HTMLElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
 
@@ -79,6 +87,42 @@ export function UpdateNotice() {
     return () => window.clearTimeout(timer)
   }, [pathname, liveEditing])
 
+  // 宽屏把小角标挂进音乐胶囊；窄屏（或没有音乐胶囊时）用顶部小胶囊
+  useEffect(() => {
+    if (!notice || expanded) return
+    const media = window.matchMedia('(min-width: 1024px)')
+    const pick = () => setDockSlot(media.matches ? document.getElementById('site-dock-slot') : null)
+    pick()
+    media.addEventListener('change', pick)
+    return () => media.removeEventListener('change', pick)
+  }, [notice, expanded])
+
+  // 顶部小胶囊：放在导航按钮下方；导航随页面滚走以后停在离顶部 12px 处
+  useLayoutEffect(() => {
+    const pill = topPillRef.current
+    if (!pill || dockSlot) return
+    let frame = 0
+    const place = () => {
+      frame = 0
+      // 页首那颗导航按钮（不是滚动后浮出来的那颗）
+      const nav = [...document.querySelectorAll<HTMLElement>('button[aria-haspopup="menu"]')].find(
+        (el) => el.offsetParent !== null && !el.closest('.fixed'),
+      )
+      const below = nav ? nav.getBoundingClientRect().bottom + 10 : 0
+      const rowTop = window.matchMedia('(min-width: 640px)').matches ? 16 : 12
+      pill.style.top = `${Math.max(rowTop, Math.round(below))}px`
+    }
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(place) }
+    place()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [notice, expanded, dockSlot])
+
   // Only the mobile version blocks the background. Restore scroll and focus on close.
   useEffect(() => {
     if (!notice || !mobile || !expanded) return
@@ -95,24 +139,46 @@ export function UpdateNotice() {
   if (!notice || pathname === '/updates' || pathname?.startsWith('/updates/')) return null
 
   if (!expanded) {
+    const open = (
+      <button
+        type="button"
+        onClick={() => setExpanded(true)}
+        className={`ui-press flex items-center gap-2 rounded-l-full pl-3.5 pr-2 text-meta text-ink hover:text-live focus-visible:outline focus-visible:outline-2 focus-visible:outline-live ${dockSlot ? 'h-11' : 'h-11 pl-4'}`}
+      >
+        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-live motion-safe:animate-pulse" />
+        <SiteText id="site-update-notice-pill" />
+      </button>
+    )
+    const close = (
+      <button
+        type="button"
+        onClick={() => setNotice(null)}
+        aria-label={closeLabel}
+        className="ui-press flex h-11 w-10 items-center justify-center rounded-r-full text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-live"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    )
+    // 宽屏：并进音乐胶囊，前面一道和「换一首」同样的分隔线
+    if (dockSlot) {
+      return createPortal(
+        <span data-dock-notice className="flex items-center">
+          <span aria-hidden="true" className="h-4 w-px shrink-0 bg-line/80" />
+          {open}
+          {close}
+        </span>,
+        dockSlot,
+      )
+    }
+    // 外框与浮动导航胶囊同一套（SiteNav 收起后左上角那颗）：同高、同边框、同底色、同阴影
     return (
-      <div className="ui-sheet-in fixed bottom-[4.25rem] left-4 z-40 flex items-center rounded-full border border-live/40 bg-surface/90 shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur sm:bottom-[5.5rem] sm:left-8">
-        <button
-          type="button"
-          onClick={() => setExpanded(true)}
-          className="ui-press flex min-h-9 items-center gap-2 rounded-l-full pl-3.5 pr-2 text-meta text-ink hover:text-live focus-visible:outline focus-visible:outline-2 focus-visible:outline-live"
-        >
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-live" />
-          <SiteText id="site-update-notice-pill" />
-        </button>
-        <button
-          type="button"
-          onClick={() => setNotice(null)}
-          aria-label={closeLabel}
-          className="ui-press flex h-9 w-9 items-center justify-center rounded-r-full text-muted hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-live"
-        >
-          <span aria-hidden="true">×</span>
-        </button>
+      <div ref={topPillRef} style={{ top: 12 }} className="pointer-events-none fixed inset-x-0 z-40">
+        <div className="site-header-container px-page flex justify-end">
+          <div className="ui-sheet-in pointer-events-auto inline-flex max-w-full items-center rounded-full border border-line/80 bg-base/85 shadow-[0_10px_32px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+            {open}
+            {close}
+          </div>
+        </div>
       </div>
     )
   }

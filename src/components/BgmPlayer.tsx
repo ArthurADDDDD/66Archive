@@ -397,7 +397,7 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
 
       <div ref={dockRef} data-dock-hidden="false"
         style={{ transitionTimingFunction: 'var(--ease-out-expo)' }}
-        className="group fixed bottom-5 left-4 z-40 flex items-center overflow-hidden rounded-full border border-line/70 bg-surface/70 opacity-45 backdrop-blur transition-[opacity,transform] duration-300 hover:opacity-100 focus-within:opacity-100 max-sm:data-[dock-hidden=true]:pointer-events-none max-sm:data-[dock-hidden=true]:-translate-x-[140%] max-sm:data-[dock-hidden=true]:opacity-0 max-sm:motion-reduce:data-[dock-hidden=true]:translate-x-0 sm:bottom-8 sm:left-8">
+        className="group fixed bottom-5 left-4 z-40 flex items-center overflow-hidden rounded-full border border-line/70 bg-surface/70 opacity-45 backdrop-blur transition-[opacity,transform] duration-300 has-[[data-dock-notice]]:border-live/40 has-[[data-dock-notice]]:opacity-100 hover:opacity-100 focus-within:opacity-100 max-sm:data-[dock-hidden=true]:pointer-events-none max-sm:data-[dock-hidden=true]:-translate-x-[140%] max-sm:data-[dock-hidden=true]:opacity-0 max-sm:motion-reduce:data-[dock-hidden=true]:translate-x-0 sm:bottom-8 sm:left-8">
         <button
           type="button"
           data-bgm-control
@@ -446,6 +446,8 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
             </svg>
           </button>
         </span>
+        {/* 宽屏时「网站有新变化」的小角标挂在这里（UpdateNotice 用 portal 放进来），和音乐钮连成一颗胶囊 */}
+        <span id="site-dock-slot" className="contents" />
       </div>
     </>
   )
