@@ -128,6 +128,30 @@ export default function GalleryMosaic({
     if (countEl.current) countEl.current.textContent = String(value)
   }, [])
 
+  // 这块屏幕实际用的版式里有什么：多少条视频与直播、多少张照片，每年各多少（同一条只算一次）
+  const summary = useMemo(() => {
+    if (!data) return null
+    const cells = data.layouts[mobile ? 'mobile' : 'desktop'].cells
+    const seen = new Set<number>()
+    const counts = new Map<number, number>()
+    let entries = 0
+    let photos = 0
+    for (let i = 2; i < cells.length; i += 3) {
+      const idx = cells[i]
+      if (seen.has(idx)) continue
+      seen.add(idx)
+      const item = data.items[idx]
+      if (!item) continue
+      if (item.k === 'photo') photos++
+      else entries++
+      const y = Number.parseInt(item.d.slice(0, 4), 10)
+      if (y) counts.set(y, (counts.get(y) ?? 0) + 1)
+    }
+    return { entries, photos, years: [...counts.entries()].sort((x, y) => x[0] - y[0]) }
+  }, [data, mobile])
+  const years = summary?.years ?? []
+  const entryTotal = summary?.entries ?? total
+
   const onHandle = useCallback((handle: MosaicHandle | null) => {
     handleRef.current = handle
     if (handle && speedRef.current !== 1) handle.setSpeed(speedRef.current)
@@ -135,12 +159,12 @@ export default function GalleryMosaic({
   const onPhase = useCallback(
     (next: MosaicPhase) => {
       if (next === 'failed') setStatus('failed')
-      if (next === 'done') showCount(total)
+      if (next === 'done') showCount(entryTotal)
       setPhase(next)
     },
-    [total, showCount],
+    [entryTotal, showCount],
   )
-  const onProgress = useCallback((fraction: number) => showCount(Math.round(fraction * total)), [total, showCount])
+  const onProgress = useCallback((fraction: number) => showCount(Math.round(fraction * entryTotal)), [entryTotal, showCount])
 
   const cycleSpeed = () => {
     const next = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]
@@ -148,21 +172,6 @@ export default function GalleryMosaic({
     setSpeed(next)
     handleRef.current?.setSpeed(next)
   }
-  // 年份筛选：按这块屏幕实际用的版式数（手机的「6」装不下全部，数字跟着它走），同一条只算一次
-  const years = useMemo(() => {
-    if (!data) return []
-    const cells = data.layouts[mobile ? 'mobile' : 'desktop'].cells
-    const seen = new Set<number>()
-    const counts = new Map<number, number>()
-    for (let i = 2; i < cells.length; i += 3) {
-      const idx = cells[i]
-      if (seen.has(idx)) continue
-      seen.add(idx)
-      const y = Number.parseInt(data.items[idx]?.d.slice(0, 4) ?? '', 10)
-      if (y) counts.set(y, (counts.get(y) ?? 0) + 1)
-    }
-    return [...counts.entries()].sort((a, b) => a[0] - b[0])
-  }, [data, mobile])
 
   if (status === 'unsupported' || status === 'failed') {
     return (
@@ -258,7 +267,10 @@ export default function GalleryMosaic({
         <p className="text-body text-muted">
           <SiteText
             id="gallery-mosaic-count"
-            vars={{ count: <span ref={setCountEl} className="font-mono text-h3 font-semibold text-ink tnum" /> }}
+            vars={{
+              count: <span ref={setCountEl} className="font-mono text-h3 font-semibold text-ink tnum" />,
+              photos: <span className="font-mono font-semibold text-ink tnum">{summary?.photos ?? 0}</span>,
+            }}
           />
         </p>
         {phase === 'playing' && (
@@ -273,24 +285,50 @@ export default function GalleryMosaic({
         )}
       </div>
       {years.length > 1 && phase !== 'loading' && (
-        <div className="mx-auto mt-4 flex max-w-3xl flex-wrap justify-center gap-1.5 sm:gap-2" role="group" aria-label={t('gallery-mosaic-years')}>
-          {[null, ...years.map(([y]) => y)].map((y) => {
-            const on = year === y
-            return (
-              <button
-                key={y ?? 'all'}
-                type="button"
-                onClick={() => chooseYear(y)}
-                aria-pressed={on}
-                className={`ui-press shrink-0 rounded-full border px-3 py-1.5 font-mono text-meta tnum transition-colors sm:px-3.5 sm:py-2 sm:text-control ${
-                  on ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted hover:text-ink'
-                }`}
+        <>
+          {/* 电脑：小药丸全部列出，宽度够（约 1150px 以上）就是一排；窄一点的笔记本折成两排，不越过左右安全边距 */}
+          <div className="mt-4 hidden flex-wrap justify-center gap-1 lg:flex" role="group" aria-label={t('gallery-mosaic-years')}>
+            {[null, ...years.map(([y]) => y)].map((y) => {
+              const on = year === y
+              return (
+                <button
+                  key={y ?? 'all'}
+                  type="button"
+                  onClick={() => chooseYear(y)}
+                  aria-pressed={on}
+                  className={`ui-press shrink-0 rounded-full border px-2.5 py-1 font-mono text-meta tnum transition-colors ${
+                    on ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted hover:text-ink'
+                  }`}
+                >
+                  {y === null ? <SiteText id="gallery-mosaic-year-all" /> : y}
+                </button>
+              )
+            })}
+          </div>
+          {/* 手机、平板：和左上角导航同一种胶囊，点开是系统自带的选择器 */}
+          <div className="mt-4 flex justify-center lg:hidden">
+            <label className="ui-press relative flex h-11 items-center gap-1.5 rounded-full border border-line/80 bg-surface/70 px-4 text-meta text-muted transition-colors focus-within:border-muted/70 focus-within:text-ink">
+              <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${year === null ? 'bg-live' : 'bg-today'}`} />
+              <span aria-hidden className="font-mono tnum">
+                {year === null ? t('gallery-mosaic-year-any') : year}
+              </span>
+              <span aria-hidden className="text-faint">⌄</span>
+              <select
+                value={year ?? ''}
+                onChange={(e) => chooseYear(e.target.value ? Number(e.target.value) : null)}
+                aria-label={t('gallery-mosaic-years')}
+                className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full opacity-0"
               >
-                {y === null ? <SiteText id="gallery-mosaic-year-all" /> : y}
-              </button>
-            )
-          })}
-        </div>
+                <option value="">{t('gallery-mosaic-year-any')}</option>
+                {years.map(([y, n]) => (
+                  <option key={y} value={y}>
+                    {t('gallery-mosaic-year-option', { year: y, count: n })}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </>
       )}
     </section>
   )

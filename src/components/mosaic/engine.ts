@@ -1053,6 +1053,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     prefetched.add(tile)
     const im = new Image()
     im.decoding = 'async'
+    if (!D.items[tile].p) return
     im.src = D.items[tile].p
     prefetchImgs.push(im)
   }
@@ -1092,8 +1093,10 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     })
     cardImg.dataset.loaded = 'false'
     cardImg.onload = () => { if (shownK === k) cardImg.dataset.loaded = 'true' }
-    cardImg.src = it.p
-    if (cardImg.complete && cardImg.naturalWidth) cardImg.dataset.loaded = 'true'
+    // 没有封面的条目：卡片上就是图集里这一格（上面已经垫好），不去要大图
+    if (it.p) cardImg.src = it.p
+    else cardImg.removeAttribute('src')
+    if (it.p && cardImg.complete && cardImg.naturalWidth) cardImg.dataset.loaded = 'true'
     dom.cardDate.textContent = it.d || ''
     dom.cardTitle.textContent = it.t || ''
     dom.cardKind.textContent = opts.kindLabel(it.k)

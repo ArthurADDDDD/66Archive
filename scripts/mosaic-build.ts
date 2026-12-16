@@ -44,7 +44,7 @@ const FAILED_FILE = path.join(CACHE_DIR, 'failed.json')
 const STAMP_FILE = path.join(ROOT, '.cache/mosaic-build.stamp')
 
 /** 改了生成逻辑就加一，让旧的输出作废 */
-const BUILD_VERSION = 4
+const BUILD_VERSION = 5
 const TILE = 64
 const ATLAS = 2048
 const PER_ROW = ATLAS / TILE
@@ -55,13 +55,12 @@ const SMALL = 96
 const MIN_ITEMS = 200
 const SEED = 66
 /**
- * 手机只拼一个大大的「6」，按格子大小挑档，而不是按图片数（那样格子太小、手指点不中）：
- * 375 宽的手机减去两侧安全边距（--page-pad = 13vw，各 48.75px）约 277px 宽；
- * 可用高度取 812 减去页面上下的控件约 200px。挑每格最接近 6px 的一档（约 46 列），且不超出这个高度。
+ * 手机一个大大的「6」，和桌面一样装下全部图（站长 12-16）。格子因此小（375 宽手机约 4px/格），
+ * 靠捏合放大看清；下面两个数只用来在构建日志里报每格多大：
+ * 375 宽减去两侧安全边距（--page-pad = 13vw）约 277px 宽，可用高度取 812 减去页面上下的控件约 200px。
  */
 const MOBILE_AVAIL_W = 375 - 2 * 375 * 0.13
 const MOBILE_AVAIL_H = 812 - 200
-const MOBILE_CELL_PX = 6
 const FETCH_CONCURRENCY = 4
 const FETCH_TIMEOUT_MS = 15_000
 /** 连续这么多张 403/412 就当成被风控，余下全部跳过 */
@@ -89,9 +88,12 @@ type Candidate = {
   preview: string
   local?: string
   remote?: { raw: string; norm: string; cacheFile: string; legacyFile: string }
+  /** 全直播合集切片里的那一格：file 是整张切片，index 是它在切片里的序号（按行，每行 cols 格） */
+  wall?: WallCrop
 }
 
-type TileSource = { file: string; small: boolean }
+type WallCrop = { file: string; index: number; cols: number; rows: number }
+type TileSource = { file: string; small: boolean; crop?: WallCrop }
 
 type GlyphLevel = { rows: number; w: number; h: number; count: number; bits: string }
 
@@ -204,6 +206,28 @@ function pick720(srcset: string | undefined) {
   return localFile(url) ? url : null
 }
 
+/** 全直播合集清单：每条的 id 和它在哪张切片的第几格（用轻量版 webp 切片，与合集首屏同一张图） */
+function readLiveWall(): { id: string; crop: WallCrop }[] | null {
+  const manifestFile = path.join(PUBLIC, 'gallery', 'live-wall', 'index.json')
+  if (!exists(manifestFile)) return null
+  const manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8')) as {
+    cols: number
+    slices: { liteWebp?: string; lite: string; first: number; count: number }[]
+    tiles: [string, ...unknown[]][]
+  }
+  const out: { id: string; crop: WallCrop }[] = []
+  for (const slice of manifest.slices) {
+    const file = localFile(slice.liteWebp ?? slice.lite)
+    if (!file) continue
+    const rows = Math.ceil(slice.count / manifest.cols)
+    for (let i = 0; i < slice.count; i++) {
+      const tile = manifest.tiles[slice.first + i]
+      if (tile) out.push({ id: tile[0], crop: { file, index: i, cols: manifest.cols, rows } })
+    }
+  }
+  return out.length ? out : null
+}
+
 function collect(): { candidates: Candidate[]; lastEntryDate: string | null; photos: number; entries: number } {
   const candidates: Candidate[] = []
 
@@ -226,14 +250,42 @@ function collect(): { candidates: Candidate[]; lastEntryDate: string | null; pho
     photos++
   }
 
-  // 条目封面：按日期先后，同一张封面只留最早的那条
+  // 条目：与画廊「全直播合集」同一批、同一张画面（每条一格，不因共用封面而合并），
+  // 数字因此和合集对得上。合集还没生成过时退回旧办法：按条目封面，同一张封面只留最早的那条。
   const entries = getPublicDataset().entries
   const lastEntryDate = entries.map((e) => e.date).filter((d) => FULL_DATE.test(d)).sort().at(-1) ?? null
+  const byId = new Map(entries.map((e) => [e.id, e]))
+  let entryCount = 0
+  const coverPreview = (raw: string | undefined) => {
+    const cover = raw?.trim()
+    if (!cover) return ''
+    if (cover.startsWith('/') && !cover.startsWith('//')) return localFile(cover) ? (pick720(entryCoverSources(cover)?.webp) ?? cover) : ''
+    return proxyImage(cover, 480) ?? normalizeRemote(cover)
+  }
+  const wall = readLiveWall()
+  if (wall) {
+    for (const tile of wall) {
+      const entry = byId.get(tile.id)
+      if (!entry) continue // 已隐藏或已不在档案里：合集那边也不出格子
+      candidates.push({
+        key: `e:${entry.id}`,
+        id: entry.id,
+        date: entry.date,
+        title: entry.title,
+        kind: entry.type,
+        href: `/e/${entry.id}/`,
+        // 预览卡的大图用条目封面；没有封面的，卡片上就是这一格本身
+        preview: coverPreview(entry.cover),
+        wall: tile.crop,
+      })
+      entryCount++
+    }
+    return { candidates, lastEntryDate, photos, entries: entryCount }
+  }
   const covered = entries
     .filter((e) => e.cover && e.cover.trim())
     .sort((a, b) => (a.date === b.date ? a.id.localeCompare(b.id) : a.date.localeCompare(b.date)))
   const seen = new Set<string>()
-  let entryCount = 0
   for (const entry of covered) {
     const raw = entry.cover!.trim()
     const isLocal = raw.startsWith('/') && !raw.startsWith('//')
@@ -422,21 +474,14 @@ function readGlyphs(): { desktop: GlyphLevel[]; mobile: GlyphLevel[]; hash: stri
   return { desktop: doc.layouts.desktop, mobile: doc.layouts.mobile, hash: sha1(raw) }
 }
 
-/** 格数最接近 target 的一档；差距相同时宁可略少几格（少用几张图）也不重复 */
-function pickLevel(levels: GlyphLevel[], target: number) {
-  const score = (l: GlyphLevel) => Math.abs(l.count - target) + (l.count > target ? 0.5 : 0)
-  return levels.reduce((best, l) => (score(l) < score(best) ? l : best))
-}
-
 /**
- * 按格子大小挑档：在 availW × availH 里 contain 放下时每格的边长最接近 cellPx 的那一档
- *（宽度说了算时就是约 availW / cellPx 列；高度不够时格子按高度缩小，自然离目标远、不会被挑中）。
- * 一样接近时取格子多的（字更高、笔画更清楚）。
+ * 装得下全部图的最小一档（站长 12-16：每一条都要在拼图里，宁可重复几格也不少放）；
+ * 最大一档也装不下时取最大一档。
  */
-function pickLevelByCell(levels: GlyphLevel[], availW: number, availH: number, cellPx: number) {
-  const cellOf = (l: GlyphLevel) => Math.min(availW / l.w, availH / l.h)
-  const score = (l: GlyphLevel) => Math.abs(cellOf(l) - cellPx)
-  return levels.reduce((best, l) => (score(l) < score(best) - 1e-9 || (Math.abs(score(l) - score(best)) <= 1e-9 && l.count > best.count) ? l : best))
+function pickLevel(levels: GlyphLevel[], target: number) {
+  const fits = levels.filter((l) => l.count >= target)
+  if (fits.length) return fits.reduce((best, l) => (l.count < best.count ? l : best))
+  return levels.reduce((best, l) => (l.count > best.count ? l : best))
 }
 
 /** 按行展开的位图（np.packbits 大端序）→ 被点亮的格子，行优先 */
@@ -531,7 +576,10 @@ async function main() {
   const missing: Candidate[] = []
   const legacyTodo: Candidate[] = []
   for (const item of candidates) {
-    if (item.local) {
+    if (item.wall) {
+      sources.set(item.key, { file: item.wall.file, small: false, crop: item.wall })
+      local++
+    } else if (item.local) {
       sources.set(item.key, { file: item.local, small: false })
       local++
     } else if (item.remote) {
@@ -568,7 +616,7 @@ async function main() {
   }
   const skipped = candidates.length - sources.size
   console.log(
-    `mosaic: 素材 ${candidates.length}（画廊照片 ${photos}、条目封面 ${entries}）；本地图 ${local}、命中缓存 ${cacheHit + legacyHit}` +
+    `mosaic: 素材 ${candidates.length}（画廊照片 ${photos}、条目 ${entries}）；本地图 ${local}、命中缓存 ${cacheHit + legacyHit}` +
       `（其中旧缓存 ${legacyHit}）、新下载 ${fetchStats.downloaded}、跳过 ${skipped}` +
       `（下载失败 ${fetchStats.failed}、已知失效 ${fetchStats.gone}、风控熔断 ${fetchStats.blocked}、超时预算 ${fetchStats.overBudget}、未联网 ${offline}）`,
   )
@@ -590,7 +638,7 @@ async function main() {
       items: usable.map((item) => {
         const src = sources.get(item.key)!
         const st = fs.statSync(src.file)
-        return [item.key, item.date, item.title, item.kind, item.href, item.preview, src.file.slice(ROOT.length), st.size, Math.round(st.mtimeMs)]
+        return [item.key, item.date, item.title, item.kind, item.href, item.preview, src.file.slice(ROOT.length), st.size, Math.round(st.mtimeMs), src.crop?.index ?? -1]
       }),
       lastEntryDate,
     }),
@@ -615,13 +663,36 @@ async function main() {
   // 4) 切方块（坏图跳过）
   const tiles = new Map<string, { raw: Buffer; ratio: number }>()
   let broken = 0
+  // 合集切片每张解一次码，各格从解好的像素里切
+  const sheets = new Map<string, Promise<{ data: Buffer; info: sharp.OutputInfo }>>()
+  const sheetOf = (file: string) => {
+    let hit = sheets.get(file)
+    if (!hit) {
+      hit = sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+      sheets.set(file, hit)
+    }
+    return hit
+  }
   await pool(usable, 8, async (item) => {
     const src = sources.get(item.key)!
     try {
       let width: number
       let height: number
       let input: Buffer | string
-      if (src.small) {
+      if (src.crop) {
+        const { data, info } = await sheetOf(src.file)
+        const tw = Math.floor(info.width / src.crop.cols)
+        const th = Math.floor(info.height / src.crop.rows)
+        const left = (src.crop.index % src.crop.cols) * tw
+        const top = Math.floor(src.crop.index / src.crop.cols) * th
+        if (!tw || !th || top + th > info.height) throw new Error('crop out of sheet')
+        input = await sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } })
+          .extract({ left, top, width: tw, height: th })
+          .png()
+          .toBuffer()
+        width = tw
+        height = th
+      } else if (src.small) {
         const meta = await sharp(src.file).metadata()
         width = meta.width ?? 0
         height = meta.height ?? 0
@@ -655,10 +726,10 @@ async function main() {
   const sortKeys = parsed.map((d) => [d ?? dated[Math.floor(rng() * dated.length)] ?? 0, rng()] as const)
   const chrono = items.map((_, i) => i).sort((a, b) => sortKeys[a][0] - sortKeys[b][0] || sortKeys[a][1] - sortKeys[b][1])
 
-  // 6) 字形：桌面一行「女流66」用全部图；手机一个大大的「6」，按格子大小挑档，用的图按时间均匀抽，
-  //    排在图集最前面——手机只需加载图集的前一两张。
+  // 6) 字形：桌面一行「女流66」、手机一个大大的「6」，都挑装得下全部图的最小一档。
+  //    （下面「手机用的图排在图集最前面」的安排留着：档位装不下全部时仍然成立。）
   const desktopLevel = pickLevel(glyphs.desktop, n)
-  const mobileLevel = pickLevelByCell(glyphs.mobile, MOBILE_AVAIL_W, MOBILE_AVAIL_H, MOBILE_CELL_PX)
+  const mobileLevel = pickLevel(glyphs.mobile, n)
   const mobileN = Math.min(n, mobileLevel.count)
   const mobileSet = new Set<number>()
   for (let i = 0; i < mobileN; i++) mobileSet.add(chrono[Math.min(n - 1, Math.floor((i * n) / mobileN))])
