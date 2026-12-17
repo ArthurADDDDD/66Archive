@@ -486,7 +486,7 @@ export function LiveStatusIndicator() {
                   href={roomUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="ui-press flex min-h-11 w-full items-center justify-between rounded-full bg-ink px-4 text-control font-medium text-base"
+                  className="ui-press flex min-h-11 w-full items-center justify-between rounded-full bg-ink px-4 text-control font-medium text-on-light"
                 >
                   {live ? t('site-live-room') : t('site-live-room-confirm')}
                   <span aria-hidden>↗</span>
