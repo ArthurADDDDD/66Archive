@@ -7,6 +7,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { SITE_CONFIG } from '../src/config/site'
+import resolveConfig from 'tailwindcss/resolveConfig'
+import tailwindConfig from '../tailwind.config'
 
 const root = path.resolve(__dirname, '..')
 /**
@@ -138,5 +140,13 @@ while (pending.length > 0) {
 }
 assert.deepEqual(aliasImports, [], `后台会直接加载的模块里不能用 @/ 别名：\n${aliasImports.join('\n')}`)
 assert.ok(visited.has('src/lib/narrative.ts') && visited.has('src/config/site.ts'), '应当走到 narrative 与站点配置')
+
+// 防止响应式字号（sm:text-base）重新把正文染成背景色。
+const theme = resolveConfig(tailwindConfig).theme
+assert.ok(theme.fontSize.base, 'text-base 必须仍然是标准字号')
+assert.equal(theme.textColor.base, undefined, 'text-base 不得同时生成深色文字')
+assert.equal(theme.textColor['on-light'], SITE_CONFIG.palette.base, '亮色按钮的深字必须跟随站点色板')
+assert.equal(theme.backgroundColor.base, SITE_CONFIG.palette.base, 'bg-base 仍使用原站点背景色')
+assert.equal(theme.textColor.ink, SITE_CONFIG.palette.ink, '正文颜色保持不变')
 
 console.log('site config ok')

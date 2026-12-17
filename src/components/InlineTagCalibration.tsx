@@ -316,7 +316,7 @@ export function InlineTagCalibration({
                   data-analytics-event="calibration.submit"
                   onClick={sendVote}
                   disabled={!canSubmit}
-                  className="ui-press min-h-10 rounded-full bg-ink px-5 text-control font-semibold text-base disabled:cursor-not-allowed disabled:opacity-35"
+                  className="ui-press min-h-10 rounded-full bg-ink px-5 text-control font-semibold text-on-light disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   {submitting ? '提交中…' : detail.viewer.hasVoted ? '更新判断' : '提交判断'}
                 </button>

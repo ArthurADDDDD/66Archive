@@ -39,7 +39,7 @@ export function LiveAlertAction({action}:{action:'confirm'|'unsubscribe'}) {
     {valid===false&&<p role="alert" className="mt-5 text-meta text-today">没有找到有效的邮件链接。请从收到的邮件中打开此页。</p>}
     {error&&<p role="alert" className="mt-5 text-meta text-today">{error}</p>}
     {!done&&action==='confirm'&&valid&&<p className="mt-4 rounded-xl border border-live/35 bg-live/5 p-3 text-control font-medium text-ink">请完成这一步，关闭页面不会自动确认订阅。</p>}
-    {!done&&<button type="button" disabled={!valid||working} onClick={act} className="ui-press mt-7 min-h-12 w-full rounded-full bg-live px-5 py-3 text-control font-medium text-base disabled:opacity-40">{working?'正在处理…':action==='confirm'?'确认订阅':'确认退订'}</button>}
+    {!done&&<button type="button" disabled={!valid||working} onClick={act} className="ui-press mt-7 min-h-12 w-full rounded-full bg-live px-5 py-3 text-control font-medium text-on-light disabled:opacity-40">{working?'正在处理…':action==='confirm'?'确认订阅':'确认退订'}</button>}
     <div className="mt-6 flex justify-between gap-4 text-meta"><Link href="/" className="text-live hover:underline">回到首页</Link><Link href="/privacy/" className="text-muted hover:underline">隐私说明</Link></div>
   </div>
 }

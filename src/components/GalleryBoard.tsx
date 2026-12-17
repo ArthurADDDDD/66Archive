@@ -488,7 +488,7 @@ export function GalleryBoard({
             aria-selected={collection === 'featured'}
             onClick={() => chooseCollection('featured')}
             className={`ui-press min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-full sm:px-4 sm:py-2 sm:text-control ${
-              collection === 'featured' ? 'bg-ink font-medium text-base' : 'text-muted hover:text-ink'
+              collection === 'featured' ? 'bg-ink font-medium text-on-light' : 'text-muted hover:text-ink'
             }`}
           >
             <TabLabel id="gallery-tab-featured" count={featuredPhotos.length} />
@@ -499,7 +499,7 @@ export function GalleryBoard({
             aria-selected={collection === 'all'}
             onClick={() => chooseCollection('all')}
             className={`ui-press min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-full sm:px-4 sm:py-2 sm:text-control ${
-              collection === 'all' ? 'bg-ink font-medium text-base' : 'text-muted hover:text-ink'
+              collection === 'all' ? 'bg-ink font-medium text-on-light' : 'text-muted hover:text-ink'
             }`}
           >
             <TabLabel id="gallery-tab-all" count={allCount} />
@@ -511,7 +511,7 @@ export function GalleryBoard({
               aria-selected={collection === 'live'}
               onClick={() => chooseCollection('live')}
               className={`ui-press min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-full sm:px-4 sm:py-2 sm:text-control ${
-                collection === 'live' ? 'bg-ink font-medium text-base' : 'text-muted hover:text-ink'
+                collection === 'live' ? 'bg-ink font-medium text-on-light' : 'text-muted hover:text-ink'
               }`}
             >
               <TabLabel id="gallery-tab-live" count={liveWall.count} />

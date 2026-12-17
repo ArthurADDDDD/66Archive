@@ -133,7 +133,7 @@ export default function LiveAlertDialog({ onClose, testCode, onTestCode }: { onC
           <LiveAlertConsent checked={consent} disabled={submitting} onChange={setConsent} className="mt-4" />
           <LiveAlertFormMessages availability={availability} error={error} showChecking className="mt-3" />
           <button type="submit" disabled={availability !== 'ready' || submitting || !consent}
-            className="ui-press mt-4 min-h-12 w-full rounded-full bg-live px-5 py-3 text-control font-semibold text-base transition-opacity disabled:cursor-not-allowed disabled:opacity-40">
+            className="ui-press mt-4 min-h-12 w-full rounded-full bg-live px-5 py-3 text-control font-semibold text-on-light transition-opacity disabled:cursor-not-allowed disabled:opacity-40">
             {submitting ? t('site-live-alert-submitting') : availability === 'unavailable' ? '订阅即将开放' : '发送确认邮件（还需确认）'}
           </button>
           <p className="mt-3 text-center text-meta leading-relaxed text-faint">{t('site-live-alert-delay-note')}</p>

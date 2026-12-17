@@ -4,6 +4,14 @@ import { eraColors, palette } from './src/config/site'
 const config: Config = {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
+    // text-base 是 Tailwind 的标准字号，不能同时生成深色前景。
+    // 深色底上的亮字用 text-ink；亮色按钮上的深字用 text-on-light。
+    // 保留 colors.base，bg-base / border-base 等原有类名不变。
+    textColor: ({ theme }) => {
+      const colors = { ...theme('colors') }
+      delete colors.base
+      return { ...colors, 'on-light': palette.base }
+    },
     extend: {
       colors: {
         // 深靛炭底：档案库的暗房，不是纯黑

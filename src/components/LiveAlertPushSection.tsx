@@ -94,7 +94,7 @@ export function LiveAlertPushSection({ availability, testCode, onTestCode, onSub
       <button type="submit" className="ui-press min-h-11 rounded-full border border-line px-4 text-control text-ink">确定</button>
     </form>}
     {(state === 'off' || state === 'push-service') && <>
-      <button type="button" onClick={enable} disabled={!!action} className="ui-press mt-3 min-h-11 w-full rounded-full bg-live px-5 py-2.5 text-control font-semibold text-base disabled:cursor-not-allowed disabled:opacity-40">
+      <button type="button" onClick={enable} disabled={!!action} className="ui-press mt-3 min-h-11 w-full rounded-full bg-live px-5 py-2.5 text-control font-semibold text-on-light disabled:cursor-not-allowed disabled:opacity-40">
         {action === 'enable' ? '正在开启…' : state === 'push-service' ? '重试' : '开启浏览器通知'}
       </button>
       <p className="mt-2 text-meta leading-relaxed text-faint">只对当前浏览器生效，可随时关闭。点击后浏览器会询问是否允许通知。</p>
