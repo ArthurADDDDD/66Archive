@@ -73,7 +73,7 @@ export function MobileQuickNav({
 /**
  * 长页快捷导航：离开页首后只留一个小胶囊，需要时再展开页面列表。
  * 手机与桌面共用同一套交互，避免同一个功能在不同设备上长成两种东西。
- * 胶囊始终停在页面统一版心的上沿，不占文档流，也不要求用户先向上滚。
+ * 胶囊停在页面统一版心的上沿，不占文档流；往下读时让开，往上滑时出现。
  */
 function PageNavCapsule({
   active,
@@ -82,7 +82,7 @@ function PageNavCapsule({
   active: React.ComponentProps<typeof SiteNav>['active']
   tools?: ReactNode
 }) {
-  const { y } = useScrollState()
+  const { y, up } = useScrollState()
   const pathname = usePathname()
   const copy = useSiteCopy()
   const [open, setOpen] = useState(false)
@@ -92,8 +92,14 @@ function PageNavCapsule({
   const triggerRef = useRef<HTMLButtonElement>(null)
   const navigationId = useId()
   const pendingResetTimerRef = useRef<number | null>(null)
-  // 原先半屏以上的阈值很像组件迟迟没加载；页头离开后就应立即提供入口。
-  const shown = y > 96
+  // 胶囊里的搜索框、筛选正在用时（焦点在胶囊内），往下滑也不能把它藏掉。
+  const [engaged, setEngaged] = useState(false)
+  /*
+   * 页头离开后才需要胶囊（原先半屏以上的阈值很像组件迟迟没加载）。
+   * 往下读时藏起来、往上滑一点就出现，和右下角「回到顶部」同一个规矩；
+   * 菜单展开、正在跳转或正在用胶囊里的工具时保持显示。方向判断自带 5px 死区，手指微抖不会闪。
+   */
+  const shown = y > 96 && (up || open || engaged || pendingHref !== null)
   /**
    * 页头是 sticky 的页面上，胶囊正好浮在页头最左边（直播状态那一格）。以前写死 top-3 / top-4，
    * 页头这一行的高度一变（导航换行、状态格有无内容），胶囊就比导航高出一截。
@@ -184,8 +190,11 @@ function PageNavCapsule({
       <div className="site-header-container px-page">
         <div
           ref={rootRef}
+          onFocus={(event) => setEngaged(event.target !== (triggerRef.current as EventTarget | null))}
           onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+            if (event.currentTarget.contains(event.relatedTarget)) return
+            setOpen(false)
+            setEngaged(false)
           }}
           onKeyDown={(event) => {
             if (event.key !== 'Escape' || !open) return
