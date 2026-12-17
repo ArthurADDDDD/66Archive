@@ -427,3 +427,37 @@
       status: alive
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-17-live-01
+  type: live
+  date: "2026-12-17"
+  title: "流放之路2BD大赛"
+  platform: douyin
+  duration_min: 155
+  games:
+    - path-of-exile-2
+  confidence: medium
+  cover: "http://i1.hdslb.com/bfs/storyff/_000014q5do33veztz2dfsxp1wotiv6b_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1CYmfzrEV3"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1BAmfzwEqP"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1kRmZzqEjQ"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1iTmfzbEY1"
+      kind: replay
+      account: bili-fan-kid-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV121mZzCECA"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
