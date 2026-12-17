@@ -213,66 +213,66 @@ export default function GalleryMosaic({
     <section aria-label={t('gallery-mosaic-section-label')} className="pb-4">
       {/* 字形在舞台里 contain 居中：手机一个大「6」，高度按屏幕留够；桌面一行「女流66」，按宽度铺开 */}
       {/* 加载时预留工具栏高度，避免定位完成后画布被新出现的控件向下推。 */}
-        <div aria-hidden={phase === 'loading' || undefined} className={`mb-2 flex items-center justify-end gap-2 ${phase === 'loading' ? 'invisible' : ''}`}>
-          {touch && (
-            <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/50 p-0.5" role="group" aria-label={t('gallery-mosaic-tools')}>
-              {(['lens', 'hand'] as const).map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  aria-pressed={tool === name}
-                  aria-label={name === 'lens' ? t('gallery-mosaic-tool-lens') : t('gallery-mosaic-tool-hand')}
-                  onClick={() => chooseTool(name)}
-                  className={`${TOOL} ${tool === name ? 'bg-ink text-on-light hover:text-on-light' : 'text-muted'}`}
-                >
-                  <ToolIcon name={name} />
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/50 p-0.5">
-            <button
-              type="button"
-              aria-label={t('gallery-mosaic-zoom-out')}
-              disabled={!zoomed}
-              onClick={() => handleRef.current?.zoomBy(1 / ZOOM_STEP)}
-              className={`${TOOL} text-muted`}
-            >
-              <ToolIcon name="minus" />
-            </button>
-            <span className={`min-w-[3.25rem] px-1 text-center font-mono text-meta tnum ${zoomed ? 'text-ink' : 'text-faint'}`}>
-              {Math.round(view.zoom * 100)}%
-            </span>
-            <button
-              type="button"
-              aria-label={t('gallery-mosaic-zoom-in')}
-              disabled={view.zoom >= view.maxZoom - 0.001}
-              onClick={() => {
-                handleRef.current?.zoomBy(ZOOM_STEP)
-                // 手机上放大后多半是想挪着看：顺手切到抓手（放大镜随时能切回来）
-                if (touch && !zoomed) chooseTool('hand')
-              }}
-              className={`${TOOL} text-muted`}
-            >
-              <ToolIcon name="plus" />
-            </button>
+      <div aria-hidden={phase === 'loading' || undefined} className={`mb-2 flex items-center justify-end gap-2 ${phase === 'loading' ? 'invisible' : ''}`}>
+        {touch && (
+          <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/50 p-0.5" role="group" aria-label={t('gallery-mosaic-tools')}>
+            {(['lens', 'hand'] as const).map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={tool === name}
+                aria-label={name === 'lens' ? t('gallery-mosaic-tool-lens') : t('gallery-mosaic-tool-hand')}
+                onClick={() => chooseTool(name)}
+                className={`${TOOL} ${tool === name ? 'bg-ink text-on-light hover:text-on-light' : 'text-muted'}`}
+              >
+                <ToolIcon name={name} />
+              </button>
+            ))}
           </div>
-          {/* 回到整个字形（设计软件里常见的「适应画面」）：单独一颗，放大后才亮 */}
+        )}
+        <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/50 p-0.5">
           <button
             type="button"
-            aria-label={t('gallery-mosaic-zoom-reset')}
-            title={t('gallery-mosaic-zoom-reset')}
+            aria-label={t('gallery-mosaic-zoom-out')}
             disabled={!zoomed}
-            onClick={() => {
-              handleRef.current?.resetView()
-              // 回到整个字形就没得挪了：手机切回放大镜
-              if (touch) chooseTool('lens')
-            }}
-            className={`${TOOL} h-9 w-9 border border-line/80 bg-surface/50 text-muted`}
+            onClick={() => handleRef.current?.zoomBy(1 / ZOOM_STEP)}
+            className={`${TOOL} text-muted`}
           >
-            <ToolIcon name="fit" />
+            <ToolIcon name="minus" />
+          </button>
+          <span className={`min-w-[3.25rem] px-1 text-center font-mono text-meta tnum ${zoomed ? 'text-ink' : 'text-faint'}`}>
+            {Math.round(view.zoom * 100)}%
+          </span>
+          <button
+            type="button"
+            aria-label={t('gallery-mosaic-zoom-in')}
+            disabled={view.zoom >= view.maxZoom - 0.001}
+            onClick={() => {
+              handleRef.current?.zoomBy(ZOOM_STEP)
+              // 手机上放大后多半是想挪着看：顺手切到抓手（放大镜随时能切回来）
+              if (touch && !zoomed) chooseTool('hand')
+            }}
+            className={`${TOOL} text-muted`}
+          >
+            <ToolIcon name="plus" />
           </button>
         </div>
+        {/* 回到整个字形（设计软件里常见的「适应画面」）：单独一颗，放大后才亮 */}
+        <button
+          type="button"
+          aria-label={t('gallery-mosaic-zoom-reset')}
+          title={t('gallery-mosaic-zoom-reset')}
+          disabled={!zoomed}
+          onClick={() => {
+            handleRef.current?.resetView()
+            // 回到整个字形就没得挪了：手机切回放大镜
+            if (touch) chooseTool('lens')
+          }}
+          className={`${TOOL} h-9 w-9 border border-line/80 bg-surface/50 text-muted`}
+        >
+          <ToolIcon name="fit" />
+        </button>
+      </div>
       <div
         className={`relative w-full overflow-hidden ${
           mobile ? 'h-[min(calc(100svh-10rem),34rem)] min-h-[18rem]' : 'h-[min(calc(100svh-12rem),max(30rem,30vw))] min-h-[20rem]'
