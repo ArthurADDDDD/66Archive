@@ -22,7 +22,7 @@
  *   layout=desktop|mobile 强制版式   still=1 直接看成品   fps=1 显示帧率并挂调试钩子
  */
 
-import type { MosaicData, MosaicItem, MosaicKind, MosaicLayout } from './data'
+import { atlasOrder, fetchMosaicAtlas, type MosaicData, type MosaicItem, type MosaicKind, type MosaicLayout } from './data'
 
 export type MosaicPhase = 'loading' | 'playing' | 'done' | 'failed'
 
@@ -180,6 +180,7 @@ uniform float uPerAtlas;
 uniform float uDpr;
 uniform float uGap;
 uniform float uRadius;
+uniform int uLoaded;    // 已经传上来的图集：第 i 位 = 第 i 张。没到的那张上的方块先不画（到了再出现）
 uniform int uYearMask;  // 只看这几年：第 i 位 = 2010 + i 年；0 = 全部。别的年份压暗
 out vec2 vLocal;
 flat out vec2 vHalf;
@@ -243,6 +244,7 @@ void main() {
   float slot = t - layer * uPerAtlas;
   vLayer = layer;
   vCR = vec2(mod(slot, uPerRow), floor(slot / uPerRow));
+  if (((uLoaded >> int(layer)) & 1) == 0) vAlpha = 0.;
 }`
 
 const FS = `#version 300 es
@@ -287,7 +289,7 @@ void main() {
 
 const UNIFORMS = [
   'uView', 'uOrigin', 'uCell', 'uTime', 'uMouse', 'uLens', 'uNear', 'uPerRow', 'uPerAtlas',
-  'uDpr', 'uTex', 'uInset', 'uShadowA', 'uShadowCol', 'uGap', 'uRadius', 'uYearMask',
+  'uDpr', 'uTex', 'uInset', 'uShadowA', 'uShadowCol', 'uGap', 'uRadius', 'uYearMask', 'uLoaded',
 ] as const
 
 function mulberry32(seed: number) {
@@ -621,56 +623,106 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     vaoNear = makeVao(g, bufNear)
   }
 
-  const atlasAbort = new AbortController()
-  cleanups.push(() => atlasAbort.abort())
+  // ---------- 图集：逐张到、逐张用，最先要用的那张到了就开拼 ----------
+  // 以前要等全部图集（约 2.5MB）都下完才开始，网慢时读者对着一个不动的 0 干等。现在先到先用：
+  // 还没到的图集上的方块先不画，虚拟时钟走到「下一张没到的图集要用上的时刻」就停住等它，到了接着走。
+  /** 已经能用的图集：第 i 位 = 第 i 张 */
+  let loadedMask = 0
+  /** 每张图集在虚拟时钟上最早要用上的时刻（只看只出现一次的方块；凑格子重复的那几块到了再出现，不拖住时钟） */
+  let atlasNeed: number[] = []
+  /** 虚拟时钟最多走到这里（见 now()） */
+  let hold = Infinity
+  /** 还在等图集时读者就点了「拼完」：每到一张都往前跳到能跳的最远处 */
+  let skipPending = false
+  const objectUrls: string[] = []
+  cleanups.push(() => objectUrls.forEach((u) => URL.revokeObjectURL(u)))
 
-  async function fetchAtlases(count: number) {
-    const bitmaps: (ImageBitmap | HTMLImageElement)[] = []
-    const urls: string[] = []
-    cleanups.push(() => urls.forEach((u) => URL.revokeObjectURL(u)))
-    await Promise.all(D.atlases.slice(0, count).map(async (name, i) => {
-      const res = await fetch(base + name, { signal: atlasAbort.signal })
-      if (!res.ok) throw new Error(`atlas ${res.status}`)
-      const blob = await res.blob()
-      let bmp: ImageBitmap | HTMLImageElement
-      try {
-        bmp = await createImageBitmap(blob, {
-          imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none',
-        })
-      } catch {
-        bmp = await new Promise<HTMLImageElement>((ok, bad) => {
-          const im = new Image()
-          const url = URL.createObjectURL(blob)
-          urls.push(url)
-          im.onload = () => ok(im)
-          im.onerror = bad
-          im.src = url
-        })
-      }
-      bitmaps[i] = bmp
-    }))
-    return bitmaps
+  let atlasSeq: number[] = []
+  function computeNeeds(count: number) {
+    const { firstCell, order } = atlasOrder(L, D.perAtlas, count)
+    // t0 随格子序号非递减：最早用上的格子就是最早用上的时刻
+    atlasNeed = firstCell.map((i) => (i < N ? t0[i] : Infinity))
+    atlasSeq = order
+    updateHold()
   }
 
-  async function loadAtlases(g: WebGL2RenderingContext, count: number) {
-    const bitmaps = await fetchAtlases(count)
-    if (destroyed || gl !== g) {
-      bitmaps.forEach((b) => { if (b && 'close' in b) b.close() })
-      return false
+  function updateHold() {
+    let h = Infinity
+    atlasNeed.forEach((t, a) => {
+      if (!(loadedMask & (1 << a)) && t < h) h = t
+    })
+    // 减弱动态直接显示成品：不等，到一张出现一张
+    hold = reduced ? Infinity : h
+  }
+
+  async function decodeAtlas(blob: Blob): Promise<ImageBitmap | HTMLImageElement> {
+    try {
+      return await createImageBitmap(blob, {
+        imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none',
+      })
+    } catch {
+      return await new Promise<HTMLImageElement>((ok, bad) => {
+        const im = new Image()
+        const url = URL.createObjectURL(blob)
+        objectUrls.push(url)
+        im.onload = () => ok(im)
+        im.onerror = bad
+        im.src = url
+      })
     }
+  }
+
+  const closeImg = (b: ImageBitmap | HTMLImageElement) => { if ('close' in b) b.close() }
+
+  /**
+   * 按最早要用的先后排队取图集（一次一张，见 data.ts），每到一张就交给 use，再放开时钟。
+   * 返回两个 promise：开拼要的那一张到了 / 全部到了。取的结果在这一页里共享（见 data.ts），
+   * 预取过的直接接上；中途离开也不掐断，下次进来不用重下。
+   */
+  function streamAtlases(count: number, use: (i: number, img: ImageBitmap | HTMLImageElement) => boolean) {
+    const jobs = atlasSeq.map((i) =>
+      fetchMosaicAtlas(base + D.atlases[i])
+        .then(decodeAtlas)
+        .then((img) => {
+          if (destroyed || !use(i, img)) {
+            closeImg(img)
+            return
+          }
+          loadedMask |= 1 << i
+          updateHold()
+          if (skipPending) {
+            vBase = endTime
+            rBase = performance.now()
+            if (hold === Infinity) skipPending = false
+          }
+          kick()
+        }),
+    )
+    return { first: jobs[0] ?? Promise.resolve(), all: Promise.all(jobs) }
+  }
+
+  function prepareAtlasTex(g: WebGL2RenderingContext, count: number) {
     const S = D.atlasSize
     atlasTex = g.createTexture()
     g.activeTexture(g.TEXTURE0)
     g.bindTexture(g.TEXTURE_2D_ARRAY, atlasTex)
     g.texStorage3D(g.TEXTURE_2D_ARRAY, Math.log2(S) + 1, g.RGBA8, S, S, count)
-    g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false)
-    bitmaps.forEach((b, i) => g.texSubImage3D(g.TEXTURE_2D_ARRAY, 0, 0, 0, i, S, S, 1, g.RGBA, g.UNSIGNED_BYTE, b))
-    g.generateMipmap(g.TEXTURE_2D_ARRAY)
     g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR)
     g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_MAG_FILTER, g.LINEAR)
     g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE)
     g.texParameteri(g.TEXTURE_2D_ARRAY, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE)
-    bitmaps.forEach((b) => { if ('close' in b) b.close() })
+  }
+
+  function uploadAtlas(g: WebGL2RenderingContext, i: number, img: ImageBitmap | HTMLImageElement) {
+    // 上下文丢了（fail 把 gl 置空）或引擎已重建：这张不要了
+    if (gl !== g || !atlasTex) return false
+    const S = D.atlasSize
+    g.activeTexture(g.TEXTURE0)
+    g.bindTexture(g.TEXTURE_2D_ARRAY, atlasTex)
+    g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false)
+    g.texSubImage3D(g.TEXTURE_2D_ARRAY, 0, 0, 0, i, S, S, 1, g.RGBA, g.UNSIGNED_BYTE, img)
+    g.generateMipmap(g.TEXTURE_2D_ARRAY)
+    closeImg(img)
     return true
   }
 
@@ -717,7 +769,14 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   let raf = 0, started = false, finished = false
   const pauseReasons = new Set<string>()
   const running = () => started && pauseReasons.size === 0
-  const now = () => (running() ? vBase + ((performance.now() - rBase) / 1000) * speed : vBase)
+  // 时钟走到还没到的图集要用上的时刻（hold）就停在那里：之后从这里接着走，不会一口气补贴一大片
+  const now = () => {
+    const t = running() ? vBase + ((performance.now() - rBase) / 1000) * speed : vBase
+    if (t <= hold) return t
+    vBase = hold
+    rBase = performance.now()
+    return hold
+  }
   function rebase() {
     vBase = now()
     rBase = performance.now()
@@ -749,6 +808,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     g.uniform1f(U.uGap ?? null, TILE_GAP)
     g.uniform1f(U.uRadius ?? null, TILE_RADIUS)
     g.uniform1i(U.uYearMask ?? null, yearMask)
+    g.uniform1i(U.uLoaded ?? null, loadedMask)
     updateNear(g, ln.sigma)
     if (nearRect) g.uniform4f(U.uNear ?? null, nearRect[0], nearRect[1], nearRect[2], nearRect[3])
     else g.uniform4f(U.uNear ?? null, -1, -1, -1, -1)
@@ -811,7 +871,8 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     }
     const moving = Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) > 0.3 || Math.abs(mouse.ts - mouse.s) > 0.002
     // 播完且鼠标不动就停掉 rAF，等下一次事件再 kick
-    if (t < endTime || moving || showFps) kick()
+    // 停在 hold 上等图集时也不空转：图集到了会 kick
+    if ((t < endTime && t < hold) || moving || showFps) kick()
   }
   function kick() {
     if (!raf && live() && running() && !destroyed) raf = requestAnimationFrame(frame)
@@ -830,6 +891,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   }
   function skip() {
     if (!live() || !started) return
+    if (hold !== Infinity) skipPending = true
     vBase = Math.max(now(), endTime)
     rBase = performance.now()
     kick()
@@ -922,6 +984,10 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   function drawTile2d(ctx: CanvasRenderingContext2D, k: number, t: number, lensOn: boolean, ln: { sigma: number; mag: number; push: number }) {
     const age = (t - t0[k]) / adur[k]
     if (!(age > 0)) return
+    const tile = cells[k * 3 + 2]
+    // 这块所在的图集还没到：影子也先不画，到了再一起出现
+    const img = atlasImgs[Math.floor(tile / D.perAtlas)]
+    if (!img) return
     const kk = Math.min(1, age)
     const e = 1 - (1 - kk) ** 3
     const kb = kk - 1
@@ -952,9 +1018,6 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       const grow = cell * (0.03 + 0.16 * lift)
       ctx.fillRect(cx - hh - grow, cy - hh - grow + off, 2 * (hh + grow), 2 * (hh + grow))
     }
-    const tile = cells[k * 3 + 2]
-    const img = atlasImgs[Math.floor(tile / D.perAtlas)]
-    if (!img) return
     const slot = tile % D.perAtlas
     const T = D.atlasSize / D.perRow
     const ins = (3 / D.tile) * T
@@ -1548,12 +1611,17 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     }
     const tiles = mobile ? D.mobileTiles : D.items.length
     const count = Math.ceil(tiles / D.perAtlas)
+    computeNeeds(count)
     if (ok) {
       fit()
       const g = gl as WebGL2RenderingContext | null
       if (!g) return
-      if (!(await loadAtlases(g, count))) return
+      prepareAtlasTex(g, count)
       buildInstances()
+      const atlases = streamAtlases(count, (i, img) => uploadAtlas(g, i, img))
+      atlases.all.catch(fail)
+      await atlases.first
+      if (destroyed || gl !== g) return
       start()
       return
     }
@@ -1563,13 +1631,17 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       return
     }
     fit()
-    const bitmaps = await fetchAtlases(count)
-    if (destroyed || !c2d) {
-      bitmaps.forEach((b) => { if (b && 'close' in b) b.close() })
-      return
-    }
-    atlasImgs = bitmaps
     build2d()
+    const atlases = streamAtlases(count, (i, img) => {
+      if (!c2d) return false
+      atlasImgs[i] = img
+      // 底图里可能已经烤进了「图集没到、所以没画出来」的空位：清掉重烤
+      reset2d()
+      return true
+    })
+    atlases.all.catch(fail)
+    await atlases.first
+    if (destroyed || !c2d) return
     start()
   }
 

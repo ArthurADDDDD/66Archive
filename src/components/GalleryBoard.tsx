@@ -18,7 +18,7 @@ import { useSiteText, useSiteTexts } from './LiveContentProvider'
 import { splitSiteText } from '@/lib/site-copy'
 import { GalleryLiveWall } from './GalleryLiveWall'
 import { MosaicEntryIcon } from './mosaic/MosaicEntryIcon'
-import { openMosaicLink } from './mosaic/data'
+import { openMosaicLink, preloadMosaic } from './mosaic/data'
 
 /**
  * 画廊改版：总览优先的「年份底片架」。
@@ -38,10 +38,25 @@ type Density = 'loose' | 'normal' | 'dense'
 type CollectionMode = 'featured' | 'all' | 'live' | 'mosaic'
 
 // 拼图模块（全直播合集的交互版）：WebGL 引擎与素材只在读者切进来时才加载，不进画廊首屏包
-const GalleryMosaic = dynamic(() => import('./mosaic/GalleryMosaic'), {
+const loadGalleryMosaic = () => import('./mosaic/GalleryMosaic')
+const GalleryMosaic = dynamic(loadGalleryMosaic, {
   ssr: false,
   loading: () => <div className="h-[min(calc(100svh-10rem),34rem)] min-h-[18rem]" aria-hidden="true" />,
 })
+
+/**
+ * 读者露出要点「拼图」的意思（指针移上去、手指按下、键盘聚焦）就先把引擎代码、data.json 和图集取起来，
+ * 点下去时多半已经到了一大半。只取一次；省流量模式下不预取（见 preloadMosaic）。
+ */
+let mosaicPreloaded = false
+function preloadGalleryMosaic() {
+  if (mosaicPreloaded) return
+  mosaicPreloaded = true
+  void loadGalleryMosaic().catch(() => {
+    mosaicPreloaded = false
+  })
+  preloadMosaic()
+}
 
 /** 「全直播合集」不走照片墙；用同一个空数组，免得每次渲染都让下游 useMemo 失效。 */
 const NO_PHOTOS: GalleryPhoto[] = []
@@ -398,6 +413,8 @@ export function GalleryBoard({
     if (!liveWall) return
     const view = new URLSearchParams(window.location.search).get('view')
     if (view === 'mosaic') {
+      // 代码、data.json、图集三样同时开始取，不必等代码到了才去要数据
+      preloadGalleryMosaic()
       // 一次性的地址恢复，只在带了参数时才触发（同 Timeline 的做法）。
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCollection('mosaic')
@@ -468,6 +485,7 @@ export function GalleryBoard({
 
   const chooseCollection = (next: CollectionMode) => {
     if (next === 'all') onWantAll?.()
+    if (next === 'mosaic') preloadGalleryMosaic()
     if (next === collection) {
       if (next === 'mosaic') scrollToMosaic()
       return
@@ -543,6 +561,9 @@ export function GalleryBoard({
               aria-label={t('gallery-mosaic-tab')}
               title={t('gallery-mosaic-tab')}
               onClick={() => chooseCollection('mosaic')}
+              onPointerEnter={preloadGalleryMosaic}
+              onPointerDown={preloadGalleryMosaic}
+              onFocus={preloadGalleryMosaic}
               className={`ui-press relative flex min-w-[2.75rem] items-center justify-center rounded-xl px-2.5 transition-colors sm:h-9 sm:min-w-9 sm:shrink-0 sm:rounded-full sm:px-0 ${
                 collection === 'mosaic' ? 'bg-ink' : 'hover:bg-raised/70'
               }`}

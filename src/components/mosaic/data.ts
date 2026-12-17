@@ -61,12 +61,101 @@ export interface MosaicData {
 export const MOSAIC_BASE = '/mosaic/'
 
 /**
+ * 预取：读者把指针移到（或按住、聚焦）「拼图」入口时就先把 data.json 和第一批图集取起来，
+ * 等真的点进去时多半已经在路上或到手了。点进去时（loadMosaicData / fetchMosaicAtlas）直接接上这次预取。
+ *
+ * data.json 文件名固定，预取结果只在短时间内复用（读者在页面上停了很久再进来，仍然重新确认一遍）；
+ * 图集文件名带内容哈希，同一个名字内容永远不变，所以在这一页的生命周期里取一次就一直用。
+ */
+const DATA_REUSE_MS = 2 * 60 * 1000
+let dataJob: { at: number; promise: Promise<MosaicData | null> } | null = null
+const atlasJobs = new Map<string, Promise<Blob>>()
+/** 图集排队一张接一张取：同时取会平分带宽，开拼最先要用的那张反而和别的一起拖到最后才到 */
+let atlasQueue: Promise<unknown> = Promise.resolve()
+
+/**
+ * 取一张图集（整份字节）。按调用先后排队、一次取一张；同一地址在这一页里只取一次，失败了就忘掉、下次重新取。
+ * 调用方要按「最早要用」的先后来要（见 atlasOrder），预取和引擎用的是同一个顺序。
+ */
+export function fetchMosaicAtlas(url: string): Promise<Blob> {
+  let job = atlasJobs.get(url)
+  if (!job) {
+    job = atlasQueue.then(() =>
+      fetch(url).then((res) => {
+        if (!res.ok) throw new Error(`atlas ${res.status}`)
+        return res.blob()
+      }),
+    )
+    atlasQueue = job.catch(() => {})
+    job.catch(() => atlasJobs.delete(url))
+    atlasJobs.set(url, job)
+  }
+  return job
+}
+
+/**
+ * 前 count 张图集各自最早在第几格用上（cells 已按贴的先后排好），以及按这个先后排好的图集序号。
+ * 凑格子重复的方块（同一张图出现不止一次）不算：它们被随机插在时间线上，会把后面的图集提前拽进来；
+ * 引擎让它们等自己的图集到了再出现。
+ */
+export function atlasOrder(layout: MosaicLayout, perAtlas: number, count: number) {
+  const cells = layout.cells
+  const uses = new Map<number, number>()
+  for (let i = 2; i < cells.length; i += 3) uses.set(cells[i], (uses.get(cells[i]) ?? 0) + 1)
+  const firstCell = new Array<number>(count).fill(Infinity)
+  for (let i = 0; i * 3 < cells.length; i++) {
+    const tile = cells[i * 3 + 2]
+    if ((uses.get(tile) ?? 0) > 1) continue
+    const a = Math.floor(tile / perAtlas)
+    if (a < count && i < firstCell[a]) firstCell[a] = i
+  }
+  const order = Array.from({ length: count }, (_, a) => a).sort((a, b) => firstCell[a] - firstCell[b] || a - b)
+  return { firstCell, order }
+}
+
+/** 有意图就预取：data.json，以及不论手机、电脑都会用到的那批图集，按最早要用的先后排队 */
+export function preloadMosaic() {
+  if (typeof window === 'undefined') return
+  // 省流量模式不预取：等读者真点进去再下
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  if (conn?.saveData) return
+  void loadMosaicData().then((data) => {
+    if (!data) return
+    const count = Math.min(data.atlases.length, Math.ceil(data.mobileTiles / data.perAtlas))
+    // 版式只是粗判（引擎另有完整判断）；两种版式都按日期贴，图集先后基本一致，判错了也只是顺序略有出入
+    const layout = data.layouts[innerWidth < 768 ? 'mobile' : 'desktop']
+    for (const a of atlasOrder(layout, data.perAtlas, count).order) {
+      fetchMosaicAtlas(MOSAIC_BASE + data.atlases[a]).catch(() => {})
+    }
+  })
+}
+
+/**
  * 取 data.json。文件名固定，所以每次都向服务器确认一下有没有更新（no-cache 会带上条件请求，
  * 没变时只回 304）；图集文件名带哈希，不用操心。取不到、格式不对一律返回 null。
+ * 刚预取过（见 preloadMosaic）就直接用那一次的结果。signal 只决定调用方还要不要这个结果，不会掐断共享的那次请求。
  */
-export async function loadMosaicData(signal?: AbortSignal): Promise<MosaicData | null> {
+export function loadMosaicData(signal?: AbortSignal): Promise<MosaicData | null> {
+  if (!dataJob || Date.now() - dataJob.at > DATA_REUSE_MS) {
+    const promise = requestMosaicData()
+    dataJob = { at: Date.now(), promise }
+    // 没取到就别留着，下次重新取
+    void promise.then((d) => {
+      if (!d && dataJob?.promise === promise) dataJob = null
+    })
+  }
+  const shared = dataJob.promise
+  if (!signal) return shared
+  return new Promise((resolve) => {
+    if (signal.aborted) return resolve(null)
+    signal.addEventListener('abort', () => resolve(null), { once: true })
+    void shared.then(resolve)
+  })
+}
+
+async function requestMosaicData(): Promise<MosaicData | null> {
   try {
-    const res = await fetch(`${MOSAIC_BASE}data.json`, { cache: 'no-cache', signal })
+    const res = await fetch(`${MOSAIC_BASE}data.json`, { cache: 'no-cache' })
     if (!res.ok) return null
     const data = (await res.json()) as MosaicData
     const ok =
