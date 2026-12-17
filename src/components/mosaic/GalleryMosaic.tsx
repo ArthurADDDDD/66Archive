@@ -81,7 +81,6 @@ export default function GalleryMosaic({
   onShowWall: () => void
 }) {
   const t = useSiteTexts()
-  const sectionRef = useRef<HTMLElement>(null)
   const handleRef = useRef<MosaicHandle | null>(null)
   const [data, setData] = useState<MosaicData | null>(null)
   const [status, setStatus] = useState<Status>('loading')
@@ -123,8 +122,6 @@ export default function GalleryMosaic({
 
   useEffect(() => {
     markMosaicOpened()
-    // 标签行往往在首屏下面：切进来时把拼图带进视野
-    sectionRef.current?.scrollIntoView({ block: 'nearest' })
     if (!supportsMosaic()) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setStatus('unsupported')
@@ -203,7 +200,7 @@ export default function GalleryMosaic({
 
   if (status === 'unsupported' || status === 'failed') {
     return (
-      <section ref={sectionRef} className="py-16 text-center text-meta text-faint">
+      <section className="py-16 text-center text-meta text-faint">
         {status === 'unsupported' ? <SiteText id="gallery-mosaic-unsupported" /> : <SiteText id="gallery-mosaic-failed" />}
         <button type="button" onClick={onShowWall} className="ml-2 text-live underline underline-offset-4">
           <SiteText id="gallery-mosaic-open-wall" />
@@ -213,10 +210,10 @@ export default function GalleryMosaic({
   }
 
   return (
-    <section ref={sectionRef} aria-label={t('gallery-mosaic-section-label')} className="pb-4">
+    <section aria-label={t('gallery-mosaic-section-label')} className="pb-4">
       {/* 字形在舞台里 contain 居中：手机一个大「6」，高度按屏幕留够；桌面一行「女流66」，按宽度铺开 */}
-      {phase !== 'loading' && (
-        <div className="mb-2 flex items-center justify-end gap-2">
+      {/* 加载时预留工具栏高度，避免定位完成后画布被新出现的控件向下推。 */}
+        <div aria-hidden={phase === 'loading' || undefined} className={`mb-2 flex items-center justify-end gap-2 ${phase === 'loading' ? 'invisible' : ''}`}>
           {touch && (
             <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/50 p-0.5" role="group" aria-label={t('gallery-mosaic-tools')}>
               {(['lens', 'hand'] as const).map((name) => (
@@ -276,7 +273,6 @@ export default function GalleryMosaic({
             <ToolIcon name="fit" />
           </button>
         </div>
-      )}
       <div
         className={`relative w-full overflow-hidden ${
           mobile ? 'h-[min(calc(100svh-10rem),34rem)] min-h-[18rem]' : 'h-[min(calc(100svh-12rem),max(30rem,30vw))] min-h-[20rem]'
