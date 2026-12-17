@@ -1207,6 +1207,12 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     else card.style.maxWidth = `${span}px`
     const ax = sr.left + ox + (cells[shownK * 3] + 0.5) * cell
     const ay = sr.top + oy + (cells[shownK * 3 + 1] + 0.5) * cell
+    // 页面滚动把那一格带出屏幕（或带出舞台）时收起卡片；以前会被夹在视口边上，像粘在屏幕底部跟着滚
+    if (ay < Math.max(sr.top, 0) || ay > Math.min(sr.bottom, innerHeight)) {
+      curK = -1
+      hideCard()
+      return
+    }
     const w = card.offsetWidth, h = card.offsetHeight
     const ln = lens()
     const gap = cell * ln.sigma * (2.2 + ln.push * 0.6) + 12
