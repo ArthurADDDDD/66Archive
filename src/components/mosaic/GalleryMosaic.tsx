@@ -226,7 +226,7 @@ export default function GalleryMosaic({
                   aria-pressed={tool === name}
                   aria-label={name === 'lens' ? t('gallery-mosaic-tool-lens') : t('gallery-mosaic-tool-hand')}
                   onClick={() => chooseTool(name)}
-                  className={`${TOOL} ${tool === name ? 'bg-ink text-base hover:text-base' : 'text-muted'}`}
+                  className={`${TOOL} ${tool === name ? 'bg-ink text-on-light hover:text-on-light' : 'text-muted'}`}
                 >
                   <ToolIcon name={name} />
                 </button>
