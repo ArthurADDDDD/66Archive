@@ -276,7 +276,8 @@ export function GalleryBoard({
   const boardRef = useRef<HTMLDivElement>(null)
   const mosaicPanelRef = useRef<HTMLDivElement>(null)
   const scrollToMosaic = useCallback(() => {
-    mosaicPanelRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' })
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    mosaicPanelRef.current?.scrollIntoView({ block: 'start', behavior: reduce ? 'instant' : 'smooth' })
   }, [])
 
   // 定位不依赖懒加载的 WebGL 模块：切换标签后，面板占位一挂上就能滚动。
