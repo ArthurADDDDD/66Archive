@@ -274,6 +274,18 @@ export function GalleryBoard({
   const qualityToast = qualityNotice ?? (qualityHint ? QUALITY_HINT_TEXT : null)
   const [openId, setOpenId] = useState<string | null>(null)
   const boardRef = useRef<HTMLDivElement>(null)
+  const mosaicPanelRef = useRef<HTMLDivElement>(null)
+  const scrollToMosaic = useCallback(() => {
+    mosaicPanelRef.current?.scrollIntoView({ block: 'start', behavior: 'auto' })
+  }, [])
+
+  // 定位不依赖懒加载的 WebGL 模块：切换标签后，面板占位一挂上就能滚动。
+  // 地址恢复（?view=mosaic）也走这一条；不在素材加载完成时再次抢走读者的滚动位置。
+  useEffect(() => {
+    if (collection !== 'mosaic') return
+    const frame = requestAnimationFrame(scrollToMosaic)
+    return () => cancelAnimationFrame(frame)
+  }, [collection, scrollToMosaic])
   // 首屏用一个常见桌面宽度排一版，挂载后立刻按真实宽度重排；窗口缩放同样跟着重排。
   const [boardW, setBoardW] = useState(1120)
   const photos = collection === 'featured' ? featuredPhotos : collection === 'all' ? (allPhotos ?? NO_PHOTOS) : NO_PHOTOS
@@ -455,7 +467,10 @@ export function GalleryBoard({
 
   const chooseCollection = (next: CollectionMode) => {
     if (next === 'all') onWantAll?.()
-    if (next === collection) return
+    if (next === collection) {
+      if (next === 'mosaic') scrollToMosaic()
+      return
+    }
     setCollection(next)
     setTag(null)
     setQ('')
@@ -595,7 +610,9 @@ export function GalleryBoard({
       </p>
 
       {collection === 'mosaic' && liveWall ? (
-        <GalleryMosaic total={liveWall.count} onNavigate={openFromMosaic} onShowWall={() => chooseCollection('live')} />
+        <div ref={mosaicPanelRef} className="scroll-mt-14 sm:scroll-mt-4">
+          <GalleryMosaic total={liveWall.count} onNavigate={openFromMosaic} onShowWall={() => chooseCollection('live')} />
+        </div>
       ) : collection === 'live' && liveWall ? (
         <GalleryLiveWall
           hiddenIds={liveWall.hiddenIds}
