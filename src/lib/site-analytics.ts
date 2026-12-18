@@ -54,6 +54,7 @@ let queue: QueuedEvent[] = []
 let vitalsQueue: QueuedVital[] = []
 let flushTimer: number | null = null
 let lastPageViewPath: string | null = null
+let referralChecked = false
 
 /**
  * 同一个目标在这段时间内只算一次。
@@ -277,6 +278,32 @@ export function currentViewportClass(): ViewportClass {
 export function trackPerfSample(sample: SitePerfSample) {
   if (typeof window === 'undefined' || isOptedOut() || isAutomatedBrowser()) return
   const body = JSON.stringify({ version: 1, perf: [sample] })
+  const blob = new Blob([body], { type: 'application/json' })
+  if (navigator.sendBeacon?.(ENDPOINT, blob)) return
+  void fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body,
+    keepalive: true,
+    credentials: 'omit',
+  }).catch(() => undefined)
+}
+
+/** 只识别公开来源标记；任意查询参数、来源网址和身份均不随事件发送。 */
+export function siteReferralSource(search: string): 'mxd' | 'mxd-sub' | null {
+  const source = new URLSearchParams(search).get('from')
+  return source === 'mxd' || source === 'mxd-sub' ? source : null
+}
+
+export function trackReferralArrival() {
+  if (typeof window === 'undefined' || referralChecked) return
+  referralChecked = true
+  if (isOptedOut() || isAutomatedBrowser()) return
+  const referral = siteReferralSource(window.location.search)
+  if (!referral) return
+  // 独立发送，兼容先部署前台、接收端尚未支持这一来源字段的短暂窗口，
+  // 普通页面访问及其他统计应照常上报。
+  const body = JSON.stringify({ version: 1, referral })
   const blob = new Blob([body], { type: 'application/json' })
   if (navigator.sendBeacon?.(ENDPOINT, blob)) return
   void fetch(ENDPOINT, {
