@@ -461,3 +461,38 @@
       status: alive
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-18-live-01
+  type: live
+  date: "2026-12-18"
+  title: "流放之路2今天打终章"
+  platform: douyin
+  duration_min: 131
+  games:
+    - path-of-exile-2
+  confidence: medium
+  cover: "http://i2.hdslb.com/bfs/storyff/_00002njukmedpi1ve21ourjwq8s4qub_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1LQUYz4Ewq"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV12MUez1E4N"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1qmUYzFEvf"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1F4Uiz3E4x"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1deUizvEA9"
+      kind: replay
+      account: bili-fan-kid-replay
+      status: alive
+      label: 这场的前半（弹幕版）
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
