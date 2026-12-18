@@ -6,6 +6,7 @@ import {
   flushSiteAnalytics,
   isSiteAnalyticsEventName,
   trackPageView,
+  trackReferralArrival,
   trackSiteEvent,
 } from '@/lib/site-analytics'
 import { startWebVitalsReporting } from '@/lib/web-vitals-report'
@@ -13,12 +14,13 @@ import { startWebVitalsReporting } from '@/lib/web-vitals-report'
 /**
  * One document-level listener keeps analytics out of component state and avoids
  * one network request per click. Elements opt in with stable data attributes;
- * input values and URL query parameters are never read.
+ * input values and arbitrary URL query parameters are never reported.
  */
 export function SiteAnalytics() {
   const pathname = usePathname()
 
   useEffect(() => trackPageView(pathname), [pathname])
+  useEffect(() => trackReferralArrival(), [])
 
   /**
    * 必须排在下面那个 effect 之前。

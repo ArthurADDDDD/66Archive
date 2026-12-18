@@ -31,7 +31,7 @@ const fakeNavigator = {
 Object.defineProperty(globalThis, 'navigator', { value: fakeNavigator, configurable: true, writable: true })
 
 async function main() {
-  const { trackSiteEvent, flushSiteAnalytics } = await import('../src/lib/site-analytics')
+  const { trackSiteEvent, flushSiteAnalytics, siteReferralSource, trackReferralArrival } = await import('../src/lib/site-analytics')
 
   trackSiteEvent('content.open', 'entry:a')
   trackSiteEvent('content.open', 'entry:a') // 去重窗口内的重复点击
@@ -57,6 +57,19 @@ async function main() {
   const passed = guarded.events.map((event) => event.target ?? event.name).join(',')
   if (passed !== 'gallery:20220124110210_0022Ya6rly1gyllg2qn86j60sn0c4wg902,archive') {
     throw new Error(`护栏放行的不对，批次里是：${passed}`)
+  }
+
+  sent.length = 0
+  if (siteReferralSource('?from=mxd') !== 'mxd' || siteReferralSource('?from=mxd-sub') !== 'mxd-sub'
+      || siteReferralSource('?from=other&secret=x') !== null || siteReferralSource('') !== null) {
+    throw new Error('来源标记白名单不正确')
+  }
+  fakeWindow.location.search = '?from=mxd-sub&unrelated=not-reported'
+  trackReferralArrival()
+  trackReferralArrival()
+  const referral = JSON.parse(await (sent[0] as Blob).text())
+  if (sent.length !== 1 || JSON.stringify(referral) !== JSON.stringify({ version: 1, referral: 'mxd-sub' })) {
+    throw new Error('来源事件没有独立、去重且仅上报白名单字段')
   }
 
   fakeNavigator.webdriver = true
