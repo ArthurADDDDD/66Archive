@@ -496,3 +496,33 @@
       label: 这场的前半（弹幕版）
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-19-live-01
+  type: live
+  date: "2026-12-19"
+  title: "晚上看见6"
+  platform: douyin
+  duration_min: 239
+  games:
+    - leidun-jiaoshou-yu-zhengqi-xinshijie
+  confidence: medium
+  cover: "http://i1.hdslb.com/bfs/storyff/_000032eawj5zemgl026i3g9jo5org5b_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1feU7zXERj"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1RcU7zLEiT"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1XTU7z3EJg"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1TzUjzhEFV"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
