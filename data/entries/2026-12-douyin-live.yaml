@@ -526,3 +526,33 @@
       status: alive
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-20-live-01
+  type: live
+  date: "2026-12-20"
+  title: "冒险岛怀旧服打个扎昆"
+  platform: douyin
+  duration_min: 176
+  games:
+    - maplestory-classic
+  confidence: medium
+  cover: "http://i2.hdslb.com/bfs/storyff/_00001gwvmxijunpub1zkhfg7qtyl2cb_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1QxUxzcEiy"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV19JUxzNEDr"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1u2UszfErD"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1xdUszQEyh"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
