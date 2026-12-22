@@ -6336,3 +6336,19 @@
       - Yasuhati
     genres:
       - casual
+
+  - id: kicked-out
+    name: 扫地出门
+    aliases:
+      - Kicked Out
+    genres:
+      - survival
+      - simulation
+
+  - id: abyssal-lapidary
+    name: 地渊珠宝匠
+    aliases:
+      - Abyssal Lapidary
+    genres:
+      - simulation
+      - rpg

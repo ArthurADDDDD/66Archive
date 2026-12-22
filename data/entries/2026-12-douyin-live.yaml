@@ -563,6 +563,9 @@
   title: "晚上见6"
   platform: douyin
   duration_min: 171
+  games:
+    - kicked-out
+    - abyssal-lapidary
   confidence: medium
   cover: "http://i0.hdslb.com/bfs/storyff/_000018le8t8ivde0k2myvh5kfhwlffb_firsti.jpg"
   sources:
