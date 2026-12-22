@@ -556,3 +556,37 @@
       status: alive
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-21-live-01
+  type: live
+  date: "2026-12-21"
+  title: "晚上见6"
+  platform: douyin
+  duration_min: 171
+  confidence: medium
+  cover: "http://i0.hdslb.com/bfs/storyff/_000018le8t8ivde0k2myvh5kfhwlffb_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV16USFzVEpL"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1neSAznEsg"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+      label: 这场的前半（弹幕版）
+    - url: "https://www.bilibili.com/video/BV1EvSAzSEde"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+    - url: "https://www.bilibili.com/video/BV1xsSAz4EHB"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+      label: 这场的后半（弹幕版）
+    - url: "https://www.bilibili.com/video/BV1kDSPztEqX"
+      kind: replay
+      account: bili-fan-kid-replay
+      status: alive
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
