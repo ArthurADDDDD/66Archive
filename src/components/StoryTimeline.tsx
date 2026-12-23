@@ -129,7 +129,8 @@ function StorySectionBlock({
       <PixelIcon name="chronicle" className="story-floor__flag" />
       <div className="flex items-end justify-between gap-4 lg:sticky lg:top-24 lg:block lg:self-start">
         <p className={`whitespace-nowrap font-sign leading-[0.9] tnum ${p.year}`}>
-          {section.label}
+          {/* 一段年份（2007 — 2009）在宽屏左栏里放不下一行，会压到右边的标题：拆成两行 */}
+          {section.label.split(/(?<= — )/).map((part) => <span key={part} className="lg:block">{part}</span>)}
         </p>
         <p className="shrink-0 pb-1 text-meta text-muted tnum lg:mt-4 lg:pb-0">
           {/* 不写这一年有多少条：每一年并排挂着一个数，读起来是在比哪年干得多。

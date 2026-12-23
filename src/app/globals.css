@@ -597,12 +597,6 @@ body {
   --u: 2px;
 }
 
-.trophy__cup svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 /* 首页第二屏：老电视。--p 是这台电视的一格 */
 .tv-room {
   --p: clamp(3px, 0.42vw, 6px);
@@ -874,7 +868,7 @@ body {
 }
 
 .trophy__cup {
-  width: 9rem;
+  --u: 6px;
 }
 
 .trophy__kind {
@@ -1699,8 +1693,8 @@ body {
 @media (min-width: 1280px) {
   .sound-dock {
     --bb: 3px;
-    bottom: 32px;
-    left: 32px;
+    bottom: 28px;
+    left: 18px;
   }
 }
 
