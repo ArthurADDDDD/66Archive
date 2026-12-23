@@ -119,6 +119,17 @@ const door = (frame: string, inside: string, leaf: string, plate: string, number
 })
 
 export const WALK_ART = {
+  /** 悬在半空、长着猫耳朵的问号箱：跳起来顶一下，换一个皮套 */
+  skinBox: {
+    w: 14,
+    h: 15,
+    rects: [
+      [1, 0, 1, 3, '#241d33'], [2, 1, 2, 2, '#241d33'], [12, 0, 1, 3, '#241d33'], [10, 1, 2, 2, '#241d33'], [2, 2, 1, 1, '#ff9fb4'], [11, 2, 1, 1, '#ff9fb4'],
+      [0, 3, 14, 12, '#241d33'], [1, 4, 12, 10, '#ffc22e'], [1, 13, 12, 1, '#c98a1c'], [12, 4, 1, 10, '#c98a1c'],
+      [2, 5, 1, 1, '#241d33'], [11, 5, 1, 1, '#241d33'], [2, 12, 1, 1, '#241d33'], [11, 12, 1, 1, '#241d33'],
+      [5, 5, 4, 1, '#fff6e6'], [4, 6, 2, 2, '#fff6e6'], [8, 6, 2, 2, '#fff6e6'], [7, 8, 2, 1, '#fff6e6'], [6, 9, 2, 1, '#fff6e6'], [6, 11, 2, 2, '#fff6e6'],
+    ],
+  },
   /** 起点的木牌 */
   sign: {
     w: 18,
@@ -592,6 +603,19 @@ export const WALK_ART = {
   slimeGreen: { w: 18, h: 14, rects: [], flicker: [slime('green'), slimeFlat('green')] },
   slimeAsleep: { w: 18, h: 14, rects: slime('lilac', 'asleep') },
   slimeTower: { w: 18, h: 35, rects: slimeTower() },
+  /** 「第一次出镜」头顶那颗星 */
+  star: { w: 9, h: 9, rects: [[4, 0, 1, 2, LAMP], [3, 2, 3, 1, LAMP], [0, 3, 9, 1, LAMP], [1, 4, 7, 1, LAMP], [2, 5, 5, 2, LAMP], [1, 7, 3, 1, LAMP], [5, 7, 3, 1, LAMP], [1, 8, 1, 1, LAMP], [7, 8, 1, 1, LAMP], [4, 3, 1, 2, '#fff6e6'], [3, 4, 1, 1, '#fff6e6']] },
+  /** 2018.05.04 那晚，两只小猫滚在床上：抱枕和格子毯。小涡（虎斑）会跟着走，见 walk-play 的 FAMILY；小崽（白）坐在这儿 */
+  catBed: {
+    w: 46,
+    h: 20,
+    rects: [
+      [2, 10, 12, 6, '#c9b99a'], [3, 9, 10, 1, '#c9b99a'], [2, 15, 12, 1, '#a9713f'], [7, 11, 2, 2, '#a9713f'],
+      [0, 15, 46, 3, '#cfe6e2'], [0, 18, 46, 2, '#7a5230'], [2, 19, 2, 1, '#4d3119'], [42, 19, 2, 1, '#4d3119'],
+      ...[6, 14, 22, 30, 38].map((x) => [x, 15, 1, 3, '#7fb3ae'] as Rect),
+      ...person('xiaozai', 29, 4),
+    ],
+  },
   slimePlush: { w: 22, h: 16, rects: slimePlush() },
   slimeJar: { w: 18, h: 22, rects: slimeJar() },
   /** 路尽头的书桌：抽屉里通着时光隧道 */
@@ -614,7 +638,7 @@ const HEART = ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...']
 
 /**
  * 首页「三段日子」卡片里的三幕，人和路上是同一批小人：
- * 先是她一个人守着书桌；156277 开门以后壮壮、炮炮陆续都在；现在多了朵朵，两家的老人也来了，都围着她。
+ * 先是她一个人守着书桌；156277 开门以后壮壮、炮炮陆续都在；现在是三个人的小家，小舅子在旁边，小涡蹲在脚下。
  * 三幅一样宽，放进卡片时用同一把尺子。
  */
 export const ERA_SCENES = {
@@ -630,17 +654,13 @@ export const ERA_SCENES = {
     rects: [
       ...shifted(WALK_ART.doorAgain, 20, 10),
       ...HEART.flatMap((row, y) => [...row].flatMap((cell, x) => (cell === '#' ? [[x + 32, y + 12, 1, 1, '#ff6b6b'] as Rect] : []))),
-      // 后排踮高一点，露出脸来：她这边的两位老人，和炮炮那边的奶奶
-      ...person('waigong', 9, 21),
-      ...person('waipo', 28, 21),
-      ...person('nainai', 47, 21),
-      ...person('zhuang', 1, 29),
-      ...person('nvliu', 16, 29),
-      ...person('paopao', 40, 29),
-      ...person('yeye', 55, 29),
+      ...person('nvliu', 15, 29),
+      ...person('paopao', 38, 29),
+      ...person('zhuang', 56, 29),
+      ...person('xiaowo', 1, 34),
     ],
     // 朵朵高兴得一蹦一蹦的
-    flicker: [person('duoduo', 30, 35), person('duoduo', 30, 34)],
+    flicker: [person('duoduo', 29, 35), person('duoduo', 29, 34)],
   },
 } as const satisfies Record<string, WalkArt>
 

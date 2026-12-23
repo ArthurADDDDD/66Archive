@@ -1,0 +1,196 @@
+import type { Rect, WalkArt } from './walk-art'
+import type { WalkSound } from './walk-sound'
+
+/**
+ * 路边能碰的小东西：走过去、跳一下、点一下才动，动一下换一个样子；不配说明文字，认得的人自己会笑。
+ * 每件后面写着出处。拿不准的（没人认、找不到原话的）不放。
+ */
+const COLORS: Record<string, string> = {
+  K: '#241d33', W: '#fff6e6', T: '#c9a27a', D: '#a67f58', L: '#e6c8a2', N: '#2b2230', R: '#e0483e', B: '#7a5230', b: '#a9713f', c: '#c98d55',
+  P: '#fbeed6', p: '#d9c3a0', S: '#6f7799', s: '#a9b1c9', C: '#3f8fc4', y: '#ffc22e', G: '#5fae7d', g: '#8fdc7a', V: '#6b2f55', v: '#8d4672', h: '#d8a5c4', r: '#ff6b6b',
+}
+
+/** 字符画转成矩形：同一行里连着的同色格子并成一条 */
+function drawn(rows: readonly string[], dx = 0, dy = 0): Rect[] {
+  const out: Rect[] = []
+  rows.forEach((row, y) => {
+    for (let x = 0; x < row.length;) {
+      let end = x + 1
+      while (row[end] === row[x]) end++
+      if (row[x] !== '.') out.push([x + dx, y + dy, end - x, 1, COLORS[row[x]]])
+      x = end
+    }
+  })
+  return out
+}
+
+/** 悬着的门牌 */
+const plate = (face: string, edge: string): WalkArt => ({ w: 38, h: 14, rects: [[0, 0, 38, 14, '#241d33'], [1, 1, 36, 12, edge], [2, 2, 34, 10, face], [3, 3, 1, 1, edge], [34, 3, 1, 1, edge], [3, 10, 1, 1, edge], [34, 10, 1, 1, edge]] })
+
+/** 玩偶狗艾瑞克：浅棕的绒毛，耳朵耷拉着，大黑鼻子；第二张吐着长舌头 */
+const DOG_TOP = ['....TTTTTT....', '..TTTTTTTTTT..', 'DDTTTTTTTTTTDD', 'DDTTKTTTTKTTDD', 'DDTTKTTTTKTTDD', 'DDTLLNNNNLLTDD', 'DDLLLNNNNLLLDD']
+const dog = (tongue: boolean): WalkArt => ({
+  w: 14,
+  h: 14,
+  rects: drawn([...DOG_TOP, ...(tongue
+    ? ['.DLLLLNNLLLLD.', '..LLLRRRRLLL..', '...TTRRRRTT...', '..TTTRRRRTTT..', '..TLTTRRTTLT..', '..TLTTTTTTLT..', '...LLL..LLL...']
+    : ['.DLLLLNNLLLLD.', '..LLLNNNNLLL..', '...TTTTTTTT...', '..TTTTTTTTTT..', '..TLTTTTTTLT..', '..TLTTTTTTLT..', '...LLL..LLL...'])]),
+})
+
+/** 屏风一扇：木框，纸格子 */
+const leaf = (x: number, w: number): Rect[] => [
+  [x, 0, w, 34, '#7a5230'], [x + 1, 1, w - 2, 30, '#fbeed6'],
+  ...(w > 8 ? [x + 5, x + 9].map((at) => [at, 1, 1, 30, '#d9c3a0'] as Rect) : []),
+  ...[7, 13, 19, 25].map((y) => [x + 1, y, w - 2, 1, '#d9c3a0'] as Rect),
+]
+const DESK: readonly Rect[] = [
+  [6, 28, 34, 2, '#a9713f'], [8, 30, 2, 6, '#7a5230'], [36, 30, 2, 6, '#7a5230'],
+  [12, 14, 22, 12, '#241d33'], [13, 15, 20, 10, '#26326a'], [21, 26, 4, 2, '#241d33'], [15, 20, 16, 4, '#5fae7d'], [15, 17, 3, 2, '#fff6e6'], [24, 18, 3, 2, '#ffc22e'],
+]
+const screen = (open: boolean): WalkArt => ({
+  w: 46,
+  h: 36,
+  rects: open
+    ? [...leaf(0, 16), ...leaf(15, 16), ...leaf(30, 16), ...DESK, [11, 10, 6, 4, '#17131f'], [12, 11, 2, 2, '#8fe3ff'], [13, 14, 2, 1, '#17131f']]
+    : [...leaf(20, 6), ...leaf(26, 6), ...leaf(32, 6), ...DESK],
+  // 摄像头上那盏小灯：开播了
+  ...(open ? { flicker: [[[15, 11, 1, 1, '#ff6b6b']], [[15, 11, 1, 1, '#7a2a2a']]] as const } : {}),
+})
+
+/** 投币电话 */
+const phone = (up: boolean): WalkArt => ({
+  w: 18,
+  h: 31,
+  rects: [
+    [8, 18, 3, 13, '#6f7799'], [6, 29, 7, 2, '#6f7799'], [1, 1, 16, 17, '#e0483e'], [2, 0, 14, 1, '#e0483e'], [3, 3, 12, 13, '#fff6e6'], [3, 15, 12, 1, '#c9b99a'],
+    [7, 4, 7, 10, '#3f8fc4'], [8, 5, 5, 2, '#c9f0ff'], ...[8, 10, 12].flatMap((y) => [8, 10, 12].map((x) => [x, y, 1, 1, '#fff6e6'] as Rect)),
+    ...(up ? [[2, 1, 3, 2, '#241d33'], [3, 3, 1, 5, '#241d33'], [2, 8, 3, 2, '#241d33']] as Rect[] : [[4, 4, 2, 2, '#241d33'], [4, 6, 1, 6, '#241d33'], [4, 12, 2, 2, '#241d33']] as Rect[]),
+  ],
+})
+
+/** 书：竖着立在地上，封面各一样 */
+const book = (cover: string, dark: string, mark: readonly Rect[]): WalkArt => ({ w: 11, h: 14, rects: [[0, 0, 10, 14, dark], [2, 0, 8, 13, cover], [10, 1, 1, 12, '#fff6e6'], [2, 13, 9, 1, '#fff6e6'], ...mark] })
+
+/** 抽出来的那一本：往上抬两格，下面空着 */
+const lift = (art: WalkArt): WalkArt => ({ ...art, rects: [[1, art.h - 1, art.w - 1, 1, '#1b2142'], ...art.rects.map(([x, y, w, h, color]) => [x, y - 2, w, h, color] as Rect)] })
+
+/** 一捆甘蔗：啃一口矮一截 */
+function cane(bites: number): WalkArt {
+  const rects: Rect[] = []
+  const tall = [36, 26, 15, 0][bites]
+  ;[[3, 0], [9, 3], [15, 1]].forEach(([x, shorter], i) => {
+    const h = tall - shorter
+    if (h <= 0) return
+    const top = 40 - h
+    rects.push([x, top, 4, h, '#6b2f55'], [x, top, 1, h, '#8d4672'])
+    for (let y = 40 - 7 - i * 2; y > top + 1; y -= 8) rects.push([x, y, 4, 1, '#d8a5c4'])
+    if (bites) rects.push([x, top, 4, 1, '#fff6e6'], [x + 1, top + 1, 2, 1, '#eef4c8'])
+    else rects.push([x - 1, top - 3, 2, 4, '#5fae7d'], [x + 2, top - 2, 3, 2, '#8fdc7a'], [x + 4, top - 1, 2, 3, '#5fae7d'])
+  })
+  // 吐出来的渣
+  if (bites) for (let i = 0; i < bites * 4; i++) rects.push([1 + ((i * 7) % 20), 39 - (i % 5 === 4 ? 1 : 0), 2, 1, i % 2 ? '#fff6e6' : '#d9dba8'])
+  else rects.push([2, 27, 18, 2, '#e0483e'])
+  return { w: 22, h: 40, rects }
+}
+
+/** 挂着几块外号的木架子；`lit` 是正顶在她头上的那块 */
+const rack = (lit: number): WalkArt => ({
+  w: 44,
+  h: 42,
+  rects: [
+    [3, 0, 3, 42, '#7a5230'], [38, 0, 3, 42, '#7a5230'], [0, 1, 44, 3, '#a9713f'], [0, 1, 44, 1, '#c98d55'],
+    ...[0, 1, 2].flatMap((row) => [[10, 4 + row * 11, 1, 3, '#c9b99a'], [33, 4 + row * 11, 1, 3, '#c9b99a'], [4, 6 + row * 11, 36, 9, row === lit ? '#ffc22e' : '#fff6e6'], [4, 14 + row * 11, 36, 1, row === lit ? '#c98a1c' : '#c9b99a']] as Rect[]),
+  ],
+})
+
+export type WalkProp = {
+  id: string
+  /** 摆在哪一站的第几格（左边），离地几格 */
+  stop: string
+  spot: number
+  lift?: number
+  looks: readonly WalkArt[]
+  /** 写在它身上的字，SITE_COPY.texts 的 id。`look`：只有这个样子时才写 */
+  signs?: readonly { text: string; x: number; y: number; color: string; look?: number; plate?: true }[]
+  /** 走过去它自己先动几下 */
+  greets?: number
+  /** 动到头以后停在最后一个样子，不再从头来 */
+  stays?: true
+  /** 换到第几个样子时，她头顶亮出什么称号 */
+  ranks?: Readonly<Record<number, string>>
+  /** 同一层书架：打开一本，别的就合上 */
+  shelf?: string
+  /** 挡在路上，换到最后一个样子才让开 */
+  blocks?: true
+  /** 脚下的名字 */
+  name?: string
+  sound: WalkSound
+}
+
+/** 一台分屏的电视：先亮一边，再亮两边，最后中间那条线没了，两个小人站到一起 */
+const duo = (look: 0 | 1 | 2): WalkArt => {
+  const kid = (x: number, hair: Rect, shirt: string): Rect[] => [[x, 12, 4, 3, '#ffdcc4'], hair, [x, 15, 4, 4, shirt], [x, 19, 1, 2, '#3a4a86'], [x + 3, 19, 1, 2, '#3a4a86']]
+  const her = (x: number) => kid(x, [x - 1, 10, 6, 2, '#241d33'], '#ffc22e').concat([[x - 1, 12, 1, 4, '#241d33'], [x + 4, 12, 1, 4, '#241d33']])
+  const him = (x: number) => kid(x, [x, 10, 4, 2, '#241d33'], '#d9403c')
+  return {
+    w: 36,
+    h: 36,
+    rects: [
+      [0, 2, 36, 23, '#241d33'], [2, 4, 32, 19, look ? '#7fc4e8' : '#17131f'], [2, 4, look === 0 ? 16 : 32, 19, '#7fc4e8'], [2, 20, look === 0 ? 16 : 32, 3, '#5fae7d'],
+      ...(look === 2 ? [...her(12), ...him(19), [16, 5, 2, 1, '#ff6f83'], [19, 5, 2, 1, '#ff6f83'], [16, 6, 5, 1, '#ff6f83'], [17, 7, 3, 1, '#ff6f83'], [18, 8, 1, 1, '#ff6f83']] as Rect[] : [...her(8), ...(look ? him(25) : []), [17, 4, 2, 19, '#241d33']] as Rect[]),
+      // 柜子上两只手柄
+      [15, 25, 6, 2, '#241d33'], [2, 27, 32, 3, '#c98d55'], [4, 30, 3, 6, '#7a5230'], [29, 30, 3, 6, '#7a5230'],
+      [8, 25, 6, 2, '#ffc22e'], [22, 25, 6, 2, look ? '#ff6f83' : '#6f7799'],
+    ],
+  }
+}
+
+export const PROPS: readonly WalkProp[] = [
+  // 《66小百科》BV1x54y1V7Qk 1:37 她自己讲的：注册的时候「女流」被人占了，才有了后面的 66
+  {
+    id: 'plate', stop: 'door-156277', spot: -34, lift: 28, greets: 2, stays: true, sound: 'dress',
+    looks: [plate('#fff6e6', '#c9b99a'), plate('#ff6b6b', '#a8323c'), plate('#ffc22e', '#c98a1c')],
+    signs: [
+      { text: 'home-walk-plate-name', x: 19, y: 4, color: '#241d33', look: 0 },
+      { text: 'home-walk-plate-taken', x: 19, y: 4, color: '#fff6e6', look: 1 },
+      { text: 'home-walk-plate-66', x: 19, y: 4, color: '#241d33', look: 2 },
+    ],
+  },
+  // 不露脸的那段日子，镜头里只有手和它：画廊 2015.01.26、01.27 几张
+  { id: 'eric', stop: 'door-156277', spot: 41, looks: [dog(false), dog(true)], greets: 1, sound: 'slime', name: 'home-walk-name-eric' },
+  // 开播前先聊一会儿天，大家管这叫「聊10块钱的」——按时长收费的年代，10 块钱能聊很久。2017 年的录像里这一段就叫这个名字
+  { id: 'phone', stop: 'xinling-first', spot: -34, looks: [phone(false), phone(true)], greets: 1, sound: 'coin', signs: [{ text: 'home-walk-phone', x: 9, y: -11, color: '#fff6e6', plate: true }] },
+  // BV1EfzQBGEP4 0:59：摄像头往显示器左上角一挂，身后一个屏风就开播
+  { id: 'screen', stop: 'xinling-first', spot: 66, looks: [screen(false), screen(true)], greets: 1, stays: true, sound: 'drawer' },
+  // 「我推荐你读……」：BV12Y411F7WZ，同一条推荐被水友刷了四千遍
+  { id: 'book-solitude', stop: 'dazhou-mc', spot: 119, looks: [book('#5fae7d', '#3a7a55', [[4, 4, 2, 2, '#ffc22e'], [7, 4, 2, 2, '#ffc22e'], [6, 5, 1, 3, '#241d33'], [4, 7, 1, 1, '#ffc22e'], [8, 7, 1, 1, '#ffc22e']]), lift(book('#5fae7d', '#3a7a55', [[4, 4, 2, 2, '#ffc22e'], [7, 4, 2, 2, '#ffc22e'], [6, 5, 1, 3, '#241d33'], [4, 7, 1, 1, '#ffc22e'], [8, 7, 1, 1, '#ffc22e']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-1', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
+  { id: 'book-city', stop: 'dazhou-mc', spot: 132, looks: [book('#3f8fc4', '#26648f', [[3, 7, 2, 4, '#fff6e6'], [5, 4, 2, 7, '#c9f0ff'], [7, 6, 2, 5, '#fff6e6']]), lift(book('#3f8fc4', '#26648f', [[3, 7, 2, 4, '#fff6e6'], [5, 4, 2, 7, '#c9f0ff'], [7, 6, 2, 5, '#fff6e6']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-2', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
+  { id: 'book-death-life', stop: 'dazhou-mc', spot: 145, looks: [book('#e0483e', '#a8323c', [[4, 3, 4, 1, '#fff6e6'], [4, 5, 4, 1, '#fff6e6'], [5, 7, 2, 4, '#241d33'], [4, 11, 4, 1, '#241d33']]), lift(book('#e0483e', '#a8323c', [[4, 3, 4, 1, '#fff6e6'], [4, 5, 4, 1, '#fff6e6'], [5, 7, 2, 4, '#241d33'], [4, 11, 4, 1, '#241d33']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-3', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
+  // 甘蔗精：2018.02.22 那场直播 1:30:18 起，她啃了一根甘蔗。挡在路上，跳三下啃完才过得去
+  {
+    id: 'cane', stop: 'zhushi-ji', spot: 290, looks: [cane(0), cane(1), cane(2), cane(3)], sound: 'land', ranks: { 3: 'home-walk-rank-cane' }, blocks: true,
+  },
+  // 领证前一年半，两个人一起玩过《双人成行》（2021-03-29～30，条目 2021-03-29-live-01）：分屏两边各一个，最后走到一块儿。
+  // 牌子上的字是本站第三幕的标题，拿游戏名开的玩笑；没查到她自己说过，别写成她的话
+  {
+    id: 'two-player', stop: 'kemu-2', spot: 84, looks: [duo(0), duo(1), duo(2)], greets: 2, stays: true, sound: 'join',
+    signs: [{ text: 'home-walk-two', x: 18, y: -5, color: '#fff6e6', plate: true, look: 2 }],
+  },
+  // 《66小百科》里她自己念的几个外号；石狮子和甘蔗精在旁边各有一处
+  {
+    id: 'rack', stop: 'shishizi', spot: 58, looks: [rack(-1), rack(0), rack(1), rack(2)], sound: 'dress',
+    ranks: { 1: 'home-walk-rank-mop', 2: 'home-walk-rank-jinyue', 3: 'home-walk-rank-chip' },
+    signs: [
+      { text: 'home-walk-rank-mop', x: 22, y: 6, color: '#241d33' },
+      { text: 'home-walk-rank-jinyue', x: 22, y: 17, color: '#241d33' },
+      { text: 'home-walk-rank-chip', x: 22, y: 28, color: '#241d33' },
+    ],
+  },
+]
+
+/** 壮壮在枫树下加入的时候，她头顶的名字被改成了这个：BV1zuZnY6E2E 2:49，壮壮帮她玩过号以后说要改的 */
+export const BROTHER_RANK = 'home-walk-rank-brother'
+
+/** 下一个样子 */
+export const nextLook = (prop: WalkProp, look: number): number => (look + 1 < prop.looks.length ? look + 1 : prop.stays ? look : 0)
+

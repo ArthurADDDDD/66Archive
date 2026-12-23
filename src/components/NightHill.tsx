@@ -1,0 +1,211 @@
+'use client'
+
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { eraColors } from '@/config/site'
+import { APRICOT, BALLOON, FALLEN, FISHBALL, PETALS } from '@/lib/hill-art'
+import { useHillPlay } from '@/lib/use-hill-play'
+import { drawSprite, spriteSize, type SpriteName } from '@/lib/pixel-art'
+import { slimeKing, slimeSmall, type SlimeColor } from '@/lib/walk-slimes'
+import { playWalkSound } from '@/lib/walk-sound'
+import { useSiteTexts } from './LiveContentProvider'
+import { PixelArt } from './PixelArt'
+import { WalkPhotoWall } from './WalkPhotoWall'
+
+const OUTLINE = '#fff6e6'
+/** 三口之家在中间，壮壮在旁边，小涡挨着姐姐；数字是离正中几格 */
+const FAMILY: readonly (readonly [who: SpriteName, at: number])[] = [['paopao', -50], ['duoduo', -35], ['nvliu', -25], ['xiaowo', -11], ['zhuang', 3]]
+
+const quiet = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const hop = (node: Element | null | undefined, delay = 0) => {
+  if (!node || quiet()) return
+  node.animate([
+    { transform: 'translateY(0)', easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)' },
+    { transform: 'translateY(calc(var(--u) * -9))', easing: 'cubic-bezier(0.6, 0, 0.8, 0.3)' },
+    { transform: 'translateY(0)' },
+  ], { duration: 460, delay })
+}
+
+const KING = { w: 36, h: 29, rects: slimeKing().map(([x, y, w, h, color]) => [x + 1, y + 1, w, h, color] as const) }
+
+/** 出口：夜里的山坡，一家人站着看天，照片在天上拼成她的名字。 */
+export function NightHill({ slimes, docked, onLeave, onDown }: { slimes: readonly SlimeColor[]; docked: boolean; onLeave: (again: boolean) => void; onDown: () => void }) {
+  const t = useSiteTexts()
+  const groupRef = useRef<HTMLDivElement>(null)
+  const cheer = useCallback(() => groupRef.current?.querySelectorAll('[data-hop]').forEach((node, i) => hop(node, i * 70)), [])
+  useEffect(() => {
+    playWalkSound('ending')
+    cheer()
+  }, [cheer])
+  useEffect(() => {
+    // 留在页面里以后，空格还给网页翻页
+    if (docked) return
+    const down = (event: KeyboardEvent) => {
+      if (event.key !== ' ' || (event.target instanceof HTMLElement && event.target.closest('button, a'))) return
+      event.preventDefault()
+      playWalkSound('jump')
+      cheer()
+    }
+    window.addEventListener('keydown', down)
+    return () => window.removeEventListener('keydown', down)
+  }, [cheer, docked])
+  const { root: hillRef, line, heart, meow } = useHillPlay(OUTLINE)
+  // 到了最后一幕就能往下滑回网页：滚轮、手指、↓ 都行
+  useEffect(() => {
+    const hill = hillRef.current
+    if (!hill || docked) return
+    let gone = false
+    const go = () => { if (!gone) { gone = true; onDown() } }
+    // 刚才在隧道里就是用滚轮飞的：等那一阵停了，再滚才算
+    let last = performance.now()
+    let armed = false
+    let rolled = 0
+    const wheel = (event: WheelEvent) => {
+      const now = performance.now()
+      if (now - last > 280) { armed = true; rolled = 0 }
+      last = now
+      if (!armed || event.defaultPrevented || event.ctrlKey || event.metaKey) return
+      rolled = Math.max(0, rolled + event.deltaY * (event.deltaMode === 1 ? 16 : 1))
+      if (rolled > 50) go()
+    }
+    // 手指按在照片上是在看照片（照片墙会自己接住），按在别处往上划才是往下滚
+    let from: number | null = null
+    const touch = (event: TouchEvent) => { from = event.defaultPrevented || event.touches.length !== 1 ? null : event.touches[0].clientY }
+    const move = (event: TouchEvent) => { if (from !== null && from - event.touches[0].clientY > 48) go() }
+    const key = (event: KeyboardEvent) => { if (event.key === 'ArrowDown' || event.key === 'PageDown') { event.preventDefault(); go() } }
+    hill.addEventListener('wheel', wheel, { passive: true })
+    hill.addEventListener('touchstart', touch, { passive: true })
+    hill.addEventListener('touchmove', move, { passive: true })
+    window.addEventListener('keydown', key)
+    return () => {
+      hill.removeEventListener('wheel', wheel)
+      hill.removeEventListener('touchstart', touch)
+      hill.removeEventListener('touchmove', move)
+      window.removeEventListener('keydown', key)
+    }
+  }, [docked, hillRef, onDown])
+  const poke = (event: { currentTarget: Element }, sound: 'jump' | 'slime') => { playWalkSound(sound); hop(event.currentTarget) }
+  return (
+    <div ref={hillRef} className="hill">
+      <svg aria-hidden className="hill__stars" shapeRendering="crispEdges" viewBox="0 0 240 100" preserveAspectRatio="xMidYMin slice">
+        {Array.from({ length: 46 }, (_, i) => <rect key={i} x={(i * 53) % 240} y={(i * 29 + (i % 5) * 7) % 96} width="1" height="1" fill={i % 4 ? '#8ea0e6' : '#ffe3a3'} />)}
+      </svg>
+      <div className="hill__sky"><WalkPhotoWall /></div>
+      <svg aria-hidden className="hill__far" shapeRendering="crispEdges" viewBox="0 0 480 34">{FAR_HILLS}</svg>
+      <Balloon />
+      <svg aria-hidden className="hill__near" shapeRendering="crispEdges" viewBox="0 0 480 16">{NEAR_HILL}</svg>
+      <div ref={groupRef} className="hill__stand">
+        <Apricot />
+        <PixelArt name="timeDeskOpen" className="hill__thing max-sm:hidden" style={at(66)} />
+        <PixelArt name="lamp" className="hill__thing max-sm:hidden" style={at(-130)} />
+        <PixelArt name="slimeJar" className="hill__thing max-sm:hidden" style={at(120)} />
+        <PixelArt name="grass" className="hill__thing" style={at(-58)} />
+        <PixelArt name="grass" className="hill__thing" style={at(56)} />
+        <button type="button" tabIndex={-1} aria-hidden data-hop className="hill__thing" style={at(19)} onClick={(event) => poke(event, 'slime')}><PixelArt art={KING} /></button>
+        {FAMILY.map(([who, x]) => (
+          <button
+            key={who}
+            type="button"
+            tabIndex={-1}
+            aria-hidden
+            data-hop
+            data-who={who}
+            className="hill__thing hill__person"
+            style={at(x)}
+            onClick={(event) => {
+              // 点朵朵或者小涡：她指一下，它叫一声；正跑着去叼鱼丸就不打断它
+              if ((who === 'duoduo' || who === 'xiaowo') && meow()) return
+              if (!event.currentTarget.dataset.front) poke(event, 'jump')
+            }}
+          >
+            <Walker who={who} />
+            {who === 'xiaowo' && <PixelArt art={FISHBALL} className="hill__mouthful" />}
+            {who === 'duoduo' && heart > 0 && <PixelArt key={heart} art={HEART} className="hill__heart" />}
+            {line?.who === who && <span className="walk__say">{[...t(line.id)].map((char, i) => <span key={i} style={{ animationDelay: `${i * 70}ms` }}>{char}</span>)}</span>}
+          </button>
+        ))}
+        <i data-ball aria-hidden className="hill__ball"><PixelArt art={FISHBALL} /></i>
+        {slimes.map((color, i) => (
+          <button key={i} type="button" tabIndex={-1} aria-hidden data-hop className="hill__thing hill__thing--front" style={at(-58 + ((i * 29 + 6) % 112))} onClick={(event) => poke(event, 'slime')}>
+            <PixelArt art={{ w: 12, h: 10, rects: slimeSmall(color) }} />
+          </button>
+        ))}
+      </div>
+      <div className="hill__foot">
+        <button type="button" className="px-btn" onClick={() => onLeave(true)}>{t('home-trip-again')}</button>
+        <button type="button" className="hill__down" aria-label={t('home-trip-down')} onClick={onDown}>▼</button>
+      </div>
+    </div>
+  )
+}
+
+const HEART = { w: 7, h: 6, rects: [[1, 0, 2, 1, '#ff6f83'], [4, 0, 2, 1, '#ff6f83'], [0, 1, 7, 2, '#ff6f83'], [1, 3, 5, 1, '#ff6f83'], [2, 4, 3, 1, '#ff6f83'], [3, 5, 1, 1, '#ff6f83'], [1, 1, 1, 1, '#ffd0d8']] } as const
+
+/** 一只发光的气球，从山后头慢慢升上来，灯一颗一颗亮；点一下换个颜色 */
+const TINTS = ['blue', 'pink', 'gold', 'green'] as const
+function Balloon() {
+  const [tint, setTint] = useState(0)
+  return (
+    <button type="button" tabIndex={-1} aria-hidden className="hill__balloon" data-tint={TINTS[tint % TINTS.length]} onClick={() => { playWalkSound('dress'); setTint((n) => n + 1) }}>
+      <svg shapeRendering="crispEdges" viewBox={`0 0 ${BALLOON.w} ${BALLOON.h}`}>
+        <g fill="#dfe6ff" opacity="0.16">{BALLOON.glass.map(([x, y, w, h]) => <rect key={y} x={x} y={y} width={w} height={h} />)}</g>
+        <g fill="#c9d4ff">{BALLOON.shell.map(([x, y, w, h]) => <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} />)}</g>
+        <g key={tint}>{BALLOON.lights.map(([x, y], i) => <rect key={i} x={x} y={y} width="1" height="1" className={i % 3 === 1 ? 'hill__led hill__led--b' : 'hill__led'} style={{ animationDelay: `${(tint ? 0 : 5200) + i * (tint ? 45 : 190)}ms` }} />)}</g>
+      </svg>
+    </button>
+  )
+}
+
+/** 奶奶院子里那棵杏树，一直开着花 */
+function Apricot() {
+  return (
+    <div aria-hidden className="hill__tree">
+      <PixelArt art={APRICOT} />
+      <svg className="hill__fallen" shapeRendering="crispEdges" viewBox="0 0 74 4">
+        {FALLEN.map(([x, y], i) => <rect key={x} x={x} y={y} width="2" height="1" fill={i % 3 ? '#ffc9d6' : '#fff1f3'} />)}
+      </svg>
+      {PETALS.map((petal) => (
+        <i
+          key={petal.x}
+          className={petal.blush ? 'hill__petal hill__petal--blush' : 'hill__petal'}
+          style={{ left: `calc(var(--u) * ${petal.x})`, top: `calc(var(--u) * ${petal.y})`, '--drift': petal.drift, '--drop': APRICOT.h - petal.y, animationDuration: `${petal.fall}s`, animationDelay: `-${petal.wait}s` } as CSSProperties}
+        />
+      ))}
+    </div>
+  )
+}
+
+/** 离正中几格 */
+const at = (cells: number): CSSProperties => ({ left: `calc(50% + var(--u) * ${cells})` })
+
+/** 一级一级的山坡，480 格宽，居中放 */
+const slope = (height: (x: number) => number, bottom: number, step: number) => {
+  let d = ''
+  for (let x = 0; x < 480; x += step) { const h = Math.round(height(x)); d += `M${x} ${bottom - h}h${step}v${h}h-${step}z` }
+  return d
+}
+const FAR_HILLS = (
+  <>
+    <path fill="#2f3b86" d={slope((x) => 17 + 9 * Math.sin(x * 0.031 + 1) + 5 * Math.sin(x * 0.083), 34, 4)} />
+    <path fill="#28547a" d={slope((x) => 9 + 6 * Math.sin(x * 0.026 + 3.6) + 2 * Math.sin(x * 0.09), 34, 4)} />
+    {/* 山脚下的几盏灯 */}
+    {[62, 71, 96, 133, 141, 338, 352, 389, 398, 421].map((x, i) => <rect key={x} x={x} y={27 + (i % 3) * 2} width="1" height="2" fill={eraColors.video} />)}
+  </>
+)
+const MOUND = (x: number) => 12 - ((x - 240) / 74) ** 2 * 1.6
+const NEAR_HILL = (
+  <>
+    <path fill="#5fae7d" d={slope((x) => Math.max(1, MOUND(x)), 16, 6)} />
+    <path fill="#3f8a63" d={slope((x) => Math.max(0, MOUND(x) - 2), 16, 6)} />
+  </>
+)
+
+function Walker({ who }: { who: SpriteName }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  const size = spriteSize(who)
+  useEffect(() => {
+    const ctx = ref.current?.getContext('2d')
+    if (ctx) drawSprite(ctx, who, 'stand', OUTLINE)
+  }, [who])
+  return <canvas ref={ref} width={size.w} height={size.h} className="block [image-rendering:pixelated]" style={{ width: `calc(var(--u) * ${size.w})`, height: `calc(var(--u) * ${size.h})` }} />
+}

@@ -95,7 +95,7 @@ export default async function HomePage() {
 
   // 首屏那条路：一路遇到的是大事件里具体的几件事，不带任何场次与总数。
   const acts = resolveStoryActs(ds, timeline)
-  const eraColor = (beat: ResolvedBeat) => {
+  const eraColor = (beat: Pick<ResolvedBeat, 'date' | 'storyYear'>) => {
     const year = beat.storyYear ?? Number(beat.date.slice(0, 4))
     return CHRONICLE_ERAS.find((era) => era.id === eraOfYear(year))!.color
   }

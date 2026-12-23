@@ -11,6 +11,8 @@ export interface WalkProgress {
   found: string[]
   trophy: boolean
   stone: 'in' | 'due' | 'out'
+  /** 正穿着哪个皮套 */
+  skin?: string
 }
 
 /** 刷新这件事一次载入只算一回，之后在站内来回走照样接着上次 */
@@ -26,7 +28,7 @@ export function parseWalkProgress(raw: string | null): WalkProgress | null {
     if (!Array.isArray(value.read) || !value.read.every((item) => Number.isInteger(item))) return null
     if (!strings(value.heard) || !strings(value.found)) return null
     if (value.stone !== 'in' && value.stone !== 'due' && value.stone !== 'out') return null
-    return { x: value.x, read: value.read, heard: value.heard, found: value.found, trophy: value.trophy === true, stone: value.stone }
+    return { x: value.x, read: value.read, heard: value.heard, found: value.found, trophy: value.trophy === true, stone: value.stone, ...(typeof value.skin === 'string' ? { skin: value.skin } : {}) }
   } catch {
     return null
   }

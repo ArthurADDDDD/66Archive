@@ -9,12 +9,23 @@ import type { WalkArtName } from './walk-art'
 
 /**
  * 半路上加入的家人：没走到之前在自己的位置上等，她走到 `join` 就跟上来，从此一直跟着，往回走也跟着。
- * `spot`、`join` 相对那一站，`lift` 是离地几格。壮壮在枫树下等着组队，最后四个人一起走到头。
+ * `spot`、`join` 相对那一站，`lift` 是离地几格。壮壮在枫树下等着组队，最后一家人一起走到头。
+ * 排在后面的挨她更近：小涡写在最后，谁加入都挤不走它。
  */
 export const FAMILY: readonly { who: SpriteName; stop: string; spot: number; lift: number; join: number }[] = [
   { who: 'paopao', stop: 'double-mode', spot: 30, lift: 0, join: -14 },
   { who: 'duoduo', stop: 'duoduo-lail', spot: 27.5, lift: 11, join: -14 },
   { who: 'zhuang', stop: 'back-maple', spot: 76, lift: 0, join: 58 },
+  { who: 'xiaowo', stop: 'shishizi', spot: 153, lift: 4, join: 134 },
+]
+
+/**
+ * 谁哪天第一次出现在直播间：头顶一颗星、一个日子、一句话，人走了牌子还在。
+ * `lift` 是字离地几格。日期出自画廊「首次入镜」那几张：BV1Ls411b7dG P3 56:43、BV1MW411G7H4 1:02。
+ */
+export const DEBUTS: readonly { stop: string; spot: number; lift: number; date: string; text: string }[] = [
+  { stop: 'brother-first', spot: 48, lift: 20, date: '2016.10.03', text: 'home-walk-debut-zhuang' },
+  { stop: 'shishizi', spot: 162, lift: 21, date: '2018.05.04', text: 'home-walk-debut-wo' },
 ]
 
 /** 陪她走一段的人：在 `spot` 等着，她走过去就跟上来（往回走也跟着），一直送到 `until` 才留下（相对那一站）。 */
@@ -22,23 +33,39 @@ export const ESCORTS: readonly { who: SpriteName; stop: string; spot: number; un
   { who: 'zhuangGrey', stop: 'zhushi-ji', spot: 17, until: 226 },
 ]
 
-/** 路上才会遇见的人：她往前走过 `appear` 才出来，走到跟前碰上了才开口（台词在 LINES 里按人名找）。 */
-export const MEETS: readonly { who: SpriteName; stop: string; spot: number; appear: number }[] = [
+/** 路上才会遇见的人：她往前走过 `appear` 才出来（不写就一直在那儿），走到跟前碰上了才开口（台词在 LINES 里按人名找）。 */
+export const MEETS: readonly { who: SpriteName; stop: string; spot: number; appear?: number }[] = [
+  { who: 'tutor', stop: 'dazhou-mc', spot: 108 },
   { who: 'doctor', stop: 'zhushi-ji', spot: 242, appear: 140 },
 ]
 
-/** 有些站后面的路要长一点。单位是格。带着疼得走不动的壮壮，到大夫跟前要三四秒。 */
-export const EXTRA_ROAD: Record<string, number> = { 'zhushi-ji': 184 }
+/** 有些站后面的路要长一点，给路边的东西（walk-props）腾地方。单位是格。带着疼得走不动的壮壮，到大夫跟前要三四秒。 */
+export const EXTRA_ROAD: Record<string, number> = { 'journey-video-2013': 34, 'door-156277': 44, 'xinling-first': 60, 'dazhou-mc': 96, 'zhushi-ji': 236, shishizi: 106, 'kemu-2': 56 }
 
 /**
  * 加长的那段路上摆什么（`spot` 相对那一站）。《结石记》里跑了两家：先去急诊，碎石机坏了，再转去碎石中心，大夫在第二家。
- * `sign` 是写在上面的字，SITE_COPY.texts 的 id；`dx`、`dy` 从这件东西的左上角算。
+ * `sign` 是写在上面的字，SITE_COPY.texts 的 id；`dx`、`dy` 从这件东西的左上角算。`drives`：她走过来的时候往前开多少格。
  */
-export const ROADSIDE: Record<string, readonly { art: WalkArtName; spot: number; signs?: readonly { text: string; dx: number; dy: number; color: string }[] }[]> = {
+export const ROADSIDE: Record<string, readonly { art: WalkArtName; spot: number; drives?: number; signs?: readonly { text: string; dx: number; dy: number; color: string }[] }[]> = {
+  'xinling-first': [
+    { art: 'lamp', spot: 52 },
+    { art: 'grass', spot: 118 },
+  ],
+  'dazhou-mc': [
+    { art: 'grass', spot: 63 },
+    { art: 'lamp', spot: 74 },
+    { art: 'grass', spot: 166 },
+  ],
+  shishizi: [
+    { art: 'lamp', spot: 42 },
+    { art: 'catBed', spot: 139 },
+    { art: 'grass', spot: 131 },
+    { art: 'grass', spot: 188 },
+  ],
   'zhushi-ji': [
     { art: 'grass', spot: 50 },
-    { art: 'hospital', spot: 58, signs: [{ text: 'home-walk-hospital', dx: 23, dy: 0, color: '#ff6b6b' }, { text: 'home-walk-emergency', dx: 84, dy: 28, color: '#fff6e6' }] },
-    { art: 'ambulance', spot: 64 },
+    { art: 'hospital', spot: 58, signs: [{ text: 'home-walk-roof-hospital', dx: 47, dy: 0, color: '#ff6b6b' }, { text: 'home-walk-emergency', dx: 84, dy: 28, color: '#fff6e6' }] },
+    { art: 'ambulance', spot: 64, drives: 101 },
     { art: 'lamp', spot: 179 },
     { art: 'grass', spot: 190 },
     { art: 'stoneCenter', spot: 201, signs: [{ text: 'home-walk-stone-center', dx: 7, dy: 0, color: '#ffc22e' }] },
@@ -50,10 +77,16 @@ export const ROADSIDE: Record<string, readonly { art: WalkArtName; spot: number;
 export const SLIMES: Record<string, { art: Extract<WalkArtName, `slime${string}`>; spot: number }> = {
   'door-156277': { art: 'slimeBlue', spot: 57 },
   'darksouls-3': { art: 'slimeTower', spot: 55 },
-  shishizi: { art: 'slimePlush', spot: 52 },
+  shishizi: { art: 'slimePlush', spot: 107 },
   'see-you-around': { art: 'slimeAsleep', spot: 57 },
   'back-again': { art: 'slimeCoral', spot: 57 },
 }
+
+/**
+ * 彩蛋：半空一只问号箱，要自己跳起来顶到才换皮套，顶一下换一个，轮完变回她自己；不给提示。
+ * 摆在领证和熄灯之间——她挂皮套是 2023 年 9 月到 10 月。`spot` 相对那一站，`lift` 是箱底离地几格（她站着的头顶是 17）。
+ */
+export const SKIN_BOX = { stop: 'double-mode', spot: 59, lift: 29 } as const
 
 /**
  * 每一站的招牌。字都出自大事件那张卡的原文；门牌上本来就写着房间号的、花门上挂着 2P 的，不再另挂一块。
@@ -80,7 +113,9 @@ export const NAMES: Partial<Record<SpriteName, string>> = {
   duoduo: 'home-walk-name-duoduo',
   zhuang: 'home-walk-name-zhuang',
   zhuangGrey: 'home-walk-name-zhuang',
-  doctor: 'home-walk-name-doctor',
+  doctor: 'home-walk-name-dr',
+  tutor: 'home-walk-name-tutor',
+  xiaowo: 'home-walk-name-wo',
 }
 
 /**
@@ -111,6 +146,11 @@ export const LINES: Record<string, readonly WalkLine[]> = {
   'double-mode': [{ who: 'paopao', text: 'home-walk-say-honest', voice: VOICES.honest }],
   'see-you-around': [{ who: 'nvliu', text: 'home-walk-say-bye' }],
   'duoduo-lail': [{ who: 'duoduo', mark: '♥' }],
+  // 「我推荐你读……」：2017.11，BV12Y411F7WZ
+  // 只说一句，不拦路；是哪三本，自己去点书
+  tutor: [{ who: 'tutor', text: 'home-walk-say-read' }],
+  // 点小涡，它应一声
+  xiaowo: [{ who: 'xiaowo', text: 'home-walk-say-meow' }],
 }
 
 /** 有原声的那几处：走到跟前要停下来，点一下才说，听完才能接着走。 */
@@ -127,7 +167,7 @@ const COLORS: Record<string, string> = {
 }
 
 /** 每一站跳出来的东西，8×8。 */
-export const FINDS: Record<Exclude<WalkArtName, 'sign' | 'hospital' | 'ambulance' | 'stoneCenter' | 'waterDesk' | 'lamp' | 'lampDark' | 'tree' | 'grass' | 'timeDesk' | 'timeDeskOpen' | `slime${string}`>, readonly string[]> = {
+export const FINDS: Record<Exclude<WalkArtName, 'sign' | 'skinBox' | 'catBed' | 'star' | 'hospital' | 'ambulance' | 'stoneCenter' | 'waterDesk' | 'lamp' | 'lampDark' | 'tree' | 'grass' | 'timeDesk' | 'timeDeskOpen' | `slime${string}`>, readonly string[]> = {
   // 一盘录好的带子
   desk: ['........', 'BBBBBBBB', 'BwwwwwwB', 'BwkwwkwB', 'BwwwwwwB', 'BBssssBB', 'BsssssSB', '........'],
   // 《风之旅人》的红围巾

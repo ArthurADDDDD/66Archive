@@ -556,7 +556,7 @@ body {
 }
 
 /* 牌子在的时候，头顶那个「这是你」的箭头先让开 */
-.walk__person--you:has(.walk__tap) .walk__body::before {
+.walk__person--you:has(.walk__tap, .walk__rank) .walk__body::before {
   display: none;
 }
 
@@ -590,6 +590,83 @@ body {
   bottom: calc(var(--u) * 9 - 1em);
 }
 
+/* 第一次出现在直播间的那天：一颗一上一下的星，下面是日子和名字 */
+.walk__debut {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  transform: translateX(-50%);
+  font-family: theme('fontFamily.sign');
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(var(--c-ink));
+  pointer-events: none;
+}
+
+.walk__debut b {
+  font-weight: 400;
+  color: rgb(var(--facade-video));
+}
+
+.walk__debut > :first-child {
+  margin-bottom: var(--u);
+  animation: px-bob 0.8s steps(1) infinite;
+}
+
+/* 头顶的称号 */
+.walk__rank {
+  position: absolute;
+  bottom: calc(100% + var(--u) * 2);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: theme('fontFamily.sign');
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(var(--facade-video));
+  pointer-events: none;
+}
+
+/* 跟上来的家人：名字只在刚加入、被点到时亮一会儿，挤在一起时不会连成一串 */
+.walk__person--mate .walk__name {
+  opacity: 0;
+}
+
+.walk__person--mate[data-named] .walk__name {
+  opacity: 1;
+}
+
+/* 路边碰得动的小东西 */
+.walk__prop > svg {
+  transform-origin: 50% 100%;
+}
+
+/* 甘蔗啃完了才出现，让开她头顶的称号；再高手机上就出了那条路 */
+/* 救护车：她走过来就往前开，去下一家等着 */
+.walk__thing[data-drives] {
+  transition: transform 3.6s steps(90);
+}
+
+.walk__thing[data-drives][data-gone] {
+  transform: translateX(calc(var(--u) * var(--drives)));
+}
+
+/* 壮壮疼得隔一会儿抖一下，石头掉出来就好了 */
+.home-play:not([data-stone='out']) .walk__person[data-who='zhuangGrey'] canvas {
+  animation: walk-ache 2.2s steps(1) infinite;
+}
+
+@keyframes walk-ache {
+  76%, 84%, 92% {
+    transform: translateX(calc(var(--u) * -0.5));
+  }
+  80%, 88%, 96% {
+    transform: translateX(calc(var(--u) * 0.5));
+  }
+}
+
 /* 头顶的箭头：告诉你哪个是「你」。 */
 .walk__person--you .walk__body::before {
   content: '';
@@ -613,8 +690,9 @@ body {
   padding: 0.4375rem 0.625rem 0.5rem;
   font-family: theme('fontFamily.sign');
   font-size: 1.125rem;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.2;
+  width: max-content;
+  max-width: 12.5em;
   color: rgb(22 31 66);
   background: rgb(var(--c-ink));
   box-shadow: 0 -3px 0 rgb(var(--c-ink)), 0 3px 0 rgb(var(--c-ink)), 3px 0 0 rgb(var(--c-ink)), -3px 0 0 rgb(var(--c-ink));
@@ -642,6 +720,43 @@ body {
 }
 
 /* 从东西里跳出来的那一件：弹起来，停一下，没了。 */
+.walk__box {
+  animation: walk-box 1.6s steps(1) infinite;
+}
+
+@keyframes walk-box {
+  50% {
+    translate: 0 var(--u);
+  }
+}
+
+/* 换皮套的那一下：八颗方块往外蹦 */
+.walk__flash {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: calc(var(--u) * 2);
+  height: calc(var(--u) * 2);
+  margin-left: calc(var(--u) * -1);
+  pointer-events: none;
+  animation: walk-flash 420ms steps(1) both;
+}
+
+@keyframes walk-flash {
+  0% {
+    box-shadow: calc(var(--u) * 6) calc(var(--u) * -6) #fff6e6, calc(var(--u) * -6) calc(var(--u) * -6) #ffc22e, calc(var(--u) * 6) calc(var(--u) * 6) #ff8fb0, calc(var(--u) * -6) calc(var(--u) * 6) #6cc7e8;
+  }
+  35% {
+    box-shadow: calc(var(--u) * 10) calc(var(--u) * -9) #fff6e6, calc(var(--u) * -10) calc(var(--u) * -9) #ffc22e, calc(var(--u) * 10) calc(var(--u) * 7) #ff8fb0, calc(var(--u) * -10) calc(var(--u) * 7) #6cc7e8, 0 calc(var(--u) * -14) #6cc7e8, calc(var(--u) * 12) 0 #ffc22e, calc(var(--u) * -12) 0 #ff8fb0;
+  }
+  70% {
+    box-shadow: calc(var(--u) * 13) calc(var(--u) * -12) #fff6e6, calc(var(--u) * -13) calc(var(--u) * -12) #ffc22e, 0 calc(var(--u) * -18) #6cc7e8;
+  }
+  100% {
+    box-shadow: none;
+  }
+}
+
 .walk__pop {
   position: absolute;
   bottom: calc(100% + var(--u));
@@ -673,12 +788,11 @@ body {
   z-index: 4;
   display: flex;
   gap: 5px;
-  pointer-events: none;
 }
 
 .walk__bag [data-got='false'] {
-  filter: brightness(0) invert(0.34) sepia(1) hue-rotate(195deg) saturate(2);
-  opacity: 0.45;
+  filter: brightness(0) invert(0.62) sepia(1) hue-rotate(195deg) saturate(1.4);
+  opacity: 0.6;
 }
 
 .walk__bag [data-got='true'] {
@@ -694,6 +808,137 @@ body {
 /* 第一次到一站：下面那段话读得差不多了，「往前走」底下的格子才走满 */
 .walk__next {
   position: relative;
+}
+
+/* 按键有两套：鼠标一套（往前走一站一站走），手指一套（按着走、松手停）。看主要用什么指，只显示一套。 */
+.walk-pad,
+.walk-key.walk-key {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .walk-mouse.walk-mouse {
+    display: none;
+  }
+
+  /* 路面不能拖着走，上下划照样翻页 */
+  .walk__scroller {
+    overflow-x: hidden;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .walk-pad {
+    display: flex;
+    gap: 10px;
+    touch-action: none;
+  }
+
+  .walk-pad,
+  .walk-key {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .walk-pad > .px-btn,
+  .walk-key {
+    min-height: 3.25rem;
+    padding: 0;
+  }
+
+  .walk-pad > .px-btn {
+    width: clamp(2.875rem, 14.5vw, 4rem);
+  }
+
+  .walk-key.walk-key {
+    display: inline-flex;
+    width: clamp(5rem, 25vw, 7rem);
+    white-space: nowrap;
+    touch-action: none;
+  }
+
+  /* 拇指滑到另一边时 :active 还留在原来那个键上，所以看 data-side */
+  .walk-pad > .px-btn:active {
+    transform: none;
+    box-shadow: 0 -3px 0 rgb(var(--key)), 3px 0 0 rgb(var(--key)), -3px 0 0 rgb(var(--key)), 0 3px 0 rgb(var(--key)), 0 7px 0 rgb(var(--key-shade)), 3px 4px 0 rgb(var(--key-shade)), -3px 4px 0 rgb(var(--key-shade));
+  }
+
+  .walk-pad[data-side='-1'] > .px-btn:first-child,
+  .walk-pad[data-side='1'] > .px-btn:last-child {
+    transform: translateY(4px);
+    box-shadow: 0 -3px 0 rgb(var(--key)), 3px 0 0 rgb(var(--key)), -3px 0 0 rgb(var(--key)), 0 3px 0 rgb(var(--key));
+  }
+}
+
+/* 手机竖着拿：◀ ▶ 在左手，跳在右手，录音机坐在中间的空当里 */
+@media (pointer: coarse) and (max-width: 639px) {
+  .walk-card__keys {
+    justify-content: space-between;
+  }
+
+  body:has(.walk-pad) .sound-dock {
+    bottom: 46px;
+    left: calc(50% + (clamp(2.875rem, 14.5vw, 4rem) * 2 - clamp(5rem, 25vw, 7rem) + 10px) / 2 - 24px);
+  }
+}
+
+/* 最窄的手机上开场白要折六七行，小一号才不碰到按键 */
+@media (max-width: 345px) {
+  .walk-card > [aria-live] > p.text-body {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  /* 图让出一点，日期和「去看看」才排得进一行 */
+  .walk-card > div:first-child {
+    width: 4rem;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 639px) and (max-height: 600px) {
+  body:has(.walk-pad) .sound-dock {
+    bottom: 31px;
+  }
+}
+
+/* 手机横着拿：两边各一只手，字在中间 */
+@media (pointer: coarse) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .walk-card.walk-card {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+
+  .walk-card > .walk-card__keys.walk-card__keys {
+    display: contents;
+  }
+
+  /* 多了左边两个键，图裁成方的，标题才写得下 */
+  .walk-card.walk-card > div:first-child {
+    width: 5.75rem;
+    aspect-ratio: auto;
+  }
+
+  .walk-pad {
+    order: -1;
+    align-self: center;
+  }
+
+  .walk-card__keys > a,
+  .walk-key.walk-key {
+    grid-row: 1;
+    grid-column: 4;
+    justify-self: end;
+  }
+
+  .walk-card__keys > a {
+    align-self: start;
+    min-height: 2.25rem;
+  }
+
+  .walk-key.walk-key {
+    align-self: end;
+    min-height: 2.75rem;
+  }
 }
 
 .walk__next[data-reading]::after {
@@ -1112,7 +1357,7 @@ body {
   }
 }
 
-@media (hover: none) and (pointer: coarse) {
+@media (pointer: coarse) {
   .walk__help-keys,
   .walk__tap > kbd {
     display: none;
@@ -1263,6 +1508,20 @@ body {
   pointer-events: none;
 }
 
+/* 横着拿的手机太矮：对话框让到屏幕对面去 */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .trip__card {
+    right: 1rem;
+    left: auto;
+    width: 44vw;
+    transform: none;
+  }
+  .trip__card[data-screen='right'] {
+    right: auto;
+    left: 1rem;
+  }
+}
+
 .trip__card-body {
   padding: 0.875rem 1.125rem;
   font-size: 1.125rem;
@@ -1299,8 +1558,9 @@ body {
 
 .trip__hint {
   position: absolute;
-  bottom: 31%;
-  left: 50%;
+  bottom: 29%;
+  /* 靠史莱姆那一边，不压着屏幕里的画面 */
+  left: calc(50% + var(--side, 0) * 14%);
   padding: 0.375rem 0.625rem;
   font-size: 1.125rem;
   line-height: 1;
@@ -1310,6 +1570,12 @@ body {
   transform: translateX(-50%);
   pointer-events: none;
   animation: walk-tap 0.8s steps(1) infinite;
+}
+@media (orientation: portrait) {
+  .trip__hint {
+    bottom: 67.6%;
+    left: 50%;
+  }
 }
 
 .trip__foot {
@@ -1428,6 +1694,205 @@ body {
 
 .hill__thing--front {
   bottom: calc(var(--u) * -9);
+}
+
+/* 杏树：花瓣一格一格往下飘，飘到草地上就没了 */
+.hill__tree {
+  position: absolute;
+  bottom: calc(var(--u) * -2);
+  left: calc(50% + var(--u) * -112);
+  width: calc(var(--u) * 60);
+}
+
+/* 手机上往里挪，站到炮炮身后，树干才露得出来 */
+@media (max-width: 639px) {
+  .hill__tree {
+    left: calc(50% + var(--u) * -87);
+  }
+}
+
+.hill__fallen {
+  position: absolute;
+  top: calc(100% - var(--u));
+  left: 0;
+  width: calc(var(--u) * 74);
+  height: calc(var(--u) * 4);
+}
+
+.hill__petal {
+  position: absolute;
+  width: calc(var(--u) * 2);
+  height: var(--u);
+  background: #fff1f3;
+  opacity: 0;
+  animation: hill-petal 10s linear infinite;
+}
+
+.hill__petal--blush {
+  background: #ffc9d6;
+}
+
+@keyframes hill-petal {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+    animation-timing-function: steps(12);
+  }
+  30% {
+    transform: translate(calc(var(--u) * var(--drift) * 0.45), calc(var(--u) * var(--drop) * 0.22));
+    animation-timing-function: steps(10);
+  }
+  50% {
+    transform: translate(calc(var(--u) * var(--drift) * 0.4), calc(var(--u) * var(--drop) * 0.48));
+    animation-timing-function: steps(14);
+  }
+  85%, 94% {
+    opacity: 1;
+    transform: translate(calc(var(--u) * var(--drift)), calc(var(--u) * var(--drop)));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--u) * var(--drift)), calc(var(--u) * var(--drop)));
+  }
+}
+
+/* 跑着去叼鱼丸的时候，从大家前面过 */
+.hill__person[data-front] {
+  z-index: 3;
+}
+
+.hill__person:has(.walk__say, .hill__heart) {
+  z-index: 4;
+}
+
+.hill__mouthful,
+.hill__ball {
+  position: absolute;
+  visibility: hidden;
+}
+
+.hill__ball {
+  bottom: calc(var(--u) * -6);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 掉下来的时候后面拖一小截亮的 */
+.hill__ball[data-flying]::before,
+.hill__ball[data-flying]::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 78%;
+  width: calc(var(--u) * 3);
+  height: calc(var(--u) * 3);
+  background: #ffe3a3;
+}
+
+.hill__ball[data-flying]::after {
+  bottom: calc(100% + var(--u) * 5);
+  left: calc(78% + var(--u) * 4);
+  width: calc(var(--u) * 2);
+  height: calc(var(--u) * 2);
+  background: #8ea0e6;
+}
+
+.hill__person[data-holding] .hill__mouthful {
+  bottom: 0;
+  visibility: visible;
+}
+
+.hill__person[data-holding='right'] .hill__mouthful {
+  left: calc(100% - var(--u) * 4);
+}
+
+.hill__person[data-holding='left'] .hill__mouthful {
+  right: calc(100% - var(--u) * 4);
+}
+
+.hill__heart {
+  position: absolute;
+  bottom: calc(100% + var(--u) * 2);
+  left: calc(var(--u) * 2);
+  animation: hill-heart 1.4s steps(10) both;
+}
+
+@keyframes hill-heart {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--u) * -12));
+  }
+}
+
+/* 发光的气球 */
+.hill__balloon {
+  --led: #6fb0ff;
+  --led-b: #b18cff;
+  position: absolute;
+  bottom: calc(var(--hill) + max(100vw, var(--u) * 480) / 480 * 11 + var(--u) * 9);
+  left: calc(50% + var(--u) * 56);
+  width: calc(var(--u) * 19);
+  animation: hill-rise 5.4s steps(54) 0.8s both, hill-sway 5s steps(8) 6.2s infinite alternate;
+}
+
+.hill__balloon svg {
+  display: block;
+  width: 100%;
+}
+
+.hill__balloon[data-tint='pink'] {
+  --led: #ff8fb8;
+  --led-b: #ffd1e0;
+}
+
+.hill__balloon[data-tint='gold'] {
+  --led: #ffc22e;
+  --led-b: #ff8a3c;
+}
+
+.hill__balloon[data-tint='green'] {
+  --led: #7fdc9a;
+  --led-b: #7fe3ff;
+}
+
+.hill__led {
+  fill: var(--led);
+  animation: hill-led 1ms steps(1) both;
+}
+
+.hill__led--b {
+  fill: var(--led-b);
+}
+
+@keyframes hill-led {
+  from {
+    opacity: 0.12;
+  }
+}
+
+@keyframes hill-rise {
+  from {
+    transform: translateY(calc(var(--u) * 62));
+  }
+}
+
+@keyframes hill-sway {
+  to {
+    transform: translate(calc(var(--u) * 2), calc(var(--u) * -4));
+  }
+}
+
+@media (max-width: 639px) {
+  .hill__balloon {
+    left: min(calc(50% + var(--u) * 47), calc(100% - var(--u) * 21));
+  }
 }
 
 .hill__down {

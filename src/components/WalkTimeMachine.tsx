@@ -1,18 +1,13 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { eraColors } from '@/config/site'
-import { drawSprite, spriteSize, type SpriteName } from '@/lib/pixel-art'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { startTunnel, type TripStop, type Tunnel } from '@/lib/tunnel'
-import { slimeKing, slimeSmall, type SlimeColor } from '@/lib/walk-slimes'
+import type { SlimeColor } from '@/lib/walk-slimes'
 import { hushWalkVoice, playWalkSound } from '@/lib/walk-sound'
 import { useSiteTexts } from './LiveContentProvider'
-import { PixelArt } from './PixelArt'
-import { WalkPhotoWall } from './WalkPhotoWall'
+import { NightHill } from './NightHill'
 import { preloadMosaic } from './mosaic/data'
 
-const OUTLINE = '#fff6e6'
-const FAMILY: readonly SpriteName[] = ['paopao', 'duoduo', 'nvliu', 'zhuang']
 /** 一个都没接到的时候，山坡上也有两只在等 */
 const WAITING: readonly SlimeColor[] = ['green', 'coral']
 
@@ -78,7 +73,30 @@ export function WalkTimeMachine({ stops, onLeave }: {
   )
 }
 
-function Flight({ stops, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]; onCatch: (color: SlimeColor) => void; onEnd: () => void; onLeave: () => void }) {
+/** 大事件里没有卡片的、在这里要换个更短说法的，和屏幕上的字幕 */
+const ownWords = (t: (id: string) => string): Record<string, Partial<TripStop>> => ({
+  'ocarina-remake-launch': { body: t('home-trip-ocarina-body') },
+  postpartum: { body: t('home-trip-postpartum-body'), say: [t('home-trip-say-postpartum-1'), t('home-trip-say-postpartum-2')] },
+  'split-fiction-2025': { body: t('home-trip-split-body'), say: [t('home-trip-say-split-1')] },
+  'black-myth-era': { body: t('home-trip-wukong-body'), say: [t('home-trip-say-wukong-1')] },
+  'anniversary-2023-eight-years': { say: [t('home-trip-say-eight-1'), t('home-trip-say-eight-2')] },
+  'wedding-2022': { title: t('home-trip-wedding'), body: t('home-trip-wedding-body'), say: [t('home-trip-say-wedding-1')] },
+  'birthday-2022-pikachu': { body: t('home-trip-pikachu-body') },
+  'anniversary-2022-warm-wind': { body: t('home-trip-warm-body') },
+  'number-723': { body: t('home-trip-723-body'), say: [t('home-trip-say-723-1'), t('home-trip-say-723-2'), t('home-trip-say-723-3')] },
+  'kuanian-2020': { body: t('home-trip-kuanian-body') },
+  'spring-dance-2019': { title: t('home-trip-dance'), body: t('home-trip-dance-body') },
+  'anniversary-2018-gala': { body: t('home-trip-2018-body'), say: [t('home-trip-say-piano-1'), t('home-trip-say-piano-2')] },
+  'birthday-2017-dazhou-song': { body: t('home-trip-2017-body'), say: [t('home-trip-say-dad-1'), t('home-trip-say-dad-2'), t('home-trip-say-dad-3')] },
+  'morimi-2017': { body: t('home-trip-morimi-body') },
+  'geometry-dash-2017': { body: t('home-trip-dash-body') },
+  'binge-game': { body: t('home-trip-binge-body'), say: [t('home-trip-say-binge-1'), t('home-trip-say-binge-2')] },
+  'tsinghua-arch': { body: t('home-trip-school-body') },
+  'maplestory-memory': { body: t('home-trip-maple-body'), say: [t('home-trip-maple-say')] },
+  'nes-night': { title: t('home-trip-nes'), body: t('home-trip-nes-body') },
+})
+
+function Flight({ stops: dated, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]; onCatch: (color: SlimeColor) => void; onEnd: () => void; onLeave: () => void }) {
   const t = useSiteTexts()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const footRef = useRef<HTMLDivElement>(null)
@@ -88,11 +106,20 @@ function Flight({ stops, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]
   const [ready, setReady] = useState(false)
   /** 还没动过之前，告诉人怎么开 */
   const [steered, setSteered] = useState(false)
-  const [near, setNear] = useState(false)
+  /** 前面有史莱姆：在左边还是右边 */
+  const [near, setNear] = useState<-1 | 0 | 1>(0)
   const [met, setMet] = useState(false)
+  /** 提示整趟只出现一次：第一只飞过去了，就不再说 */
+  const hinted = useRef(false)
   const pants = t('home-trip-sign-pants')
   const fish = t('home-trip-sign-fish')
   const note = t('home-trip-sign-note')
+  /** 大事件里没有卡片的、在这里要换个说法的几段，和屏幕上的字幕。先拼成一个字符串：文案没变就不重开隧道 */
+  const words = JSON.stringify(ownWords(t))
+  const stops = useMemo(() => {
+    const own = JSON.parse(words) as Record<string, Partial<TripStop>>
+    return dated.map((stop) => ({ ...stop, ...own[stop.id] }))
+  }, [dated, words])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -100,7 +127,7 @@ function Flight({ stops, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]
     let live = true
     playWalkSound('warp')
     // 牌子上的字是写在画布上的，等字体到了再写；字体来得太慢就先开
-    const font = document.fonts.load('12px "Nvliu Pixel"', pants + fish + note).catch(() => [])
+    const font = document.fonts.load('12px "Nvliu Pixel"', pants + fish + note + words).catch(() => [])
     void Promise.race([font, new Promise((resolve) => window.setTimeout(resolve, 600))]).then(() => {
       if (!live) return
       tunnelRef.current = startTunnel(canvas, {
@@ -111,7 +138,7 @@ function Flight({ stops, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]
         onStop: setAt,
         onYear: (year) => { if (yearRef.current) yearRef.current.textContent = year },
         onReady: () => setReady(true),
-        onNear: setNear,
+        onNear: (side) => { setNear(side); if (side) hinted.current = true; else if (hinted.current) setMet(true) },
         onCatch: (color) => { playWalkSound('slime'); setMet(true); onCatch(color) },
         onDress: () => playWalkSound('dress'),
         onHop: () => playWalkSound('jump'),
@@ -119,7 +146,7 @@ function Flight({ stops, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]
       })
     })
     return () => { live = false; tunnelRef.current?.destroy(); tunnelRef.current = null }
-  }, [fish, note, onCatch, onEnd, pants, stops])
+  }, [fish, note, onCatch, onEnd, pants, stops, words])
 
   // 键盘：→ ↑ 往前，← ↓ 往回，空格接史莱姆。
   useEffect(() => {
@@ -215,8 +242,8 @@ function Flight({ stops, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]
     <>
       <canvas ref={canvasRef} aria-hidden className="trip__view" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { drag.current = null; tunnelRef.current?.settle() }} />
       <p ref={yearRef} aria-hidden className="trip__year" data-on={!stop || !ready} />
-      <div className="trip__card" aria-live="polite">
-        {stop && ready && closed !== at && (
+      <div className="trip__card" data-screen={(at ?? 0) % 2 ? 'left' : 'right'} aria-live="polite">
+        {stop && (stop.title || stop.body) && ready && closed !== at && (
           <div key={stop.id} ref={cardRef} className="px-window trip__card-body">
             {stop.date && <p style={{ color: stop.color }}>{stop.date}</p>}
             <p className="trip__title">{stop.title}</p>
@@ -225,7 +252,7 @@ function Flight({ stops, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]
           </div>
         )}
       </div>
-      {ready && near && !met && <p className="trip__hint">{t('home-trip-slime')}</p>}
+      {ready && near !== 0 && !met && <p className="trip__hint" style={{ '--side': near } as CSSProperties}>{t('home-trip-slime')}</p>}
       <div ref={footRef} className="trip__foot">
         <Steer way={-1} tunnel={tunnelRef} disabled={!ready || at === 0} onUse={() => setSteered(true)} className="px-btn px-btn--quiet">◀ {t('home-trip-back')}</Steer>
         <button type="button" className="px-btn px-btn--quiet" onClick={onLeave}>{t('home-trip-leave')}</button>
@@ -268,138 +295,4 @@ function Steer({ way, tunnel, disabled, onUse, className, children }: { way: -1 
       {children}
     </button>
   )
-}
-
-const hop = (node: Element | null | undefined, delay = 0) => {
-  if (!node || quiet()) return
-  node.animate([
-    { transform: 'translateY(0)', easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)' },
-    { transform: 'translateY(calc(var(--u) * -9))', easing: 'cubic-bezier(0.6, 0, 0.8, 0.3)' },
-    { transform: 'translateY(0)' },
-  ], { duration: 460, delay })
-}
-
-const KING = { w: 36, h: 29, rects: slimeKing().map(([x, y, w, h, color]) => [x + 1, y + 1, w, h, color] as const) }
-
-/** 出口：夜里的山坡，一家人站着看天，照片在天上拼成她的名字。 */
-function NightHill({ slimes, docked, onLeave, onDown }: { slimes: readonly SlimeColor[]; docked: boolean; onLeave: (again: boolean) => void; onDown: () => void }) {
-  const t = useSiteTexts()
-  const groupRef = useRef<HTMLDivElement>(null)
-  const cheer = useCallback(() => groupRef.current?.querySelectorAll('[data-hop]').forEach((node, i) => hop(node, i * 70)), [])
-  useEffect(() => {
-    playWalkSound('ending')
-    cheer()
-  }, [cheer])
-  useEffect(() => {
-    // 留在页面里以后，空格还给网页翻页
-    if (docked) return
-    const down = (event: KeyboardEvent) => {
-      if (event.key !== ' ' || (event.target instanceof HTMLElement && event.target.closest('button, a'))) return
-      event.preventDefault()
-      playWalkSound('jump')
-      cheer()
-    }
-    window.addEventListener('keydown', down)
-    return () => window.removeEventListener('keydown', down)
-  }, [cheer, docked])
-  const hillRef = useRef<HTMLDivElement>(null)
-  // 到了最后一幕就能往下滑回网页：滚轮、手指、↓ 都行
-  useEffect(() => {
-    const hill = hillRef.current
-    if (!hill || docked) return
-    let gone = false
-    const go = () => { if (!gone) { gone = true; onDown() } }
-    // 刚才在隧道里就是用滚轮飞的：等那一阵停了，再滚才算
-    let last = performance.now()
-    let armed = false
-    let rolled = 0
-    const wheel = (event: WheelEvent) => {
-      const now = performance.now()
-      if (now - last > 280) { armed = true; rolled = 0 }
-      last = now
-      if (!armed || event.defaultPrevented || event.ctrlKey || event.metaKey) return
-      rolled = Math.max(0, rolled + event.deltaY * (event.deltaMode === 1 ? 16 : 1))
-      if (rolled > 50) go()
-    }
-    // 手指按在照片上是在看照片（照片墙会自己接住），按在别处往上划才是往下滚
-    let from: number | null = null
-    const touch = (event: TouchEvent) => { from = event.defaultPrevented || event.touches.length !== 1 ? null : event.touches[0].clientY }
-    const move = (event: TouchEvent) => { if (from !== null && from - event.touches[0].clientY > 48) go() }
-    const key = (event: KeyboardEvent) => { if (event.key === 'ArrowDown' || event.key === 'PageDown') { event.preventDefault(); go() } }
-    hill.addEventListener('wheel', wheel, { passive: true })
-    hill.addEventListener('touchstart', touch, { passive: true })
-    hill.addEventListener('touchmove', move, { passive: true })
-    window.addEventListener('keydown', key)
-    return () => {
-      hill.removeEventListener('wheel', wheel)
-      hill.removeEventListener('touchstart', touch)
-      hill.removeEventListener('touchmove', move)
-      window.removeEventListener('keydown', key)
-    }
-  }, [docked, onDown])
-  const poke = (event: { currentTarget: Element }, sound: 'jump' | 'slime') => { playWalkSound(sound); hop(event.currentTarget) }
-  return (
-    <div ref={hillRef} className="hill">
-      <svg aria-hidden className="hill__stars" shapeRendering="crispEdges" viewBox="0 0 240 100" preserveAspectRatio="xMidYMin slice">
-        {Array.from({ length: 46 }, (_, i) => <rect key={i} x={(i * 53) % 240} y={(i * 29 + (i % 5) * 7) % 96} width="1" height="1" fill={i % 4 ? '#8ea0e6' : '#ffe3a3'} />)}
-      </svg>
-      <div className="hill__sky"><WalkPhotoWall /></div>
-      <svg aria-hidden className="hill__far" shapeRendering="crispEdges" viewBox="0 0 480 34">{FAR_HILLS}</svg>
-      <svg aria-hidden className="hill__near" shapeRendering="crispEdges" viewBox="0 0 480 16">{NEAR_HILL}</svg>
-      <div ref={groupRef} className="hill__stand">
-        <PixelArt name="tree" className="hill__thing max-sm:hidden" style={at(-86)} />
-        <PixelArt name="timeDeskOpen" className="hill__thing max-sm:hidden" style={at(66)} />
-        <PixelArt name="lamp" className="hill__thing max-sm:hidden" style={at(-118)} />
-        <PixelArt name="slimeJar" className="hill__thing max-sm:hidden" style={at(120)} />
-        <PixelArt name="grass" className="hill__thing" style={at(-58)} />
-        <PixelArt name="grass" className="hill__thing" style={at(56)} />
-        <button type="button" tabIndex={-1} aria-hidden data-hop className="hill__thing" style={at(14)} onClick={(event) => poke(event, 'slime')}><PixelArt art={KING} /></button>
-        {FAMILY.map((who, i) => <button key={who} type="button" tabIndex={-1} aria-hidden data-hop className="hill__thing" style={at([-46, -31, -20, -4][i])} onClick={(event) => poke(event, 'jump')}><Walker who={who} /></button>)}
-        {slimes.map((color, i) => (
-          <button key={i} type="button" tabIndex={-1} aria-hidden data-hop className="hill__thing hill__thing--front" style={at(-58 + ((i * 29 + 6) % 112))} onClick={(event) => poke(event, 'slime')}>
-            <PixelArt art={{ w: 12, h: 10, rects: slimeSmall(color) }} />
-          </button>
-        ))}
-      </div>
-      <div className="hill__foot">
-        <button type="button" className="px-btn" onClick={() => onLeave(true)}>{t('home-trip-again')}</button>
-        <button type="button" className="hill__down" aria-label={t('home-trip-down')} onClick={onDown}>▼</button>
-      </div>
-    </div>
-  )
-}
-
-/** 离正中几格 */
-const at = (cells: number): CSSProperties => ({ left: `calc(50% + var(--u) * ${cells})` })
-
-/** 一级一级的山坡，480 格宽，居中放 */
-const slope = (height: (x: number) => number, bottom: number, step: number) => {
-  let d = ''
-  for (let x = 0; x < 480; x += step) { const h = Math.round(height(x)); d += `M${x} ${bottom - h}h${step}v${h}h-${step}z` }
-  return d
-}
-const FAR_HILLS = (
-  <>
-    <path fill="#2f3b86" d={slope((x) => 17 + 9 * Math.sin(x * 0.031 + 1) + 5 * Math.sin(x * 0.083), 34, 4)} />
-    <path fill="#28547a" d={slope((x) => 9 + 6 * Math.sin(x * 0.026 + 3.6) + 2 * Math.sin(x * 0.09), 34, 4)} />
-    {/* 山脚下的几盏灯 */}
-    {[62, 71, 96, 133, 141, 338, 352, 389, 398, 421].map((x, i) => <rect key={x} x={x} y={27 + (i % 3) * 2} width="1" height="2" fill={eraColors.video} />)}
-  </>
-)
-const MOUND = (x: number) => 12 - ((x - 240) / 74) ** 2 * 1.6
-const NEAR_HILL = (
-  <>
-    <path fill="#5fae7d" d={slope((x) => Math.max(1, MOUND(x)), 16, 6)} />
-    <path fill="#3f8a63" d={slope((x) => Math.max(0, MOUND(x) - 2), 16, 6)} />
-  </>
-)
-
-function Walker({ who }: { who: SpriteName }) {
-  const ref = useRef<HTMLCanvasElement>(null)
-  const size = spriteSize(who)
-  useEffect(() => {
-    const ctx = ref.current?.getContext('2d')
-    if (ctx) drawSprite(ctx, who, 'stand', OUTLINE)
-  }, [who])
-  return <canvas ref={ref} width={size.w} height={size.h} className="block [image-rendering:pixelated]" style={{ width: `calc(var(--u) * ${size.w})`, height: `calc(var(--u) * ${size.h})` }} />
 }

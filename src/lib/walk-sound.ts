@@ -6,7 +6,7 @@
 const OFF_KEY = '66archive:walk-sound-off:v1'
 export const WALK_SOUND_EVENT = '66archive:walk-sound'
 
-export type WalkSound = 'jump' | 'land' | 'talk' | 'join' | 'clear' | 'coin' | 'ending' | 'drawer' | 'warp' | 'slime' | 'dress'
+export type WalkSound = 'jump' | 'land' | 'talk' | 'join' | 'clear' | 'coin' | 'ending' | 'drawer' | 'warp' | 'slime' | 'dress' | 'meow' | 'meowBack'
 
 /** 每段是一串 [起始毫秒, 频率, 时长毫秒, 滑到的频率?] */
 type Note = readonly [at: number, hz: number, ms: number, to?: number]
@@ -20,6 +20,9 @@ const TUNES: Record<WalkSound, readonly Note[]> = {
   drawer: [[0, 150, 60], [70, 190, 60], [140, 240, 110]],
   // 掉进时光隧道：一路滑上去再滑下来
   warp: [[0, 180, 700, 1100], [700, 1100, 900, 220], [1650, 220, 700, 660]],
+  // 小涡叫一声；她学一声，低一点、拖长一点
+  meow: [[0, 620, 90, 940], [90, 940, 210, 560]],
+  meowBack: [[0, 470, 110, 760], [110, 760, 330, 430]],
   // 史莱姆弹一下
   slime: [[0, 300, 90, 640], [95, 640, 120, 420]],
   dress: [[0, 784, 55], [60, 988, 55], [120, 1175, 55], [180, 1568, 120]],
@@ -56,11 +59,16 @@ export function warmWalkSound() {
   else window.setTimeout(make, 60)
 }
 
+/** 手指刚抬起来：趁这一下把声音叫醒，之后按下去的那一瞬间就能响 */
+export function wakeWalkSound() {
+  if (context && context.state !== 'running') ready()
+}
+
 /** 声音开着、读者也动过手，才给一个能用的上下文 */
 function ready(): AudioContext | null {
   if (!walkSoundOn() || !navigator.userActivation?.hasBeenActive) return null
   context ??= new AudioContext()
-  if (context.state === 'suspended') void context.resume()
+  if (context.state !== 'running') void context.resume()
   return context
 }
 

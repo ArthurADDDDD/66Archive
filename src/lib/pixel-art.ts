@@ -158,6 +158,8 @@ const JUMP_BODY = ['.KKKSSSSKKK.', 'SRRRRRRRRRRS', '.KTTTTTTTTK.', '..RRRRRRRR..
 const PAO_HEAD = ['..KKKKKKK...', '.KKKKKKKKKK.', '.KKKKKKKKKK.', '.KKKSKKSKKK.']
 /** 大夫：头上戴着额镜 */
 const DOCTOR_HEAD = ['...KKKKKK...', '..KKKKKKKK..', '..KKKMMKKK..', '..KSSMMSSK..']
+/** 导师：花白头发、圆眼镜、深色外套配领带 */
+const TUTOR_HEAD = ['...HHHHHH...', '..HHHHHHHH..', '..HHSSSSHH..', '..HSSSSSSH..']
 /** 壮壮：剃得很短的平头 */
 const ZHUANG_HEAD = ['...KKKKKK...', '..KKKKKKKK..', '..KKKKKKKK..', '..KSSSSSSK..']
 const MAN_FACE = {
@@ -175,20 +177,11 @@ const PAO_FACE = {
 const MAN_BODY = ['...SSSSSS...', '..RRRDDRRR..', '.RRRRDDRRRR.', '.SRRRRRRRRS.', '...RRRRRR...']
 const MAN_JUMP_BODY = ['...SSSSSS...', 'S.RRRDDRRR.S', '.RRRRDDRRRR.', '..RRRRRRRR..', '...RRRRRR...']
 
-/** 两家的老人：G 是花白的头发，P 是笑起来的脸蛋；老太太穿长裙 */
-const ELDER = {
-  waigong: ['...GGGGGG...', '..GGGGGGGG..', '..GSSSSSSG..', '..GGGSSGGG..', '..SESSSSES..', '..SSSSSSSS..', '..SSSSSSSS..', ...MAN_BODY],
-  yeye: ['............', '...SSSSSS...', '..SSSSSSSS..', '..GSSSSSSG..', '..GSSSSSSG..', '..SESSSSES..', '..SSGGGGSS..', ...MAN_BODY],
-  waipo: ['...GGGGGG...', '..GGGGGGGG..', '.GGGGGGGGGG.', '.GGGSSSSGGG.', '.GSSSSSSSSG.', '.GSESSSSESG.', '..SPSSSSPS..', '...SSSSSS...', '..RRRRRRRR..', '.RRDRRRRDRR.', '.SRRRDDRRRS.', '..RRRRRRRR..'],
-  nainai: ['....GGGG....', '....GGGG....', '..GGGGGGGG..', '..GGGSSGGG..', '..GSSSSSSG..', '..SESSSSES..', '..SPSSSSPS..', '...SSSSSS...', '..RRRDDRRR..', '.RRRRRRRRRR.', '.SRRDRRDRRS.', '..RRRRRRRR..'],
-} as const
-
 const LEGS = {
   stand: ['...NN..NN...', '...WW..WW...', '...WW..WW...'],
   step1: ['...NN..NN...', '..WW....NN..', '........WW..'],
   step2: ['...NN..NN...', '..NN....WW..', '..WW........'],
   jump: ['..NNN..NNN..', '..WW....WW..', '............'],
-  skirt: ['..NNNNNNNN..', '..NNNNNNNN..', '...WW..WW...'],
 } as const
 /** 短裤、光着小腿、拖鞋（F） */
 const SHORTS = {
@@ -205,12 +198,33 @@ const TOT = {
   left: ['..KKKFF.', '.KKKKFF.', '.KSSSSK.', '.ESESSS.', '.SSSSSS.', '..RRRR..', '.RRRRRR.'],
 } as const
 
+/** 小涡和小崽：站住时坐着，走起来四条腿倒换。T 是毛色，D 是虎斑，L 是浅色的下巴、肚子和爪子 */
+const KITTEN = {
+  sit: ['....T....T....', '....TTDDTT....', '....TTDDTT....', '....TETTET....', '....TLPPLT....', '.....TLLT...D.', '....TDLLDT..T.', '...TTTLLTTT.D.', '...TDTLLTDT.T.', '...TLLTTLLTTT.'],
+  walk: ['..........T..T', 'D.........TTTT', 'T........TTDDT', 'D........TETTE', '.TTDTTDTTTTLPL', '..TDTTDTTDTLL.', '..TDTTDTTDTT..', '..TTLLLLLTTT..'],
+  back: ['T..T..........', 'TTTT.........D', 'TDDTT........T', 'ETTET........D', 'LPLTTTTDTTDTT.', '.LLTDTTDTTDT..', '..TTDTTDTTDT..', '..TTTLLLLLTT..'],
+  legs: [['..TT.T..TT.T..', '..LL.L..LL.L..'], ['.TT..T.TT..T..', '.LL..L.LL..L..'], ['..TT.T..TT.T..', '...LLL...LLL..']],
+} as const
+const kitten = (colors: Record<string, string>): Sprite => {
+  const walk = (side: 'walk' | 'back', step: number) => [...KITTEN[side], ...KITTEN.legs[step]]
+  return {
+    frames: {
+      stand: KITTEN.sit,
+      right0: walk('walk', 0), right1: walk('walk', 1), right2: walk('walk', 2),
+      left0: walk('back', 0), left1: walk('back', 1), left2: walk('back', 2),
+      jump: walk('walk', 1),
+    },
+    colors: { P: '#ff9fb4', ...colors },
+  }
+}
+
 /** 四周各留一格描边后的画布大小 */
 export const SPRITE_W = 14
 export const SPRITE_H = 17
 /** 走路四拍：迈左脚（1）→ 并步（0）→ 迈右脚（2）→ 并步（0） */
-export type SpriteFrame = 'stand' | 'blink' | 'right0' | 'right1' | 'right2' | 'left0' | 'left1' | 'left2' | 'jump'
-export type SpriteName = 'nvliu' | 'paopao' | 'duoduo' | 'zhuang' | 'zhuangGrey' | 'doctor' | 'waigong' | 'waipo' | 'yeye' | 'nainai'
+export type SpriteFrame = 'stand' | 'blink' | 'right0' | 'right1' | 'right2' | 'left0' | 'left1' | 'left2' | 'jump' | 'point'
+export type SkinName = 'skinCat' | 'skinPrincess' | 'skinBrown' | 'skinWhite' | 'skinPink' | 'skinGold'
+export type SpriteName = 'nvliu' | 'paopao' | 'duoduo' | 'zhuang' | 'zhuangGrey' | 'doctor' | 'tutor' | 'xiaowo' | 'xiaozai' | SkinName
 type Sprite = { frames: Partial<Record<SpriteFrame, readonly string[]>> & { stand: readonly string[] }; colors: Record<string, string> }
 
 const SKIN = { K: '#241d33', S: '#ffdcc4', E: '#241d33', W: '#fff6e6' }
@@ -232,7 +246,69 @@ const paoFrames = (): Sprite['frames'] => {
   return { ...Object.fromEntries(Object.entries(all).map(([frame, rows]) => [frame, shortTop(rows)])), stand: shortTop(all.stand) }
 }
 
+/**
+ * 2023 年秋天她挂过的几个皮套，照画廊里的截图重新画成小人，按出场的日子排：
+ * 9.15 白猫，9.16 借来的猪猪公主，9.23 唱歌那晚的棕发、白发、粉发，9.24 起的金发猫耳。
+ */
+export const SKINS: readonly SkinName[] = ['skinCat', 'skinPrincess', 'skinBrown', 'skinWhite', 'skinPink', 'skinGold']
+const girl = (head: readonly string[], body: readonly string[], jumpBody: readonly string[]): Sprite['frames'] => {
+  const face = (side: keyof typeof FACE) => FACE[side].map((row) => row.replaceAll('K', 'H'))
+  const legs = (['stand', 'step1', 'step2', 'jump'] as const).map((name) => LEGS[name])
+  const [stand, step1, step2, jump] = legs
+  return {
+    stand: [...head, ...face('front'), ...body, ...stand],
+    blink: [...head, ...face('blink'), ...body, ...stand],
+    right0: [...head, ...face('right'), ...body, ...stand],
+    right1: [...head, ...face('right'), ...body, ...step1],
+    right2: [...head, ...face('right'), ...body, ...step2],
+    left0: [...head, ...face('left'), ...body, ...stand],
+    left1: [...head, ...face('left'), ...body, ...step1],
+    left2: [...head, ...face('left'), ...body, ...step2],
+    jump: [...head, ...face('front'), ...jumpBody, ...jump],
+  }
+}
+/** 白外套、黑背心、斜挎包，两条低马尾扎着橙色蝴蝶结 */
+const TAILS = ['HOHHSGGSHHOH', 'HHJJBBBBJJHH', '.JJJBBYBJJJ.', '.OJJBYYBJJO.', '...BBBBBB...']
+const TAILS_JUMP = ['HOHHSGGSHHOH', 'OJJJBBBBJJJO', '.HJJBBYBJJH.', '..JJBYYBJJ..', '...BBBBBB...']
+const SHORT = ['.HHHSGGSHHH.', '..JJBBBBJJ..', '.JJJBBYBJJJ.', '.OJJBYYBJJO.', '...BBBBBB...']
+const SHORT_JUMP = ['.HHHSGGSHHH.', 'OJJJBBBBJJJO', '..JJBBYBJJ..', '..JJBYYBJJ..', '...BBBBBB...']
+const CASUAL = { S: '#ffdcc4', E: '#4a3527', J: '#eef0fa', B: '#2c2833', G: '#e0b23c', Y: '#ffc22e', O: '#d9602f', N: '#4a4460', W: '#fff6e6', M: '#8a5a3a', L: '#ffcf4a', P: '#ff9fb4' }
+const cat = (eyes: string, legs: readonly string[], paws = '..CCCCCCCC..'): readonly string[] => [
+  '.CC......CC.', '.CPC....CPC.', '.CCCCCCCCCC.', '.CCCCCCCCCC.', '.CCCCCCCCCC.', eyes, '.DCCCPPCCCD.', '..CCCCCCCC..', '...DDDDDD..D', paws, '..CCCCCCCC.D', '..CCCCCCCCDD', ...legs,
+]
+const PAWS = {
+  stand: ['..CCCCCCCC..', '..CCD..DCC..', '..CC....CC..'],
+  step1: ['..CCCCCCCC..', '.CCD....CC..', '........CC..'],
+  step2: ['..CCCCCCCC..', '..CC....DCC.', '..CC........'],
+} as const
+
 const SPRITES: Record<SpriteName, Sprite> = {
+  skinCat: {
+    frames: {
+      stand: cat('.CCECCCCECC.', PAWS.stand),
+      blink: cat('.CCDCCCCDCC.', PAWS.stand),
+      right0: cat('.CCCECCCCEC.', PAWS.stand),
+      right1: cat('.CCCECCCCEC.', PAWS.step1),
+      right2: cat('.CCCECCCCEC.', PAWS.step2),
+      left0: cat('.CECCCCECCC.', PAWS.stand),
+      left1: cat('.CECCCCECCC.', PAWS.step1),
+      left2: cat('.CECCCCECCC.', PAWS.step2),
+      jump: cat('.CCECCCCECC.', ['..CCCCCCCC..', '.CC......CC.', '............'], 'CCCCCCCCCCCC'),
+    },
+    colors: { C: '#e6ebfa', D: '#9aa6cc', E: '#2f5d50', P: '#ff9fb4' },
+  },
+  skinPrincess: {
+    frames: girl(['.H........H.', '.HPHHHHHHPH.', '.HVVVVVVVVH.', '.HVLVHHVLVH.'], ['VHJJSSSSJJHV', 'HHJVWWWWVJHH', '.JJVWPPWVJJ.', '.JJVBBBBVJJ.', '...BBBBBB...'], ['VHJJSSSSJJHV', 'JJJVWWWWVJJJ', '.HJVWPPWVJH.', '..JVBBBBVJ..', '...BBBBBB...']),
+    colors: { ...CASUAL, H: '#94687a', E: '#b8326f', J: '#3a3350', V: '#8f5cf0', L: '#ff8fd0' },
+  },
+  skinBrown: { frames: girl(['....HH......', '..HHHHHHHH..', '.HHHHHHHHHH.', '.HLLHHHHHHH.'], TAILS, TAILS_JUMP), colors: { ...CASUAL, H: '#6b4a34' } },
+  skinWhite: { frames: girl(['...HH..MMM..', '..HHHHHMSM..', '.HHHHHHHHMH.', '.HLLHHHHHHH.'], SHORT, SHORT_JUMP), colors: { ...CASUAL, H: '#cfcbe0' } },
+  skinPink: { frames: girl(['..LLLL.MMM..', '.LHHHHHMSML.', '.HHHHHHHHMH.', '.HLLHHHHHHH.'], TAILS, TAILS_JUMP), colors: { ...CASUAL, H: '#f08d98' } },
+  // 猫耳、冲天小揪，水手领，尾巴翘在身后
+  skinGold: {
+    frames: girl(['.H...HH...H.', '.HPHHHHHHPH.', '.HHHHHHHHHH.', '.HLLHHHHHHH.'], ['.HHHSGGSHHH.', '..JLLOOLLJ.H', '.JJJLOOLJJJH', '.SJJJJJJJJSH', '...JJJJJJHH.'], ['.HHHSGGSHHH.', 'SJJLLOOLLJJS', '..JJLOOLJJ.H', '..JJJJJJJJ.H', '...JJJJJJHH.']),
+    colors: { ...CASUAL, H: '#d6b573' },
+  },
   nvliu: {
     frames: {
       stand: [...HEAD, ...FACE.front, ...BODY, ...LEGS.stand],
@@ -252,10 +328,9 @@ const SPRITES: Record<SpriteName, Sprite> = {
   /** 早些年直播间里那件灰 T，胸口一个红褐色的图案 */
   zhuangGrey: { frames: man(ZHUANG_HEAD), colors: { ...SKIN, R: '#8d93a3', D: '#b5463c', N: '#3a4a86' } },
   doctor: { frames: man(DOCTOR_HEAD), colors: { ...SKIN, R: '#dce8f6', D: '#4fa3d8', M: '#9fb4cf', N: '#4a5a96' } },
-  waigong: { frames: { stand: [...ELDER.waigong, ...LEGS.stand] }, colors: { ...SKIN, G: '#aeb6cc', R: '#7d6fb0', D: '#fff6e6', N: '#4a4460' } },
-  waipo: { frames: { stand: [...ELDER.waipo, ...LEGS.skirt] }, colors: { ...SKIN, G: '#c3c9da', P: '#ff9fa8', R: '#c2566a', D: '#ffcb52', N: '#4a4460' } },
-  yeye: { frames: { stand: [...ELDER.yeye, ...LEGS.stand] }, colors: { ...SKIN, G: '#aeb6cc', R: '#a9713f', D: '#dce8f6', N: '#3a4a86' } },
-  nainai: { frames: { stand: [...ELDER.nainai, ...LEGS.skirt] }, colors: { ...SKIN, G: '#aeb6cc', P: '#ff9fa8', R: '#3f8f94', D: '#ffd9e0', N: '#4a4460' } },
+  tutor: { frames: man(TUTOR_HEAD, { front: ['..LLLSSLLL..', '..LELSSLEL..', '..LLLSSLLL..'], right: ['..SLLLSLLL..', '..SLELSLEL..', '..SLLLSLLL..'], left: ['..LLLSLLLS..', '..LELSLELS..', '..LLLSLLLS..'] }), colors: { ...SKIN, H: '#b9bfd0', L: '#dff3ff', R: '#5a4a6e', D: '#c23a3a', N: '#3b3550' } },
+  xiaowo: kitten({ T: '#a3978a', D: '#5b4f46', L: '#eadfce', E: '#3d5a34' }),
+  xiaozai: kitten({ T: '#fffaf0', D: '#e9dccb', L: '#fffdf8', E: '#4f86c6' }),
   duoduo: {
     frames: {
       stand: [...TOT.front, '..S..S..', '..W..W..'],
@@ -263,6 +338,8 @@ const SPRITES: Record<SpriteName, Sprite> = {
       right1: [...TOT.right, '..S..S..', '.W....W.'],
       right2: [...TOT.right, '..S..S..', '...WW...'],
       left0: [...TOT.left, '..S..S..', '..W..W..'],
+      // 伸手一指
+      point: [...TOT.right.slice(0, 5), '..RRRRSS', '.RRRRR..', '..S..S..', '..W..W..'],
       left1: [...TOT.left, '..S..S..', '.W....W.'],
       left2: [...TOT.left, '..S..S..', '...WW...'],
     },

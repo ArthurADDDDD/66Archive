@@ -2,10 +2,11 @@ import type { CSSProperties } from 'react'
 import { artPaths, WALK_ART, type WalkArt, type WalkArtName } from '@/lib/walk-art'
 
 /** 一件像素摆设。一格的大小由外面的 `--u` 决定，所以整条路用同一把尺子。 */
-export function PixelArt({ name, art: given, className = '', style }: ({ name: WalkArtName; art?: undefined } | { name?: undefined; art: WalkArt }) & { className?: string; style?: CSSProperties }) {
+export function PixelArt({ name, art: given, className = '', style, ...rest }: ({ name: WalkArtName; art?: undefined } | { name?: undefined; art: WalkArt }) & { className?: string; style?: CSSProperties; [data: `data-${string}`]: string | number | undefined }) {
   const art: WalkArt = given ?? WALK_ART[name]
   return (
     <svg
+      {...rest}
       viewBox={`0 0 ${art.w} ${art.h}`}
       aria-hidden
       shapeRendering="crispEdges"
