@@ -176,6 +176,9 @@ function Flight({ stops, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]
   }, [])
 
   // 手指：往左划、往上划是往前（和外面那条路一样）；点一下空地飞到下一段。
+  const cardRef = useRef<HTMLDivElement>(null)
+  /** 哪一段的对话框被点掉了 */
+  const [closed, setClosed] = useState<number | null>(null)
   const drag = useRef<{ x: number; y: number; at: number; moved: boolean; speed: number } | null>(null)
   const onDown = (event: PointerEvent<HTMLCanvasElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
@@ -198,21 +201,27 @@ function Flight({ stops, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]
     drag.current = null
     if (!now) return
     if (now.moved) { tunnelRef.current?.settle(Math.max(-14, Math.min(14, event.timeStamp - now.at > 90 ? 0 : now.speed * 2.2))); return }
+    // 点在对话框上就把它收起来，好看清后面的人；框本身不接手指，从它上面划过照样能飞
+    const card = cardRef.current?.getBoundingClientRect()
+    if (card && event.clientX >= card.left && event.clientX <= card.right && event.clientY >= card.top && event.clientY <= card.bottom) { setClosed(at); return }
     const box = event.currentTarget.getBoundingClientRect()
     if (!tunnelRef.current?.press(event.clientX - box.left, event.clientY - box.top)) { setSteered(true); tunnelRef.current?.tap(1) }
   }
 
+  // 飞走了就不算收起：下一段、或者再飞回来，对话框照常出现
+  if (closed !== null && closed !== at) setClosed(null)
   const stop = at === null ? null : stops[at]
   return (
     <>
       <canvas ref={canvasRef} aria-hidden className="trip__view" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => { drag.current = null; tunnelRef.current?.settle() }} />
       <p ref={yearRef} aria-hidden className="trip__year" data-on={!stop || !ready} />
       <div className="trip__card" aria-live="polite">
-        {stop && ready && (
-          <div key={stop.id} className="px-window trip__card-body">
+        {stop && ready && closed !== at && (
+          <div key={stop.id} ref={cardRef} className="px-window trip__card-body">
             {stop.date && <p style={{ color: stop.color }}>{stop.date}</p>}
             <p className="trip__title">{stop.title}</p>
             {stop.body && <p className="trip__body">{stop.body}</p>}
+            <span aria-hidden className="trip__more">▼</span>
           </div>
         )}
       </div>

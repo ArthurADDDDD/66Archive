@@ -262,6 +262,25 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     [],
   )
 
+  // 面板开着时，只要去干别的（点别处、滑页面、按 Esc）就马上收起，不等倒计时
+  useEffect(() => {
+    if (!revealed) return
+    const close = () => {
+      if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current)
+      setRevealed(false)
+    }
+    const away = (event: Event) => { if (!dockRef.current?.contains(event.target as Node)) close() }
+    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') close() }
+    document.addEventListener('pointerdown', away, true)
+    document.addEventListener('keydown', escape)
+    window.addEventListener('scroll', close, { passive: true })
+    return () => {
+      document.removeEventListener('pointerdown', away, true)
+      document.removeEventListener('keydown', escape)
+      window.removeEventListener('scroll', close)
+    }
+  }, [revealed])
+
   /**
    * 手指没有 hover：点主键的同时把「换一首」顶出来，几秒没动静再收回去。
    * 看这一下是不是手指点的，而不是看设备：带触摸屏的笔记本主指针能 hover，手指照样不能。
@@ -362,7 +381,7 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
         </button>
 
         {/* 老游戏的「声音设定」：两行，音乐换歌，音效开关 */}
-        <div className="sound-dock__panel">
+        <div className="sound-dock__panel" onClick={revealForTouch}>
           <button
             type="button"
             data-bgm-control
