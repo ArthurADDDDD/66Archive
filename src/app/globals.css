@@ -1389,6 +1389,104 @@ body {
   }
 }
 
+/* 矮一点的笔记本：天空和名字先让，路和对话框一定要同时在第一屏里 */
+@media (min-width: 1024px) and (max-height: 780px) {
+  .home-logo {
+    font-size: 7.5rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 700px) {
+  .home-stage {
+    --u: 3px;
+  }
+
+  .home-logo {
+    font-size: 6rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-height: 620px) {
+  .home-logo {
+    font-size: 4.5rem;
+  }
+}
+
+/* 手机横过来：导航上已经有名字了，这里只留路和一条窄窄的对话框 */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .home-stage {
+    --u: 2.5px;
+  }
+
+  .home-stage .home-logo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .home-stage .home-play {
+    --sky: 4.5rem;
+  }
+
+  .walk {
+    height: calc(var(--u) * 56);
+  }
+
+  .home-dock > div {
+    padding-top: 0.25rem;
+    padding-bottom: 0.625rem;
+  }
+
+  .walk-card {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 1rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .walk-card > div {
+    height: 5.75rem;
+  }
+
+  /* 只留日期、标题和两行正文 */
+  .walk-card > [aria-live] > p:first-child > span + span {
+    display: none;
+  }
+
+  .walk-card > [aria-live] > p:last-child {
+    -webkit-line-clamp: 2;
+  }
+
+  .walk-card > .walk-card__keys {
+    display: grid;
+    grid-column: auto;
+    grid-template-columns: repeat(3, auto);
+    gap: 0.25rem 0.5rem;
+    align-content: space-between;
+  }
+
+  .walk-card__keys > a {
+    margin: 0;
+  }
+
+  .walk-card__keys > button:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  div.sound-dock {
+    top: 1.375rem;
+    bottom: auto;
+    left: 12.5rem;
+  }
+
+  div.sound-dock__panel {
+    top: 0;
+    bottom: auto;
+  }
+}
+
 @keyframes px-bob {
   50% {
     transform: translateY(-3px);

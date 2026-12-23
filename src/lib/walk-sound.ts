@@ -48,6 +48,14 @@ export function setWalkSound(on: boolean) {
   window.dispatchEvent(new Event(WALK_SOUND_EVENT))
 }
 
+/** 启动声音要卡住页面一两百毫秒：趁她还没跳先备好，别等到第一次起跳那一下 */
+export function warmWalkSound() {
+  if (context || !walkSoundOn()) return
+  const make = () => { if (typeof AudioContext !== 'undefined') context ??= new AudioContext() }
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(make, { timeout: 1200 })
+  else window.setTimeout(make, 60)
+}
+
 /** 声音开着、读者也动过手，才给一个能用的上下文 */
 function ready(): AudioContext | null {
   if (!walkSoundOn() || !navigator.userActivation?.hasBeenActive) return null

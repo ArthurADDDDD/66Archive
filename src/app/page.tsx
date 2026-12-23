@@ -120,7 +120,7 @@ export default async function HomePage() {
         <BackToTop />
         <TimelineProgress />
 
-        <div className="relative flex flex-col lg:min-h-[max(100svh,46rem)]">
+        <div className="relative flex flex-col lg:min-h-[max(100svh,36rem)]">
           <header className="ui-slide-down relative z-20 site-header-container flex items-center justify-between px-page py-5">
             <SiteNav active="home" />
             <Link

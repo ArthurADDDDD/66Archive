@@ -9,7 +9,8 @@ import type { TripStop } from '@/lib/tunnel'
 import { drawSprite, spriteSize, type SpriteFrame, type SpriteName } from '@/lib/pixel-art'
 import { WALK_ART, type WalkArtName } from '@/lib/walk-art'
 import { ESCORTS, EXTRA_ROAD, FAMILY, findColor, hasVoice, isFind, LINES, MEETS, NAMES, ROADSIDE, SIGNS, SLIMES, STONE_DOCTOR, STONE_JUMPS, STONE_STOP, VOICE_FILES, type WalkFind, type WalkLine } from '@/lib/walk-play'
-import { hushWalkVoice, loadWalkVoices, playWalkSound, playWalkVoice } from '@/lib/walk-sound'
+import { loadWalkProgress, saveWalkProgress, type WalkProgress } from '@/lib/walk-progress'
+import { hushWalkVoice, loadWalkVoices, playWalkSound, playWalkVoice, warmWalkSound } from '@/lib/walk-sound'
 import { useSiteTexts } from './LiveContentProvider'
 import { PixelArt } from './PixelArt'
 import { WalkFindIcon } from './WalkFindIcon'
@@ -35,6 +36,8 @@ const WalkTimeMachine = dynamic(() => openDrawer().then((mod) => mod.WalkTimeMac
 
 /** 以「格」为单位的布局 */
 const START = 30
+/** 读者一动，就趁空把声音备好 */
+const WARM_ON = ['pointermove', 'touchstart', 'keydown'] as const
 const STEP = 92
 const FIRST = START + 66
 
@@ -197,6 +200,9 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
   const [found, setFound] = useState<readonly WalkFind[]>([])
   /** 已经跳出过东西，知道跳了会有惊喜；再走一遍也不用重新教 */
   const [taught, setTaught] = useState(false)
+  /** 离开这一页时要记住的东西，见 walk-progress */
+  const keepRef = useRef<{ found: readonly WalkFind[]; trophy: boolean; stone: 'in' | 'due' | 'out' }>({ found, trophy: false, stone })
+  useEffect(() => { keepRef.current = { found, trophy: trophy !== 'none', stone } }, [found, stone, trophy])
   /** 刚跳出来、还在往上飘的那一件 */
   const [popped, setPopped] = useState<{ stop: number; name: WalkFind; id: number } | null>(null)
 
@@ -318,6 +324,23 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
     let heldAt = 0
     let position = START
     let before = 0
+    // 去看了一场录像再回来：接着上次的地方站
+    const resume = (kept: WalkProgress | null) => {
+      if (!kept) return
+      for (const i of kept.read) read.add(i)
+      for (const key of kept.heard) heard.add(key)
+      x = Math.max(START, Math.min(exitAt, kept.x))
+      position = x
+      const had = kept.found.filter((name): name is WalkFind => isFind(name as WalkFind))
+      keepRef.current = { found: had, trophy: kept.trophy, stone: kept.stone }
+      setFound(had)
+      setStone(kept.stone)
+      setTrophy(kept.trophy ? 'kept' : 'none')
+      if (had.length > 0) setTaught(true)
+      if (x > START + 1) setStarted(true)
+    }
+    resume(loadWalkProgress())
+    const keep = () => { saveWalkProgress({ x, read: [...read], heard: [...heard], ...keepRef.current, found: [...keepRef.current.found] }) }
     let airborne = false
     let locked = false
     let dives: Animation[] = []
@@ -393,6 +416,8 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
 
     /** 路滚到哪，人就在哪：全从 scrollLeft 算 */
     const place = () => {
+      // 转屏那一瞬间浏览器会先把滚动位置截短，等量好新尺寸再说，不然她会退回去半站
+      if (scroller.clientWidth !== view) return
       const scrolled = Math.max(0, Math.min(scrollOf(limit()), scroller.scrollLeft))
       const next = cellsAt(scrolled)
       const delta = next - x
@@ -719,12 +744,17 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
     scroller.addEventListener('touchstart', stop, { passive: true })
     const observer = new ResizeObserver(measure)
     observer.observe(scroller)
+    window.addEventListener('pagehide', keep)
+    for (const kind of WARM_ON) window.addEventListener(kind, warmWalkSound, { once: true, passive: true })
     const blink = still ? 0 : window.setInterval(() => {
       if (document.hidden || walking || airborne) return
       paint('nvliu', 'nvliu', 'blink')
       window.setTimeout(() => { if (!walking && !airborne) pose() }, 140)
     }, 3400)
     return () => {
+      keep()
+      window.removeEventListener('pagehide', keep)
+      for (const kind of WARM_ON) window.removeEventListener(kind, warmWalkSound)
       stop()
       window.clearTimeout(diving)
       window.clearTimeout(readTimer)
@@ -1037,7 +1067,7 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
 
       <div className="home-dock">
         <div className="home-content-container px-page pb-5 pt-1.5 lg:pb-7">
-          <div className="px-window grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-3 p-3 sm:gap-x-6 sm:p-4 lg:relative">
+          <div className="walk-card px-window grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-3 p-3 sm:gap-x-6 sm:p-4 lg:relative">
             <div className={`shrink-0 overflow-hidden ${stop?.cover ? 'aspect-square w-[5.25rem] bg-base sm:aspect-video sm:h-[8.25rem] sm:w-auto lg:h-[9.25rem]' : 'aspect-square w-[5.25rem] bg-white sm:w-[8.25rem] lg:w-[9.25rem]'}`}>
               {stop?.cover
                 // eslint-disable-next-line @next/next/no-img-element
@@ -1061,7 +1091,7 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
             {/* 手机上正文放在图下面，占满整行；高度固定，走路时按钮不会上下跳（开场白自己占满这两块的高度） */}
             {stop && <p aria-hidden className="col-span-2 line-clamp-3 h-[4.5em] text-control text-ink/85 sm:hidden">{stop.body}</p>}
             {/* 宽屏上按钮贴着右下角，不另占一列：正文要能一直写到框边 */}
-            <div className="col-span-2 flex items-center justify-end gap-2 lg:absolute lg:bottom-4 lg:right-4">
+            <div className="walk-card__keys col-span-2 flex items-center justify-end gap-2 lg:absolute lg:bottom-4 lg:right-4">
               {stop && open(stop, 'mr-auto max-sm:hidden lg:mr-3')}
               {/* 手机上录音机就坐在这儿（BgmPlayer 量它的位置），不压到下面的订阅 */}
               <span aria-hidden className="h-7 min-w-0 flex-1 self-end sm:hidden" />
