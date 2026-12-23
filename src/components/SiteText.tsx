@@ -1,7 +1,7 @@
 'use client'
 
 import { Fragment, type ReactNode } from 'react'
-import { splitSiteText } from '@/lib/site-copy'
+import { plainEyebrow, splitSiteText } from '@/lib/site-copy'
 import { useSiteText } from './LiveContentProvider'
 
 /**
@@ -10,8 +10,14 @@ import { useSiteText } from './LiveContentProvider'
  * `vars` 把句子里的 `{name}` 换成值；值可以是带样式的节点（比如等宽加粗的数字）。
  * 后台把某个占位符删掉，那个值就不出现——这是写文案的人的选择，不是错误。
  */
-export function SiteText({ id, vars }: { id: string; vars?: Record<string, ReactNode> }) {
-  const text = useSiteText(id)
+export function SiteText({ id, vars, plain = false }: {
+  id: string
+  vars?: Record<string, ReactNode>
+  /** 小标用：「Memory · 记忆盒」只显示中文那一半（见 plainEyebrow）。 */
+  plain?: boolean
+}) {
+  const raw = useSiteText(id)
+  const text = plain ? plainEyebrow(raw) : raw
   if (!vars) return <>{text}</>
   return (
     <>

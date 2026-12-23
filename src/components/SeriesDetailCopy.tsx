@@ -1,5 +1,6 @@
 'use client'
 
+import { plainEyebrow } from '@/lib/site-copy'
 import { Eyebrow } from './primitives'
 import { useCopyBlock } from './LiveContentProvider'
 
@@ -30,11 +31,11 @@ export function SeriesKindEyebrow({ kind, color }: { kind: SeriesKind; color: st
   )
 }
 
-/** 区块小标（活跃年份 / Episodes · 全部记录），文字取自后台，版式不变。 */
+/** 区块小标（活跃年份 / 全部记录），文字取自后台，版式不变。 */
 export function SeriesSectionEyebrow({ pageId }: { pageId: string }) {
   const block = useCopyBlock('pages', pageId)
   if (!block.eyebrow) return null
-  return <Eyebrow className="text-muted">{block.eyebrow}</Eyebrow>
+  return <Eyebrow className="text-muted">{plainEyebrow(block.eyebrow)}</Eyebrow>
 }
 
 /** 只在部分节目上出现的说明段（目前是一起See 的归档口径）。 */

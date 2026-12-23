@@ -1,10 +1,17 @@
 'use client'
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent } from 'react'
 import { usePathname } from 'next/navigation'
-import { BGM_OFF_KEY, BGM_ON_KEY, BGM_VOLUME, nextTrack, pickTrack, type BgmTrack } from '@/lib/bgm'
+import { BGM_OFF_KEY, BGM_ON_KEY, BGM_VOLUME, BGM_YIELD_EVENT, nextTrack, pickTrack, type BgmTrack } from '@/lib/bgm'
 import { trackSiteEvent } from '@/lib/site-analytics'
-import { nextScrollDockState, SCROLL_DOCK_INITIAL, type ScrollDockState } from '@/lib/scroll-dock'
+import { playWalkSound, setWalkSound, walkSoundOn, WALK_SOUND_EVENT } from '@/lib/walk-sound'
+import { Boombox } from './Boombox'
+import { SiteText } from './SiteText'
+
+function watchSound(onChange: () => void) {
+  window.addEventListener(WALK_SOUND_EVENT, onChange)
+  return () => window.removeEventListener(WALK_SOUND_EVENT, onChange)
+}
 
 /**
  * 站内背景音乐。三条硬规则：
@@ -24,14 +31,13 @@ export function BgmPlayer() {
 
 function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
   const audioRef = useRef<HTMLAudioElement>(null)
+  const sound = useSyncExternalStore(watchSound, walkSoundOn, () => true)
   const [track, setTrack] = useState<BgmTrack | null>(null)
   const [playing, setPlaying] = useState(false)
   const [loading, setLoading] = useState(false)
   /** 「换一首」平时收着：桌面端 hover / 键盘 focus 时露出，触屏上点一下主键才露出 */
   const [revealed, setRevealed] = useState(false)
   const revealTimerRef = useRef<number | null>(null)
-  /** 与 revealed 同步的 ref：滚动监听里读，不必随状态重绑 */
-  const revealedRef = useRef(false)
   /** 用户意愿：音乐「应该」是开着的吗（和实际有没有在响分开） */
   const wantsRef = useRef(false)
   /** 只有真正收到过用户手势，回到页面时才允许自动续播。 */
@@ -71,15 +77,11 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
         observedFooter = footer
       }
 
-      // 与原来的 bottom-5 / sm:bottom-8 完全一致。
-      const normalBottom = window.matchMedia('(min-width: 640px)').matches ? 32 : 20
+      // 手机上一直钉在同一个地方（首页第一屏正好落在对话框左下角的空当里）：
+      // 跟着滚动去改位置，手指一滑就会看见它追着跑。宽屏滚到页脚才往上让一让。
+      const wide = window.matchMedia('(min-width: 640px)').matches
       const footerTop = footer?.getBoundingClientRect().top
-      const bottom = footerTop === undefined
-        ? normalBottom
-        : Math.max(normalBottom, Math.ceil(window.innerHeight - footerTop + 16))
-
-      // 直接更新定位，不让滚动中的每一帧重新渲染音频组件。
-      dock.style.bottom = `${bottom}px`
+      dock.style.bottom = wide && footerTop !== undefined && window.innerHeight - footerTop > 28 ? `${Math.ceil(window.innerHeight - footerTop)}px` : ''
     }
 
     function schedulePosition() {
@@ -220,8 +222,9 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
       if (el.paused) return
       el.pause()
     }
+    let yielded = false
     const back = () => {
-      if (!activatedRef.current || !wantsRef.current || document.hidden || !el.paused) return
+      if (yielded || !activatedRef.current || !wantsRef.current || document.hidden || !el.paused) return
       void tryPlay()
     }
 
@@ -231,78 +234,21 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     window.addEventListener('focus', back)
     window.addEventListener('pagehide', leave)
     window.addEventListener('pageshow', back)
+    const onYield = (event: Event) => {
+      yielded = (event as CustomEvent<boolean>).detail
+      if (yielded) leave()
+      else back()
+    }
+    window.addEventListener(BGM_YIELD_EVENT, onYield)
     return () => {
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('blur', leave)
       window.removeEventListener('focus', back)
       window.removeEventListener('pagehide', leave)
       window.removeEventListener('pageshow', back)
+      window.removeEventListener(BGM_YIELD_EVENT, onYield)
     }
   }, [track, tryPlay])
-
-  /**
-   * 手机端向下滚动时收起浮窗，向上滚动 / 回到页顶 / 到页底时再出现。
-   * 只切 data-dock-hidden（CSS 里做 transform/opacity 过渡），不卸载、不重渲染，
-   * 音乐照常播放。停止滚动不会自动出现。桌面端（≥640px）完全不参与。
-   */
-  useEffect(() => {
-    const dock = dockRef.current
-    if (!dock) return
-    const mq = window.matchMedia('(max-width: 639px)')
-    let state: ScrollDockState = SCROLL_DOCK_INITIAL
-    let lastY = window.scrollY
-    let frame = 0
-
-    function apply(next: ScrollDockState) {
-      state = next
-      const target = dockRef.current
-      if (target) target.dataset.dockHidden = next.hidden ? 'true' : 'false'
-    }
-
-    function onFrame() {
-      frame = 0
-      const target = dockRef.current
-      if (!target) return
-      const y = window.scrollY
-      const dy = y - lastY
-      lastY = y
-      apply(
-        nextScrollDockState(state, {
-          dy,
-          scrollY: y,
-          viewportHeight: window.innerHeight,
-          documentHeight: document.documentElement.scrollHeight,
-          locked: revealedRef.current || target.matches(':focus-within'),
-        }),
-      )
-    }
-
-    function onScroll() {
-      if (!mq.matches) return
-      if (!frame) frame = window.requestAnimationFrame(onFrame)
-    }
-
-    function showNow() {
-      lastY = window.scrollY
-      apply(SCROLL_DOCK_INITIAL)
-    }
-
-    function onMediaChange() {
-      if (!mq.matches) showNow()
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    dock.addEventListener('focusin', showNow)
-    dock.addEventListener('pointerdown', showNow)
-    mq.addEventListener('change', onMediaChange)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      dock.removeEventListener('focusin', showNow)
-      dock.removeEventListener('pointerdown', showNow)
-      mq.removeEventListener('change', onMediaChange)
-      if (frame) window.cancelAnimationFrame(frame)
-    }
-  }, [track])
 
   useEffect(
     () => {
@@ -316,14 +262,16 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     [],
   )
 
-  /** 触屏没有 hover：点主键的同时把「换一首」顶出来，几秒没动静再收回去 */
-  function revealForTouch() {
-    if (window.matchMedia('(hover: hover)').matches) return
+  /**
+   * 手指没有 hover：点主键的同时把「换一首」顶出来，几秒没动静再收回去。
+   * 看这一下是不是手指点的，而不是看设备：带触摸屏的笔记本主指针能 hover，手指照样不能。
+   */
+  function revealForTouch(event: ReactMouseEvent) {
+    const byFinger = (event.nativeEvent as PointerEvent).pointerType === 'touch'
+    if (!byFinger && window.matchMedia('(hover: hover)').matches) return
     setRevealed(true)
-    revealedRef.current = true
     if (revealTimerRef.current !== null) window.clearTimeout(revealTimerRef.current)
     revealTimerRef.current = window.setTimeout(() => {
-      revealedRef.current = false
       setRevealed(false)
     }, 3500)
   }
@@ -395,60 +343,67 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
         <source src={track.m4a} type="audio/mp4; codecs=mp4a.40.2" />
       </audio>
 
-      <div ref={dockRef} data-dock-hidden="false"
-        style={{ transitionTimingFunction: 'var(--ease-out-expo)' }}
-        className="group fixed bottom-5 left-4 z-40 flex items-center overflow-hidden rounded-full border border-line/70 bg-surface/70 opacity-45 backdrop-blur transition-[opacity,transform] duration-300 has-[[data-dock-notice]]:border-live/40 has-[[data-dock-notice]]:opacity-100 hover:opacity-100 focus-within:opacity-100 max-sm:data-[dock-hidden=true]:pointer-events-none max-sm:data-[dock-hidden=true]:-translate-x-[140%] max-sm:data-[dock-hidden=true]:opacity-0 max-sm:motion-reduce:data-[dock-hidden=true]:translate-x-0 sm:bottom-8 sm:left-8">
+      {/* 一台录音机，不是一条控件：平时只有它自己，指到、点到才把旁边那块小面板翻出来。 */}
+      <div ref={dockRef} data-open={revealed} className="sound-dock">
         <button
           type="button"
           data-bgm-control
-          onClick={() => {
-            revealForTouch()
+          onClick={(event) => {
+            revealForTouch(event)
             toggle()
           }}
           aria-pressed={playing}
           aria-busy={loading}
-          title={loading ? '正在加载背景音乐' : playing ? '背景音乐（点击暂停）' : '背景音乐已暂停（点击播放）'}
-          className={`ui-press flex h-11 w-10 shrink-0 items-center justify-center rounded-full transition-[opacity,color] duration-300 hover:text-ink ${
-            playing || loading ? 'text-live opacity-70 hover:opacity-100' : 'text-faint opacity-45 hover:opacity-90'
-          }`}
+          title={loading ? '正在加载背景音乐' : playing ? '点一下，音乐停' : '点一下，放音乐'}
+          className="sound-dock__box"
         >
           <span className="sr-only">{loading ? '正在加载背景音乐' : playing ? '暂停背景音乐' : '播放背景音乐'}</span>
-          {/* 三根柱子：播放时跳动，暂停时压平成一条线 */}
-          <span className={`bgm-bars ${playing ? 'is-playing' : ''} ${loading ? 'animate-pulse' : ''}`} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
+          <Boombox playing={playing} loading={loading} />
         </button>
 
-        {/* 收起时宽度为 0：平时只看得到一个小圆钮，hover / focus / 触屏点击才伸出来 */}
-        <span
-          className={`flex items-center overflow-hidden transition-[width,opacity] duration-300 group-hover:w-11 group-hover:opacity-100 group-focus-within:w-11 group-focus-within:opacity-100 ${
-            revealed ? 'w-11 opacity-100' : 'w-0 opacity-0'
-          }`}
-          style={{ transitionTimingFunction: 'var(--ease-out-expo)' }}
-        >
-          <span aria-hidden="true" className="h-4 w-px shrink-0 bg-line/80" />
+        {/* 老游戏的「声音设定」：两行，音乐换歌，音效开关 */}
+        <div className="sound-dock__panel">
           <button
             type="button"
             data-bgm-control
-            onClick={() => {
-              revealForTouch()
+            onClick={(event) => {
+              revealForTouch(event)
               skip()
             }}
             title="换一首"
-            className="ui-press flex h-11 w-10 shrink-0 items-center justify-center text-faint opacity-60 transition-[opacity,color] duration-300 hover:text-ink hover:opacity-100"
           >
-            <span className="sr-only">换一首背景音乐</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="stroke-current">
-              <path d="M5 5l9 7-9 7V5z" strokeWidth="2" strokeLinejoin="round" />
-              <path d="M19 5v14" strokeWidth="2" strokeLinecap="round" />
-            </svg>
+            <span className="sr-only">换一首背景音乐：</span>
+            <span><SiteText id="site-sound-music" /></span>
+            <b className="tnum">{track.id}</b>
+            <PixelNext />
           </button>
-        </span>
-        {/* 宽屏时「网站有新变化」的小角标挂在这里（UpdateNotice 用 portal 放进来），和音乐钮连成一颗胶囊 */}
+          <button
+            type="button"
+            data-bgm-control
+            aria-pressed={sound}
+            onClick={(event) => {
+              revealForTouch(event)
+              setWalkSound(!sound)
+              if (!sound) playWalkSound('coin')
+            }}
+          >
+            <span><SiteText id="site-sound-effects" /></span>
+            <b>{sound ? <SiteText id="site-sound-on" /> : <SiteText id="site-sound-off" />}</b>
+          </button>
+        </div>
+
+        {/* 「网站有新变化」由录音机说出来：UpdateNotice 用 portal 把气泡放进这里 */}
         <span id="site-dock-slot" className="contents" />
       </div>
     </>
+  )
+}
+
+/** 换一首：▶▎，和首页对话框里的箭头同一种画法 */
+function PixelNext() {
+  return (
+    <svg viewBox="0 0 6 7" width="18" height="21" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
+      <path d="M0 0h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1zM5 0h1v7h-1z" />
+    </svg>
   )
 }

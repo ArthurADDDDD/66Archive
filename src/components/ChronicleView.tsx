@@ -14,7 +14,7 @@ import { ChronicleMobileNav } from './ChronicleMobileNav'
 import { flashLandedTarget } from '@/lib/landing-flash'
 import { SiteFooter } from './primitives'
 import { CHRONICLE_ERAS, DEFAULT_CHRONICLE_ERA, eraOfYear, isChronicleEra, type ChronicleEraId } from '@/lib/chronicle-eras'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 /**
  * 编年史：故事模式。年份脊柱时间线，条目仍由 STORY_ACTS 策展。
@@ -97,7 +97,7 @@ export function ChronicleView({
     }
     const first = window.setTimeout(() => {
       const target = land()
-      if (targetId && target) flashLandedTarget(targetId, CHRONICLE_ERAS.find((item) => item.id === era)?.color ?? eraColors.live)
+      if (targetId && target) flashLandedTarget(targetId, CHRONICLE_ERAS.find((item) => item.id === era)?.color ?? eraTone.live)
       writeUrl()
     }, 0)
     // 轨道跳转时 Next 会在稍后用它记下的地址（没有 ?era=）再同步一次，所以这里再写一遍。
@@ -115,8 +115,8 @@ export function ChronicleView({
 
   return (
     <>
-      <header className="ui-slide-down sticky top-0 z-30 border-b border-line bg-base/95 backdrop-blur">
-        <div className="site-header-container flex flex-wrap items-center gap-3 px-page py-3 sm:flex-nowrap">
+      <header className="ui-slide-down sticky top-0 z-30 bg-base">
+        <div className="site-header-container flex items-center gap-3 px-page py-4 lg:py-5">
           <SiteNav active="chronicle" />
           <SearchField
             value={storySearch}
@@ -134,7 +134,7 @@ export function ChronicleView({
           <ChronicleEraCompact era={era} onChange={(next) => changeEra(next)} visible={tabsOffscreen} />
           <a
             href="/archive/"
-            className="ui-press ml-auto hidden shrink-0 rounded-sm text-meta text-live tnum sm:block"
+            className="ui-press ml-auto hidden shrink-0 rounded-sm text-meta text-live tnum xl:block"
           >
             去录播室搜一场 →
           </a>
@@ -146,7 +146,6 @@ export function ChronicleView({
           sections={storySections}
           latestYear={latestYear}
           onOpenArchive={(year) => router.push(`/archive/?y=${year}`)}
-          eyebrow={<ChronicleBreadcrumb />}
           era={era}
           onEraChange={(next) => changeEra(next)}
         />
@@ -156,16 +155,5 @@ export function ChronicleView({
       <SiteFooter />
       <BackToTop />
     </>
-  )
-}
-
-/** 面包屑：Timeline · 大事件（页面原名「编年史」，网址仍是 /chronicle/）。故事/档案不再是同一页里的两个模式，切换靠真链接。 */
-function ChronicleBreadcrumb() {
-  return (
-    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-meta uppercase tracking-[0.16em] text-live">
-      <span>Timeline</span>
-      <span aria-hidden className="text-faint/50">·</span>
-      <span>大事件</span>
-    </div>
   )
 }

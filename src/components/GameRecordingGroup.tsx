@@ -1,5 +1,6 @@
 'use client'
 
+import { tint } from '@/lib/tone'
 import Link from 'next/link'
 import type { TimelineEntry } from '@/lib/data'
 import { chapterClock, chapterDuration } from '@/lib/game-chapters'
@@ -44,7 +45,7 @@ export function RecordingClips({ entry, clips, grid, texts }: {
               {clip.cover ? (
                 <ResponsiveCover src={clip.cover} widths={[320, 640]} sizes="(min-width: 640px) 296px, 92vw" alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
               ) : (
-                <div className="flex h-full items-center justify-center px-4 text-center text-h3 text-ink/80" style={{ background: `${gameColor(clip.game.id)}18` }}>{clip.game.name}</div>
+                <div className="flex h-full items-center justify-center px-4 text-center text-h3 text-ink/80" style={{ background: tint(gameColor(clip.game.id), 9) }}>{clip.game.name}</div>
               )}
               <span className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-0.5 text-meta text-white">{chapterDuration(clip.durationSec)}</span>
             </div>
@@ -56,7 +57,7 @@ export function RecordingClips({ entry, clips, grid, texts }: {
             {clip.manualSeek && <p className="mt-1 text-meta text-muted">{t(texts.manualSeek, { time: chapterClock(clip.startSec) })}</p>}
             <a href={clip.url} target="_blank" rel="noopener noreferrer"
               aria-label={[clip.game.name, entry.date, recordingRange(clip), clip.manualSeek ? t(texts.ariaOpen) : t(texts.ariaPlay)].join(' ')}
-              className="ui-press mt-3 inline-block rounded-full border border-live/40 px-3 py-1.5 text-meta text-live hover:bg-live/10">
+              className="ui-press mt-3 inline-block rounded-control border border-live/40 px-3 py-1.5 text-meta text-live hover:bg-live/10">
               {clip.unavailable ? t(texts.dead) : clip.manualSeek ? t(texts.open) : t(texts.play)}
             </a>
           </div>
@@ -101,7 +102,7 @@ export function GameRecordingGroup({ entry, recordings, game, grid, expanded, on
               <p className="mt-2 text-meta text-muted">{texts.unscoped ? t(texts.unscoped) : null}</p>
               <div className="mt-3 flex flex-wrap gap-3">
                 {entry.sources.map((source, index) => (
-                  <a key={`${source.url}-${index}`} href={source.url} target="_blank" rel="noopener noreferrer" className="ui-press rounded-full border border-line px-3 py-1.5 text-meta text-live">
+                  <a key={`${source.url}-${index}`} href={source.url} target="_blank" rel="noopener noreferrer" className="ui-press rounded-control border border-line px-3 py-1.5 text-meta text-live">
                     {t((source.status === 'dead' ? texts.sourceDead : texts.source) ?? '', { index: entry.sources.length > 1 ? index + 1 : '' }).replace(/\s{2,}/g, ' ').trim()}
                   </a>
                 ))}

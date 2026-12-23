@@ -153,7 +153,7 @@ export function buildStorySections(acts: ResolvedAct[], timeline: TimelineEntry[
       hero,
       secondary,
       // 按大事件的三个时代上色（首页三幕的边界与此不同，2015 在首页属 ACT I）。
-      accent: archiveCount || hasStory ? (CHRONICLE_ERAS.find((era) => era.id === eraOfYear(year))?.color ?? '#7C8296') : '#7C8296',
+      accent: archiveCount || hasStory ? (CHRONICLE_ERAS.find((era) => era.id === eraOfYear(year))?.color ?? 'var(--era-unknown)') : 'var(--era-unknown)',
     })
 
     year = endYear

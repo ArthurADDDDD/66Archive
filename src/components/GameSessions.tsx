@@ -13,7 +13,7 @@ import { EntryMonthRail, EntryTimeline } from './EntryTimeline'
 import { EntryViewToggle, useEntryView } from './EntryViewMode'
 import { applyEntryFilter, ClearYearButton, OrderToggle, useEntryFilter } from './EntryFilters'
 import { SiteText } from './SiteText'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 const NONE: ReadonlySet<string> = new Set()
 
@@ -28,7 +28,7 @@ export function GameSessions({
   entries: encodedEntries,
   game,
   recordings,
-  color = eraColors.video,
+  color = eraTone.video,
 }: {
   /**
    * 与 `/archive-data.json` 同一套无损编码（见 `lib/archive-payload.ts`）。
@@ -92,7 +92,7 @@ export function GameSessions({
     <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-meta uppercase tracking-[0.16em] text-faint"><SiteText id="game-sessions-eyebrow" /></p>
+          <p className="text-meta text-faint"><SiteText id="game-sessions-eyebrow" plain /></p>
           <h2 className="mt-2 text-h3 font-semibold text-ink">
             <SiteText id="game-sessions-title" />
             {year !== null && (
@@ -112,7 +112,7 @@ export function GameSessions({
             type="button"
             onClick={allExpanded ? collapseAll : expandAll}
             aria-expanded={allExpanded}
-            className={`ui-press rounded-full border px-4 py-2 text-meta transition-colors sm:px-3 sm:py-1.5 ${
+            className={`ui-press rounded-control border px-4 py-2 text-meta transition-colors sm:px-3 sm:py-1.5 ${
               allExpanded
                 ? 'border-line text-muted hover:border-muted hover:text-ink'
                 : 'border-live/50 bg-live/5 text-live hover:border-live hover:bg-live/10'
@@ -163,7 +163,7 @@ function GameClipsPanel({ entry, game, recordings }: {
           </p>
         </div>
         <Link prefetch={false} href={`/e/${entry.id}/`}
-          className="ui-press shrink-0 rounded-full border border-line px-3 py-1.5 text-meta text-live hover:border-live/60">
+          className="ui-press shrink-0 rounded-control border border-line px-3 py-1.5 text-meta text-live hover:border-live/60">
           <SiteText id="game-rec-archive" />
         </Link>
       </div>

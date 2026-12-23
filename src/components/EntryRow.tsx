@@ -1,5 +1,6 @@
 'use client'
 
+import { tone } from '@/lib/tone'
 import { getGameFootageCopy } from '@/lib/game-footage-copy'
 import type { ReactNode } from 'react'
 import type { TimelineEntry } from '@/lib/data'
@@ -67,10 +68,10 @@ export function EntryRow({
         <div className="flex w-3 shrink-0 justify-center pt-[5px]">
           {entry.duration_min ? (
             <div
-              className="relative w-[7px] overflow-hidden rounded-full transition-[filter] group-hover:brightness-125"
+              className="relative w-[7px] overflow-hidden rounded-control transition-[filter] group-hover:brightness-125"
               style={{
                 height: h,
-                background: isLive ? 'rgba(91,200,232,0.22)' : 'rgba(224,162,68,0.30)',
+                background: isLive ? 'rgb(var(--c-live) / 0.24)' : 'rgb(var(--c-video) / 0.3)',
                 opacity: dead ? 0.4 : 1,
               }}
             >
@@ -91,8 +92,8 @@ export function EntryRow({
             </div>
           ) : (
             <span
-              className="mt-[3px] h-[7px] w-[7px] shrink-0 rounded-full border"
-              style={{ borderColor: isLive ? 'rgba(91,200,232,0.45)' : 'rgba(224,162,68,0.5)' }}
+              className="mt-[3px] h-[7px] w-[7px] shrink-0 rounded-control border"
+              style={{ borderColor: isLive ? 'rgb(var(--c-live) / 0.45)' : 'rgb(var(--c-video) / 0.5)' }}
               title="时长未知"
             />
           )}
@@ -102,7 +103,7 @@ export function EntryRow({
         <div className="min-w-0 flex-1 pb-1">
           {/* 手机端两行不截断——13% 安全边距下 truncate 会把中文标题切得只剩几个字 */}
           <h3
-            className={`min-w-0 text-body leading-snug transition-colors line-clamp-2 group-hover:text-white sm:line-clamp-none sm:truncate ${
+            className={`min-w-0 text-body leading-snug transition-colors line-clamp-2 group-hover:text-ink sm:line-clamp-none sm:truncate ${
               dead ? 'text-muted line-through decoration-faint' : 'text-ink'
             }`}
           >
@@ -113,7 +114,7 @@ export function EntryRow({
           <div className="mt-1 space-y-1 text-meta text-faint tnum">
             {/* 三组元信息各占一行，避免不同标题长度触发 flex 换行后视觉错位。 */}
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span style={{ color: platform?.color }}>{platform?.name ?? entry.platform}</span>
+              <span style={{ color: platform && tone(platform.color) }}>{platform?.name ?? entry.platform}</span>
               <span className="text-line">·</span>
               <span>{entry.gameFootageNotice ? getGameFootageCopy(entry).label : formatDuration(entry.duration_min)}</span>
               {/* 翻过 / 看过的淡标记。纯本地，见 lib/trail.ts。 */}
@@ -143,7 +144,7 @@ export function EntryRow({
 
           {/* 点击条目后就地展开；跳转只发生在展开卡片内。 */}
           {expanded && (
-            <div id={`entry-preview-${entry.id}`} className="ui-panel-in mt-[clamp(0.5rem,0.8vw,1rem)] overflow-hidden rounded-xl border border-line bg-surface/75 shadow-[0_18px_55px_rgba(0,0,0,0.18)] sm:ml-[clamp(4.5rem,8vw,7rem)] lg:ml-[clamp(6rem,9vw,8rem)]">
+            <div id={`entry-preview-${entry.id}`} className="ui-panel-in mt-[clamp(0.5rem,0.8vw,1rem)] overflow-hidden rounded-xl border border-line bg-surface shadow-hard sm:ml-[clamp(4.5rem,8vw,7rem)] lg:ml-[clamp(6rem,9vw,8rem)]">
               {detail ?? <EntryDetailBody entry={entry} />}
             </div>
           )}

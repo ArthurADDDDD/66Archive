@@ -16,7 +16,7 @@ export function GenreChips({ genres, className = '' }: { genres: string[]; class
             prefetch={false}
             data-analytics-event="filter.use"
             data-analytics-target="genre"
-            className="ui-press inline-flex rounded-full border border-line px-2.5 py-1 text-meta text-muted transition-colors hover:border-live/50 hover:text-live"
+            className="ui-press inline-flex rounded-control border border-line px-2.5 py-1 text-meta text-muted transition-colors hover:border-live/50 hover:text-live"
           >
             {genreLabel(id)}
           </Link>

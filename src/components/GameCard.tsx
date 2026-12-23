@@ -1,22 +1,21 @@
 'use client'
 
+import { tint } from '@/lib/tone'
 import { useState } from 'react'
 import Link from 'next/link'
 import type { GameCardData } from '@/lib/games'
 import { ResponsiveCover } from './ResponsiveCover'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
-/** 封面缺失 / 加载失败时的档案式字排版封面（不是随机彩色渐变）：
- * 时代 accent 只由首次年份决定（视频 #E0A244 / 斗鱼 #5BC8E8 / 抖音 #FF6B75），
- * 内容只有真实信息：游戏名 / 年份 / 场次。 */
 /** 首页游戏预告：grid-cols-2 → lg:grid-cols-4。 */
 const CARD_WIDTHS = [320, 640] as const
 const CARD_SIZES = '(min-width: 1024px) 23vw, 45vw'
 
+/** 缺封面时的底色跟着首次年份的时期走。 */
 const ERAS = [
-  { maxYear: 2015, label: '视频时代', color: eraColors.video },
-  { maxYear: 2023, label: '斗鱼时代', color: eraColors.live },
-  { maxYear: 9999, label: '抖音时代', color: eraColors.douyin },
+  { maxYear: 2015, color: eraTone.video },
+  { maxYear: 2023, color: eraTone.live },
+  { maxYear: 9999, color: eraTone.douyin },
 ] as const
 
 function eraFor(firstDate: string | null) {
@@ -25,8 +24,8 @@ function eraFor(firstDate: string | null) {
 }
 
 /**
- * 游戏收藏架的一块瓦片：封面优先，hover 给出更多。
- * 桌面 hover：盖一层首次 / 最后 / 场次 / 时长；移动端（无 hover）靠下方 meta 行。
+ * 游戏架上的一盒：封面、名字、陪过哪些年。不写播了多少场、多少小时——那是在算她的工时。
+ * 要看的都直接写在封面下面，不藏在悬停浮层里：手指没有悬停，触屏笔记本上还会先弹一层挡住封面。
  * 没有封面、或封面远程加载失败（onError）时，退化为字排版档案封面——绝不用假图。
  */
 export function GameCard({ profile: p }: { profile: GameCardData }) {
@@ -40,8 +39,9 @@ export function GameCard({ profile: p }: { profile: GameCardData }) {
       prefetch={false}
       data-analytics-event="content.open"
       data-analytics-target={`game:${p.id}`}
-      className="ui-card ui-press group relative block overflow-hidden rounded-xl border border-line bg-surface/40 transition-colors hover:border-muted hover:shadow-[0_16px_48px_rgba(0,0,0,0.28)]"
+      className="ui-press group block"
     >
+      <div className="px-pick">
       <div className="relative aspect-video overflow-hidden bg-raised">
         {coverOk ? (
           <ResponsiveCover
@@ -54,77 +54,26 @@ export function GameCard({ profile: p }: { profile: GameCardData }) {
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setBroken(true)}
-            className="h-full w-full object-cover opacity-90 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+            className="h-full w-full object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
           />
         ) : (
           <div
-            className="relative flex h-full w-full flex-col items-center justify-center px-3"
-            style={{ background: `linear-gradient(180deg, ${era.color}1f, transparent 55%)` }}
+            className="flex h-full w-full items-center justify-center px-4"
+            style={{ background: tint(era.color, 14) }}
           >
-            {/* 细点纹理：档案感，不是装饰性乱码 */}
-            <span
-              aria-hidden
-              className="absolute inset-0 opacity-[0.05]"
-              style={{
-                backgroundImage: `radial-gradient(circle, ${era.color} 1px, transparent 1px)`,
-                backgroundSize: '14px 14px',
-              }}
-            />
-            <span
-              className="absolute left-2.5 top-2 text-meta uppercase tracking-[0.16em]"
-              style={{ color: era.color }}
-            >
-              {era.label}
-            </span>
-            <span className="relative max-w-full text-center text-[1.0625rem] font-bold leading-tight text-ink/90">
+            <span className="max-w-full text-center font-sign text-[1.375rem] leading-tight" style={{ color: era.color }}>
               {p.name}
             </span>
-            {p.firstDate && (
-              <span className="relative mt-2 text-meta text-faint tnum">
-                {p.firstDate.slice(0, 4)}
-                {p.sessions > 0 ? ` · ${p.sessions} 场` : ' · 待补录'}
-              </span>
-            )}
-          </div>
-        )}
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-base/85 to-transparent" />
-        {coverOk && <span className="absolute bottom-2 left-3 right-8 truncate text-control font-medium text-ink">{p.name}</span>}
-        <span aria-hidden className="absolute bottom-2 right-3 font-mono text-meta text-faint transition-all group-hover:translate-x-1 group-hover:text-live">
-          →
-        </span>
-
-        {/* 桌面 hover：首次 / 最后 / 场次 / 相关录像（只给大致时长，见 docs/game-time.md §4） */}
-        {p.sessions > 0 && (
-          <div className="pointer-events-none absolute inset-0 hidden flex-col justify-center gap-2 bg-base/85 p-5 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100 sm:flex">
-            {(
-              [
-                ['首次', p.firstDate ?? '—'],
-                ['最后', p.lastDate ?? '—'],
-                ['场次', `${p.sessions.toLocaleString()} 场`],
-                ['相关录像', p.footageLabel],
-              ] as const
-            ).map(([label, value]) => (
-              <div key={label} className="flex items-baseline justify-between gap-3">
-                <span className="text-meta uppercase tracking-[0.16em] text-faint">{label}</span>
-                <span className="font-mono text-meta text-ink tnum">{value}</span>
-              </div>
-            ))}
           </div>
         )}
       </div>
-      <div className="px-3 py-2.5">
-        {p.sessions > 0 ? (
-          <div>
-          <p className="text-meta text-faint tnum">
-            {/* 日期整体不断行：`2020-08-10` 里的连字符是浏览器的断行点，
-                卡片一窄就会折成「2020-」+「08-10」，读起来像两个数字。 */}
-            {p.sessions} 场 · 相关录像 {p.footageLabel} · <span className="whitespace-nowrap">{p.firstDate} 起</span>
-          </p>
-          </div>
-        ) : (
-          <p className="text-meta text-faint">档案中暂无已标记条目 · 待补录</p>
-        )}
       </div>
+      <p className="mt-3 truncate text-body font-medium text-ink">{p.name}</p>
+      {p.firstDate && (
+        <p className="text-meta text-muted tnum">
+          {p.firstDate.slice(0, 4)}{p.lastDate && p.lastDate.slice(0, 4) !== p.firstDate.slice(0, 4) ? ` — ${p.lastDate.slice(0, 4)}` : ''}
+        </p>
+      )}
     </Link>
   )
 }

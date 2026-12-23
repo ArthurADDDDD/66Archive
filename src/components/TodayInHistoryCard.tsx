@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { beijingToday } from '@/lib/beijing-date'
-import { Eyebrow } from './primitives'
 import { SiteText } from './SiteText'
 import { TodayInHistoryList, type TodayHistoryRow } from './TodayInHistoryList'
 
@@ -27,10 +26,9 @@ export function TodayInHistoryCard({ byDate, buildDate }: { byDate: Record<strin
   // 标题说清楚这一天最早能回到哪一年——比「N 年前」更有信息量，也随日期自己变。
   const earliest = rows.find((r) => r.item)?.year ?? null
   return (
-    <div className="flex flex-col rounded-2xl border border-line/80 bg-surface/25 p-6 sm:p-8 lg:min-h-[var(--memory-card-h)]">
-      <Eyebrow><SiteText id="home-today-eyebrow" /></Eyebrow>
+    <div className="px-panel flex flex-col p-6 sm:p-9 lg:min-h-[var(--memory-card-h)]">
       {/* 卡片内标题：比节标题低一级，不和「回到过去，只需要一晚。」抢主次 */}
-      <h3 className="mt-3 text-h3 font-semibold text-ink">
+      <h3 className="text-h3 text-ink">
         {earliest ? <SiteText id="home-today-title" vars={{ year: earliest }} /> : <SiteText id="home-today-empty" />}
       </h3>
       <TodayInHistoryList key={date} rows={rows} />

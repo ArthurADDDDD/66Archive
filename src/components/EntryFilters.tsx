@@ -1,5 +1,6 @@
 'use client'
 
+import { tint } from '@/lib/tone'
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react'
 
 export type EntryOrder = 'asc' | 'desc'
@@ -78,7 +79,7 @@ export function OrderToggle() {
       type="button"
       onClick={() => setOrder(order === 'asc' ? 'desc' : 'asc')}
       title={order === 'asc' ? '当前：最早在前' : '当前：最新在前'}
-      className="ui-press flex items-center gap-1.5 rounded-full border border-line px-4 py-2 text-meta text-muted transition-colors hover:border-muted hover:text-ink sm:px-3 sm:py-1.5"
+      className="ui-press flex items-center gap-1.5 rounded-control border border-line px-4 py-2 text-meta text-muted transition-colors hover:border-muted hover:text-ink sm:px-3 sm:py-1.5"
     >
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="stroke-current">
         <path d="M7 4v16M7 20l-3.5-4M7 20l3.5-4" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -97,7 +98,7 @@ export function ClearYearButton() {
     <button
       type="button"
       onClick={() => setYear(null)}
-      className="ui-press rounded-full border border-line px-4 py-2 text-meta text-muted transition-colors hover:border-muted hover:text-ink sm:px-3 sm:py-1.5"
+      className="ui-press rounded-control border border-line px-4 py-2 text-meta text-muted transition-colors hover:border-muted hover:text-ink sm:px-3 sm:py-1.5"
     >
       清除年份
     </button>
@@ -130,10 +131,10 @@ export function YearChips({
         type="button"
         onClick={() => select(null)}
         aria-pressed={year === null}
-        className={`ui-press rounded-full border px-3 py-1.5 text-meta transition-colors ${
+        className={`ui-press rounded-control border px-3 py-1.5 text-meta transition-colors ${
           year === null ? 'text-ink' : 'border-line/80 bg-surface/50 text-muted hover:border-live/60 hover:text-ink'
         }`}
-        style={year === null ? { borderColor: `${color}99`, background: `${color}1F`, color } : undefined}
+        style={year === null ? { borderColor: tint(color, 60), background: tint(color, 12), color } : undefined}
       >
         全部年份
       </button>
@@ -145,10 +146,10 @@ export function YearChips({
             type="button"
             onClick={() => select(selected ? null : p.year)}
             aria-pressed={selected}
-            className={`ui-press rounded-full border px-3 py-1.5 text-meta transition-colors tnum ${
+            className={`ui-press rounded-control border px-3 py-1.5 text-meta transition-colors tnum ${
               selected ? 'text-ink' : 'border-line/80 bg-surface/50 text-muted hover:border-live/60 hover:text-ink'
             }`}
-            style={selected ? { borderColor: `${color}99`, background: `${color}1F`, color } : undefined}
+            style={selected ? { borderColor: tint(color, 60), background: tint(color, 12), color } : undefined}
           >
             {p.year} 年 · {p.count} {unit}
           </button>
@@ -192,9 +193,9 @@ export function YearBars({
             <span className={`w-10 shrink-0 font-mono text-meta tnum ${selected ? 'text-ink' : 'text-faint'}`}>
               {row.year}
             </span>
-            <span className="h-2 flex-1 overflow-hidden rounded-full bg-raised">
+            <span className="h-2 flex-1 overflow-hidden rounded-lamp bg-raised">
               <span
-                className="block h-full rounded-full transition-opacity"
+                className="block h-full rounded-lamp transition-opacity"
                 style={{ width: `${row.pct}%`, background: row.color, opacity: year === null || selected ? 1 : 0.4 }}
               />
             </span>

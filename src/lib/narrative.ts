@@ -593,6 +593,18 @@ export const STORY_ACTS: Act[] = [
         target: { kind: 'href', href: 'https://www.bilibili.com/video/BV1xx411n7jQ' },
       },
       {
+        // 当晚录像最后一段名叫「弟弟出现」，逐帧看过：吹完蜡烛、戴上纸皇冠以后他坐到话筒旁边。
+        // 更早的 2016-09-25「姐弟答题」画面里始终只有她一个人，所以写「第一次坐到镜头前」。
+        id: 'brother-first',
+        date: '2016.10.03',
+        storyYear: 2016,
+        size: 'small',
+        kicker: '生日直播',
+        title: '壮壮来了。',
+        body: '吹完生日蜡烛，弟弟第一次坐到了镜头前。后来这些年，他一直是她的队友。',
+        target: { kind: 'entry', id: '2016-10-03-live-01' },
+      },
+      {
         // 不再叫「第一期」：站内 2015-07-05 起已有连续期数（见 xinling-first）。
         // 这一场是目前保存得最完整的早期一期，按代表录像处理。
         id: 'xinling-pishuang',

@@ -5,8 +5,9 @@ import Link from 'next/link'
 import type { ConfirmedMissing, Coverage } from '@/lib/coverage'
 import { GAP_NOTES, noteForMonth, type GapNote } from '@/lib/gap-notes'
 import { actColorForDate } from '@/lib/narrative'
+import { tone } from '@/lib/tone'
 import { useSiteTexts } from './LiveContentProvider'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 /**
  * 联系页的「档案缺口」面板：一眼看出哪些月份还是空的，以及为什么空。
@@ -67,7 +68,7 @@ export function CoverageGaps({
     .slice(0, 6)
 
   return (
-    <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface/55">
+    <div className="px-panel mt-8 overflow-hidden">
       {/* 概览数字：先给结论，收起状态下这是唯一显示的内容 */}
       {/*
         原本是四格：已收录记录 N 条 / 有记录的月份 79% (155/197) / 空白 N 个月 /
@@ -76,26 +77,26 @@ export function CoverageGaps({
         留下的两格正是这一节要说的事：还缺哪些、其中哪些已经知道为什么缺。
       */}
       <div className={`relative grid gap-px bg-line/60 ${confirmedMissing.length > 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-        <Tile label={t('stats-coverage-blank-label')} value={blankMonths.toLocaleString()} unit={t('stats-coverage-blank-unit')} accent={eraColors.live} />
+        <Tile label={t('stats-coverage-blank-label')} value={blankMonths.toLocaleString()} unit={t('stats-coverage-blank-unit')} accent={eraTone.live} />
         <Tile
           label={t('stats-coverage-explained-label')}
           value={explainedBlanks.toLocaleString()}
           unit={t('stats-coverage-explained-unit', { pending: Math.max(0, blankMonths - explainedBlanks) })}
-          accent={eraColors.video}
+          accent={eraTone.video}
         />
         {confirmedMissing.length > 0 && (
           <Tile
             label={t('stats-coverage-missing-label')}
             value={confirmedMissing.length.toLocaleString()}
             unit={t('stats-coverage-missing-unit')}
-            accent="#E85D75"
+            accent="var(--era-douyin)"
           />
         )}
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="ui-press tap-area absolute right-3 top-3 rounded-full border border-line/80 bg-base/70 px-3 py-1 text-meta text-muted backdrop-blur hover:border-muted hover:text-ink"
+          className="ui-press tap-area absolute right-3 top-3 rounded-control border border-line/80 bg-base px-3 py-1 text-meta text-muted hover:border-muted hover:text-ink"
         >
           {expanded ? '收起 ↑' : '展开看每个月 ↓'}
         </button>
@@ -144,7 +145,7 @@ export function CoverageGaps({
                             ? `${year} 年 ${month} 月 · ${count} 条记录`
                             : `${year} 年 ${month} 月 · 档案里没有记录`
                       }
-                      className={`block h-[clamp(0.55rem,0.95vw,1rem)] w-full rounded-[0.1875rem] transition-[transform,box-shadow] hover:z-10 hover:scale-[1.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-live ${
+                      className={`block h-[clamp(0.55rem,0.95vw,1rem)] w-full rounded-lamp transition-[transform,box-shadow] hover:z-10 hover:scale-[1.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-live ${
                         out
                           ? 'pointer-events-none opacity-0'
                           : lv > 0
@@ -152,13 +153,13 @@ export function CoverageGaps({
                             : explained
                               ? note.kind === 'known'
                                 ? 'bg-raised/40 ring-1 ring-inset ring-line/60'
-                                : 'bg-raised/50 ring-1 ring-inset ring-[#E0A244]/45'
-                              : 'bg-raised/70 ring-1 ring-inset ring-line/70'
+                                : 'bg-raised/50 ring-1 ring-inset ring-video/60'
+                              : 'bg-raised ring-1 ring-inset ring-line/70'
                       }`}
                       style={
                         out || lv === 0
                           ? undefined
-                          : { background: actColorForDate(`${year}-${String(month).padStart(2, '0')}-15`), opacity: LEVEL_OPACITY[lv] }
+                          : { background: tone(actColorForDate(`${year}-${String(month).padStart(2, '0')}-15`)), opacity: LEVEL_OPACITY[lv] }
                       }
                     />
                   )
@@ -184,16 +185,16 @@ export function CoverageGaps({
           <span className="flex items-center gap-1.5">
             {t('stats-coverage-legend-less')}
             {[1, 2, 3, 4].map((lv) => (
-              <span key={lv} className="h-3 w-3 rounded-[0.1875rem]" style={{ background: eraColors.live, opacity: LEVEL_OPACITY[lv] }} />
+              <span key={lv} className="h-3 w-3 rounded-lamp" style={{ background: eraTone.live, opacity: LEVEL_OPACITY[lv] }} />
             ))}
             {t('stats-coverage-legend-more')}
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-[0.1875rem] bg-raised/70 ring-1 ring-inset ring-line/70" />
+            <span className="h-3 w-3 rounded-lamp bg-raised ring-1 ring-inset ring-line/70" />
             {t('stats-coverage-legend-blank')}
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-3 rounded-[0.1875rem] bg-raised/50 ring-1 ring-inset ring-[#E0A244]/45" />
+            <span className="h-3 w-3 rounded-lamp bg-raised/50 ring-1 ring-inset ring-video/60" />
             {t('stats-coverage-legend-known')}
           </span>
           <span>{t('stats-coverage-legend-color')}</span>
@@ -218,7 +219,7 @@ export function CoverageGaps({
       <div className="grid gap-px border-t border-line/70 bg-line/60 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="bg-surface/55 p-[clamp(0.875rem,1.4vw,1.5rem)]">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <p className="text-meta uppercase tracking-[0.16em] text-faint">{t('stats-coverage-notes-title')}</p>
+            <p className="text-meta text-faint">{t('stats-coverage-notes-title')}</p>
             <p className="text-meta text-faint">{t('stats-coverage-notes-sub')}</p>
           </div>
           <ul className="mt-4 grid gap-2 xl:grid-cols-2">
@@ -227,11 +228,11 @@ export function CoverageGaps({
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span className="font-mono text-control text-ink">{note.label}</span>
                   <span
-                    className="rounded-full px-2 py-0.5 text-meta"
+                    className="rounded-control px-2 py-0.5 text-meta"
                     style={
                       note.kind === 'gap'
-                        ? { background: 'rgba(224,162,68,0.14)', color: eraColors.video }
-                        : { background: 'rgba(139,143,163,0.14)', color: '#8B8FA3' }
+                        ? { background: 'rgb(var(--c-video) / 0.14)', color: eraTone.video }
+                        : { background: 'rgb(var(--c-faint) / 0.16)', color: 'rgb(var(--c-muted))' }
                     }
                   >
                     {note.kind === 'gap' ? t('stats-coverage-badge-gap') : t('stats-coverage-badge-known')}
@@ -246,7 +247,7 @@ export function CoverageGaps({
                     </summary>
                     {note.guess && (
                       <p className="mt-2 text-meta leading-relaxed text-faint">
-                        <span className="uppercase tracking-[0.16em]">{t('stats-coverage-guess-label')} </span>
+                        <span className="">{t('stats-coverage-guess-label')} </span>
                         {note.guess}
                       </p>
                     )}
@@ -261,7 +262,7 @@ export function CoverageGaps({
         </div>
 
         <div className="bg-surface/55 p-[clamp(0.875rem,1.4vw,1.5rem)]">
-          <p className="text-meta uppercase tracking-[0.16em] text-faint">{t('stats-coverage-worst-title')}</p>
+          <p className="text-meta text-faint">{t('stats-coverage-worst-title')}</p>
           <ul className="mt-5 space-y-3">
             {worstYears.map((row) => (
               <li key={row.year}>
@@ -279,8 +280,8 @@ export function CoverageGaps({
                         <span
                           key={index}
                           title={`${row.year} 年 ${index + 1} 月 · ${has ? `${cell?.count} 条` : '没有记录'}`}
-                          className={`h-2 flex-1 rounded-[0.125rem] ${out ? 'opacity-0' : has ? '' : 'bg-raised/70 ring-1 ring-inset ring-line/70'}`}
-                          style={out || !has ? undefined : { background: actColorForDate(`${row.year}-06-15`) }}
+                          className={`h-2 flex-1 rounded-lamp ${out ? 'opacity-0' : has ? '' : 'bg-raised ring-1 ring-inset ring-line/70'}`}
+                          style={out || !has ? undefined : { background: tone(actColorForDate(`${row.year}-06-15`)) }}
                         />
                       )
                     })}
@@ -306,7 +307,7 @@ function MissingList({ items }: { items: ConfirmedMissing[] }) {
   return (
     <div className="border-t border-line/70 p-[clamp(0.875rem,1.4vw,1.5rem)]">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <p className="text-meta uppercase tracking-[0.16em] text-faint">{t('stats-coverage-missing-list-title')}</p>
+        <p className="text-meta text-faint">{t('stats-coverage-missing-list-title')}</p>
         <p className="text-meta text-faint">{t('stats-coverage-missing-list-hint')}</p>
       </div>
       <ul className="mt-3 divide-y divide-line/50 border-y border-line/50">
@@ -388,8 +389,8 @@ function MonthRow({ label, month, children }: { label: string; month: number; ch
 function Tile({ label, value, unit, accent }: { label: string; value: string; unit: string; accent?: string }) {
   return (
     <div className="bg-surface/55 p-[clamp(0.875rem,1.2vw,1.25rem)]">
-      <p className="flex items-center gap-2 text-meta uppercase tracking-[0.16em] text-faint">
-        {accent && <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />}
+      <p className="flex items-center gap-2 text-meta text-faint">
+        {accent && <span aria-hidden className="h-1.5 w-1.5 rounded-lamp" style={{ background: accent }} />}
         {label}
       </p>
       <p className="mt-2 font-mono text-h3 font-bold leading-none text-ink tnum">{value}</p>

@@ -54,8 +54,8 @@ export function MediaFrame({
       {showImage ? (
         image
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-video/12 via-raised to-live/8 p-6">
-          {fallback ?? <span className="text-meta tracking-widest text-faint">封面待补</span>}
+        <div className="flex h-full w-full items-center justify-center bg-raised p-6">
+          {fallback ?? <span className="text-meta text-faint">封面待补</span>}
         </div>
       )}
       {children}

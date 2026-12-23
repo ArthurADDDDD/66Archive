@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import Link, { useLinkStatus } from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSiteCopy } from './LiveContentProvider'
+import { PixelIcon } from './PixelIcon'
 
 export const NAV_ITEMS = [
   { href: '/', label: '首页', id: 'home' },
@@ -19,9 +20,9 @@ export const NAV_ITEMS = [
 
 /**
  * 主导航。
- * 宽屏（lg+）：横向 pill 行。
- * 手机与中屏（<lg）：顶部一行 = 直播状态/站名 + 「当前栏目 / Menu」按钮；
- * 点击展开整宽 dropdown（不引入任何 drawer 库）——触控目标 ≥44px、
+ * 宽屏（lg+）：横向一排菜单，光标停在当前那一项。
+ * 手机与中屏（<lg）：顶部一行 = 直播状态/站名 + 灯的开关 + 「当前栏目」按钮；
+ * 点击展开整宽的菜单（不引入任何 drawer 库）——触控目标 ≥44px、
  * Escape / 点击外部关闭、键盘可达、当前栏目明显、无横向滚动。
  */
 export function SiteNav({
@@ -151,17 +152,17 @@ export function SiteNav({
   }, [open])
 
   return (
-    <div ref={rootRef} className="flex min-w-0 flex-1 items-center gap-2 lg:flex-none lg:gap-5">
+    <div ref={rootRef} className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2 lg:flex-none lg:gap-4">
       {!compact && (
         statusSlot
-          ? <span data-live-status-slot className="flex h-11 min-w-[5.5rem] shrink-0 items-center" />
-          : <span className="flex h-11 shrink-0 items-center text-sm font-semibold tracking-tight text-ink">{copy.site.title}</span>
+          ? <span data-live-status-slot className="flex h-11 min-w-[7.25rem] shrink-0 items-center" />
+          : <span className="flex h-11 shrink-0 items-center font-sign text-[1.25rem] text-ink">{copy.site.title}</span>
       )}
 
-      {/* 桌面：pill 行（保持原样） */}
+      {/* 桌面：一排栏目名，每个下面有一扇窗；当前那间亮着。 */}
       <nav
         aria-label="主导航"
-        className="hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto rounded-full border border-line/80 bg-surface/70 p-1 shadow-[0_8px_30px_rgba(0,0,0,0.1)] transition-[border-color,box-shadow] duration-300 hover:border-muted/70 hover:shadow-[0_10px_35px_rgba(0,0,0,0.18)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex"
+        className="hidden min-w-0 flex-1 items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex"
       >
         {items.map((item) => {
           const selected = active === item.id || (active === 'entry' && item.id === 'archive')
@@ -175,8 +176,7 @@ export function SiteNav({
               data-analytics-target={item.id}
               aria-current={selected ? 'page' : undefined}
               aria-busy={pendingHref === item.href || undefined}
-              className={`ui-press shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-meta ${selected ? 'bg-ink text-[#12141C] shadow-[0_4px_14px_rgba(230,228,239,0.12)]' : 'text-muted hover:bg-raised hover:text-ink'
-                }`}
+              className={`nav-door flex h-11 shrink-0 items-center whitespace-nowrap pl-[0.95rem] pr-1.5 font-sign text-[1.125rem] leading-none xl:pr-2.5 ${selected ? 'text-ink' : 'text-muted hover:text-ink'}`}
             >
               <NavItemLabel label={item.label} />
             </Link>
@@ -193,14 +193,13 @@ export function SiteNav({
         aria-controls={menuId}
         aria-haspopup="menu"
         aria-busy={Boolean(pendingItem)}
-        className="ui-press ml-auto flex h-11 min-w-0 shrink items-center gap-1.5 rounded-full border border-line/80 bg-surface/70 px-3 text-meta text-muted transition-colors hover:border-muted/70 hover:text-ink lg:hidden"
+        className="px-key ml-auto flex h-10 min-w-0 shrink items-center gap-3 px-3 font-sign text-[1.125rem] leading-none text-ink lg:hidden"
       >
-        <span className="flex min-w-0 items-center gap-1.5">
-          <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full bg-live ${pendingItem ? 'motion-safe:animate-pulse' : ''}`} />
-          <span className="truncate" aria-live="polite">{pendingItem ? `${pendingItem.label}打开中` : current.label}</span>
-        </span>
-        <span aria-hidden className={`text-faint transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>
-          ⌄
+        <span className="truncate" aria-live="polite">{pendingItem ? `${pendingItem.label}打开中` : current.label}</span>
+        <span aria-hidden className="grid w-3.5 shrink-0 gap-[3px]">
+          <span className={`h-[2px] bg-current transition-transform duration-200 ${open ? 'translate-y-[5px] rotate-45' : ''}`} />
+          <span className={`h-[2px] bg-current transition-opacity duration-200 ${open ? 'opacity-0' : ''}`} />
+          <span className={`h-[2px] bg-current transition-transform duration-200 ${open ? '-translate-y-[5px] -rotate-45' : ''}`} />
         </span>
         <span className="sr-only">{open ? '收起菜单' : '展开菜单'}</span>
       </button>
@@ -216,46 +215,36 @@ export function SiteNav({
           id={menuId}
           role="menu"
           ref={panelRef}
-          className="ui-sheet-in fixed inset-x-0 z-[60] border-b border-line bg-base shadow-[0_24px_60px_rgba(0,0,0,0.35)] lg:hidden"
+          className="ui-slide-down fixed inset-x-0 z-[60] max-h-[calc(100svh-4rem)] overflow-y-auto bg-base pb-2 shadow-hard lg:hidden"
           style={{ top: panelTop }}
         >
-          <div className="site-container-wide px-page pb-4 pt-2">
-            <p className="px-3 pt-2 text-meta uppercase tracking-[0.16em] text-faint">
-              {copy.site.title} · Menu
-            </p>
-            <ul className="mt-1">
-              {items.map((item) => {
-                const selected = active === item.id || (active === 'entry' && item.id === 'archive')
-                return (
-                  <li key={item.id}>
-                    <Link
-                      href={item.href}
-                      prefetch={false}
-                      data-analytics-event="nav.click"
-                      data-analytics-target={item.id}
-                      role="menuitem"
-                      aria-current={selected ? 'page' : undefined}
-                      aria-busy={pendingHref === item.href || undefined}
-                      onClick={(event) => {
-                        beginNavigation(event, item.href, selected)
-                        setOpen(false)
-                      }}
-                      className={`ui-press flex min-h-[2.75rem] items-center gap-3 rounded-md px-3 py-2.5 text-sm transition-colors ${
-                        selected ? 'bg-surface/80 text-ink' : 'text-muted hover:bg-surface/50 hover:text-ink'
-                      }`}
-                    >
-                      <span
-                        aria-hidden
-                        className={`h-1.5 w-1.5 rounded-full ${selected ? 'bg-live' : 'bg-line'}`}
-                      />
-                      <NavItemLabel label={item.label} />
-                      {selected && <span className="ml-auto text-meta text-live">当前</span>}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
+          {/* 游戏菜单：两列大格子，拇指够得着；一格一个图标，当前那格亮边。 */}
+          <ul className="site-container-wide grid grid-cols-2 gap-2.5 px-page pb-6 pt-2 sm:grid-cols-4">
+            {items.map((item) => {
+              const selected = active === item.id || (active === 'entry' && item.id === 'archive')
+              return (
+                <li key={item.id}>
+                  <Link
+                    href={item.href}
+                    prefetch={false}
+                    data-analytics-event="nav.click"
+                    data-analytics-target={item.id}
+                    role="menuitem"
+                    aria-current={selected ? 'page' : undefined}
+                    aria-busy={pendingHref === item.href || undefined}
+                    onClick={(event) => {
+                      beginNavigation(event, item.href, selected)
+                      setOpen(false)
+                    }}
+                    className={`flex min-h-[4rem] items-center gap-3 px-3 active:bg-raised ${selected ? 'bg-raised text-ink' : 'bg-surface text-muted hover:text-ink'}`}
+                  >
+                    <PixelIcon name={item.id} className="h-9 w-9" />
+                    <span className="font-sign text-[1.125rem] leading-none"><NavItemLabel label={item.label} /></span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
         </div>,
         document.body,
       )}
@@ -267,12 +256,8 @@ export function SiteNav({
 export function NavItemLabel({ label }: { label: string }) {
   const { pending } = useLinkStatus()
   return (
-    <span className="inline-flex items-center" aria-live="polite">
-      <span className={pending ? 'opacity-70' : undefined}>{pending ? `${label}打开中` : label}</span>
-      <span
-        aria-hidden
-        className={`ml-1 inline-block h-1.5 w-1.5 rounded-full transition-colors ${pending ? 'bg-current motion-safe:animate-pulse' : 'bg-transparent'}`}
-      />
+    <span className={pending ? 'motion-safe:animate-pulse' : undefined} aria-live="polite">
+      {pending ? `${label}打开中` : label}
     </span>
   )
 }

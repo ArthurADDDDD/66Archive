@@ -62,7 +62,7 @@ fork 之后换掉这三类，再换掉 `public/` 里的素材，就能为另一�
 - `public/images/avatars/`：头像三张（路径写在配置里）；`generate-site-icons.mjs` 用第一张生成站点图标、apple-touch-icon 与 favicon
 - `public/images/og/site.jpg`：默认分享图
 - `public/images/` 下的封面、首页、精选图，`public/gallery/`：画廊图片
-- `public/audio/`：背景音乐
+- `public/audio/`：背景音乐（`bgm-*`）和首页小游戏里的直播原声（`voice-*`，清单在 `src/lib/walk-play.ts`）
 - `public/manifest.json`：名称、描述、主题色由脚本从配置回写，其余字段手工检查
 - `public/sw.js`：开播浏览器通知的 service worker。通知兜底标题与直播间域名白名单由脚本从配置回写；
   `nvliu-alert`（通知 tag 兜底）与 IndexedDB 名 `nvliu-live-alerts` 是手写的，新站要与 `src/lib/live-push.ts` 里的同名常量**同步**改

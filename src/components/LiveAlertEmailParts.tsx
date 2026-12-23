@@ -75,7 +75,7 @@ export function LiveAlertSentNotice({ email, onRetry, className = '', children }
   return (
     <div ref={root} tabIndex={-1} role="status" aria-live="polite" className={`rounded-2xl border border-live/40 bg-live/[0.06] p-4 text-left outline-none ${className}`}>
       <p className="flex items-start gap-2 text-control font-semibold leading-snug text-ink">
-        <span aria-hidden className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-live" />
+        <span aria-hidden className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-lamp bg-live" />
         <span>{t('site-live-alert-sent-title')}</span>
       </p>
       <p className="mt-2 pl-3.5 text-meta leading-relaxed text-muted">

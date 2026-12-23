@@ -1,5 +1,6 @@
 'use client'
 
+import { tint, tone } from '@/lib/tone'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { buildJump } from '@/lib/game-time'
 import { labelPartRange, sourceStartHref } from '@/lib/source-links'
@@ -62,8 +63,8 @@ export type WatchSegment = {
 }
 
 /** 来源面板封面：桌面是 lg:grid-cols-[minmax(0,1fr)_20.5rem] 的那一列，手机接近整宽。 */
-const COVER_WIDTHS = [360, 720] as const
-const COVER_SIZES = '(min-width: 1024px) 328px, 92vw'
+const COVER_WIDTHS = [540, 960] as const
+const COVER_SIZES = '(min-width: 1024px) 36vw, 92vw'
 
 export function EntryWatch({
   entryId,
@@ -127,9 +128,9 @@ export function EntryWatch({
   const gradient = useMemo(() => {
     if (segments.length === 0) return 'transparent'
     const stops: string[] = []
-    if (leadRatio > 0) stops.push(`${withAlpha('#2C3140', 0.7)} 0 ${leadRatio * 100}%`)
+    if (leadRatio > 0) stops.push(`${tint('rgb(var(--c-line))', 70)} 0 ${leadRatio * 100}%`)
     for (const s of segments) {
-      stops.push(`${withAlpha(s.color, s.dim ? 0.4 : 0.85)} ${s.from * 100}% ${s.to * 100}%`)
+      stops.push(`${tint(s.color, s.dim ? 40 : 85)} ${s.from * 100}% ${s.to * 100}%`)
     }
     return `linear-gradient(to right, ${stops.join(', ')})`
   }, [segments, leadRatio])
@@ -156,7 +157,7 @@ export function EntryWatch({
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20.5rem] lg:items-start lg:gap-12">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(20.5rem,34rem)] lg:items-start lg:gap-14">
       {/* 时间轴：桌面在左（内容主体），手机在下（先选来源，再挑时间点） */}
       <div className="order-2 min-w-0 lg:order-1">
         <SectionTitle
@@ -208,7 +209,7 @@ export function EntryWatch({
                       style={{
                         left: `${segments[active].from * 100}%`,
                         width: `${Math.max(0, segments[active].to - segments[active].from) * 100}%`,
-                        boxShadow: 'inset 0 0 0 1px rgba(230,228,239,0.55)',
+                        boxShadow: 'inset 0 0 0 1px rgb(var(--c-ink) / 0.55)',
                       }}
                     />
                   </>
@@ -269,11 +270,11 @@ export function EntryWatch({
                     onMouseEnter={() => setHovered(i)}
                     onMouseLeave={() => setHovered(null)}
                     className={`group/row grid min-h-[3rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 scroll-mt-24 px-2 py-2 transition-colors target:bg-live/10 ${
-                      isActive ? 'bg-surface/70' : ''
+                      isActive ? 'bg-surface' : ''
                     }`}
                   >
                     <span className="flex shrink-0 items-center gap-2.5">
-                      <span aria-hidden className="h-6 w-1 shrink-0 rounded-full" style={{ background: s.color }} />
+                      <span aria-hidden className="h-6 w-1 shrink-0 rounded-control" style={{ background: s.color }} />
                       <span className="font-mono text-meta text-faint tnum">{s.at}</span>
                     </span>
                     <span className="min-w-0">
@@ -328,8 +329,7 @@ export function EntryWatch({
                 rel="noopener noreferrer"
                 data-analytics-event="source.open"
                 data-analytics-target={analyticsSourceTarget(sourcePlatform)}
-                className="ui-press flex min-h-[3rem] w-full max-w-sm items-center justify-center gap-2 rounded-full px-5 text-control font-semibold text-[#12141C] lg:max-w-none"
-                style={{ background: source.status === 'dead' ? '#7C8296' : accent }}
+                className={`px-btn !flex min-h-[3.25rem] max-w-sm text-center lg:max-w-none ${source.status === 'dead' ? 'px-btn--quiet' : ''}`}
               >
                 {t('entry-source-open', { source: sourceLabel })}
                 <span aria-hidden className="font-mono">↗</span>
@@ -369,7 +369,7 @@ export function EntryWatch({
                           className={`min-w-0 rounded-xl border px-3 py-2.5 ${group.indexes.includes(sourceIndex) ? 'border-live/55' : 'border-line bg-surface/40'}`}
                         >
                           <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-meta">
-                            <span className="font-semibold" style={{ color: meta?.color }}>{meta?.name ?? hostLabel(s.url)}</span>
+                            <span className="font-semibold" style={{ color: meta && tone(meta.color) }}>{meta?.name ?? hostLabel(s.url)}</span>
                             <span className="text-muted">{SOURCE_KIND_LABEL[s.kind] ?? s.kind}</span>
                             <span className="text-faint">{s.accountName}</span>
                           </p>
@@ -396,22 +396,22 @@ export function EntryWatch({
                         className={`ui-press flex w-full min-w-0 min-h-[3.25rem] items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                           selected
                             ? 'border-live/55 bg-live/10'
-                            : 'border-line bg-surface/40 hover:border-muted hover:bg-surface/70'
+                            : 'border-line bg-surface/40 hover:border-muted hover:bg-surface'
                         }`}
                       >
                         <span
                           aria-hidden
-                          className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full border ${selected ? 'border-live bg-live' : 'border-line'}`}
+                          className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-lamp border ${selected ? 'border-live bg-live' : 'border-line'}`}
                         />
                         <span className="min-w-0 flex-1">
                           <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-meta">
-                            <span className="font-semibold" style={{ color: meta?.color }}>
+                            <span className="font-semibold" style={{ color: meta && tone(meta.color) }}>
                               {meta?.name ?? hostLabel(s.url)}
                             </span>
                             <span className="text-muted">{SOURCE_KIND_LABEL[s.kind] ?? s.kind}</span>
                             {s.accountName && <span className="text-faint">{s.accountName}</span>}
                             {(s.parts ?? s.partDetails?.length) && (
-                              <span className="rounded-full border border-line px-1.5 font-mono text-[10px] text-live tnum">
+                              <span className="rounded-control border border-line px-1.5 font-mono text-[10px] text-live tnum">
                                 {s.parts ?? s.partDetails?.length}P
                               </span>
                             )}
@@ -445,7 +445,8 @@ function SectionTitle({ title, hint }: { title: string; hint?: string }) {
   return (
     <div>
       <h2 className="text-h3 font-semibold text-ink">{title}</h2>
-      {hint && <p className="mt-1.5 text-meta text-faint">{hint}</p>}
+      {/* 说的是鼠标怎么用，手指点不出「预读」，触屏上不显示 */}
+      {hint && <p className="mt-1.5 text-meta text-faint [@media(hover:none)]:hidden">{hint}</p>}
     </div>
   )
 }
@@ -535,10 +536,9 @@ function EntryCover({
       className="ui-press group/cover relative block aspect-video w-full overflow-hidden rounded-xl border border-line bg-raised"
     >
       {image}
-      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover/cover:opacity-85" />
       <span
-        className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/55 px-2.5 py-1 text-meta text-white backdrop-blur-sm"
-        style={{ borderColor: `${accent}55` }}
+        className="pointer-events-none absolute bottom-3 right-3 border bg-base px-2.5 py-1 text-meta text-ink"
+        style={{ borderColor: accent }}
       >
         打开来源 ↗
       </span>
@@ -558,7 +558,7 @@ function SourceParts({ source }: { source: WatchSource }) {
     && source.partDetails.some((part) => !inRange(part.page))
   return (
     <section className="ui-content-swap mt-3 rounded-xl border border-line bg-surface/30 p-2" aria-label="当前来源的分 P">
-      <p className="px-1 pb-2 pt-1 text-meta uppercase tracking-[0.16em] text-faint">
+      <p className="px-1 pb-2 pt-1 text-meta text-faint">
         当前来源的分 P · {source.partDetails.length}P
       </p>
       <ol className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
@@ -598,13 +598,6 @@ function SourceParts({ source }: { source: WatchSource }) {
       </ol>
     </section>
   )
-}
-
-/** #RRGGBB → rgba()。整条色带是一层渐变，透明度必须烘进颜色里。 */
-function withAlpha(hex: string, alpha: number): string {
-  const value = hex.replace('#', '')
-  const n = parseInt(value.length === 3 ? value.replace(/./g, (c) => c + c) : value, 16)
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`
 }
 
 /** 站点没登记的平台（A 站等）：显示域名，不写「未知平台」这种什么也没说的词。 */

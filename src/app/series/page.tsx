@@ -9,7 +9,7 @@ import { BackToTop, MobileQuickNav } from '@/components/ScrollAffordances'
 import { ActivityStrip } from '@/components/ActivityStrip'
 import { MediaFrame } from '@/components/MediaFrame'
 import { Eyebrow, SiteFooter } from '@/components/primitives'
-import { LivePageHeader } from '@/components/LiveSection'
+import { LiveRoomHeader } from '@/components/LiveSection'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
 import { proxyImage } from '@/lib/platforms'
 import { buildSeriesList, type SeriesInfo } from '@/lib/series'
@@ -17,7 +17,7 @@ import { getBilibiliVideoMetaAtBuild } from '@/lib/bilibili'
 import { BilibiliCoverFrame } from '@/components/BilibiliCoverFrame'
 import { SeriesMontage, type SeriesMontageSample } from '@/components/SeriesMontage'
 import { KeepDates } from '@/components/KeepDates'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 /** 标题、简介、canonical 与社交卡片都由 `pageMetadata()` 一次给齐（见该文件注释）。 */
 export const metadata: Metadata = pageMetadata({
@@ -27,7 +27,7 @@ export const metadata: Metadata = pageMetadata({
   shareId: 'series',
 })
 
-const SERIES_COLOR = { themed: eraColors.live, video: eraColors.video } as const
+const SERIES_COLOR = { themed: eraTone.live, video: eraTone.video } as const
 
 /**
  * 节目单：按内容形态区分长期直播节目、主题栏目和视频系列。
@@ -78,17 +78,17 @@ export default async function SeriesPage() {
         </header>
 
         <section className="site-container px-page pb-12 pt-10 sm:pb-16 sm:pt-14">
-          <LivePageHeader pageId="series" eyebrowColor="#A78BFA" />
+          <LiveRoomHeader pageId="series" />
         </section>
 
         {pishuang && (
-          <section className="border-y border-line/70 bg-[#0C0E15]">
+          <section className="border-y border-line/70 bg-surface">
             <div className="site-container grid items-start gap-10 px-page py-12 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:gap-20">
               <div className="min-w-0">
-                <Eyebrow color={eraColors.live} dot>
+                <Eyebrow color={eraTone.live} dot>
                   <SiteText id="series-pishuang-eyebrow" />
                 </Eyebrow>
-                <h2 className="mt-5 text-hero font-bold tracking-[-0.01em] text-ink"><SiteText id="series-pishuang-title" /></h2>
+                <h2 className="mt-5 whitespace-nowrap font-sign text-[3.75rem] leading-none text-ink sm:text-[5.25rem]"><SiteText id="series-pishuang-title" /></h2>
                 <p className="measure-body mt-5 text-body text-muted"><KeepDates text={pishuang.description} /></p>
                 {/* 这里原本还领着一个「294 期」。整页算上正文、按钮、描述、活跃年份条，
                     同一个数字出现过五次；留正文那句和按钮上那次就够了。 */}
@@ -97,7 +97,7 @@ export default async function SeriesPage() {
                   <span><SiteText id="series-pishuang-span" vars={{ years: Number(pishuang.lastDate.slice(0, 4)) - Number(pishuang.firstDate.slice(0, 4)) + 1 }} /></span>
                 </div>
                 <div className="mt-8">
-                  <ActivityStrip perYear={pishuang.perYear} color={eraColors.live} height={34} descriptive />
+                  <ActivityStrip perYear={pishuang.perYear} color={eraTone.live} height={34} descriptive />
                 </div>
                 {pishuangMontage.length > 0 && (
                   <div className="mt-8 border-t border-line/50 pt-6">
@@ -127,7 +127,7 @@ export default async function SeriesPage() {
                   prefetch={false}
                   data-analytics-event="content.open"
                   data-analytics-target="series:xinling-pishuang"
-                  className="ui-press group inline-flex w-fit items-center gap-2 rounded-full border border-line/80 px-5 py-2.5 text-control text-ink transition-colors hover:border-live/60 hover:text-live"
+                  className="ui-press group inline-flex w-fit items-center gap-2 rounded-control border border-line/80 px-5 py-2.5 text-control text-ink transition-colors hover:border-live/60 hover:text-live"
                 >
                   <SiteText id="series-pishuang-cta" vars={{ count: pishuang.count }} />
                   <span aria-hidden className="font-mono text-meta transition-transform group-hover:translate-x-1">→</span>
@@ -201,7 +201,7 @@ function SeriesGroup({
             prefetch={false}
             data-analytics-event="content.open"
             data-analytics-target={`series:${s.id}`}
-            className="ui-press group flex flex-col rounded-xl border border-line/80 bg-surface/40 p-5 transition-colors hover:border-muted/60 hover:bg-surface"
+            className="px-panel px-pick ui-press group flex flex-col p-5"
           >
             {s.cover ? (
               <MediaFrame

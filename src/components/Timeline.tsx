@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { initialArchiveView, readArchiveQuery, writeArchiveQuery } from '@/lib/archive-query'
 import type { TimelineEntry } from '@/lib/data'
@@ -17,9 +17,9 @@ import { MobileQuickNav } from './ScrollAffordances'
 import { SiteNav } from './SiteNav'
 import { ResumeStrip } from './Trail'
 import { SiteText } from './SiteText'
-import { ArchiveLiveAlert } from './ArchiveLiveAlert'
+import { ARCHIVE_ERA_CLASS, ARCHIVE_YEAR_CLASS, ArchiveEraLabel, ArchiveHead, ArchiveYearCard } from './ArchiveParts'
 import { useSiteTexts } from './LiveContentProvider'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 type MonthSummary = {
   count: number
@@ -30,8 +30,8 @@ type MonthSummary = {
 }
 
 /** 构成条 / 词条时长 tag 共用的一组色板，只在同一张卡内部分配，不是跨页面的品牌色。 */
-const TITLE_PALETTE = [eraColors.live, eraColors.video, '#8B78E6']
-const OTHER_SEGMENT_COLOR = '#3C4256'
+const TITLE_PALETTE = [eraTone.live, eraTone.video, 'var(--tone-violet)']
+const OTHER_SEGMENT_COLOR = 'var(--tone-idle)'
 
 /** 把「前三标题的分钟数」换算成构成条的色段；未覆盖到的已知时长归进一段「其他」，不会凭空多出或漏掉。 */
 function buildTitleSegments(summary: MonthSummary) {
@@ -46,12 +46,6 @@ function buildTitleSegments(summary: MonthSummary) {
   const rest = total - known.reduce((sum, title) => sum + title.minutes, 0)
   if (rest > 0.5) segments.push({ key: '__other', pct: (rest / total) * 100, color: OTHER_SEGMENT_COLOR })
   return segments
-}
-
-/** "20小时" / "45分" 这类紧凑 tag，跟正文的 formatDuration（"N 小时 M 分"）不是一个场合——这里要短。 */
-function formatHoursTag(minutes: number): string {
-  if (minutes < 60) return `${Math.round(minutes)} 分`
-  return `${Math.round(minutes / 60)} 小时`
 }
 
 /**
@@ -78,7 +72,6 @@ export function Timeline({
   entries,
   isDemo,
   gameAliases,
-  extra,
   yearIndex,
   loadState,
   need,
@@ -92,7 +85,6 @@ export function Timeline({
   /** 游戏 id → 搜索用别名（载荷顶层的可选表）。没有时搜索只认显示名。 */
   gameAliases?: GameAliasMap
   /** 录播室页头右侧插槽（面包屑 / 回编年史入口） */
-  extra?: React.ReactNode
 }) {
   const years = useMemo(
     () => yearIndex
@@ -470,7 +462,7 @@ export function Timeline({
               onClick={openSheet}
               aria-haspopup="dialog"
               aria-label={dirtyCount > 0 ? `筛选记录，已启用 ${dirtyCount} 项` : '筛选记录'}
-              className="ui-press flex h-11 shrink-0 items-center rounded-full px-3 text-meta text-muted transition-colors hover:bg-raised/70 hover:text-ink sm:h-9"
+              className="ui-press flex h-11 shrink-0 items-center rounded-control px-3 text-meta text-muted transition-colors hover:bg-raised hover:text-ink sm:h-9"
             >
               筛选{dirtyCount > 0 && <span className="ml-1.5 tnum text-live">{dirtyCount}</span>}
             </button>
@@ -478,7 +470,7 @@ export function Timeline({
         }
       />
 
-      <header className="ui-slide-down border-b border-line bg-base/95">
+      <header className="ui-slide-down border-b border-line bg-base">
         <div className="site-header-container flex flex-wrap items-center gap-2 px-page py-3 sm:flex-nowrap sm:gap-3">
           <SiteNav active="archive" />
           {/* 手机端 SearchField 已经塌成一个 44px 圆形图标——原本的 order-3 w-full
@@ -491,7 +483,7 @@ export function Timeline({
               ariaLabel="搜索全部记录"
               kbd="/"
               inputRef={searchRef}
-              inputClassName="w-full rounded-md border border-line bg-surface py-2.5 pl-3 pr-9 text-control text-ink shadow-transparent transition-[border-color,box-shadow,background-color] duration-300 placeholder:text-faint hover:bg-raised/70 focus:border-live focus:bg-raised/70 focus:shadow-[0_0_0_3px_rgba(91,200,232,0.1)] focus:outline-none sm:py-2"
+              inputClassName="w-full rounded-md border border-line bg-surface py-2.5 pl-3 pr-9 text-control text-ink shadow-transparent transition-[border-color,box-shadow,background-color] duration-300 placeholder:text-faint hover:bg-raised focus:border-live focus:bg-raised focus:shadow-[0_0_0_3px_rgb(var(--c-live)/0.1)] focus:outline-none sm:py-2"
             />
           </div>
           <button
@@ -500,7 +492,7 @@ export function Timeline({
             onClick={openSheet}
             aria-haspopup="dialog"
             aria-label={dirtyCount > 0 ? `筛选记录，已启用 ${dirtyCount} 项` : '筛选记录'}
-            className="ui-press relative flex h-11 shrink-0 items-center rounded-md border border-line bg-surface px-3 text-meta text-muted hover:border-live/60 hover:text-ink hover:shadow-[0_8px_25px_rgba(91,200,232,0.08)] sm:h-auto sm:py-2"
+            className="ui-press relative flex h-11 shrink-0 items-center rounded-md border border-line bg-surface px-3 text-meta text-muted hover:border-live/60 hover:text-ink sm:h-auto sm:py-2"
           >
             筛选{dirtyCount > 0 && <span className="ml-1.5 tnum text-live">{dirtyCount}</span>}
           </button>
@@ -510,35 +502,12 @@ export function Timeline({
       <main className="ui-page-in site-container-wide px-page pb-16">
         {/* 录播室是最容易「上次看到哪儿了」的一页。它是浮层，不占文档流。 */}
         <ResumeStrip />
-        <section className="ui-reveal pb-8 pt-4 sm:py-10">
-          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-            <div>
-              {/* 面包屑（含回编年史入口）与年份跨度同属一行眉标。 */}
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                {extra}
-                {/* 分隔点只在同一行时才有意义；手机端年份跨度换到下一行，点跟着一起收起来。 */}
-                {extra && <span aria-hidden className="hidden text-meta text-faint/50 sm:inline">·</span>}
-                <p className="w-full text-meta uppercase tracking-[0.16em] text-live tnum sm:w-auto">2010 — {latestYear}</p>
-              </div>
-              <h1 className="measure-hero mt-2 text-h1 font-semibold"><SiteText id="archive-title" /></h1>
-              <p className="measure-body mt-3 text-body text-muted">
-                <SiteText id="archive-lede" />
-              </p>
-              {/* 与加载外壳同一位置、同一行高：接管时不跳。 */}
-              <ArchiveLiveAlert />
-            </div>
-            {/* 口径同 ArchiveLoader 的骨架头：只留搜索范围，时长与覆盖率不在这里说。 */}
-            <dl className="text-meta uppercase tracking-[0.16em] text-faint tnum">
-              <Stat label="能翻的记录" value={(complete || !yearIndex ? entries.length : yearIndex.reduce((sum, item) => sum + item.count, 0)).toLocaleString()} />
-            </dl>
-          </div>
-
-          {isDemo && (
-            <p className="mt-5 rounded border border-video/40 bg-video/5 px-3 py-2 text-meta text-video">
-              当前展示演示数据，不是真实记录。
-            </p>
-          )}
-        </section>
+        <ArchiveHead />
+        {isDemo && (
+          <p className="mt-5 rounded border border-video/40 bg-video/5 px-3 py-2 text-meta text-video">
+            当前展示演示数据，不是真实记录。
+          </p>
+        )}
 
         {/* 有搜索词时结果是跨全部年份的，时期卡和年度卡帮不上忙，还会把结果推到一屏多以下——
             整块换成一行提示；清空搜索词后原样回来，选中的年份不变。 */}
@@ -550,54 +519,39 @@ export function Timeline({
             </button>
           </div>
         ) : (
-        <section ref={timeNavRef} tabIndex={-1} aria-label="时间定位" className="ui-reveal ui-delay-1 rounded-xl border border-line bg-surface/45 p-3 focus:outline-none sm:p-5">
-          <div className="grid gap-2 sm:grid-cols-3">
+        <section ref={timeNavRef} tabIndex={-1} aria-label="时间定位" className="focus:outline-none">
+          <div className="grid grid-cols-3 gap-1.5 sm:gap-3">
             {ERAS.map((era) => {
               const active = era.id === activeEra.id && !searching
-              const inEra = (year: number) => year >= era.from && year <= era.to
-              const count = complete || !yearIndex
-                ? entries.filter((entry) => inEra(Number(entry.date.slice(0, 4)))).length
-                : yearIndex.filter((item) => inEra(item.year)).reduce((sum, item) => sum + item.count, 0)
               return (
                 <button
                   key={era.id}
                   onClick={() => selectEra(era)}
                   aria-pressed={active}
-                  className={`ui-card ui-press flex min-w-0 items-center justify-between rounded-lg border px-4 py-3 text-left ${active ? 'bg-raised text-ink shadow-[0_10px_35px_rgba(0,0,0,0.14)]' : 'border-line bg-base/30 text-muted hover:bg-raised/60'}`}
+                  className={`${ARCHIVE_ERA_CLASS} ${active ? 'bg-raised text-ink' : 'border-line bg-surface text-muted hover:bg-raised hover:text-ink'}`}
                   style={{ borderColor: active ? era.color : undefined }}
                 >
-                  <span className="min-w-0">
-                    <span className="block text-control font-medium">{era.label}</span>
-                    <span className="mt-0.5 block font-mono text-meta text-faint tnum">{era.detail}</span>
-                  </span>
-                  {/* 条数是这张卡真正的数据，之前和「2010—2015」一样是 11px 灰字，读起来一片平。 */}
-                  <span
-                    className="shrink-0 font-mono text-[1.375rem] font-bold leading-none tnum"
-                    style={{ color: active ? era.color : undefined, opacity: active ? 1 : 0.75 }}
-                  >
-                    {count.toLocaleString()}
-                  </span>
+                  <ArchiveEraLabel label={era.label} detail={era.detail} />
                 </button>
               )
             })}
           </div>
 
-          <div className="mt-5 border-t border-line pt-4">
-            <div className="mb-2 flex items-center justify-between">
-              <h2 className="text-meta uppercase tracking-[0.16em] text-faint"><SiteText id="archive-year-clues" /></h2>
+          <div className="mt-7">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-meta text-faint"><SiteText id="archive-year-clues" /></h2>
               <span className="text-meta text-faint">
                 <SiteText id="archive-year-pick" vars={{ era: activeEra.label }} />
               </span>
             </div>
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
               {activeEraYears.map((year) => {
                 const active = year === activeYear && !searching
                 const summary = yearSummaries.get(year)
                 const pending = !yearLoaded(year)
                 const indexed = indexByYear.get(year)
-                // 还没取到的年份：没有筛选时用构建期的条数；带着筛选就老实说「还在算」，不报一个没筛过的数。
-                const count = pending ? (dirtyFilters > 0 ? null : indexed?.count ?? 0) : yearCounts.get(year) ?? 0
-                const monthCount = pending ? indexed?.months ?? 0 : summary?.months.size ?? 0
+                // 只在读者开着筛选时报「几条符合」；还没取到的年份老实说「还在算」。
+                const matched = dirtyFilters > 0 ? <>{pending ? '…' : (yearCounts.get(year) ?? 0).toLocaleString()} 条</> : undefined
                 const cardTitles = pending ? indexed?.titles : summary?.titles
                 return (
                   <a
@@ -608,24 +562,16 @@ export function Timeline({
                       selectYear(year)
                     }}
                     aria-current={active ? 'true' : undefined}
-                    className={`ui-card ui-press flex min-h-[116px] min-w-0 flex-col rounded-lg border p-3 text-left ${active ? 'bg-raised/70' : 'border-line bg-base/40 hover:border-muted hover:bg-raised/50'}`}
-                    style={active ? { borderColor: activeEra.color, boxShadow: `0 12px 36px ${activeEra.color}14` } : undefined}
+                    className={`${ARCHIVE_YEAR_CLASS} ${active ? '!bg-raised' : ''}`}
+                    style={active ? ({ '--frame': 'var(--facade-video)' } as CSSProperties) : undefined}
                   >
-                    <span className="flex items-baseline justify-between gap-2">
-                      <span className="font-display text-xl font-bold tnum" style={{ color: active ? activeEra.color : undefined }}>{year}</span>
-                      {/* 条数与月份跨度都是这张卡的数据，不是装饰性小字——两个数字都提到 ink，只有连接词留灰。 */}
-                      <span className="shrink-0 text-meta text-faint tnum">
-                        <span className="font-mono text-[0.9375rem] font-semibold text-ink">{count === null ? '…' : count.toLocaleString()}</span> 条 ·{' '}
-                        <span className="font-mono text-[0.9375rem] font-semibold text-ink">{monthCount}</span> 个月
-                      </span>
-                    </span>
-                    {/* 年度卡不再报「已录 N 小时」，口径同 ArchiveLoader 的骨架卡。 */}
-                    <span className="mt-2 block space-y-1">
-                      {cardTitles?.slice(0, 2).map((title) => (
-                        <span key={title} className="block truncate text-meta leading-snug text-muted">{title}</span>
-                      ))}
-                      {!pending && !summary?.titles.length && <span className="block text-meta text-faint">暂无符合条件的内容</span>}
-                    </span>
+                    <ArchiveYearCard
+                      year={year}
+                      color={active ? activeEra.color : undefined}
+                      count={matched}
+                      titles={cardTitles}
+                      empty={!pending && !summary?.titles.length}
+                    />
                   </a>
                 )
               })}
@@ -637,16 +583,16 @@ export function Timeline({
         <section ref={monthArchiveRef} className={`ui-reveal ui-delay-2 scroll-mt-24 ${searching ? 'mt-5' : 'mt-7'}`}>
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-4">
             <div>
-              <p className="text-meta uppercase tracking-[0.16em] tnum" style={{ color: activeEra.color }}>
+              <p className="text-meta tnum" style={{ color: activeEra.color }}>
                 {searching ? '全库搜索结果' : `${activeEra.label} / ${activeYear}`}
               </p>
-              <h2 className="mt-1 text-[1.375rem] font-semibold tracking-tight">
+              <h2 className="mt-1 text-h2">
                 {searching ? `“${filters.q.trim()}”` : `${activeYear} 全年`}
               </h2>
             </div>
             <div className="flex items-center gap-3 text-meta text-faint tnum">
-              {/* 这一行始终是「这一年（或这次搜索）总共多少条」，不随展开的月份变。 */}
-              <span>
+              {/* 只有搜索和筛选的结果才报条数：那是在告诉你找到了几条，不是在给这一年结账。 */}
+              {(searching || dirtyFilters > 0) && <span>
                 <span className="font-mono text-[1.125rem] font-semibold text-ink">
                   {(searching
                     ? visible.length
@@ -654,7 +600,7 @@ export function Timeline({
                   ).toLocaleString()}
                 </span>{' '}
                 条
-              </span>
+              </span>}
               {(filters.platforms.length > 0 || filters.types.length > 0 || filters.games.length > 0 || filters.onlyAlive) && (
                 <button onClick={() => set(EMPTY_FILTERS)} className="py-2 text-live underline underline-offset-4 sm:py-0">清除筛选</button>
               )}
@@ -728,7 +674,7 @@ export function Timeline({
                         onClick={() => setOrder(order === 'desc' ? 'asc' : 'desc')}
                         aria-label={order === 'desc' ? '当前新到旧，点击切换为旧到新' : '当前旧到新，点击切换为新到旧'}
                         title={order === 'desc' ? '日期：新 → 旧' : '日期：旧 → 新'}
-                        className="ui-press flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-muted hover:text-ink"
+                        className="ui-press flex h-9 w-9 items-center justify-center rounded-control border border-line text-muted transition-colors hover:border-muted hover:text-ink"
                       >
                         <span aria-hidden className="font-mono text-[0.9375rem]">{order === 'desc' ? '↓' : '↑'}</span>
                       </button>
@@ -738,7 +684,7 @@ export function Timeline({
                           type="button"
                           onClick={() => setExpanded(allExpanded ? new Set() : new Set(rendered.map((entry) => entry.id)))}
                           aria-expanded={allExpanded}
-                          className={`ui-press rounded-full border px-4 py-2 text-meta transition-colors sm:px-3 sm:py-1.5 ${
+                          className={`ui-press rounded-control border px-4 py-2 text-meta transition-colors sm:px-3 sm:py-1.5 ${
                             allExpanded
                               ? 'border-line text-muted hover:border-muted hover:text-ink'
                               : 'border-live/50 bg-live/5 text-live hover:border-live hover:bg-live/10'
@@ -783,7 +729,7 @@ export function Timeline({
                       return (
                         <div key={entry.id}>
                           {searching && year !== previousYear && (
-                            <h4 className="border-b border-line bg-surface/35 px-3 py-2 text-meta tracking-[0.14em] text-live tnum">
+                            <h4 className="border-b border-line bg-surface/35 px-3 py-2 text-meta text-live tnum">
                               {year} 年
                             </h4>
                           )}
@@ -821,11 +767,11 @@ export function Timeline({
           className="fixed inset-0 z-50 m-0 h-full max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-ink backdrop:bg-transparent"
         >
           {/* 遮罩点了就关；键盘上有 Escape 和「完成」，所以它不进 Tab 顺序。 */}
-          <button type="button" tabIndex={-1} aria-label="关闭筛选" onClick={() => setSheetOpen(false)} className="ui-backdrop-in absolute inset-0 bg-base/80 backdrop-blur-sm" />
+          <button type="button" tabIndex={-1} aria-label="关闭筛选" onClick={() => setSheetOpen(false)} className="ui-backdrop-in absolute inset-0 bg-base" />
           <div
             ref={sheetPanelRef}
             tabIndex={-1}
-            className="ui-sheet-in absolute inset-x-0 bottom-0 max-h-[86vh] overflow-y-auto overscroll-contain rounded-t-xl border-t border-line bg-surface p-5 shadow-[0_-20px_70px_rgba(0,0,0,0.3)] focus:outline-none sm:inset-x-auto sm:bottom-auto sm:right-6 sm:top-16 sm:w-[360px] sm:origin-top-right sm:rounded-xl sm:border sm:shadow-[0_24px_80px_rgba(0,0,0,0.35)]"
+            className="ui-sheet-in absolute inset-x-0 bottom-0 max-h-[86vh] overflow-y-auto overscroll-contain rounded-t-xl border-t border-line bg-surface p-5 shadow-hard focus:outline-none sm:inset-x-auto sm:bottom-auto sm:right-6 sm:top-16 sm:w-[360px] sm:origin-top-right sm:rounded-xl sm:border sm:shadow-hard"
           >
             <div className="mb-5 flex items-center justify-between border-b border-line pb-3">
               <div>
@@ -845,14 +791,8 @@ export function Timeline({
 }
 
 /**
- * 月度年表。这里一屏能出现十二张卡、上百个数字——
- * 所以只让「条数」一个量级跳出来：数字用等宽大字，卡底一条按当年最高月归一化的条数条（时期色），
- * 线索标题继续压在 muted，空月份直接退成虚线格子，不再是一张同款卡片降透明度。
- */
-/**
- * 月度年表。这里一屏能出现十二张卡、上百个数字——
- * 条数继续是等宽大字（最高的那个月染时期色）；原本卡底那条纯装饰的分隔线，
- * 换成了「这个月都在录什么」的构成条：按时长占比分段上色，段色和下面每条标题前的圆点对应。
+ * 月度年表：一个月一格，写月份和那个月真实的标题。不写条数、不标哪个月最多——
+ * 十二个数字并排，读起来是在比哪个月干得多。月份下面那条是「这个月都在录什么」的构成条：按时长占比分段上色，段色和下面每条标题前的圆点对应。
  * 构成条固定卡在表头正下方，不再挂在卡片底部——内容行数不一样长的卡片，条也永远对得齐。
  */
 function MonthArchive({
@@ -869,7 +809,6 @@ function MonthArchive({
   hrefFor: (month: number) => string
   color: string
 }) {
-  const peak = Math.max(1, ...[...summaries.values()].map((summary) => summary.count))
   return (
     <div>
       <p className="measure-body mb-4 text-body text-muted">
@@ -883,14 +822,13 @@ function MonthArchive({
             return (
               <div
                 key={month}
-                className="flex min-h-[82px] min-w-0 flex-col rounded-lg border border-dashed border-line/60 p-3 sm:min-h-[148px] sm:rounded-xl sm:p-4"
+                className="flex min-h-[82px] min-w-0 flex-col rounded-lg m-1 border-2 border-dashed border-line/60 p-3 sm:min-h-[148px] sm:p-4"
               >
-                <span className="text-[0.9375rem] font-medium text-faint">{MONTH_CN[month - 1]}</span>
+                <span className="font-sign text-[1.5rem] leading-tight text-faint">{MONTH_CN[month - 1]}</span>
                 <span className="mt-2 block text-meta text-faint/70 sm:mt-3">无记录</span>
               </div>
             )
           }
-          const isPeak = summary.count === peak
           const isSelected = selected === month
           const segments = buildTitleSegments(summary)
           return (
@@ -903,28 +841,14 @@ function MonthArchive({
                 // 再点一次当前月份＝收起，回到只有年表的状态。
                 onSelect(isSelected ? null : month)
               }}
-              className={`ui-card ui-press flex min-h-[82px] min-w-0 flex-col rounded-lg border p-3 text-left transition-colors sm:min-h-[148px] sm:rounded-xl sm:p-4 ${
-                isSelected ? 'bg-raised/70' : 'border-line bg-surface/45 hover:border-muted hover:bg-raised/70'
-              }`}
-              style={isSelected ? { borderColor: color, boxShadow: `0 12px 36px ${color}14` } : undefined}
+              className={`px-panel px-pick ui-press flex min-h-[82px] min-w-0 flex-col p-3 text-left sm:min-h-[148px] sm:p-4 ${isSelected ? '!bg-raised' : ''}`}
+              style={isSelected ? ({ '--frame': 'var(--facade-video)' } as CSSProperties) : undefined}
             >
-              <span className="flex flex-col items-start gap-1 pb-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
-                <span className="text-[0.9375rem] font-medium text-ink" style={isSelected ? { color } : undefined}>{MONTH_CN[month - 1]}</span>
-                {/* 条数是这一格唯一要被一眼读到的数据：等宽大字，最高的那个月直接染成时期色。 */}
-                <span className="shrink-0 text-meta text-faint tnum">
-                  <span
-                    className="font-mono text-[1.25rem] font-bold leading-none text-ink"
-                    style={isPeak ? { color } : undefined}
-                  >
-                    {summary.count}
-                  </span>{' '}
-                  条
-                </span>
-              </span>
-              <span aria-hidden className="flex h-[5px] w-full overflow-hidden rounded-full bg-line/50">
+              <span className="pb-2.5 font-sign text-[1.5rem] leading-tight text-ink" style={isSelected ? { color } : undefined}>{MONTH_CN[month - 1]}</span>
+              <span aria-hidden className="flex h-2 w-full gap-0.5 overflow-hidden">
                 {segments.length > 0 ? (
                   segments.map((segment) => (
-                    <span key={segment.key} className="h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${segment.pct}%`, background: segment.color }} />
+                    <span key={segment.key} className="h-full first:rounded-l-lamp last:rounded-r-lamp" style={{ width: `${segment.pct}%`, background: segment.color }} />
                   ))
                 ) : (
                   <span className="h-full w-full" />
@@ -936,9 +860,8 @@ function MonthArchive({
               <span className="mt-3 hidden space-y-1.5 sm:block">
                 {summary.titles.map((title, index) => (
                   <span key={title.title} className="flex items-center gap-1.5 text-meta leading-snug text-muted">
-                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: segments[index]?.color ?? OTHER_SEGMENT_COLOR }} />
+                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-lamp" style={{ background: segments[index]?.color ?? OTHER_SEGMENT_COLOR }} />
                     <span className="min-w-0 flex-1 truncate">{title.title}</span>
-                    {title.minutes > 0 && <span className="shrink-0 text-faint tnum">{formatHoursTag(title.minutes)}</span>}
                   </span>
                 ))}
               </span>
@@ -946,22 +869,6 @@ function MonthArchive({
           )
         })}
       </div>
-    </div>
-  )
-}
-
-/**
- * 页头三个总量：数值是主角，标签退成眉标——和数据页 / 首页的 Stat 同一套读法。
- * 单位（小时）单独拆出来：跟数值挤在同一串字符里，手机端 305px 的三栏会把「10,842 小时」折成两行。
- */
-function Stat({ label, value, unit }: { label: string; value: string; unit?: string }) {
-  return (
-    <div className="min-w-0">
-      <dt className="text-meta uppercase tracking-[0.16em] text-faint">{label}</dt>
-      <dd className="mt-1.5 whitespace-nowrap font-mono text-[1.0625rem] font-bold tracking-normal text-ink tnum sm:text-[1.375rem]">
-        {value}
-        {unit && <span className="ml-1 font-sans text-meta font-normal text-faint">{unit}</span>}
-      </dd>
     </div>
   )
 }

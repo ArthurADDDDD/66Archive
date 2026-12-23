@@ -3,6 +3,7 @@ import { siteName, themeColor } from '@/config/site'
 import { getGameTimelines } from '@/lib/data'
 import localFont from 'next/font/local'
 import './fonts/fallback-metrics.css'
+import './fonts/pixel.css'
 import './globals.css'
 import { LiveContentProvider, LiveDocumentMeta } from '@/components/LiveContentProvider'
 import { BgmPlayer } from '@/components/BgmPlayer'
@@ -18,7 +19,9 @@ import { CURRENT_HOME_OG_IMAGE, CURRENT_SITE_DESCRIPTION, SITE_DESCRIPTION, SITE
 import { IMAGE_PROXY_ORIGIN } from '@/lib/platforms'
 
 /**
- * 两套字体都随仓库自带（`src/app/fonts/`，OFL 许可证在同目录），构建时不再联网。
+ * 拉丁字母与数字用 Archivo，随仓库自带（`src/app/fonts/`，OFL 许可证在同目录），构建时不再联网。
+ * 中文正文用系统黑体；标题、导航和按钮的像素字是自托管的「缝合像素 12px」切片（fonts/pixel.css）。原先还有一套 IBM Plex Mono，
+ * 只画日期和计数；改版后由 Archivo 的等宽数字承担，每页少预载两个字体文件。
  *
  * 之前用 `next/font/google` 在构建时实时拉取，偶发 `Cannot read properties of null`：
  * 加载器从 Google 返回的 CSS 里取到的字体地址认不出扩展名，就直接抛错，整次构建失败，
@@ -29,8 +32,7 @@ import { IMAGE_PROXY_ORIGIN } from '@/lib/platforms'
  * 但那些从不预载、只在页面出现对应字符时才下载；站内内容没有这些字符，这里只留 latin。
  * 以后真出现了，那些字符会逐字回退到 tailwind 里声明的后续字体。
  *
- * 两处 unicode-range 都照抄 Google 下发的 latin 子集，保持原来「哪些字符归这套字体」的划分。
- * 字体加载器只接受字面量参数，所以两处各写一遍，改时要一起改。
+ * unicode-range 照抄 Google 下发的 latin 子集，保持原来「哪些字符归这套字体」的划分。
  *
  * Archivo 的 latin 文件是可变字体（wght 100–900，宽度轴已固定在 100%）。
  * 原先声明 400/500/600/700/800 五档，Google 给的是同一个文件；这里写成 400–800 的
@@ -49,33 +51,6 @@ const archivo = localFont({
     { prop: 'font-stretch', value: '100%' },
     { prop: 'unicode-range', value: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' },
   ],
-})
-
-/**
- * 只留 400 / 600。
- *
- * 每多声明一档字重就多预载一个 woff2，而这几个文件是 `<link rel=preload>` 里
- * 优先级最高的一批、且已经是压缩格式（不会再被 brotli 压掉）。实测三档合计
- * 30,232 B，在 `/archive/` 这种页面上是整页 HTML（8,775 B br）的 3.4 倍。
- *
- * 500 这一档全站只有一个用法（`GalleryBoard.tsx` 里 10px 的日期标签的
- * `font-mono ... font-medium`），少它一档，CSS 字体匹配会退到 400——
- * 10px 的等宽数字上这一步几乎看不出来，省下 10,060 B。
- *
- * **600 不能删**：站内 `font-mono` 绝大多数配的是 `font-bold`（700），
- * 而这里没有 700 的字面，CSS Fonts 4 的匹配会向下取最接近的 600。
- * 删掉 600，那些数字会一路退到 400，是肉眼可见的变化。
- */
-const ibmPlexMono = localFont({
-  src: [
-    { path: './fonts/ibm-plex-mono-latin-400.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/ibm-plex-mono-latin-600.woff2', weight: '600', style: 'normal' },
-  ],
-  variable: '--font-mono',
-  display: 'swap',
-  adjustFontFallback: false,
-  fallback: ['IBM Plex Mono Fallback'],
-  declarations: [{ prop: 'unicode-range', value: 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD' }],
 })
 
 /**
@@ -179,7 +154,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const baked = await fetchBakedNavShell()
   return (
-    <html lang="zh-CN" className={`${archivo.variable} ${ibmPlexMono.variable}`}>
+    <html lang="zh-CN" className={archivo.variable} suppressHydrationWarning>
       <head>
         {/*
           全站的远程封面现在只有一个来源（见 lib/image-proxy-policy.ts），

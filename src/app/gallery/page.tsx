@@ -7,14 +7,13 @@ import Link from 'next/link'
 import { SiteNav } from '@/components/SiteNav'
 import { BackToTop, MobileQuickNav } from '@/components/ScrollAffordances'
 import { SiteFooter } from '@/components/primitives'
-import { LivePageHeading } from '@/components/LiveSection'
+import { LiveRoomHeader } from '@/components/LiveSection'
 import { GalleryLiveBoard } from '@/components/GalleryLiveBoard'
 import { GalleryFeatureVideo } from '@/components/GalleryFeatureVideo'
 import { getGalleryCollections } from '@/lib/gallery-photos-manifest'
 import { getLiveWallSummary } from '@/lib/gallery-live-wall'
 import { galleryAllPhotosUrl } from '@/lib/gallery-all-data'
 import { withDayEntries } from '@/lib/gallery-day-entries'
-import { palette } from '@/config/site'
 
 /** 标题、简介、canonical 与社交卡片都由 `pageMetadata()` 一次给齐（见该文件注释）。 */
 export const metadata: Metadata = pageMetadata({
@@ -47,11 +46,9 @@ export default async function GalleryPage() {
         </header>
 
         <section className="relative site-container-wide px-page pb-10 pt-10 sm:pt-16">
-          <div className="pointer-events-none absolute -right-20 -top-24 h-[220px] w-[220px] rounded-full bg-today/10 blur-[60px] sm:h-[380px] sm:w-[380px] sm:blur-[110px]" />
-          <div className="relative measure-body">
-            <LivePageHeading pageId="gallery" eyebrowColor={palette.today} className="ui-reveal" />
+          <LiveRoomHeader pageId="gallery">
             {collections.all.length > 0 && (
-              <p className="ui-reveal mt-6 text-body text-muted tnum">
+              <p className="text-body text-muted tnum">
                 <SiteText
                   id="gallery-summary"
                   vars={{ featured: collections.featured.length, all: collections.all.length, live: liveWall?.count ?? 0, from: years[0], to: years[years.length - 1] }}
@@ -60,7 +57,7 @@ export default async function GalleryPage() {
             )}
             {/* 底部那份「还在找这些」的征集说明很详细，但要翻完两三百张图才看得到——
                 这页流量最大的地方是这里，先给一句短的，愿意细看的人再去底部。 */}
-            <p className="ui-reveal mt-3 text-control text-faint">
+            <p className="text-control">
               <Link
                 prefetch={false}
                 href="/contact/?intent=photo"
@@ -69,7 +66,7 @@ export default async function GalleryPage() {
                 <SiteText id="gallery-submit-teaser" />
               </Link>
             </p>
-          </div>
+          </LiveRoomHeader>
         </section>
 
         <GalleryFeatureVideo />

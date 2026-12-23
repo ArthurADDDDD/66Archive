@@ -170,10 +170,10 @@ export function InlineTagCalibration({
     <section className="mt-4 border-t border-line pt-4" aria-label="内容标签校准">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-meta uppercase tracking-[0.16em] text-faint">{t('entry-calib-title')}</p>
+          <p className="text-meta text-faint">{t('entry-calib-title')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {currentLabels.length > 0 ? currentLabels.map((item) => (
-              <span key={item.id} className="inline-flex min-h-8 items-center gap-2 rounded-full border border-live/45 bg-live/10 px-3 text-control text-ink">
+              <span key={item.id} className="inline-flex min-h-8 items-center gap-2 rounded-control border border-live/45 bg-live/10 px-3 text-control text-ink">
                 {item.kind === 'game' && <span className="h-2 w-2 rounded-sm" style={{ background: gameColor(item.id) }} />}
                 {item.label}
               </span>
@@ -185,7 +185,7 @@ export function InlineTagCalibration({
           data-analytics-event="calibration.open"
           onClick={revealVoting}
           aria-expanded={open}
-          className="ui-press min-h-10 rounded-full border border-live/35 bg-live/8 px-4 text-control text-live hover:bg-live/14"
+          className="ui-press min-h-10 rounded-control border border-live/35 bg-live/8 px-4 text-control text-live hover:bg-live/14"
         >
           {open ? '收起' : currentLabels.length > 0 ? t('entry-calib-open-fix') : t('entry-calib-open-new')}
         </button>
@@ -291,7 +291,7 @@ export function InlineTagCalibration({
                     type="button"
                     onClick={() => chooseAnswer('none')}
                     aria-pressed={answer === 'none'}
-                    className={`ui-press mt-3 min-h-10 rounded-full border px-4 text-control ${answer === 'none' ? 'border-video/55 bg-video/10 text-ink' : 'border-line text-muted hover:border-muted hover:text-ink'}`}
+                    className={`ui-press mt-3 min-h-10 rounded-control border px-4 text-control ${answer === 'none' ? 'border-video/55 bg-video/10 text-ink' : 'border-line text-muted hover:border-muted hover:text-ink'}`}
                   >
                     都找不到？直接写下来
                   </button>
@@ -316,7 +316,7 @@ export function InlineTagCalibration({
                   data-analytics-event="calibration.submit"
                   onClick={sendVote}
                   disabled={!canSubmit}
-                  className="ui-press min-h-10 rounded-full bg-ink px-5 text-control font-semibold text-on-light disabled:cursor-not-allowed disabled:opacity-35"
+                  className="ui-press min-h-10 rounded-control bg-ink px-5 text-control font-semibold text-on-light disabled:cursor-not-allowed disabled:opacity-35"
                 >
                   {submitting ? '提交中…' : detail.viewer.hasVoted ? '更新判断' : '提交判断'}
                 </button>

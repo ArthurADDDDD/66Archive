@@ -15,13 +15,13 @@ const EMPTY_QUERY = new URLSearchParams()
 const CARD_TOP = 88
 
 const PILL =
-  'ui-press inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-line/80 bg-surface/50 px-4 text-meta transition-colors hover:border-live/60 hover:text-live focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-live'
+  'ui-press inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-control border border-line/80 bg-surface/50 px-4 text-meta transition-colors hover:border-live/60 hover:text-live focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-live'
 
 type Status = 'loading' | 'ready' | 'unsupported' | 'failed'
 
 /** 工具条上的小圆钮（与倍速同一套边框和悬停色，小一号） */
 const TOOL =
-  'ui-press inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-meta transition-colors hover:text-live disabled:pointer-events-none disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-live'
+  'ui-press inline-flex h-8 min-w-8 items-center justify-center rounded-control px-2 text-meta transition-colors hover:text-live disabled:pointer-events-none disabled:opacity-35 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-live'
 const ZOOM_STEP = 1.6
 
 function XIcon() {
@@ -215,7 +215,7 @@ export default function GalleryMosaic({
       {/* 加载时预留工具栏高度，避免定位完成后画布被新出现的控件向下推。 */}
       <div aria-hidden={phase === 'loading' || undefined} className={`mb-2 flex items-center justify-end gap-2 ${phase === 'loading' ? 'invisible' : ''}`}>
         {touch && (
-          <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/50 p-0.5" role="group" aria-label={t('gallery-mosaic-tools')}>
+          <div className="flex items-center gap-0.5 rounded-control border border-line/80 bg-surface/50 p-0.5" role="group" aria-label={t('gallery-mosaic-tools')}>
             {(['lens', 'hand'] as const).map((name) => (
               <button
                 key={name}
@@ -230,7 +230,7 @@ export default function GalleryMosaic({
             ))}
           </div>
         )}
-        <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/50 p-0.5">
+        <div className="flex items-center gap-0.5 rounded-control border border-line/80 bg-surface/50 p-0.5">
           <button
             type="button"
             aria-label={t('gallery-mosaic-zoom-out')}
@@ -292,7 +292,7 @@ export default function GalleryMosaic({
           />
         )}
         {phase === 'loading' && (
-          <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full bg-live" />
+          <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-lamp bg-live" />
         )}
       </div>
 
@@ -326,7 +326,7 @@ export default function GalleryMosaic({
               type="button"
               onClick={() => applyYears([])}
               aria-pressed={picked.length === 0}
-              className={`ui-press shrink-0 rounded-full border px-2.5 py-1 text-meta transition-colors ${
+              className={`ui-press shrink-0 rounded-control border px-2.5 py-1 text-meta transition-colors ${
                 picked.length === 0 ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted hover:text-ink'
               }`}
             >
@@ -340,7 +340,7 @@ export default function GalleryMosaic({
                   type="button"
                   onClick={() => toggleYear(y)}
                   aria-pressed={on}
-                  className={`ui-press inline-flex shrink-0 items-center gap-1 rounded-full border py-1 font-mono text-meta tnum transition-colors ${
+                  className={`ui-press inline-flex shrink-0 items-center gap-1 rounded-control border py-1 font-mono text-meta tnum transition-colors ${
                     on ? 'border-today/70 bg-today/10 pl-2.5 pr-2 text-today' : 'border-line/80 px-2.5 text-muted hover:text-ink'
                   }`}
                 >
@@ -357,9 +357,9 @@ export default function GalleryMosaic({
               onClick={() => setPickerOpen((v) => !v)}
               aria-expanded={pickerOpen}
               aria-label={t('gallery-mosaic-years')}
-              className="ui-press flex h-11 min-w-0 items-center gap-1.5 rounded-full border border-line/80 bg-surface/70 px-4 text-meta text-muted transition-colors hover:border-muted/70 hover:text-ink"
+              className="ui-press flex h-11 min-w-0 items-center gap-1.5 rounded-control border border-line/80 bg-surface px-4 text-meta text-muted transition-colors hover:border-muted/70 hover:text-ink"
             >
-              <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-full ${picked.length ? 'bg-today' : 'bg-live'}`} />
+              <span aria-hidden className={`h-1.5 w-1.5 shrink-0 rounded-lamp ${picked.length ? 'bg-today' : 'bg-live'}`} />
               <span className="truncate tnum">
                 {picked.length === 0
                   ? t('gallery-mosaic-year-any')
@@ -376,19 +376,19 @@ export default function GalleryMosaic({
                 type="button"
                 onClick={() => applyYears([])}
                 aria-label={t('gallery-mosaic-year-clear')}
-                className="ui-press flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line/80 bg-surface/70 text-muted transition-colors hover:text-ink"
+                className="ui-press flex h-11 w-11 shrink-0 items-center justify-center rounded-control border border-line/80 bg-surface text-muted transition-colors hover:text-ink"
               >
                 <XIcon />
               </button>
             )}
             {pickerOpen && (
-              <div className="ui-sheet-in absolute inset-x-0 top-full z-20 mx-auto mt-2 w-full max-w-xs rounded-2xl border border-line bg-base p-2 shadow-[0_24px_60px_rgba(0,0,0,0.35)]">
+              <div className="ui-sheet-in absolute inset-x-0 top-full z-20 mx-auto mt-2 w-full max-w-xs rounded-2xl border border-line bg-base p-2 shadow-hard">
                 <div className="grid grid-cols-4 gap-1.5" role="group" aria-label={t('gallery-mosaic-years')}>
                   <button
                     type="button"
                     onClick={() => applyYears([])}
                     aria-pressed={picked.length === 0}
-                    className={`ui-press col-span-4 rounded-full border py-2 text-meta transition-colors ${
+                    className={`ui-press col-span-4 rounded-control border py-2 text-meta transition-colors ${
                       picked.length === 0 ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted'
                     }`}
                   >
@@ -402,7 +402,7 @@ export default function GalleryMosaic({
                         type="button"
                         onClick={() => toggleYear(y)}
                         aria-pressed={on}
-                        className={`ui-press inline-flex items-center justify-center gap-0.5 rounded-full border py-2 font-mono text-meta tnum transition-colors ${
+                        className={`ui-press inline-flex items-center justify-center gap-0.5 rounded-control border py-2 font-mono text-meta tnum transition-colors ${
                           on ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted'
                         }`}
                       >

@@ -1,5 +1,6 @@
 'use client'
 
+import { tint } from '@/lib/tone'
 import { useId, useMemo, useState } from 'react'
 import type { TimelineEntry } from '@/lib/data'
 import { visibleGameIds } from '@/lib/games'
@@ -105,7 +106,7 @@ export function EntryTagFilter({
     <section aria-label="按游戏和标签筛选当前条目" className="ui-reveal mt-6 rounded-xl border border-line bg-surface/40 p-3 sm:p-4">
       <div className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 ${folded ? 'sm:mb-3' : 'mb-3'}`}>
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <h3 className="text-meta uppercase tracking-[0.16em]" style={{ color }}>{title}</h3>
+          <h3 className="text-meta" style={{ color }}>{title}</h3>
           <span className={`text-meta text-faint ${folded ? 'hidden sm:inline' : ''}`}><SiteText id="archive-tags-hint" /></span>
         </div>
         {foldOnPhone && (
@@ -175,7 +176,7 @@ export function EntryTagFilter({
             type="button"
             onClick={() => setExpanded(!expanded)}
             aria-expanded={expanded}
-            className="ui-press rounded-full px-3 py-1.5 text-meta text-live underline underline-offset-4"
+            className="ui-press rounded-control px-3 py-1.5 text-meta text-live underline underline-offset-4"
           >
             {expanded ? '收起' : `还有 ${total - COLLAPSED_LIMIT} 个`}
           </button>
@@ -204,10 +205,10 @@ function Chip({
       onClick={onClick}
       aria-pressed={selected}
       title={title}
-      className={`ui-press flex min-w-0 max-w-full items-center gap-1.5 rounded-full border px-3 py-1.5 text-meta transition-colors ${
+      className={`ui-press flex min-w-0 max-w-full items-center gap-1.5 rounded-control border px-3 py-1.5 text-meta transition-colors ${
         selected ? 'text-ink' : 'border-line/80 bg-base/40 text-muted hover:border-muted hover:text-ink'
       }`}
-      style={selected ? { borderColor: `${color}99`, background: `${color}1F` } : undefined}
+      style={selected ? { borderColor: tint(color, 60), background: tint(color, 12) } : undefined}
     >
       {children}
     </button>

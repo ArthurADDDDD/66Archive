@@ -82,8 +82,8 @@ function QualityToggle({ value, onChange, highlight = false }: { value: GalleryQ
     <div className="flex shrink-0 items-center gap-1.5">
       <span className={`text-meta transition-colors ${highlight ? 'text-live' : 'text-muted'}`}>画质</span>
       <div
-        className={`flex items-center gap-1 rounded-full border bg-surface/50 p-0.5 transition-[border-color,box-shadow] duration-500 ${
-          highlight ? 'border-live/70 shadow-[0_0_0_3px_rgba(91,200,232,0.18)]' : 'border-line/80'
+        className={`flex items-center gap-1 bg-surface p-0.5 transition-shadow duration-500 ${
+          highlight ? 'shadow-[0_0_0_3px_rgb(var(--c-live))]' : ''
         }`}
         role="group"
         aria-label="画质"
@@ -96,7 +96,7 @@ function QualityToggle({ value, onChange, highlight = false }: { value: GalleryQ
             aria-label={o.title}
             onClick={() => onChange(o.value)}
             aria-pressed={value === o.value}
-            className={`ui-press tap-area relative rounded-full px-2.5 py-1.5 text-meta transition-colors ${
+            className={`ui-press tap-area relative rounded-control px-2.5 py-1.5 text-meta transition-colors ${
               value === o.value ? 'bg-raised text-ink' : 'text-faint hover:text-muted'
             }`}
           >
@@ -254,7 +254,8 @@ export function GalleryBoard({
 
   // 首次进入的画质提示：等页面先露出来再出，避免和首屏抢注意力；到时自动收起。
   useEffect(() => {
-    if (!shouldShowQualityHint()) return
+    // 直接打开拼图的人看不到画质开关，这次先不说
+    if (new URLSearchParams(window.location.search).get('view') === 'mosaic' || !shouldShowQualityHint()) return
     const show = window.setTimeout(() => setQualityHint(true), QUALITY_HINT_DELAY_MS)
     const hide = window.setTimeout(() => setQualityHint(false), QUALITY_HINT_DELAY_MS + QUALITY_HINT_DURATION_MS)
     return () => {
@@ -511,18 +512,18 @@ export function GalleryBoard({
   return (
     <GalleryLikesProvider>
     <GalleryQualityContext.Provider value={quality}>
-      <div className="mb-4 flex border-y border-line/70 py-4">
+      <div className="mb-4 flex py-4">
         {/* 手机上三个标签平分一整行：以前是一条横滑的胶囊，360px 宽的屏幕上第三个标签只露出
             一半，看不出后面还有。每个标签固定两行——名字在上、张数在下（见 TabLabel），
             胶囊随之改成圆角矩形。sm 起恢复成一条「名字 · 张数」的胶囊。 */}
-        <div className={`grid w-full ${liveWall ? 'grid-cols-[repeat(3,minmax(0,1fr))_auto]' : 'grid-cols-2'} items-stretch gap-1 rounded-2xl border border-line/80 bg-surface/50 p-1 sm:flex sm:w-fit sm:max-w-full sm:items-center sm:rounded-full`} role="tablist" aria-label="画廊版本">
+        <div className={`grid w-full ${liveWall ? 'grid-cols-[repeat(3,minmax(0,1fr))_auto]' : 'grid-cols-2'} items-stretch gap-1 bg-surface p-1 sm:flex sm:w-fit sm:max-w-full sm:items-center sm:rounded-control`} role="tablist" aria-label="画廊版本">
           <button
             type="button"
             role="tab"
             aria-selected={collection === 'featured'}
             onClick={() => chooseCollection('featured')}
-            className={`ui-press min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-full sm:px-4 sm:py-2 sm:text-control ${
-              collection === 'featured' ? 'bg-ink font-medium text-on-light' : 'text-muted hover:text-ink'
+            className={`ui-press min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-control sm:px-4 sm:py-2 sm:text-control ${
+              collection === 'featured' ? 'bg-video text-on-lamp' : 'text-muted hover:text-ink'
             }`}
           >
             <TabLabel id="gallery-tab-featured" count={featuredPhotos.length} />
@@ -532,8 +533,8 @@ export function GalleryBoard({
             role="tab"
             aria-selected={collection === 'all'}
             onClick={() => chooseCollection('all')}
-            className={`ui-press min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-full sm:px-4 sm:py-2 sm:text-control ${
-              collection === 'all' ? 'bg-ink font-medium text-on-light' : 'text-muted hover:text-ink'
+            className={`ui-press min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-control sm:px-4 sm:py-2 sm:text-control ${
+              collection === 'all' ? 'bg-video text-on-lamp' : 'text-muted hover:text-ink'
             }`}
           >
             <TabLabel id="gallery-tab-all" count={allCount} />
@@ -544,8 +545,8 @@ export function GalleryBoard({
               role="tab"
               aria-selected={collection === 'live'}
               onClick={() => chooseCollection('live')}
-              className={`ui-press min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-full sm:px-4 sm:py-2 sm:text-control ${
-                collection === 'live' ? 'bg-ink font-medium text-on-light' : 'text-muted hover:text-ink'
+              className={`ui-press min-w-0 whitespace-nowrap rounded-xl px-1 py-1.5 text-center text-[13px] leading-snug transition-colors sm:shrink-0 sm:rounded-control sm:px-4 sm:py-2 sm:text-control ${
+                collection === 'live' ? 'bg-video text-on-lamp' : 'text-muted hover:text-ink'
               }`}
             >
               <TabLabel id="gallery-tab-live" count={liveWall.count} />
@@ -564,8 +565,8 @@ export function GalleryBoard({
               onPointerEnter={preloadGalleryMosaic}
               onPointerDown={preloadGalleryMosaic}
               onFocus={preloadGalleryMosaic}
-              className={`ui-press relative flex min-w-[2.75rem] items-center justify-center rounded-xl px-2.5 transition-colors sm:h-9 sm:min-w-9 sm:shrink-0 sm:rounded-full sm:px-0 ${
-                collection === 'mosaic' ? 'bg-ink' : 'hover:bg-raised/70'
+              className={`ui-press relative flex min-w-[2.75rem] items-center justify-center rounded-xl px-2.5 transition-colors sm:h-9 sm:min-w-9 sm:shrink-0 sm:rounded-control sm:px-0 ${
+                collection === 'mosaic' ? 'bg-ink' : 'hover:bg-raised'
               }`}
             >
               <MosaicEntryIcon />
@@ -581,7 +582,7 @@ export function GalleryBoard({
             onChange={setQ}
             placeholder={t('gallery-search-placeholder', { count: photos.length })}
             ariaLabel="搜索画面"
-            inputClassName="w-[13rem] rounded-md border border-line bg-surface px-3 py-2 text-control text-ink placeholder:text-faint transition-[border-color,background-color] duration-300 hover:bg-raised/70 focus:border-live focus:bg-raised/70 focus:outline-none lg:w-[16rem]"
+            inputClassName="w-[13rem] rounded-md border border-line bg-surface px-3 py-2 text-control text-ink placeholder:text-faint transition-[border-color,background-color] duration-300 hover:bg-raised focus:border-live focus:bg-raised focus:outline-none lg:w-[16rem]"
           />
           {qualityControl}
           {collection === 'all' && (
@@ -608,7 +609,7 @@ export function GalleryBoard({
           <button
             type="button"
             onClick={randomOpen}
-            className="ui-press shrink-0 rounded-full border border-line/80 bg-surface/50 px-3 py-2 text-meta text-muted transition-colors hover:border-today/60 hover:text-today"
+            className="ui-press shrink-0 bg-surface px-3 py-2 text-meta text-muted hover:bg-raised hover:text-ink"
           >
             <SiteText id="gallery-random" />
           </button>
@@ -624,7 +625,7 @@ export function GalleryBoard({
       <p
         role="status"
         aria-live="polite"
-        className={`pointer-events-none fixed inset-x-0 bottom-6 z-40 mx-auto w-fit max-w-[calc(100%-2rem)] rounded-full border border-line/80 bg-raised/95 px-4 py-2 text-center text-meta text-ink shadow-lg transition-opacity duration-300 ${
+        className={`pointer-events-none fixed inset-x-0 bottom-6 z-40 mx-auto w-fit max-w-[calc(100%-2rem)] bg-raised px-4 py-2.5 text-center text-meta text-ink shadow-hard transition-opacity duration-300 ${
           qualityToast ? 'opacity-100' : 'opacity-0'
         }`}
       >
@@ -671,8 +672,8 @@ export function GalleryBoard({
               type="button"
               onClick={() => setTag(null)}
               aria-pressed={tag === null}
-              className={`ui-press shrink-0 rounded-full border px-3.5 py-2 text-control transition-colors ${
-                tag === null ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted hover:text-ink'
+              className={`ui-press shrink-0 px-3.5 py-2 text-control ${
+                tag === null ? 'bg-today text-on-lamp' : 'bg-surface text-muted hover:bg-raised hover:text-ink'
               }`}
             >
               全部 · {featuredPhotos.length}
@@ -686,8 +687,8 @@ export function GalleryBoard({
                   type="button"
                   onClick={() => setTag(item.name)}
                   aria-pressed={tag === item.name}
-                  className={`ui-press shrink-0 rounded-full border px-3.5 py-2 text-control transition-colors ${
-                    tag === item.name ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted hover:text-ink'
+                  className={`ui-press shrink-0 px-3.5 py-2 text-control ${
+                    tag === item.name ? 'bg-today text-on-lamp' : 'bg-surface text-muted hover:bg-raised hover:text-ink'
                   }`}
                 >
                   {item.name} · {count}
@@ -697,10 +698,10 @@ export function GalleryBoard({
           </div>
 
           {SHOW_CATEGORY_GUIDE && (
-          <section className="mb-10 rounded-2xl border border-line/70 bg-surface/35 p-5 sm:mb-14 sm:p-7" aria-label="纪念版分类说明">
+          <section className="mb-10 px-panel p-5 sm:mb-14 sm:p-7" aria-label="纪念版分类说明">
             <div className="grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
               <div>
-                <p className="font-mono text-meta uppercase tracking-[0.16em] text-today">Moments · 纪念版</p>
+                <p className="font-mono text-meta text-today">纪念版</p>
                 <p className="mt-3 max-w-2xl text-control leading-relaxed text-muted">
                   每张图都经过人工筛选与修订。这里记录的不只是“出现过”，还包括露脸方式、机位与直播间场景的变化，
                   每一次搬家，以及重要成员第一次、最后一次或最有意义的入镜。
@@ -729,8 +730,8 @@ export function GalleryBoard({
             type="button"
             onClick={() => setTag(null)}
             aria-pressed={tag === null}
-            className={`ui-press shrink-0 rounded-full border px-3.5 py-2 text-control transition-colors ${
-              tag === null ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted hover:text-ink'
+            className={`ui-press shrink-0 px-3.5 py-2 text-control ${
+              tag === null ? 'bg-today text-on-lamp' : 'bg-surface text-muted hover:bg-raised hover:text-ink'
             }`}
           >
             全部 · {allCount}
@@ -741,8 +742,8 @@ export function GalleryBoard({
               type="button"
               onClick={() => setTag(name)}
               aria-pressed={tag === name}
-              className={`ui-press shrink-0 rounded-full border px-3.5 py-2 text-control transition-colors ${
-                tag === name ? 'border-today/70 bg-today/10 text-today' : 'border-line/80 text-muted hover:text-ink'
+              className={`ui-press shrink-0 px-3.5 py-2 text-control ${
+                tag === name ? 'bg-today text-on-lamp' : 'bg-surface text-muted hover:bg-raised hover:text-ink'
               }`}
             >
               {name} · {count}
@@ -952,14 +953,14 @@ function SegmentedControl<T extends string>({
   onChange: (v: T) => void
 }) {
   return (
-    <div className="flex items-center gap-1 rounded-full border border-line/80 bg-surface/50 p-0.5" role="group" aria-label={label}>
+    <div className="flex items-center gap-1 bg-surface p-0.5" role="group" aria-label={label}>
       {options.map((o) => (
         <button
           key={o.value}
           type="button"
           onClick={() => onChange(o.value)}
           aria-pressed={value === o.value}
-          className={`ui-press rounded-full px-2.5 py-1.5 text-meta transition-colors ${
+          className={`ui-press rounded-control px-2.5 py-1.5 text-meta transition-colors ${
             value === o.value ? 'bg-raised text-ink' : 'text-faint hover:text-muted'
           }`}
         >
@@ -1135,7 +1136,7 @@ function LikeButton({
       }}
       aria-pressed={liked}
       aria-label={liked ? '取消点赞' : '点赞'}
-      className={`ui-press inline-flex shrink-0 items-center gap-1 rounded-full text-faint transition-colors hover:text-ink ${className}`}
+      className={`ui-press inline-flex shrink-0 items-center gap-1 rounded-control text-faint transition-colors hover:text-ink ${className}`}
     >
       <HeartIcon liked={liked} size={iconSize} pop={pop} />
       {showCount && count > 0 && (
@@ -1221,7 +1222,7 @@ function GalleryThumbnail({
 function FeaturedPhotoCard({ photo, onOpen, priority = false }: { photo: GalleryPhoto; onOpen: () => void; priority?: boolean }) {
   const sourceHref = photo.source ? gallerySourceHref(photo.source) : null
   return (
-    <article data-gallery-photo={photo.id} data-gallery-featured="" className="overflow-hidden rounded-xl border border-line/80 bg-surface/45 shadow-[0_14px_40px_rgba(0,0,0,0.12)]">
+    <article data-gallery-photo={photo.id} data-gallery-featured="" className="px-panel overflow-hidden">
       <button
         type="button"
         onClick={onOpen}
@@ -1244,7 +1245,7 @@ function FeaturedPhotoCard({ photo, onOpen, priority = false }: { photo: Gallery
              以前 min-w 5.25rem 在手机两栏窄卡上几乎占掉半张图宽。 */
           <span className="pointer-events-none absolute left-1.5 top-1.5 flex flex-wrap gap-1 sm:left-2.5 sm:top-2.5">
             {photo.tags!.map((value) => (
-              <span key={value} className="inline-flex items-center whitespace-nowrap rounded-full bg-black/55 px-1.5 py-px text-[9px] leading-snug text-white/85 backdrop-blur-sm sm:px-2 sm:py-0.5 sm:text-[11px]">
+              <span key={value} className="inline-flex items-center whitespace-nowrap rounded-control bg-black/55 px-1.5 py-px text-[9px] leading-snug text-white/85 sm:px-2 sm:py-0.5 sm:text-[11px]">
                 {value}
               </span>
             ))}
@@ -1255,7 +1256,7 @@ function FeaturedPhotoCard({ photo, onOpen, priority = false }: { photo: Gallery
       <div className="p-3 sm:p-5">
         {/* 点赞单独占一行放在最上面，仿 Instagram 图片下方的操作栏——
             比塞进日期行显眼得多，一眼就能看见、够得着点。 */}
-        <LikeButton id={photo.id} size="md" className="-ml-1.5 mb-1 p-1.5 hover:bg-raised/70" showCount />
+        <LikeButton id={photo.id} size="md" className="-ml-1.5 mb-1 p-1.5 hover:bg-raised" showCount />
         {/* 日期行也封成一行：清单里有「2021-07-18（活动日）」这种带注的日期，
             在窄卡上会折成两行，又是一张比邻居高一截的卡。 */}
         <p className="truncate font-mono text-[10px] font-medium text-today tnum sm:overflow-visible sm:whitespace-normal sm:text-control">
@@ -1330,7 +1331,7 @@ function PhotoCell({
     // 外层从 <button> 改成 <div>：点赞按钮要浮在缩略图上单独可点，
     // 不能把它塞进「打开大图」那个 <button> 里——按钮不能嵌按钮。
     // flex 行距分配用的那份 naturalStyle 也跟着挪到这层，视觉效果不变。
-    <div data-gallery-photo={photo.id} className="group relative h-full min-w-0 overflow-hidden rounded-[3px] bg-raised" style={naturalStyle}>
+    <div data-gallery-photo={photo.id} className="group relative h-full min-w-0 overflow-hidden rounded-lamp bg-raised" style={naturalStyle}>
       <button
         type="button"
         onClick={onOpen}
@@ -1361,9 +1362,9 @@ function PhotoCell({
           />
         </span>
         {/* 平时是纯图，hover / 聚焦才浮出时间戳——一屏几十张时，常驻文字才是疲劳的来源。 */}
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-2 pb-1.5 pt-8 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible/photo:opacity-100">
-          <span className="truncate font-mono text-meta tnum text-white/90">{photo.date ?? photo.year ?? UNDATED_LABEL}</span>
-          {photo.time && <span className="shrink-0 font-mono text-meta tnum text-white/55">{photo.time}</span>}
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-base px-2 py-1.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible/photo:opacity-100">
+          <span className="truncate font-mono text-meta tnum text-ink">{photo.date ?? photo.year ?? UNDATED_LABEL}</span>
+          {photo.time && <span className="shrink-0 font-mono text-meta tnum text-faint">{photo.time}</span>}
         </span>
       </button>
       {/* 小图密度高，点赞常驻显示（不等 hover）才找得到、点得中；
@@ -1371,7 +1372,7 @@ function PhotoCell({
       <LikeButton
         id={photo.id}
         size="sm"
-        className="absolute right-1 top-1 bg-black/45 px-1.5 py-1 text-white/90 backdrop-blur-sm hover:bg-black/65 hover:text-white"
+        className="absolute right-1 top-1 bg-black/45 px-1.5 py-1 text-white/90 hover:bg-black/65 hover:text-ink"
         showCount
       />
     </div>
@@ -1419,7 +1420,7 @@ function LightboxImage({
         className={
           // min-h-0/min-w-0：img 作为 flex 子项默认 min-height/min-width 是 auto（按内容撑开），
           // 竖长图（画6大赛那批漫画页常见）高度超出视口时 max-h-full 不生效，顶部/底部被裁掉。
-          prefetch ? '' : 'max-h-full max-w-full min-h-0 min-w-0 rounded-sm object-contain shadow-[0_40px_120px_rgba(0,0,0,0.7)]'
+          prefetch ? '' : 'max-h-full max-w-full min-h-0 min-w-0 rounded-sm object-contain shadow-hard'
         }
       />
     </picture>
@@ -1510,7 +1511,7 @@ function Lightbox({
 
   return (
     <div ref={dialogRef} className="fixed inset-0 z-50 flex flex-col" role="dialog" aria-modal="true" aria-label={photoAlt(photo)}>
-      <button aria-label="关闭" onClick={onClose} className="absolute inset-0 bg-base/94 backdrop-blur-md" />
+      <button aria-label="关闭" onClick={onClose} className="absolute inset-0 bg-base" />
 
       {/* 大图独占版面，说明只留一条底栏——竖图在侧栏式灯箱里会被挤得很小。
           点击图片本身以外的任何地方都要能关闭，不能只靠 Esc：这一整块本来看着像空白背景，
@@ -1541,7 +1542,7 @@ function Lightbox({
             className="group/media pointer-events-none relative flex h-full min-h-0 min-w-0 max-h-full max-w-full items-center justify-center rounded-sm focus-visible:outline-none [&_img]:pointer-events-auto [&_img]:cursor-pointer"
           >
             <LightboxImage photo={photo} onLoad={() => setLoadedSrc(photo.src)} />
-            <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-base/80 px-3 py-1.5 text-meta text-ink opacity-0 shadow-lg backdrop-blur transition-opacity group-hover/media:opacity-100 group-focus-visible/media:opacity-100">
+            <span className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-control bg-base px-3 py-1.5 text-meta text-ink opacity-0 shadow-lg transition-opacity group-hover/media:opacity-100 group-focus-visible/media:opacity-100">
               <SiteText id="gallery-source-link" />
             </span>
           </a>
@@ -1554,27 +1555,27 @@ function Lightbox({
         <button
           onClick={() => onStep(-1)}
           aria-label="上一张"
-          className="ui-press absolute left-2 top-1/2 -translate-y-1/2 rounded-full border border-line/60 bg-surface/70 px-3 py-4 text-muted backdrop-blur transition-colors hover:text-ink sm:left-6"
+          className="ui-press absolute left-2 top-1/2 -translate-y-1/2 bg-raised px-3 py-4 text-muted hover:text-ink sm:left-6"
         >
           ←
         </button>
         <button
           onClick={() => onStep(1)}
           aria-label="下一张"
-          className="ui-press absolute right-2 top-1/2 -translate-y-1/2 rounded-full border border-line/60 bg-surface/70 px-3 py-4 text-muted backdrop-blur transition-colors hover:text-ink sm:right-6"
+          className="ui-press absolute right-2 top-1/2 -translate-y-1/2 bg-raised px-3 py-4 text-muted hover:text-ink sm:right-6"
         >
           →
         </button>
       </div>
 
-      <div className="relative border-t border-line/60 bg-surface/85 px-4 py-3 backdrop-blur sm:px-10 sm:py-4">
+      <div className="relative border-t border-line/60 bg-surface px-4 py-3 sm:px-10 sm:py-4">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
           {(photo.tags ?? []).map((value) => (
-            <span key={value} className="rounded-full border border-line/80 bg-raised/60 px-2.5 py-1 text-meta text-ink">
+            <span key={value} className="bg-raised px-2.5 py-1 text-meta text-ink">
               {value}
             </span>
           ))}
-          <span className="font-mono text-meta uppercase tracking-[0.16em] text-today">{photo.year ?? UNDATED_LABEL}</span>
+          <span className="font-mono text-meta text-today">{photo.year ?? UNDATED_LABEL}</span>
           {photo.date && (
             <span className="font-mono text-meta tnum text-muted">
               {photo.date}

@@ -174,7 +174,7 @@ export function PhotoDropzone({
                 type="button"
                 onClick={() => onRemove(index)}
                 aria-label={`移除 ${photo.file.name}`}
-                className="ui-press absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-black/65 text-meta text-white backdrop-blur hover:bg-black/85"
+                className="ui-press absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-control border border-white/20 bg-black/65 text-meta text-white hover:bg-black/85"
               >
                 ✕
               </button>

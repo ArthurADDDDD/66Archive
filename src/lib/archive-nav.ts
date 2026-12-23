@@ -1,5 +1,5 @@
 import type { TimelineEntry } from './data'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 export type Era = {
   id: string
@@ -12,9 +12,9 @@ export type Era = {
 
 /** 三个时期的分界。录播室的时期按钮与年度线索都按它分组。 */
 export const ERAS: Era[] = [
-  { id: 'video', label: '视频时期', detail: '2010—2014', from: 2010, to: 2014, color: eraColors.video },
-  { id: 'douyu', label: '斗鱼时期', detail: '2015—2023', from: 2015, to: 2023, color: eraColors.live },
-  { id: 'douyin', label: '抖音时期', detail: '2024—至今', from: 2024, to: 9999, color: eraColors.douyin },
+  { id: 'video', label: '视频时期', detail: '2010—2014', from: 2010, to: 2014, color: eraTone.video },
+  { id: 'douyu', label: '斗鱼时期', detail: '2015—2023', from: 2015, to: 2023, color: eraTone.live },
+  { id: 'douyin', label: '抖音时期', detail: '2024—至今', from: 2024, to: 9999, color: eraTone.douyin },
 ]
 
 export type ArchiveNavYear = {
@@ -39,7 +39,12 @@ export type ArchiveNav = {
    * 全部年份（新→旧）的条数与月份数。录播室按年分片加载时，年份按钮与总数从第一帧起就要对，
    * 不能等没取到的年份到齐才知道——这份是构建期算好、写进 HTML 的。
    */
-  allYears: { year: number; count: number; months: number }[]
+  allYears: { year: number; count: number; months: number; titles: string[] }[]
+}
+
+/** 一年里出现最多的两个标题：年份卡上的线索。没取到那一年的档案时也靠它，不留空格子。 */
+function topTitles(titles: Map<string, number>): string[] {
+  return [...titles.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([title]) => title)
 }
 
 /**
@@ -88,7 +93,7 @@ export function buildArchiveNav(entries: TimelineEntry[]): ArchiveNav {
     activeEraLabel: activeEra.label,
     allYears: [...perYear.entries()]
       .sort((a, b) => b[0] - a[0])
-      .map(([year, bucket]) => ({ year, count: bucket.count, months: bucket.months.size })),
+      .map(([year, bucket]) => ({ year, count: bucket.count, months: bucket.months.size, titles: topTitles(bucket.titles) })),
     years: [...perYear.entries()]
       .filter(([year]) => year >= activeEra.from && year <= activeEra.to)
       .sort((a, b) => a[0] - b[0])
@@ -99,7 +104,7 @@ export function buildArchiveNav(entries: TimelineEntry[]): ArchiveNav {
         hours: Math.round(bucket.minutes / 60),
         hasDuration: bucket.durations > 0,
         // 与 Timeline 同一口径：按出现次数取前两条（卡片只显示两行）。
-        titles: [...bucket.titles.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([title]) => title),
+        titles: topTitles(bucket.titles),
       })),
   }
 }

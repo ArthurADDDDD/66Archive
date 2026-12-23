@@ -117,7 +117,7 @@ export function SearchField({
         aria-label={`${open ? '收起' : '展开'}搜索：${ariaLabel}`}
         aria-controls={open ? panelId : undefined}
         aria-expanded={open}
-        className={`ui-press flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:text-ink active:opacity-70 sm:hidden ${
+        className={`ui-press flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-muted transition-colors hover:text-ink active:opacity-70 sm:hidden ${
           open ? 'text-live' : ''
         }`}
       >
@@ -148,7 +148,7 @@ export function SearchField({
           ref={panelRef}
           id={panelId}
           style={{ top: panel.top, left: panel.left, width: panel.width }}
-          className="ui-panel-in fixed z-40 rounded-xl bg-surface/95 p-1 shadow-[0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-md sm:hidden"
+          className="ui-panel-in fixed z-40 rounded-xl bg-surface p-1 shadow-hard sm:hidden"
         >
           <input
             ref={mobileRef}

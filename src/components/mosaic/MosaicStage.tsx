@@ -25,7 +25,7 @@ function TunePanel({ handle }: { handle: MosaicHandle | null }) {
     <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
       {open && (
         <form
-          className="w-64 space-y-3 rounded-xl border border-line bg-surface/95 p-4 text-meta text-muted shadow-[0_18px_55px_rgba(0,0,0,0.35)] backdrop-blur"
+          className="w-64 space-y-3 rounded-xl border border-line bg-surface p-4 text-meta text-muted shadow-hard"
           onSubmit={(e) => e.preventDefault()}
         >
           {TUNABLES.map((t) => (
@@ -52,14 +52,14 @@ function TunePanel({ handle }: { handle: MosaicHandle | null }) {
           <div className="flex gap-2">
             <button
               type="button"
-              className="ui-press rounded-full border border-line/80 px-3 py-1.5 text-ink transition-colors hover:border-live/60 hover:text-live"
+              className="ui-press rounded-control border border-line/80 px-3 py-1.5 text-ink transition-colors hover:border-live/60 hover:text-live"
               onClick={() => { handle?.replay(); setOpen(false) }}
             >
               重播
             </button>
             <button
               type="button"
-              className="ui-press rounded-full border border-line/80 px-3 py-1.5 transition-colors hover:border-live/60 hover:text-live"
+              className="ui-press rounded-control border border-line/80 px-3 py-1.5 transition-colors hover:border-live/60 hover:text-live"
               onClick={() => setOpen(false)}
             >
               收起
@@ -70,7 +70,7 @@ function TunePanel({ handle }: { handle: MosaicHandle | null }) {
       <button
         type="button"
         aria-label="调节参数"
-        className="ui-press flex h-10 w-10 items-center justify-center rounded-full border border-line/80 bg-surface/90 text-muted shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur transition-colors hover:border-live/60 hover:text-live"
+        className="ui-press flex h-10 w-10 items-center justify-center rounded-control border border-line/80 bg-surface text-muted shadow-hard transition-colors hover:border-live/60 hover:text-live"
         onClick={() => setOpen((v) => !v)}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -122,7 +122,7 @@ export function MosaicStage({ label }: { label: string }) {
         {phase === 'playing' && (
           <button
             type="button"
-            className="ui-press absolute bottom-0 right-0 rounded-full border border-line/80 bg-surface/90 px-4 py-2 text-meta text-muted shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur transition-colors hover:border-live/60 hover:text-live"
+            className="ui-press absolute bottom-0 right-0 rounded-control border border-line/80 bg-surface px-4 py-2 text-meta text-muted shadow-hard transition-colors hover:border-live/60 hover:text-live"
             onClick={() => handle?.skip()}
           >
             <SiteText id="gallery-mosaic-skip" />

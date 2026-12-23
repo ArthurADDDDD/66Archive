@@ -1,5 +1,6 @@
 'use client'
 
+import { tint, tone } from '@/lib/tone'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { GENRES, genreLabel } from '@/lib/genres'
@@ -165,15 +166,26 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
   return (
     <div id="games-library" className="scroll-mt-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+        {/* 手机上直接给一整条输入框：八百多款里找一款，搜索是这一页的第一件事，不收成一个图标 */}
+        <input
+          type="search"
+          value={q}
+          onChange={(event) => changeSearch(event.target.value)}
+          placeholder={searchPlaceholder}
+          aria-label="搜索游戏"
+          className="h-11 w-full border border-line bg-surface px-4 text-[1rem] text-ink outline-none placeholder:text-faint focus:border-ink sm:hidden"
+        />
+        <div className="max-sm:hidden">
         <SearchField
           value={q}
           onChange={changeSearch}
           placeholder={searchPlaceholder}
           ariaLabel="搜索游戏"
           iconClassName="sm:max-w-xs"
-          inputClassName="w-full max-w-xs rounded-full border border-line bg-surface/70 px-4 py-2 text-control text-ink outline-none transition-colors placeholder:text-faint focus:border-live/60 sm:w-64"
+          inputClassName="h-11 w-full max-w-xs rounded-control border border-line bg-surface px-4 text-control text-ink outline-none transition-colors placeholder:text-faint focus:border-ink sm:w-72"
         />
-        <div className="flex flex-wrap items-center gap-1.5">
+        </div>
+        <div className="-mx-2 flex items-center max-sm:w-[calc(100%+1rem)] max-sm:justify-between sm:mx-0 sm:flex-wrap">
           {SORTS.map((s) => (
             <button
               key={s.id}
@@ -181,15 +193,15 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
               data-analytics-target="sort"
               onClick={() => changeSort(s.id)}
               aria-pressed={sort === s.id}
-              className={`ui-press rounded-full border px-3 py-2 text-meta transition-colors sm:py-1.5 ${
-                sort === s.id ? 'border-live/60 bg-live/10 text-live' : 'border-line text-muted hover:border-muted hover:text-ink'
+              className={`tab-door ui-press h-11 whitespace-nowrap px-2 text-control sm:px-3 transition-colors ${
+                sort === s.id ? 'text-ink' : 'text-muted hover:text-ink'
               }`}
             >
               {s.label}
             </button>
           ))}
         </div>
-        <span className="ml-auto text-meta text-faint tnum">
+        <span className="ml-auto text-meta text-faint tnum max-sm:hidden">
           {filtered.length} / {games.length} · 第 {currentPage} / {pageCount} 页
         </span>
       </div>
@@ -200,9 +212,9 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
         <div
           role="group"
           aria-label="按游戏类型筛选"
-          className="-my-1 mt-2 flex items-center gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] sm:mt-3 sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
+          className="bleed-page no-scrollbar mt-3 overflow-x-auto sm:mt-5 sm:overflow-visible"
         >
-          <span className="mr-1 shrink-0 text-meta text-faint">类型</span>
+          <div className="bleed-inset flex w-max gap-1.5 sm:w-auto sm:flex-wrap">
           {genreOptions.genres.map((genre) => (
             <GenreChip
               key={genre.id}
@@ -227,21 +239,19 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
                 setSelectedGenres([])
                 setPage(1)
               }}
-              className="ui-press shrink-0 whitespace-nowrap rounded-full px-2.5 py-2 text-meta text-faint underline-offset-2 hover:text-ink hover:underline sm:py-1.5"
+              className="ui-press shrink-0 whitespace-nowrap rounded-control px-2.5 py-2 text-meta text-faint underline-offset-2 hover:text-ink hover:underline sm:py-1.5"
             >
               清除
             </button>
           )}
+          </div>
         </div>
       )}
 
-      <p className="mt-3 text-meta text-faint">{activeSort?.hint}</p>
-
-      <div className="mt-5 flex flex-wrap items-center gap-3 text-meta text-faint tnum">
-        <span>
-          {filtered.length === 0 ? '没有结果' : `显示第 ${startIndex + 1}–${endIndex} 个游戏`}
-        </span>
-      </div>
+      <p className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 text-meta text-faint tnum">
+        <span>{activeSort?.hint}</span>
+        <span>{filtered.length === 0 ? '没有结果' : `第 ${startIndex + 1}–${endIndex} 个`}</span>
+      </p>
 
       {filtered.length === 0 ? (
         q.trim() ? (
@@ -252,16 +262,16 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
       ) : (
         <ul
           key={`${sort}:${q.trim().toLowerCase()}:${selectedGenres.join(',')}:${currentPage}`}
-          className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+          className="mt-6 grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4 xl:grid-cols-5"
         >
           {visible.map((g) => (
-            <LibraryTile key={g.id} game={g} />
+            <LibraryTile key={g.id} game={g} sort={sort} />
           ))}
         </ul>
       )}
 
       {filtered.length > 0 && (
-        <div className="mt-8 flex justify-center border-t border-line/60 pt-6">
+        <div className="mt-12 flex justify-center">
           <Pagination page={currentPage} pageCount={pageCount} onChange={changePage} />
         </div>
       )}
@@ -287,12 +297,12 @@ function GenreChip({
       data-analytics-target="genre"
       onClick={onClick}
       aria-pressed={active}
-      className={`ui-press shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-meta transition-colors sm:py-1.5 ${
-        active ? 'border-live/60 bg-live/10 text-live' : 'border-line text-muted hover:border-muted hover:text-ink'
+      className={`ui-press min-h-10 shrink-0 whitespace-nowrap rounded-control px-3 text-control transition-colors [@media(any-pointer:coarse)]:min-h-11 ${
+        active ? 'bg-lamp text-on-lamp' : 'bg-surface text-muted hover:bg-raised hover:text-ink'
       }`}
     >
       {label}
-      <span className="ml-1 text-faint tnum">{count}</span>
+      <span className={`ml-1.5 text-meta tnum ${active ? '' : 'text-faint'}`}>{count}</span>
     </button>
   )
 }
@@ -353,8 +363,8 @@ function PageButton({
       disabled={disabled}
       aria-label={label}
       aria-current={active ? 'page' : undefined}
-      className={`ui-press min-w-8 rounded-full border px-2.5 py-1.5 text-meta tnum transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
-        active ? 'border-live/60 bg-live/10 text-live' : 'border-line text-muted hover:border-muted hover:text-ink'
+      className={`ui-press h-11 min-w-11 rounded-control px-2.5 text-control tnum transition-colors disabled:cursor-not-allowed disabled:opacity-35 ${
+        active ? 'bg-lamp text-on-lamp' : 'bg-surface text-muted hover:bg-raised hover:text-ink'
       }`}
     >
       {children}
@@ -362,9 +372,9 @@ function PageButton({
   )
 }
 
-function LibraryTile({ game: g }: { game: LibraryGame }) {
+function LibraryTile({ game: g, sort }: { game: LibraryGame; sort: SortKey }) {
   // 封面来自首播那天，所以角标的时期色也跟着首播年份走；同页内仍保留这条年代线索。
-  const eraColor = g.firstDate ? actColorForDate(g.firstDate) : '#5A5F73'
+  const eraColor = g.firstDate ? tone(actColorForDate(g.firstDate)) : 'var(--era-unknown)'
   const time = libraryTimeView(g)
 
   return (
@@ -376,7 +386,7 @@ function LibraryTile({ game: g }: { game: LibraryGame }) {
         data-analytics-target={`game:${g.id}`}
         className="ui-press group block"
       >
-        <div className="relative aspect-video overflow-hidden bg-raised">
+        <div className="relative aspect-video overflow-hidden rounded-sm bg-raised">
           {g.face ? (
             <ResponsiveCover
               src={g.face}
@@ -388,71 +398,32 @@ function LibraryTile({ game: g }: { game: LibraryGame }) {
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              className="h-full w-full object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
             />
           ) : (
-            /* 无封面：字排版档案封面（不是随机渐变，绝不用假图）——时代色 + 真实信息 */
-            <div
-              className="relative flex h-full w-full flex-col items-center justify-center px-3"
-              style={{ background: `linear-gradient(180deg, ${eraColor}1f, transparent 55%)` }}
-            >
-              <span
-                aria-hidden
-                className="absolute inset-0 opacity-[0.05]"
-                style={{
-                  backgroundImage: `radial-gradient(circle, ${eraColor} 1px, transparent 1px)`,
-                  backgroundSize: '14px 14px',
-                }}
-              />
-              <span
-                className="absolute left-2 top-2 font-mono text-meta uppercase tracking-[0.16em] tnum"
-                style={{ color: eraColor }}
-              >
-                {g.firstDate ? `${g.firstDate.slice(0, 4)}` : '待补录'}
-              </span>
-              <span className="relative max-w-full text-center text-base font-bold leading-tight text-ink/90">
-                {g.name}
-              </span>
+            /* 无封面：只写游戏名，绝不用假图；底色是首播那年的时期色 */
+            <div className="flex h-full w-full items-center justify-center px-4" style={{ background: tint(eraColor, 14) }}>
+              <span className="max-w-full text-center font-sign text-[1.375rem] leading-tight" style={{ color: eraColor }}>{g.name}</span>
             </div>
           )}
-
-          {g.comebackDays > 0 && (
-            <span className="absolute left-0 top-0 bg-base/85 px-1.5 py-1 text-meta leading-none text-video tnum">
-              隔了 {g.comebackDays.toLocaleString()} 天又打开
-            </span>
-          )}
-          <span className="absolute bottom-0 right-0 bg-base/85 px-1.5 py-1 text-meta leading-none text-muted tnum">
-            {g.sessions} 场
-          </span>
         </div>
 
-        {/* 三行文字改成固定两行槽位：日期缺失时原本整行塌陷、lastDate 与 firstDate 相同时又少一段，
-            同一行的瓦片文字块高度各不相同，读下来是参差的。缺什么就占什么，不塌陷。 */}
-        <p className="mt-2.5 line-clamp-2 min-h-[2.6em] text-control leading-snug text-ink group-hover:text-live">
-          {g.name}
-        </p>
-        {/* 类型固定占一行：没分类的也留出这一行，同一排的瓦片日期仍然对齐。 */}
-        <p className="mt-0.5 min-h-[1.5em] truncate text-meta text-muted" title={g.genres.map(genreLabel).join(' · ')}>
-          {g.genres.map(genreLabel).join(' · ')}
-        </p>
-        {/* 首播 / 最近两个日期各占一行，不再挤在同一行里靠换行救急：
-            瓦片只有两三百像素宽，一行放不下 `YYYY-MM-DD → YYYY-MM-DD`，浏览器会从日期中间断开，
-            读到的是「2026-09-03 → 2026-」加下一行的「09-04」。日期是不能断的整体（whitespace-nowrap），
-            所以干脆固定两行槽位：有区间就写两行，只有一天就空着第二行，同一行的瓦片仍然对齐。 */}
-        <p className="mt-1 min-h-[3em] text-meta text-faint tnum">
-          {g.firstDate ? (
-            <span className="block whitespace-nowrap font-mono" style={{ color: eraColor }}>
-              {g.firstDate}
-            </span>
-          ) : (
-            <span className="block">日期待补</span>
-          )}
-          {g.lastDate && g.lastDate !== g.firstDate && (
-            <span className="block whitespace-nowrap font-mono">→ {g.lastDate}</span>
-          )}
-        </p>
+        <p className="mt-2.5 line-clamp-2 text-body font-medium leading-snug text-ink">{g.name}</p>
+        {g.genres.length > 0 && (
+          <p className="mt-0.5 truncate text-meta text-muted" title={g.genres.map(genreLabel).join(' · ')}>
+            {g.genres.map(genreLabel).join(' · ')}
+          </p>
+        )}
+        {/* 场次和时长只在读者自己按它们排序时才写：那时是在回答他的问题，平时列出来就成了给每款游戏记工时。 */}
+        {sort === 'sessions' && <p className="mt-1.5 text-meta text-muted tnum">{g.sessions} 场</p>}
         {/* 读者只看大致时长；核实量、归属覆盖属于内部校对口径（docs/game-time.md §4） */}
-        <p className="text-meta text-faint tnum">相关录像 {footageApproxLabel(time)}</p>
+        {sort === 'duration' && <p className="mt-1.5 text-meta text-muted tnum">相关录像 {footageApproxLabel(time)}</p>}
+        {/* 日期是不能断的整体：一行放不下时整个换到下一行，不从连字符中间断开。 */}
+        <p className="text-meta text-faint tnum">
+          {g.firstDate ? <span className="whitespace-nowrap">{g.firstDate}</span> : '日期待补'}
+          {g.lastDate && g.lastDate !== g.firstDate && <> <span className="whitespace-nowrap">→ {g.lastDate}</span></>}
+        </p>
+        {g.comebackDays > 0 && <p className="text-meta text-video tnum">隔了 {g.comebackDays.toLocaleString()} 天又打开</p>}
       </Link>
     </li>
   )

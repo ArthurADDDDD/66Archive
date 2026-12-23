@@ -1,5 +1,6 @@
 'use client'
 
+import { tint } from '@/lib/tone'
 import { decodeHashTarget } from '@/lib/hash-target'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { TimelineEntry } from '@/lib/data'
@@ -299,9 +300,9 @@ export function SeriesEpisodes({
               type="button"
               onClick={jumpToRandom}
               aria-controls="series-episode-list"
-              className="ui-press rounded-full border border-line bg-surface/30 px-4 py-2 text-meta text-muted transition-colors hover:bg-surface hover:text-ink sm:px-3 sm:py-1.5"
+              className="ui-press rounded-control border border-line bg-surface/30 px-4 py-2 text-meta text-muted transition-colors hover:bg-surface hover:text-ink sm:px-3 sm:py-1.5"
             >
-              <span aria-hidden className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle" style={{ background: color }} />
+              <span aria-hidden className="mr-1.5 inline-block h-1.5 w-1.5 rounded-lamp align-middle" style={{ background: color }} />
               随机一{unit}
             </button>
           )}
@@ -313,12 +314,12 @@ export function SeriesEpisodes({
               type="button"
               onClick={allExpanded ? collapseAll : expandAll}
               aria-expanded={allExpanded}
-              className={`ui-press rounded-full border px-4 py-2 text-meta transition-colors sm:px-3 sm:py-1.5 ${
+              className={`ui-press rounded-control border px-4 py-2 text-meta transition-colors sm:px-3 sm:py-1.5 ${
                 allExpanded
                   ? 'border-line text-muted hover:border-muted hover:text-ink'
                   : 'bg-surface/30 hover:bg-surface'
               }`}
-              style={!allExpanded ? { borderColor: `${color}80`, color } : undefined}
+              style={!allExpanded ? { borderColor: tint(color, 50), color } : undefined}
             >
               {allExpanded ? '全部折叠' : '全部展开'}
             </button>
@@ -376,7 +377,7 @@ export function SeriesEpisodes({
             type="button"
             onClick={loadMore}
             aria-controls="series-episode-list"
-            className="ui-press min-h-11 w-full max-w-xs rounded-full border border-live/60 bg-live/10 px-6 py-2.5 text-sm text-live transition-colors hover:border-live hover:bg-live/15"
+            className="ui-press min-h-11 w-full max-w-xs rounded-control border border-live/60 bg-live/10 px-6 py-2.5 text-sm text-live transition-colors hover:border-live hover:bg-live/15"
           >
             加载更多
             <span className="ml-2 text-meta opacity-75">

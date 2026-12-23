@@ -6,10 +6,10 @@ import { recordedSec, gameSessionSpans } from '@/lib/game-time'
 import { notFound } from 'next/navigation'
 import { buildSourceGroups, getPublicDataset } from '@/lib/data'
 import { visibleGameIds } from '@/lib/games'
-import { groupSources } from '@/lib/source-groups'
 import { PLATFORM_META } from '@/lib/platforms'
-import { formatClock, gameColor } from '@/lib/ui'
+import { formatDuration, gameColor } from '@/lib/ui'
 import { actColorForDate } from '@/lib/narrative'
+import { tone } from '@/lib/tone'
 import { toSeconds, type Platform } from '@/lib/schema'
 import { buildEntryRails } from '@/lib/relations'
 import { photosOnDate } from '@/lib/gallery-day-entries'
@@ -29,7 +29,7 @@ import { EntryWatch, type WatchSegment, type WatchSource } from '@/components/En
 import { SiteText } from '@/components/SiteText'
 import { LiveCopySeed } from '@/components/LiveCopySeed'
 import { fetchBakedPageCopy } from '@/lib/baked-content'
-import { eraColors, palette } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 /**
  * 一条记录的详情页。
@@ -50,7 +50,7 @@ import { eraColors, palette } from '@/config/site'
 export const dynamicParams = false
 
 /** 无游戏分段的备用配色：只为在色带上彼此分得开，与 gameColor 的语义无关。 */
-const SEGMENT_FALLBACK = [eraColors.live, palette.today, eraColors.video, '#9B8AFB', '#72C7A5']
+const SEGMENT_FALLBACK = [eraTone.live, eraTone.today, eraTone.video, 'var(--tone-violet)', 'var(--tone-mint)']
 
 export function generateStaticParams() {
   return getPublicDataset().entries.map((e) => ({ id: e.id }))
@@ -87,7 +87,7 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
   const representative=(buildSourceGroups(ds.entries).get(entry.id) ?? [entry])[0]
   const reviewedTimeline=ds.timelines.get(representative.id)
   const platform = PLATFORM_META[entry.platform as Platform]
-  const accent = actColorForDate(entry.date)
+  const accent = tone(actColorForDate(entry.date))
   const totalSec = reviewedTimeline ? recordedSec(reviewedTimeline) : (entry.duration_min ?? 0) * 60
   const newer = ds.entries[idx - 1]
   const older = ds.entries[idx + 1]
@@ -193,6 +193,7 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-meta text-muted tnum">
               <span className="font-mono text-ink">{entry.date}</span>
               {entry.time && <span>{entry.time} 开播</span>}
+              {entry.duration_min ? <span>{formatDuration(entry.duration_min)}</span> : null}
               {entry.confidence !== 'high' && (
                 <span className="rounded-sm border border-line px-1.5 py-0.5 text-faint">
                   {entry.confidence === 'low' ? '待考证' : '部分待核实'}
@@ -201,20 +202,6 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
               <PresenceIndicator pageKey={`entry:${entry.id}`} mode="page" />
             </div>
 
-            {/*
-              关键数字。「分段」为 0 时不画——大多数条目都没有录分段，
-              于是首屏三格里有一格常年摆着一个大大的 0，看起来像缺了什么东西。
-              没有分段是常态，不是缺陷，那就干脆不提。
-            */}
-            <dl className={`mt-6 grid max-w-md gap-4 border-y border-line/60 py-4 ${segments.length > 0 ? 'grid-cols-3' : 'grid-cols-2'}`}>
-              <Fact
-                value={formatClock(entry.duration_min)}
-                label={entry.duration_min ? '时长 时:分:秒' : '时长未知'}
-                accent={entry.duration_min ? accent : undefined}
-              />
-              {segments.length > 0 && <Fact value={String(segments.length)} label="分段" />}
-              <Fact value={String(groupSources(sources).length)} label="来源" />
-            </dl>
 
             {(games.length > 0 || seriesDef || entry.tags.length > 0) && (
               <div className="mt-5 flex flex-wrap gap-2">
@@ -272,7 +259,7 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
       {reviewedTimeline && <GameTimelineChapters chapters={gameChapters(reviewedTimeline)} names={Object.fromEntries([...ds.games].map(([id,g])=>[id,g.name]))} seriesNames={Object.fromEntries([...ds.series].map(([id,s])=>[id,seriesDisplayName(id,s.name)]))} reviewed={reviewedTimeline.reviewed} coverage={reviewedTimeline.coverage} entryId={entry.id} />}
 
       {/* 在哪儿看 + 这场里在打什么 */}
-      <section className="border-y border-line bg-surface/20 py-12 sm:py-16">
+      <section className="slab-top bg-surface/40 py-14 sm:py-20">
         <div className="site-container px-page">
           <EntryWatch
             entryId={entry.id}
@@ -303,16 +290,15 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
       </section>
 
       {/* 前后两场 */}
-      <nav aria-label="相邻记录" className="site-container grid gap-3 px-page py-10 sm:grid-cols-2 sm:py-14">
+      <nav aria-label="相邻记录" className="slab-top" ><div className="site-container grid gap-x-6 gap-y-4 px-page py-12 sm:grid-cols-2 sm:py-16">
         <NeighborLink entry={older} direction="prev" />
         <NeighborLink entry={newer} direction="next" />
-      </nav>
+      </div></nav>
 
       {dayPhotos.length > 0 && (
-        <section aria-labelledby="entry-day-photos" className="border-t border-line py-12 sm:py-16">
+        <section aria-labelledby="entry-day-photos" className="slab-top py-14 sm:py-20">
           <div className="site-container px-page">
-            <Eyebrow>Gallery · 画廊</Eyebrow>
-            <h2 id="entry-day-photos" className="mt-2 text-h3 font-semibold text-ink">
+            <h2 id="entry-day-photos" className="text-h2 text-ink">
               <SiteText id="entry-day-photos-title" />
             </h2>
             <div className="mt-6 grid grid-cols-3 gap-1.5 sm:grid-cols-6">
@@ -323,7 +309,7 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
                     key={photo.id}
                     prefetch={false}
                     href={`/gallery/?photo=${encodeURIComponent(photo.id)}`}
-                    className="ui-press block aspect-square overflow-hidden rounded-[4px] bg-raised"
+                    className="ui-press block aspect-square overflow-hidden rounded-lamp bg-raised"
                   >
                     <picture className="block h-full w-full">
                       {sources ? <source type="image/avif" srcSet={sources.avif} sizes="(min-width: 640px) 160px, 33vw" /> : null}
@@ -352,17 +338,6 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
   )
 }
 
-function Fact({ value, label, accent }: { value: string; label: string; accent?: string }) {
-  return (
-    <div>
-      <dt className={`font-mono text-h3 font-bold tnum ${accent ? '' : 'text-ink'}`} style={accent ? { color: accent } : undefined}>
-        {value}
-      </dt>
-      <dd className="mt-1 text-meta uppercase tracking-[0.16em] text-faint">{label}</dd>
-    </div>
-  )
-}
-
 function Chip({ href, color, children }: { href?: string; color?: string; children: React.ReactNode }) {
   const inner = (
     <>
@@ -376,7 +351,7 @@ function Chip({ href, color, children }: { href?: string; color?: string; childr
     </>
   )
   const shell =
-    'inline-flex min-h-[2.25rem] items-center gap-2 rounded-full border border-line bg-surface/50 px-3 py-1.5 text-meta text-muted'
+    'inline-flex min-h-[2.25rem] items-center gap-2 rounded-control border border-line bg-surface/50 px-3 py-1.5 text-meta text-muted'
   if (!href) return <span className={shell}>{inner}</span>
   return (
     <Link
@@ -403,7 +378,7 @@ function NeighborLink({
     <Link
       href={`/e/${entry.id}/`}
       prefetch={false}
-      className={`ui-press group flex min-h-[4rem] flex-col justify-center rounded-xl border border-line bg-surface/30 px-4 py-3 transition-colors hover:border-muted hover:bg-surface/60 ${
+      className={`px-panel px-pick ui-press group flex min-h-[5rem] flex-col justify-center px-5 py-4 ${
         isPrev ? '' : 'sm:items-end sm:text-right'
       }`}
     >

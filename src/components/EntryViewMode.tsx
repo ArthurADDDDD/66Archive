@@ -72,7 +72,7 @@ export function EntryViewToggle({
     <div
       role="group"
       aria-label="切换条目视图"
-      className="flex items-center rounded-full border border-line p-0.5"
+      className="flex items-center rounded-control border border-line p-0.5"
     >
       <ViewButton active={view === 'grid'} onClick={() => setView('grid')} label="封面">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden className="stroke-current">
@@ -108,7 +108,7 @@ function ViewButton({
       onClick={onClick}
       aria-pressed={active}
       title={`${label}视图`}
-      className={`ui-press flex items-center gap-1.5 rounded-full px-3 py-1.5 text-meta transition-colors ${
+      className={`ui-press flex items-center gap-1.5 rounded-control px-3 py-1.5 text-meta transition-colors ${
         active ? 'bg-live/12 text-live' : 'text-muted hover:text-ink'
       }`}
     >

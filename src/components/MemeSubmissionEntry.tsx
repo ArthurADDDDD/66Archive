@@ -22,7 +22,7 @@ export function MemeSubmissionButton({ open, onToggle }: { open: boolean; onTogg
       aria-controls="meme-submission-panel"
       aria-label={open ? '收起投稿' : '投稿一个梗'}
       title={open ? '收起投稿' : '投稿一个梗'}
-      className="ui-press flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-live/45 bg-live/8 px-4 py-2.5 text-control text-live transition-colors hover:bg-live/14"
+      className="px-btn px-btn--quiet shrink-0 cursor-pointer"
     >
       <span>{open ? '收起' : <SiteText id="home-meme-open" />}</span>
       <span aria-hidden className={`font-mono transition-transform ${open ? 'rotate-45' : ''}`}>+</span>
@@ -40,7 +40,7 @@ export function MemeSubmissionPanel() {
   const submitLabel = useSiteText('home-meme-submit')
   const againLabel = useSiteText('home-meme-again')
   return (
-    <div id="meme-submission-panel" className="ui-panel-in mt-5 rounded-xl border border-line bg-base/40 p-4">
+    <div id="meme-submission-panel" className="ui-panel-in mt-5 border-t border-line pt-5">
       <SubmissionForm
         kind="meme"
         nameLabel={nameLabel}

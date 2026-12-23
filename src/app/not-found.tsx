@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PixelArt } from '@/components/PixelArt'
 import { SiteText } from '@/components/SiteText'
 import { ENTRY_DAY_DATE_ID, ENTRY_DAY_LINK_ID, ENTRY_DAY_LINK_SCRIPT } from '@/lib/entry-day-link'
 
@@ -19,8 +20,9 @@ import { ENTRY_DAY_DATE_ID, ENTRY_DAY_LINK_ID, ENTRY_DAY_LINK_SCRIPT } from '@/l
 export default function NotFound() {
   return (
     <main className="ui-page-in site-container min-h-screen px-page py-24 sm:py-32">
-      <p className="font-mono text-meta uppercase tracking-[0.16em] text-live tnum">404</p>
-      <h1 className="measure-hero mt-3 text-h1 font-semibold"><SiteText id="site-404-title" /></h1>
+      <div aria-hidden className="lost-sign"><PixelArt name="doorDark" /></div>
+      <p className="mt-10 font-sign text-h3 text-live tnum">404</p>
+      <h1 className="measure-hero mt-2 text-h1"><SiteText id="site-404-title" /></h1>
       <p className="measure-body mt-4 text-body text-muted">
         <SiteText id="site-404-body" />
       </p>
@@ -31,15 +33,15 @@ export default function NotFound() {
           href="/archive/"
           hidden
           suppressHydrationWarning
-          className="ui-press rounded-full border border-live/60 bg-live/5 px-5 py-2.5 text-control text-live hover:bg-live/10"
+          className="px-btn"
         >
           <SiteText id="site-404-day-link" vars={{ date: <span id={ENTRY_DAY_DATE_ID} suppressHydrationWarning className="after:content-[attr(data-d)]" /> }} />
         </a>
         <script dangerouslySetInnerHTML={{ __html: ENTRY_DAY_LINK_SCRIPT }} />
-        <Link href="/archive/" prefetch={false} className="ui-press rounded-full border border-live/60 bg-live/5 px-5 py-2.5 text-control text-live hover:bg-live/10">
+        <Link href="/archive/" prefetch={false} className="px-btn">
           <SiteText id="site-404-archive" />
         </Link>
-        <Link href="/" prefetch={false} className="ui-press rounded-full border border-line px-5 py-2.5 text-control text-muted hover:border-muted hover:text-ink">
+        <Link href="/" prefetch={false} className="px-btn px-btn--quiet">
           <SiteText id="site-404-home" />
         </Link>
       </div>

@@ -15,7 +15,7 @@ export function MaintainerCredits() {
   if (maintainers.length === 0) return null
   return (
     <div className="rounded-2xl border border-line bg-surface/55 p-6">
-      <span className="text-meta uppercase tracking-[0.16em] text-faint"><SiteText id="contact-maintainers-kicker" /></span>
+      <span className="text-meta text-faint"><SiteText id="contact-maintainers-kicker" /></span>
       <ul className="mt-4 space-y-4">
         {maintainers.map((person) => (
           <li key={person.id}>

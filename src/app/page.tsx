@@ -8,10 +8,9 @@ import { SiteNav } from '@/components/SiteNav'
 import { BackToTop, MobileQuickNav } from '@/components/ScrollAffordances'
 import { HomeHero } from '@/components/HomeHero'
 import { ResumeStrip } from '@/components/Trail'
-import { HomeActRail, type HomeActRailItem, type HomeSectionRailItem } from '@/components/HomeActRail'
+import { HomeSectionRail, type HomeSectionRailItem } from '@/components/HomeSectionRail'
 import { TimelineProgress } from '@/components/TimelineProgress'
-import { HomeActStage } from '@/components/HomeActStage'
-import type { ExplorePromoData } from '@/components/HomeExplorePromo'
+import { HomeTv } from '@/components/HomeTv'
 import { HighlightStrip } from '@/components/HighlightStrip'
 import { LiveNarrativeSeed } from '@/components/LiveNarrativeSeed'
 import { fetchBakedContent, fetchBakedHomeNarrative, pickTexts } from '@/lib/baked-content'
@@ -22,12 +21,12 @@ import { RandomMemory, type MemoryCandidate } from '@/components/RandomMemory'
 import { TodayInHistoryCard } from '@/components/TodayInHistoryCard'
 import { todayHistoryWindow } from '@/lib/today-history'
 import { SiteFooter } from '@/components/primitives'
+import { homeTripStops, homeWalkStops } from '@/lib/home-walk'
 import { LiveRooms, LiveSectionGate, LiveSectionHeading } from '@/components/LiveSection'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
-import { allGameIds, getGameProfile, resolveHomepage, STORY_ACTS } from '@/lib/narrative'
+import { allGameIds, getGameProfile, resolveHomepage, resolveStoryActs, type ResolvedBeat } from '@/lib/narrative'
 import { CHRONICLE_ERAS, eraOfYear } from '@/lib/chronicle-eras'
-import { getGalleryCollections } from '@/lib/gallery-photos-manifest'
-import { eraColors, palette } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 /** 首页不覆盖标题（保持站名本身），只补 canonical 与社交卡片。 */
 export const metadata: Metadata = pageMetadata({
@@ -47,7 +46,7 @@ export default async function HomePage() {
   // 这一页真的会渲染后台文案，所以在这里把它需要的那份补回来。
   // 页面文字只带首页用得到的那几组（全站通用的 `site-` 由 pickTexts 自己带上）。
   const { copy: bakedFullCopy, editorial: bakedEditorial } = await fetchBakedContent()
-  const bakedCopy = bakedFullCopy ? { ...bakedFullCopy, texts: pickTexts(bakedFullCopy, ['home-', 'trail-', 'form-']) } : null
+  const bakedCopy = bakedFullCopy ? { ...bakedFullCopy, texts: pickTexts(bakedFullCopy, ['home-', 'trail-', 'form-', 'gallery-mosaic-kind']) } : null
 
   // 首页渲染的是三幕与高光，不碰编年史那份 storyActs——所以只烤这一半。
   // 其余页面由根 layout 烤入的站点文案与板块编排即可，详见 lib/baked-content.ts。
@@ -94,90 +93,40 @@ export default async function HomePage() {
       curated: Boolean(p.curated),
     }))
 
-  const actI = data.acts.find((a) => a.act.id === 'act-i')!
-  const actII = data.acts.find((a) => a.act.id === 'act-ii')!
-  const actIII = data.acts.find((a) => a.act.id === 'act-iii')!
-  const homeActRail: HomeActRailItem[] = [actI, actII, actIII].map(({ act, beats }) => ({
-    id: act.id,
-    label: act.kicker,
-    years: act.years,
-    color: act.color,
-    beats: beats.map((beat) => ({ id: beat.id, date: beat.date, title: beat.title })),
-    closer: act.closer?.line,
-  }))
-  // 三幕讲完之后的去处：编年史（按条读）与画廊（按年看）。
-  // 预览用的是真数据——缩略图取自纪念版的等距抽样，不挑“好看的那几张”。
-  const gallery = getGalleryCollections()
-  const galleryYears = [...new Set(gallery.all.map((p) => p.year).filter((y): y is string => y !== null))].sort()
-  const thumbStep = Math.max(1, Math.floor(gallery.featured.length / 8))
-  // 大事件预览：三个时代，每段挑三件最能代表那一段的事。挑哪几件是编辑判断，写成 id 清单；
-  // 某个 id 在基线里没了就跳过，不拿别的卡顶上。
-  const storyBeats = STORY_ACTS.flatMap((act) => act.beats).map((beat) => ({
-    beat,
-    year: beat.storyYear ?? Number(String(beat.date).slice(0, 4)),
-  }))
-  const beatById = new Map(storyBeats.map((item) => [item.beat.id, item.beat]))
-  const ERA_PICKS: Record<string, string[]> = {
-    video: ['first-video-chronicle', 'journey-video-2013', 'child-of-light-2014'],
-    douyu: ['door-156277', 'xinling-first', 'see-you-around'],
-    douyin: ['back-again', 'duoduo-lail', 'back-maple'],
+  // 首屏那条路：一路遇到的是大事件里具体的几件事，不带任何场次与总数。
+  const acts = resolveStoryActs(ds, timeline)
+  const eraColor = (beat: ResolvedBeat) => {
+    const year = beat.storyYear ?? Number(beat.date.slice(0, 4))
+    return CHRONICLE_ERAS.find((era) => era.id === eraOfYear(year))!.color
   }
-  // 年份带写的是这个平台时代本身：视频时代从 2010 年第一支视频算起（更早的几张卡讲的是上学的年份）。
-  const ERA_YEARS: Record<string, string> = { video: '2010 — 2014', douyu: '2015 — 2023', douyin: '2024 — 现在' }
-  const chronicleEras = CHRONICLE_ERAS.map((era) => {
-    const inEra = storyBeats.filter((item) => Number.isFinite(item.year) && eraOfYear(item.year) === era.id)
-    return {
-      id: era.id,
-      label: era.label,
-      color: era.color,
-      years: ERA_YEARS[era.id] ?? '',
-      count: inEra.length,
-      events: (ERA_PICKS[era.id] ?? []).flatMap((id) => {
-        const beat = beatById.get(id)
-        if (!beat) return []
-        return [{ id, date: String(beat.date).match(/^\d{4}(?:\.\d{2})?/)?.[0] ?? '', title: beat.title }]
-      }),
-    }
-  })
-  const explorePromo: ExplorePromoData = {
-    chronicle: {
-      eras: chronicleEras,
-      entries: data.totals.entries,
-      years: data.totals.years,
-    },
-    gallery: {
-      thumbs: gallery.featured.filter((_, i) => i % thumbStep === 0).slice(0, 8).map((p) => ({ id: p.id, src: p.thumb })),
-      featured: gallery.featured.length,
-      total: gallery.all.length,
-      span: galleryYears.length > 1 ? `${galleryYears[0]}–${galleryYears[galleryYears.length - 1]}` : galleryYears[0] ?? null,
-    },
-  }
+  const walkStops = homeWalkStops(acts, eraColor)
+  const tripStops = homeTripStops(acts, eraColor)
 
   const homeSections: HomeSectionRailItem[] = [
-    { id: 'home-top', label: '首页', meta: 'START', color: '#E6E4EF' },
-    { id: 'home-highlights', label: '一些记得住的时刻', meta: 'LIVE MEMES', color: eraColors.live },
-    { id: 'home-memory', label: '回到过去，只需要一晚', meta: 'MEMORY', color: '#A78BFA' },
-    ...(gamePreview.length > 0 ? [{ id: 'home-games', label: '陪得最久的几款', meta: 'GAMES', color: eraColors.video }] : []),
-    { id: 'home-rooms', label: '四个房间', meta: 'ROOMS', color: eraColors.douyin },
-    { id: 'home-stats', label: '这一切加起来', meta: 'TOTALS', color: palette.today },
+    { id: 'home-top', label: '首页', meta: 'START', color: 'rgb(var(--c-ink))' },
+    { id: 'home-highlights', label: '一些记得住的时刻', meta: 'LIVE MEMES', color: eraTone.live },
+    { id: 'home-memory', label: '回到过去，只需要一晚', meta: 'MEMORY', color: 'var(--tone-violet)' },
+    ...(gamePreview.length > 0 ? [{ id: 'home-games', label: '陪得最久的几款', meta: 'GAMES', color: eraTone.video }] : []),
+    { id: 'home-rooms', label: '四个房间', meta: 'ROOMS', color: eraTone.douyin },
+    { id: 'home-stats', label: '三段日子', meta: 'ERAS', color: eraTone.today },
   ]
 
   return (
     <LiveCopySeed copy={bakedCopy} editorial={bakedEditorial}>
       <LiveNarrativeSeed narrative={bakedNarrative}>
-        <HomeActRail acts={homeActRail} sections={homeSections} />
+        <HomeSectionRail sections={homeSections} />
         <main className="ui-page-in flex min-h-screen flex-col overflow-x-clip">
         <MobileQuickNav active="home" />
         <BackToTop />
         <TimelineProgress />
 
-        <div className="flex flex-col lg:min-h-[100svh]">
+        <div className="relative flex flex-col lg:min-h-[max(100svh,46rem)]">
           <header className="ui-slide-down relative z-20 site-header-container flex items-center justify-between px-page py-5">
             <SiteNav active="home" />
             <Link
               href="/archive/"
               prefetch={false}
-              className="ui-press hidden whitespace-nowrap rounded-sm text-meta tnum text-live lg:block"
+              className="ui-press tap-area relative hidden whitespace-nowrap rounded-sm text-meta tnum text-live lg:block"
             >
               <SiteText id="home-search-link" />
             </Link>
@@ -190,23 +139,21 @@ export default async function HomePage() {
           <ResumeStrip />
 
           {/* 第一屏：人物，不是数据。PC 端连同导航占满一整个视口，不提前露出 ACT I。 */}
-          <HomeHero nowYear={data.now.year} historyYears={data.totals.years} />
+          <HomeHero historyYears={data.totals.years} stops={walkStops} trip={tripStops} />
         </div>
 
-        {/* 三幕在桌面与手机共用一张满屏翻页卡，页面纵向滚动始终保持原生。 */}
-        <div id="home-acts" className="scroll-mt-0">
-          <HomeActStage acts={[actI, actII, actIII]} now={{ year: data.now.year, label: data.now.label, count: data.now.count }} promo={explorePromo} />
-        </div>
+        {/* 第二屏：老电视，放《这么多个日夜》 */}
+        <HomeTv />
 
         {/* 高光：一些记得住的时刻（用户后续会给新的事件列表替换） */}
         <HighlightStrip beats={data.highlights} emphasisVars={data.emphasisVars} memeMontages={data.memeMontages} />
 
         {/* 记忆：随机一晚 + 历史上的今天 */}
         <LiveSectionGate sectionId="home-memory">
-        <section id="home-memory" className="scroll-mt-4 border-t border-line bg-surface/15">
-          <div className="home-content-container px-page py-12 sm:py-16">
+        <section id="home-memory" className="slab-top scroll-mt-4 bg-surface/50">
+          <div className="home-content-container px-page py-14 sm:py-[clamp(4.5rem,8vw,8rem)]">
             <LiveSectionHeading sectionId="home-memory" />
-            <div className="memory-cards mt-6 grid items-start gap-5 lg:grid-cols-2">
+            <div className="memory-cards mt-8 grid gap-5 lg:grid-cols-2">
               <RandomMemory pool={memoryPool} total={meaningful.length} />
               <TodayInHistoryCard byDate={todayByDate} buildDate={`${today.year}-${today.md}`} />
             </div>
@@ -218,21 +165,17 @@ export default async function HomePage() {
         {/* 游戏预告 */}
         {gamePreview.length > 0 && (
           <LiveSectionGate sectionId="home-games">
-          <section id="home-games" className="scroll-mt-4 border-t border-line">
-            <div className="home-content-container px-page py-12 sm:py-16">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <div>
-                  <LiveSectionHeading sectionId="home-games" eyebrowColor={eraColors.video} />
-                </div>
-                <Link prefetch={false} href="/games/" className="ui-press -my-2 rounded-sm py-2 text-meta text-live underline underline-offset-4">
-                  <SiteText id="home-games-all" />
-                </Link>
-              </div>
-              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+          <section id="home-games" className="slab-top scroll-mt-4">
+            <div className="home-content-container px-page py-14 sm:py-[clamp(4.5rem,8vw,8rem)]">
+              <LiveSectionHeading sectionId="home-games" eyebrowColor={eraTone.video} />
+              <div className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
                 {gamePreview.map((p) => (
                   <GameCard key={p.id} profile={p} />
                 ))}
               </div>
+              <Link prefetch={false} href="/games/" className="ui-press mt-6 inline-flex min-h-11 items-center rounded-sm text-control text-live underline decoration-live/40 underline-offset-4 hover:decoration-live">
+                <SiteText id="home-games-all" />
+              </Link>
             </div>
           </section>
           </LiveSectionGate>
@@ -240,8 +183,8 @@ export default async function HomePage() {
 
         {/* 四个房间 */}
         <LiveSectionGate sectionId="home-rooms">
-        <section id="home-rooms" className="scroll-mt-4 border-t border-line">
-          <div className="home-content-container px-page py-12 sm:py-16">
+        <section id="home-rooms" className="slab-top scroll-mt-4">
+          <div className="home-content-container px-page py-14 sm:py-[clamp(4.5rem,8vw,8rem)]">
             <LiveSectionHeading sectionId="home-rooms" />
             <LiveRooms />
           </div>
@@ -250,7 +193,7 @@ export default async function HomePage() {
 
         <HomeStats data={data} />
 
-        <div className="mt-auto w-full border-t border-line">
+        <div className="mt-auto w-full">
           <SiteFooter />
         </div>
         </main>

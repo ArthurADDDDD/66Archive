@@ -1,9 +1,11 @@
 'use client'
 
+import { PixelIcon } from './PixelIcon'
+import type { PixelIconName } from '@/lib/pixel-art'
 import Link from 'next/link'
-import { Eyebrow, PageHeader } from './primitives'
+import { Eyebrow, RoomHeader } from './primitives'
 import { useCopyBlock, useLiveEditActive, useSectionEnabled, useSiteCopy } from './LiveContentProvider'
-import { eraColors, palette } from '@/config/site'
+import { plainEyebrow } from '@/lib/site-copy'
 
 /**
  * 首页区块的头部（小标 / 标题 / 引子）与房间入口卡。
@@ -21,94 +23,59 @@ export function LiveSectionGate({ sectionId, children }: { sectionId: string; ch
 export function LiveSectionHeading({
   sectionId,
   eyebrowColor,
-  titleClassName = 'mt-3 text-h2 font-semibold text-ink',
+  titleClassName = 'text-h2 text-ink',
 }: {
   sectionId: string
   eyebrowColor?: string
   titleClassName?: string
 }) {
   const block = useCopyBlock('homeSections', sectionId)
+  const eyebrow = plainEyebrow(block.eyebrow)
+  // 没有标题的板块（四个房间）：小标就是它的名字，按标题写。
+  if (!block.title) return eyebrow ? <h2 className={titleClassName}>{eyebrow}</h2> : null
   return (
-    <>
-      {block.eyebrow && <Eyebrow color={eyebrowColor}>{block.eyebrow}</Eyebrow>}
-      {block.title && <h2 className={titleClassName}>{block.title}</h2>}
-      {block.lede && <p className="measure-body mt-3 text-body text-muted">{block.lede}</p>}
-    </>
-  )
-}
-
-/** 子页页头：版式仍然是 PageHeader，文字换成后台「站点文案 · 子页页头」的当前值。 */
-export function LivePageHeader({
-  pageId,
-  eyebrowColor,
-  right,
-  wide,
-}: {
-  pageId: string
-  eyebrowColor?: string
-  right?: React.ReactNode
-  wide?: boolean
-}) {
-  const block = useCopyBlock('pages', pageId)
-  return <PageHeader eyebrow={block.eyebrow} eyebrowColor={eyebrowColor} title={block.title} lede={block.lede} right={right} wide={wide} />
-}
-
-/** 只有小标 / 标题 / 引子的轻量页头（画廊、游戏这类自带版式的页面用）。 */
-export function LivePageHeading({
-  pageId,
-  eyebrowColor,
-  titleClassName = 'measure-hero mt-4 text-h1 font-semibold',
-  className,
-}: {
-  pageId: string
-  eyebrowColor?: string
-  titleClassName?: string
-  className?: string
-}) {
-  const block = useCopyBlock('pages', pageId)
-  return (
-    <div className={className}>
-      {block.eyebrow && <Eyebrow color={eyebrowColor}>{block.eyebrow}</Eyebrow>}
-      {block.title && <h1 className={titleClassName}>{block.title}</h1>}
-      {block.lede && <p className="measure-body mt-5 text-body text-muted">{block.lede}</p>}
+    <div className="grid gap-x-[clamp(2rem,5vw,6rem)] gap-y-3 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
+      <div className="min-w-0">
+        {eyebrow && <Eyebrow color={eyebrowColor} className="mb-2">{eyebrow}</Eyebrow>}
+        <h2 className={titleClassName}>{block.title}</h2>
+      </div>
+      {block.lede && <p className="max-w-[42rem] text-body text-muted lg:pb-1.5">{block.lede}</p>}
     </div>
   )
 }
 
 /**
- * 多段引子的页头。
- *
- * 与 `LivePageHeading` 的差别只有一处：`lede` 按换行分段渲染成多个 `<p>`。
- * 「这个站为什么存在」这类文字一段说不完，而挤成一整块的长段落没人会读完。
- * 分段仍然是一个可编辑字段——在文案里换行就是换段，不需要为每一段单独建一项。
+ * 子页页头：门牌（栏目名）+ 这一页自己的标题与引子。
+ * 门牌取导航里的显示名，后台改导航名两处一起变；页头文案里的小标和门牌说的是同一件事，不再显示。
  */
-export function LivePageIntro({
+export function LiveRoomHeader({
   pageId,
-  eyebrowColor,
-  heading = 'h1',
-  titleClassName = 'measure-hero mt-4 text-h1 font-semibold',
+  navId = pageId,
+  aside,
+  children,
   className,
 }: {
   pageId: string
-  eyebrowColor?: string
-  /** 一页只能有一个 h1；同一页里的第二块用 h2。 */
-  heading?: 'h1' | 'h2'
-  titleClassName?: string
+  /** 导航里的 id；与文案区块 id 不同名时才要给。 */
+  navId?: string
+  aside?: React.ReactNode
+  children?: React.ReactNode
   className?: string
 }) {
   const block = useCopyBlock('pages', pageId)
-  const Heading = heading
+  const copy = useSiteCopy()
+  const sign = copy.nav.find((item) => item.id === navId)?.label ?? block.title
   const paragraphs = block.lede.split('\n').map((line) => line.trim()).filter((line) => line.length > 0)
   return (
-    <div className={className}>
-      {block.eyebrow && <Eyebrow color={eyebrowColor}>{block.eyebrow}</Eyebrow>}
-      {block.title && <Heading className={titleClassName}>{block.title}</Heading>}
-      {paragraphs.map((paragraph, index) => (
-        <p key={paragraph.slice(0, 24)} className={`w-full text-body text-muted ${index === 0 ? 'mt-6' : 'mt-4'}`}>
-          {paragraph}
-        </p>
-      ))}
-    </div>
+    <RoomHeader
+      sign={sign}
+      title={block.title && block.title !== sign ? block.title : undefined}
+      lede={paragraphs.length > 0 ? paragraphs.map((paragraph, index) => <p key={index} className={index > 0 ? 'mt-3' : ''}>{paragraph}</p>) : undefined}
+      aside={aside}
+      className={className}
+    >
+      {children}
+    </RoomHeader>
   )
 }
 
@@ -144,14 +111,15 @@ export function LivePageNote({
   // 现场编辑里照样渲染，由会话脚本按 data-i6-hidden 压暗标注，维护者才点得到它、取消隐藏。
   if (block.hidden && !editing) return null
   const paragraphs = block.lede.split('\n').map((line) => line.trim()).filter((line) => line.length > 0)
+  const eyebrow = plainEyebrow(block.eyebrow)
   const paragraphColumns = paragraphs.length > 3
     ? [paragraphs.slice(0, Math.ceil(paragraphs.length / 2)), paragraphs.slice(Math.ceil(paragraphs.length / 2))]
     : [paragraphs]
   return (
-    <figure data-i6-hidden={block.hidden ? '' : undefined} className={`relative overflow-hidden rounded-3xl border border-video/30 bg-gradient-to-br from-video/[0.09] via-surface/70 to-surface/40 px-6 py-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:px-10 sm:py-10 xl:px-14 xl:py-12 ${className}`}>
+    <figure data-i6-hidden={block.hidden ? '' : undefined} className={`relative overflow-hidden rounded-md border-t-[3px] border-video bg-surface px-5 py-8 sm:px-10 sm:py-10 xl:px-14 xl:py-12 ${className}`}>
       <div className="relative">
-        {block.eyebrow && <Eyebrow color={eyebrowColor}>{block.eyebrow}</Eyebrow>}
-        {block.title && <h2 className="measure-hero mt-4 text-h2 font-semibold text-ink">{block.title}</h2>}
+        {eyebrow && <Eyebrow color={eyebrowColor} className="mb-2">{eyebrow}</Eyebrow>}
+        {block.title && <h2 className="measure-hero text-h2 text-ink">{block.title}</h2>}
 
         <blockquote className="mt-7 grid gap-5 text-ink/90 xl:grid-cols-2 xl:gap-x-12">
           {paragraphColumns.map((column, columnIndex) => (
@@ -166,7 +134,7 @@ export function LivePageNote({
         </blockquote>
 
         {(signature || footer) && (
-          <figcaption className="mt-9 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-video/20 pt-5">
+          <figcaption className="mt-9 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-line pt-5">
             {signature && <span className="text-control font-medium text-ink">—— {signature}</span>}
             {footer && <span className="text-meta text-muted tnum">{footer}</span>}
           </figcaption>
@@ -192,15 +160,15 @@ export function LiveRepoCard({ pageId, href, cta }: { pageId: string; href: stri
       target="_blank"
       rel="noopener noreferrer"
       data-i6-hidden={block.hidden ? '' : undefined}
-      className="ui-card ui-press group rounded-2xl border border-line bg-surface/55 p-6 hover:border-live/40 sm:col-span-2"
+      className="ui-card ui-press group rounded-md bg-surface p-6 sm:col-span-2"
     >
-      {block.eyebrow && <span className="text-meta uppercase tracking-[0.16em] text-live">{block.eyebrow}</span>}
-      <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
+      {block.eyebrow && <span className="text-meta text-live">{block.eyebrow}</span>}
+      <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
         <div>
           {block.title && <h2 className="text-h3 font-medium">{block.title}</h2>}
           {block.lede && <p className="mt-2 text-body text-muted">{block.lede}</p>}
         </div>
-        <span className="text-meta text-live transition-transform group-hover:translate-x-1">{cta} ↗</span>
+        <span className="text-control text-live underline decoration-live/40 underline-offset-4 group-hover:decoration-live">{cta}</span>
       </div>
     </a>
   )
@@ -214,36 +182,39 @@ const ROOM_HREF: Record<string, string> = {
   games: '/games/',
 }
 
-const ROOM_COLOR: Record<string, string> = {
-  chronicle: eraColors.live,
-  series: '#A78BFA',
-  stats: palette.today,
-  gallery: eraColors.douyin,
-  games: eraColors.video,
+/** 房间与图标的对应是版式，和去哪一页一样写死在这里。 */
+const ROOM_ICON: Record<string, PixelIconName> = {
+  chronicle: 'chronicle',
+  series: 'series',
+  stats: 'stats',
+  gallery: 'gallery',
+  games: 'games',
 }
 
 /**
- * 四个房间。文案跟着后台走；去哪个页面和配色是版式，写死在这里——
- * 后台改错一个地址就是一个 404，那不是值得开放的自由度。
+ * 四个房间：一排能选的格子，指到哪格选框就跟到哪格。
+ * 文案跟着后台走；去哪个页面和用哪个图标是版式，不开放。
  */
 export function LiveRooms() {
   const copy = useSiteCopy()
   return (
-    <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mt-8 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
       {copy.rooms.map((room) => {
         const href = ROOM_HREF[room.id]
         if (!href) return null
         return (
-          <Link prefetch={false}
+          <Link
+            prefetch={false}
             key={room.id}
             href={href}
-            className="ui-press group rounded-2xl border border-line bg-surface/25 p-6 transition-colors hover:border-muted/70 hover:bg-surface/45"
+            {...(room.id === 'gallery' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            className="px-panel px-pick ui-press group flex gap-5 p-5 lg:flex-col lg:gap-7 lg:p-7"
           >
-            <span className="text-meta uppercase tracking-[0.16em]" style={{ color: ROOM_COLOR[room.id] ?? '#E6E4EF' }}>
-              {room.kicker}
+            <PixelIcon name={ROOM_ICON[room.id] ?? 'archive'} className="h-[60px] w-[60px] text-ink lg:h-[96px] lg:w-[96px]" />
+            <span className="min-w-0">
+              <span className="block font-sign text-[1.875rem] leading-[1.15] text-ink">{room.title}</span>
+              <span className="mt-2 block text-control leading-relaxed text-muted">{room.body}</span>
             </span>
-            <span className="mt-3 block text-h3 font-semibold text-ink">{room.title}</span>
-            <span className="mt-2 block text-meta leading-relaxed text-muted">{room.body}</span>
           </Link>
         )
       })}

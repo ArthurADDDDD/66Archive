@@ -4,13 +4,73 @@
 
 :root {
   color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
 
-  /* 全站统一安全边距：移动端保持宽松留白，桌面端也不再退回到过窄的 1.5rem。 */
-  --page-pad: clamp(1rem, 13vw, 5rem);
+  /* 全站统一安全边距。手机上是 20px——原先 13vw 会让 390px 的屏幕左右各空掉 50px。 */
+  --page-pad: clamp(1.25rem, 5vw, 5rem);
   /* 右侧快速时间轴（TimelineRail）的宽度；首页书页的左右留白也按它对称地让出来。 */
   --timeline-rail-w: clamp(5rem, 6vw, 7rem);
+
+  /*
+   * 入夜后的蓝。全站只有这一套配色，
+   * Tailwind 类名、内联样式、画布都从这些变量取值。三元组写法是为了让 `/40` 透明度可用。
+   * 对比度：muted / faint 在 raised 上分别不低于 6.6:1 / 4.6:1，时期色都过 AA。
+   */
+  --c-base: 22 31 66;
+  --c-surface: 30 41 81;
+  --c-raised: 41 54 99;
+  --c-line: 63 78 130;
+  --c-ink: 244 239 226;
+  --c-muted: 186 194 223;
+  --c-faint: 152 162 202;
+  --c-video: 255 192 97;
+  --c-live: 116 208 241;
+  --c-douyin: 255 143 136;
+  --c-today: 255 147 186;
+  --c-violet: 191 171 255;
+  --c-mint: 137 221 190;
+  --c-idle: 84 98 148;
+
+  /* 灯色三档（按时期）、首页那条路的远景与地面、像素字的硬影子 */
+  --facade-wall: 30 41 84;
+  --facade-video: 255 192 97;
+  --facade-live: 116 208 241;
+  --facade-douyin: 255 143 136;
+  --facade-video-shade: 176 112 28;
+  --facade-ground: 33 44 88;
+  --facade-turf: 74 91 150;
+  --logo-shade: 45 59 110;
+
+  --game-1: #7fb2e5;
+  --game-2: #c6a0e8;
+  --game-3: #7fd6b8;
+  --game-4: #e8b96b;
+  --game-5: #e58f8f;
+  --game-6: #8fcbe8;
+  --game-7: #b9ce7f;
+  --game-8: #d89bc4;
+
+  --pf-youku: #6dbbff;
+  --pf-bilibili: #ff9dbb;
+  --pf-youtube: #ff8a82;
+  --pf-douyu: #ffac5e;
+  --pf-douyin: #5ff0ea;
+  --pf-acfun: #ff8b96;
+}
+
+/* 语义色的成品形式，给内联样式与 SVG 用（见 config/site.ts 的 eraTone）。 */
+:root {
+  --era-video: rgb(var(--c-video));
+  --era-live: rgb(var(--c-live));
+  --era-douyin: rgb(var(--c-douyin));
+  --tone-today: rgb(var(--c-today));
+  --tone-violet: rgb(var(--c-violet));
+  --tone-mint: rgb(var(--c-mint));
+  --tone-idle: rgb(var(--c-idle));
+  /* 年份未定：中性灰。给它一个时期色等于替它认领了一个时期。 */
+  --era-unknown: rgb(var(--c-faint));
 }
 
 /* PC 端由站内彩色章节轴承担位置反馈；隐藏原生滚动条但保留全部滚动能力。 */
@@ -34,26 +94,16 @@ body {
   @apply bg-base text-ink antialiased;
 }
 
-/* 极淡的水平扫描线：档案影像的质感，不到看得出网格的程度。
-   只在桌面开启——1px 的线在手机上又细又密，滚动时还会抖。
+/* 像素字只有一个字重：标题上的 semibold 只对回退到黑体的字生效，不让浏览器给像素字描假粗。 */
+.font-sign,
+.text-hero,
+.text-h1,
+.text-h2 {
+  font-synthesis: none;
+}
 
-   而且只在整数 dppx 下开启。1px 的线必须正好落在整数个设备像素上才画得准：
-   4K + 150% 缩放（dppx = 1.5）这类非整数缩放下，浏览器只能把它重采样成
-   「一行 1 设备像素、下一行 2 设备像素」，于是「几乎看不见」被放大成一条条
-   明显的横纹；页面刚加载、正文和封面还没填满时整屏都是空背景，最显眼，
-   等内容铺上来又「自己好了」。画不准就不画，比画出一层网格好。 */
-@media (min-width: 640px) and (resolution: 1dppx),
-  (min-width: 640px) and (resolution: 2dppx),
-  (min-width: 640px) and (resolution: 3dppx) {
-  body {
-    background-image: repeating-linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.012) 0px,
-      rgba(255, 255, 255, 0.012) 1px,
-      transparent 1px,
-      transparent 3px
-    );
-  }
+.font-mono {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -70,108 +120,1867 @@ body {
   }
 }
 
-/* 首页首屏鼠标交互：不同深度使用不同幅度，保持克制的空间感。
-   必须同时判 hover:hover——iPad Safari 即使纯触屏也会报 pointer:fine，
-   只用 pointer:fine 会在 iPad 上放出一个永远不跟手、固定在屏幕中央的光斑。 */
-@media (min-width: 768px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .home-hero {
-    --hero-x: 0;
-    --hero-y: 0;
-    --hero-sx: 0px;
-    --hero-sy: 0px;
+/* ── 首页：标题画面 ───────────────────────────────────────
+   上面是天、她的名字；下面一条能走的路，从 2010 走到现在；路的下面是对话框。
+   `--u` 是一格像素画的大小，小人、摆设、地面都用它。 */
+.home-stage {
+  --u: 3px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: clip;
+}
+
+.home-logo {
+  font-family: theme('fontFamily.sign');
+  font-size: 6rem;
+  line-height: 1;
+  color: rgb(var(--c-ink));
+  text-shadow: 0.0834em 0.0834em 0 rgb(var(--logo-shade));
+  white-space: nowrap;
+}
+
+/* 天上的星：几颗固定的像素。 */
+.home-stars {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.home-stars i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgb(var(--c-faint) / 0.8);
+}
+
+.home-stars i:nth-child(3n) {
+  width: 6px;
+  height: 6px;
+  background: rgb(var(--c-line));
+}
+
+.home-stars i:nth-child(4n) {
+  animation: px-blink 3.6s steps(1) infinite;
+}
+
+.walk {
+  position: relative;
+  height: calc(var(--u) * 74);
+}
+
+/* 手机、平板上第一屏正好是名字、路和对话框，多出来的高度都给天空；开播来信在它下面，滑一下才到。
+   --sky：导航加上名字一共多高 */
+@media (max-width: 1023px) {
+  .home-play {
+    --sky: 12rem;
+    display: flex;
+    min-height: calc(100svh - var(--sky));
+    flex-direction: column;
   }
 
-  /* 聚光：外层只管上下淡出与透明度，光斑是里面一块固定尺寸的渐变圆盘，用 2D translate 跟着鼠标走。
-     以前每动一下鼠标就改一次渐变圆心（at var(--px) var(--py)），整块铺满视口宽、比首屏还高的光层都要重绘。
-     圆盘故意不单独成合成层（不加 will-change、不用 translate3d）：单独成层会让外层蒙版变成离屏层，
-     没开硬件加速时每帧要多混两块大图层，反而更慢；不成层时蒙版在绘制时顺手算掉，每帧只重画圆盘扫过的那一块。
-     圆盘直径 = 原渐变半径 × 2，closest-side 让 0%～76% 的色标与原先逐像素一致；
-     --hero-sx/--hero-sy 是光斑中心相对光层中心的偏移，0 即原先的「50vw 50%」默认位置。 */
-  .home-hero__spotlight {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-    opacity: 0.72;
-    transition: opacity 300ms ease;
+  .home-play > .walk {
+    margin-top: auto;
   }
 
-  .home-hero__spotlight::before {
-    --spot-r: clamp(18rem, 28vw, 42rem);
-    content: '';
+  .home-mailbox {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: calc(var(--spot-r) * 2);
-    height: calc(var(--spot-r) * 2);
-    margin: calc(var(--spot-r) * -1) 0 0 calc(var(--spot-r) * -1);
-    background: radial-gradient(closest-side, rgba(91, 200, 232, 0.07), transparent 76%);
-    transform: translate(var(--hero-sx), var(--hero-sy));
+    --u: 2px;
+    top: 1.25rem;
+    right: calc(var(--page-pad, 1.25rem) + 1rem);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .home-play {
+    --sky: 16.75rem;
+  }
+}
+
+@media (max-width: 639px) {
+  /* 手机上天空矮一点：最高的东西 46 格，留一口气就够，整个对话框连同按键都要落在第一屏里。 */
+  .walk {
+    height: calc(var(--u) * 57);
+  }
+}
+
+/* 更矮的手机（浏览器的地址栏、工具栏都在）：名字也收一号。 */
+@media (max-width: 639px) and (max-height: 640px) {
+  .home-stage .home-logo {
+    padding-top: 0;
+    font-size: 4.5rem;
   }
 
-  .home-hero__copy,
-  .home-hero__orbit,
-  .home-hero__core,
-  .home-hero__avatar,
-  .home-hero__node {
-    will-change: transform;
+  .home-stage .home-play {
+    --sky: 9.75rem;
   }
 
-  .home-hero__copy {
-    transform: translate3d(calc(var(--hero-x) * -5px), calc(var(--hero-y) * -3px), 0);
-    transition: transform 180ms ease-out;
+  .walk {
+    height: calc(var(--u) * 50);
+  }
+}
+
+/* 远处的房子和树，走得比路慢。 */
+.walk__far {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--u) * 10);
+  color: rgb(var(--facade-wall));
+  will-change: transform;
+}
+
+.walk__scroller {
+  position: absolute;
+  inset: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.walk__scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.walk__scroller:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* 用 Tab 选到这条路时圈出来；点过它、或者已经走起来了，就不再圈。 */
+:not([data-playing]) > .walk > .walk__scroller:focus-visible {
+  outline: 3px solid rgb(var(--c-ink));
+  outline-offset: -6px;
+}
+
+/* 宽度由 HomeWalk 按能走到哪来铺，后面的东西先裁掉，不然它们会把路撑开。 */
+.walk__world {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  overflow: clip;
+  user-select: none;
+}
+
+.walk__ground {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: calc(var(--u) * 10);
+  background-color: rgb(var(--facade-ground));
+  background-image:
+    linear-gradient(rgb(var(--facade-turf)), rgb(var(--facade-turf))),
+    repeating-linear-gradient(to right, rgb(var(--facade-turf)) 0 calc(var(--u) * 3), transparent calc(var(--u) * 3) calc(var(--u) * 6));
+  background-size: 100% calc(var(--u) * 2), calc(var(--u) * 6) var(--u);
+  background-position: 0 0, 0 calc(var(--u) * 2);
+  background-repeat: repeat-x;
+}
+
+.walk__thing,
+.walk__thing.px-pick {
+  position: absolute;
+  bottom: calc(var(--u) * 10);
+}
+
+/* 每一站的招牌：字高 6 格，和像素画是同一把尺子。 */
+.walk__thing:has(> .walk__sign) {
+  isolation: isolate;
+}
+
+.walk__sign {
+  position: absolute;
+  transform: translateX(-50%);
+  font-family: theme('fontFamily.sign');
+  font-size: calc(var(--u) * 6);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.walk__sign--plate {
+  padding: var(--u) calc(var(--u) * 1.5);
+  color: #fff6e6;
+  background: #7a5230;
+  box-shadow: inset 0 0 0 calc(var(--u) * 0.5) #a9713f;
+}
+
+.walk__sign--roof {
+  font-size: calc(var(--u) * 12);
+  transform: none;
+}
+
+/* 钉招牌的杆子，立在那件东西后面。 */
+.walk__post {
+  position: absolute;
+  bottom: 0;
+  z-index: -1;
+  width: calc(var(--u) * 2);
+  margin-left: calc(var(--u) * -1);
+  background: #7a5230;
+}
+
+.walk__year {
+  position: absolute;
+  bottom: var(--u);
+  font-family: theme('fontFamily.sign');
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* 走着的人画在滚动区外面这一层，路在脚下滚，人不跟着抖。 */
+.walk__cast,
+.walk__sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.walk__cast {
+  z-index: 3;
+}
+
+.walk__person {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--u) * 9);
+  pointer-events: none;
+}
+
+.walk__person--you {
+  z-index: 2;
+}
+
+/* 谁在说话、等着被点，谁就在最上面，不被她头顶的箭头挡住 */
+.walk__person:has(.walk__say, .walk__tap) {
+  z-index: 3;
+}
+
+/* 等着点一下的人：头顶一块一跳一跳的牌子。 */
+.walk__tap {
+  position: absolute;
+  bottom: calc(100% + var(--u) * 4);
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.5rem;
+  font-family: theme('fontFamily.sign');
+  font-size: 1.125rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(22 31 66);
+  background: rgb(var(--facade-video));
+  transform: translateX(-50%);
+  animation: walk-tap 0.8s steps(1) infinite;
+}
+
+.walk__tap::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: calc(var(--u) * 4);
+  height: calc(var(--u) * 2);
+  margin-left: calc(var(--u) * -2);
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 75% 50%, 75% 100%, 25% 100%, 25% 50%, 0 50%);
+}
+
+.walk__tap b {
+  font-weight: inherit;
+}
+
+.walk__tap kbd {
+  padding: 0.1875rem 0.3125rem;
+  font: inherit;
+  font-size: 0.75rem;
+  color: rgb(var(--c-ink));
+  background: rgb(22 31 66);
+}
+
+/* 大夫说完了：告诉她跳三下，跳一下亮一格 */
+.walk__shake {
+  flex-direction: column;
+  padding: 0.5rem 0.625rem;
+}
+
+@media (max-width: 639px) {
+  .walk__shake {
+    margin-left: 0.5rem;
+  }
+}
+
+.walk__shake > span {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.walk__shake-count i {
+  width: 0.625rem;
+  height: 0.625rem;
+  box-shadow: inset 0 0 0 2px rgb(22 31 66);
+}
+
+.walk__shake-count i[data-on] {
+  background: rgb(22 31 66);
+}
+
+/* 牌子在的时候，头顶那个「这是你」的箭头先让开 */
+.walk__person--you:has(.walk__tap) .walk__body::before {
+  display: none;
+}
+
+@keyframes walk-tap {
+  50% {
+    transform: translate(-50%, -4px);
+  }
+}
+
+.walk__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* 脚下的名字：写在路面上，年份再往下一行。跳起来时名字留在地上。 */
+.walk__name {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: theme('fontFamily.sign');
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(var(--c-ink));
+}
+
+.walk__name--ground {
+  top: auto;
+  bottom: calc(var(--u) * 9 - 1em);
+}
+
+/* 头顶的箭头：告诉你哪个是「你」。 */
+.walk__person--you .walk__body::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--u) * 2);
+  width: calc(var(--u) * 5);
+  height: calc(var(--u) * 3);
+  margin-left: calc(var(--u) * -2.5);
+  background: rgb(var(--facade-video));
+  clip-path: polygon(0 0, 100% 0, 100% 33.4%, 80% 33.4%, 80% 66.7%, 60% 66.7%, 60% 100%, 40% 100%, 40% 66.7%, 20% 66.7%, 20% 33.4%, 0 33.4%);
+  animation: px-bob 0.8s steps(1) infinite;
+}
+
+/* 说的话：一块实心的牌子，左下角有个小尖。字一个一个蹦出来。 */
+.walk__say {
+  position: absolute;
+  bottom: calc(100% + var(--u) * 3);
+  left: 0;
+  z-index: 4;
+  padding: 0.4375rem 0.625rem 0.5rem;
+  font-family: theme('fontFamily.sign');
+  font-size: 1.125rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(22 31 66);
+  background: rgb(var(--c-ink));
+  box-shadow: 0 -3px 0 rgb(var(--c-ink)), 0 3px 0 rgb(var(--c-ink)), 3px 0 0 rgb(var(--c-ink)), -3px 0 0 rgb(var(--c-ink));
+}
+
+.walk__say::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 3px);
+  left: calc(var(--u) * 4);
+  width: calc(var(--u) * 2);
+  height: calc(var(--u) * 2);
+  background: rgb(var(--c-ink));
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 50%, 50% 100%, 0 100%);
+}
+
+.walk__say span {
+  animation: walk-type 1ms steps(1) both;
+}
+
+@keyframes walk-type {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 从东西里跳出来的那一件：弹起来，停一下，没了。 */
+.walk__pop {
+  position: absolute;
+  bottom: calc(100% + var(--u));
+  left: 50%;
+  margin-left: calc(var(--u) * -4.5);
+  pointer-events: none;
+  animation: walk-pop 1100ms steps(16) both;
+}
+
+@keyframes walk-pop {
+  0% {
+    transform: translateY(calc(var(--u) * 14));
+  }
+  35%, 80% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(var(--u) * -3));
+    opacity: 0;
+  }
+}
+
+/* 捡到的东西：没捡到的只留一个影子。 */
+.walk__bag {
+  position: absolute;
+  top: 0;
+  right: var(--page-pad, 1.25rem);
+  z-index: 4;
+  display: flex;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.walk__bag [data-got='false'] {
+  filter: brightness(0) invert(0.34) sepia(1) hue-rotate(195deg) saturate(2);
+  opacity: 0.45;
+}
+
+.walk__bag [data-got='true'] {
+  animation: walk-got 360ms steps(4);
+}
+
+@keyframes walk-got {
+  40% {
+    transform: scale(1.75);
+  }
+}
+
+/* 第一次到一站：下面那段话读得差不多了，「往前走」底下的格子才走满 */
+.walk__next {
+  position: relative;
+}
+
+.walk__next[data-reading]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0.375rem;
+  background: rgb(22 31 66);
+  transform-origin: left;
+  animation: walk-read var(--read) steps(24) both;
+}
+
+@keyframes walk-read {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.walk__cup {
+  position: absolute;
+  top: 1.75rem;
+  right: var(--page-pad, 1.25rem);
+  z-index: 4;
+  --u: 2px;
+}
+
+.trophy__cup svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 首页第二屏：老电视。--p 是这台电视的一格 */
+.tv-room {
+  --p: clamp(3px, 0.42vw, 6px);
+  background: rgb(var(--c-surface));
+}
+
+.tv-floor {
+  background: #33427f;
+  box-shadow: 0 calc(var(--p, 4px) * -1) 0 #46569b;
+}
+
+.tv {
+  position: relative;
+  width: min(100%, 66rem, max(118vh, 20rem));
+  margin: calc(var(--p) * 22) auto 0;
+}
+
+.tv svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tv__antenna {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: calc(var(--p) * 40);
+  margin-left: calc(var(--p) * -20);
+}
+
+.tv__plush {
+  position: absolute;
+  right: 8%;
+  bottom: 100%;
+  width: calc(var(--p) * 16);
+}
+
+.tv__box {
+  position: relative;
+  display: grid;
+  gap: calc(var(--p) * 4);
+  margin: 0 calc(var(--p) * 2);
+  padding: calc(var(--p) * 4);
+  background: #a8693a;
+  box-shadow:
+    inset 0 var(--p) 0 #c98d55,
+    inset 0 calc(var(--p) * -2) 0 #7a4a2a,
+    0 calc(var(--p) * -1) 0 #c98d55,
+    var(--p) 0 0 #7a4a2a,
+    calc(var(--p) * -1) 0 0 #a8693a;
+}
+
+.tv__front {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: calc(var(--p) * 3);
+  background: #241d33;
+  box-shadow: inset 0 var(--p) 0 #3b3550;
+}
+
+.tv__glass {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #17131f;
+  clip-path: polygon(
+    calc(var(--p) * 2) 0, calc(100% - var(--p) * 2) 0, calc(100% - var(--p) * 2) var(--p), calc(100% - var(--p)) var(--p), calc(100% - var(--p)) calc(var(--p) * 2), 100% calc(var(--p) * 2),
+    100% calc(100% - var(--p) * 2), calc(100% - var(--p)) calc(100% - var(--p) * 2), calc(100% - var(--p)) calc(100% - var(--p)), calc(100% - var(--p) * 2) calc(100% - var(--p)), calc(100% - var(--p) * 2) 100%,
+    calc(var(--p) * 2) 100%, calc(var(--p) * 2) calc(100% - var(--p)), var(--p) calc(100% - var(--p)), var(--p) calc(100% - var(--p) * 2), 0 calc(100% - var(--p) * 2),
+    0 calc(var(--p) * 2), var(--p) calc(var(--p) * 2), var(--p) var(--p), calc(var(--p) * 2) var(--p)
+  );
+}
+
+.tv__glass > iframe,
+.tv__snow,
+.tv__off,
+.tv__off > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.tv__off {
+  display: grid;
+  place-items: end;
+  padding: calc(var(--p) * 4);
+}
+
+.tv__off > img {
+  object-fit: cover;
+}
+
+.tv__off > .px-btn {
+  position: relative;
+  gap: 0.5rem;
+}
+
+.tv__snow {
+  image-rendering: pixelated;
+  pointer-events: none;
+  animation: tv-on 260ms steps(5);
+}
+
+@keyframes tv-on {
+  from {
+    transform: scaleY(0.02);
+  }
+}
+
+.tv__panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--p) * 4);
+  font-family: theme('fontFamily.sign');
+}
+
+.tv__knob {
+  width: calc(var(--p) * 14);
+  transition: transform 200ms steps(3);
+}
+
+.tv__channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.tv__channels button,
+.tv__power {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.625rem;
+  font-size: 1.125rem;
+  line-height: 1;
+  text-align: left;
+  color: #fff6e6;
+  background: #7a4a2a;
+  box-shadow: 0 3px 0 #5a3620;
+}
+
+.tv__channels b {
+  font-weight: inherit;
+  color: #ffc22e;
+}
+
+.tv__channels button:hover,
+.tv__power:hover:not(:disabled) {
+  background: #8d5832;
+}
+
+.tv__channels button[aria-pressed='true'] {
+  color: #241d33;
+  background: #ffc22e;
+  box-shadow: none;
+  transform: translateY(3px);
+}
+
+.tv__channels button[aria-pressed='true'] b {
+  color: inherit;
+}
+
+.tv__power {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+.tv__power:disabled {
+  opacity: 0.45;
+}
+
+.tv__grille {
+  display: none;
+}
+
+.tv__stand {
+  height: calc(var(--p) * 7);
+  margin-top: calc(var(--p) * 2);
+  background:
+    linear-gradient(#5a3620, #5a3620) 50% 60% / calc(var(--p) * 10) var(--p) no-repeat,
+    #7a4a2a;
+  box-shadow: inset 0 var(--p) 0 #a8693a;
+}
+
+.tv__box::after {
+  content: '';
+  position: absolute;
+  inset: 100% 12% auto;
+  height: calc(var(--p) * 2);
+  background: #5a3620;
+}
+
+@media (max-width: 639px) {
+  .tv__box {
+    margin: 0 var(--p);
+    padding: calc(var(--p) * 3);
   }
 
-  .home-hero__orbit {
-    transform: perspective(900px) rotateX(calc(var(--hero-y) * -3deg)) rotateY(calc(var(--hero-x) * 4deg)) translate3d(calc(var(--hero-x) * 8px), calc(var(--hero-y) * 6px), 0);
-    transition: transform 180ms ease-out;
+  .tv__channels button {
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .tv {
+    width: min(100%, 66rem, max(118vh, 60rem));
   }
 
-  /* 光晕同理不单独成层（2D translate、无 will-change）：两块千像素见方的大图层每帧整块重混，
-     是没开硬件加速时首屏掉帧的大头；画进底层后只重画移动扫过的部分，视差幅度不变。 */
-  .home-hero__glow--right {
-    transform: translate(calc(var(--hero-x) * 18px), calc(var(--hero-y) * 12px));
+  .tv__box {
+    grid-template-columns: minmax(0, 1fr) 13rem;
   }
 
-  .home-hero__glow--left {
-    transform: translate(calc(var(--hero-x) * -12px), calc(var(--hero-y) * -8px));
+  .tv__panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    justify-items: center;
+    padding: calc(var(--p) * 2) 0;
   }
 
-  .home-hero__core {
-    transform: translate3d(calc(var(--hero-x) * 6px), calc(var(--hero-y) * 5px), 0) scale(1.02);
-    transition: transform 220ms ease-out, filter 220ms ease-out;
+  .tv__channels {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
   }
 
-  .home-hero__avatar {
-    transform: translate3d(calc(var(--hero-x) * 13px), calc(var(--hero-y) * 10px), 24px);
-    transition: transform 180ms ease-out, box-shadow 220ms ease-out;
+  .tv__power {
+    width: 100%;
   }
 
-  .home-hero__node {
-    transform: translate3d(calc(var(--hero-x) * 8px), calc(var(--hero-y) * 7px), 16px);
-    transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+  .tv__grille {
+    display: block;
+    align-self: stretch;
+    width: 100%;
+    background: repeating-linear-gradient(#5a3620 0 var(--p), transparent var(--p) calc(var(--p) * 2));
+  }
+}
+
+/* 白金奖杯 */
+.trophy {
+  width: min(22rem, calc(100vw - 2.5rem));
+  margin: auto;
+  padding: 2rem 1.5rem 1.75rem;
+  text-align: center;
+  color: rgb(var(--c-ink));
+  outline: none;
+}
+
+.trophy[open] {
+  display: grid;
+  justify-items: center;
+  animation: trophy-in 360ms steps(6);
+}
+
+.trophy::backdrop {
+  background: rgb(13 20 48 / 0.72);
+}
+
+@keyframes trophy-in {
+  from {
+    transform: translateY(-2.5rem);
+    opacity: 0;
+  }
+}
+
+.trophy__cup {
+  width: 9rem;
+}
+
+.trophy__kind {
+  margin-top: 1.25rem;
+  font-family: theme('fontFamily.sign');
+  font-size: 1.125rem;
+  line-height: 1.2;
+  color: #bcd6f2;
+}
+
+.trophy__name {
+  margin-top: 0.5rem;
+  font-family: theme('fontFamily.sign');
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.trophy__line {
+  margin: 0.75rem 0 1.75rem;
+}
+
+/* 出发前的提示，照老游戏的开始画面：几个键帽，下面一句话一闪一闪。 */
+.walk__help {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--u) * 45);
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 0.875rem;
+  font-family: theme('fontFamily.sign');
+  font-size: 1.125rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(var(--c-ink));
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.walk__help-keys {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.walk__help-keys span + kbd {
+  margin-left: 1rem;
+}
+
+.walk__help kbd {
+  min-width: 2rem;
+  padding: 0.4375rem 0.5rem;
+  font: inherit;
+  text-align: center;
+  color: rgb(22 31 66);
+  background: rgb(var(--c-ink));
+  box-shadow: 0 4px 0 rgb(var(--c-faint));
+}
+
+.walk__help-blink {
+  color: rgb(var(--facade-video));
+  animation: px-blink 1.1s steps(1) infinite;
+}
+
+.walk__help-touch {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  /* 手机上放在树和书桌之间的空当里，不碰标题 */
+  .walk__help {
+    left: 60%;
+    bottom: calc(var(--u) * 29);
+    gap: 0.5rem;
   }
 
-  .home-hero__orbit[data-pressed='true'] .home-hero__avatar {
-    transform: translate3d(calc(var(--hero-x) * 13px), calc(var(--hero-y) * 10px), 24px) scale(0.96);
-    box-shadow: 0 0 55px rgba(91, 200, 232, 0.42);
+  /* 名字右边空着，捡到的东西排在那儿，不压树顶 */
+  .walk__bag {
+    top: auto;
+    bottom: calc(100% + 0.75rem);
+    display: grid;
+    grid-template-columns: repeat(5, 16px);
+    gap: 6px;
   }
 
-  .home-hero__orbit[data-pressed='true'] .home-hero__core {
-    transform: translate3d(calc(var(--hero-x) * 6px), calc(var(--hero-y) * 5px), 0) scale(1.12);
-    filter: saturate(1.35);
+  .walk__cup {
+    top: auto;
+    right: calc(var(--page-pad, 1.25rem) + 7.25rem);
+    bottom: calc(100% + 1rem);
+    --u: 1.5px;
   }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .walk__help-keys,
+  .walk__tap > kbd {
+    display: none;
+  }
+
+  .walk__help-touch {
+    display: block;
+  }
+}
+
+/* 一路都捡齐了的烟花 */
+.walk__firework {
+  position: absolute;
+  width: var(--u);
+  height: var(--u);
+  opacity: 0;
+  background: currentColor;
+  animation: walk-firework 1.8s steps(9) infinite;
+}
+
+@keyframes walk-firework {
+  0% {
+    opacity: 1;
+    box-shadow: none;
+  }
+  60% {
+    opacity: 1;
+    box-shadow:
+      calc(var(--u) * 6) 0, calc(var(--u) * -6) 0, 0 calc(var(--u) * 6), 0 calc(var(--u) * -6),
+      calc(var(--u) * 4) calc(var(--u) * 4), calc(var(--u) * -4) calc(var(--u) * 4), calc(var(--u) * 4) calc(var(--u) * -4), calc(var(--u) * -4) calc(var(--u) * -4);
+  }
+  100% {
+    opacity: 0;
+    box-shadow:
+      calc(var(--u) * 9) calc(var(--u) * 3), calc(var(--u) * -9) calc(var(--u) * 3), 0 calc(var(--u) * 10), 0 calc(var(--u) * -8),
+      calc(var(--u) * 6) calc(var(--u) * 8), calc(var(--u) * -6) calc(var(--u) * 8), calc(var(--u) * 6) calc(var(--u) * -5), calc(var(--u) * -6) calc(var(--u) * -5);
+  }
+}
+
+.home-dock {
+  background: rgb(var(--facade-ground));
+}
+
+/* ── 时光隧道 ─────────────────────────────────────────── */
+.walk__person[data-diving] .walk__name,
+.walk__person[data-diving] .walk__body::before {
+  display: none;
+}
+
+.trip {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  color: rgb(var(--c-ink));
+  background: #2b1d56;
+  font-family: theme('fontFamily.sign');
+  outline: none;
+  animation: trip-in 420ms steps(7);
+}
+
+/* 看完往下滑以后，最后这一幕留作页面的第一屏：从导航那一行起，盖住路和对话框 */
+.trip[data-docked] {
+  position: absolute;
+  inset: calc(var(--dock) * -1) 0 auto;
+  z-index: 5;
+  width: 100%;
+  height: calc(100% + var(--dock));
+  animation: none;
+}
+
+.home-stage:has(.trip[data-docked]) {
+  overflow: visible;
+}
+
+.home-stage:has(.trip[data-docked]) .home-logo,
+.home-play:has(.trip[data-docked]) > :not(.trip) {
+  visibility: hidden;
+}
+
+@media (max-width: 1023px) {
+  .home-play {
+    position: relative;
+  }
+
+  .trip[data-docked] {
+    top: calc(var(--sky) * -1);
+    height: calc(100% + var(--sky));
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-stage:has(.trip[data-docked]) > .home-content-container {
+    visibility: hidden;
+  }
+}
+
+.trip::backdrop {
+  background: transparent;
+}
+
+@keyframes trip-in {
+  from {
+    clip-path: circle(0% at 60% 45%);
+  }
+  to {
+    clip-path: circle(120% at 60% 45%);
+  }
+}
+
+.trip__view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+}
+
+/* 往回倒的时候，正中一个飞快变小的年份 */
+.trip__year {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  font-size: 4.5rem;
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
+}
+
+.trip__year[data-on='false'] {
+  visibility: hidden;
+}
+
+.trip__card {
+  position: absolute;
+  top: max(0.875rem, env(safe-area-inset-top));
+  left: 50%;
+  width: min(36rem, calc(100vw - 1.75rem));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.trip__card-body {
+  padding: 0.875rem 1.125rem;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  animation: walk-type 1ms steps(1) 90ms both;
+}
+
+.trip__title {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.trip__body {
+  display: -webkit-box;
+  margin-top: 0.375rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-family: theme('fontFamily.sans');
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.trip__hint {
+  position: absolute;
+  bottom: 31%;
+  left: 50%;
+  padding: 0.375rem 0.625rem;
+  font-size: 1.125rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(22 31 66);
+  background: rgb(var(--facade-video));
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: walk-tap 0.8s steps(1) infinite;
+}
+
+.trip__foot {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem max(1.25rem, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.trip__foot > * {
+  pointer-events: auto;
+}
+
+.trip__foot > .px-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .trip__foot {
+    gap: 0.5rem;
+  }
+
+  .trip__foot > .px-btn {
+    padding-inline: 0.625rem;
+  }
+}
+
+.trip__steer {
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.trip__go {
+  animation: px-bob 0.8s steps(1) infinite;
+}
+
+/* 出口：夜里的山坡 */
+.hill {
+  --hill: 8rem;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #26316f;
+}
+
+/* 飞出来时的那片亮光从中间散开 */
+.hill::after {
+  content: '';
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  z-index: 5;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: hill-open 620ms steps(10);
+}
+
+@keyframes hill-open {
+  from {
+    box-shadow: 0 0 0 200vmax #fff6e6;
+  }
+  to {
+    width: 220vmax;
+    height: 220vmax;
+    margin: -110vmax 0 0 -110vmax;
+    box-shadow: 0 0 0 200vmax #fff6e6;
+  }
+}
+
+.hill__stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hill__sky {
+  position: absolute;
+  inset: 1rem 1rem calc(var(--hill) + var(--u) * 32);
+  display: flex;
+}
+
+.hill__name {
+  margin: auto;
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.hill__far,
+.hill__near {
+  position: absolute;
+  bottom: var(--hill);
+  left: 50%;
+  width: max(100vw, calc(var(--u) * 480));
+  transform: translateX(-50%);
+}
+
+.hill__stand {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--hill) + max(100vw, var(--u) * 480) / 480 * 11);
+  height: 0;
+}
+
+.hill__thing {
+  position: absolute;
+  bottom: 0;
+}
+
+.hill__thing--front {
+  bottom: calc(var(--u) * -9);
+}
+
+.hill__down {
+  padding: 0.25rem 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1;
+  animation: px-bob 0.8s steps(1) infinite;
+}
+
+.hill__foot {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  display: grid;
+  height: var(--hill);
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem max(0.75rem, env(safe-area-inset-bottom));
+  background: #3f8a63;
+}
+
+/* 像素画里会动的两帧 */
+.px-frame {
+  animation: px-frame 0.5s steps(1) infinite;
+}
+
+.px-frame--1 {
+  animation-delay: -0.25s;
+}
+
+@keyframes px-frame {
+  0%, 50% {
+    opacity: 1;
+  }
+  50.01%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-frame--1 {
+    opacity: 0;
+  }
+
+  .px-frame,
+  .walk__firework {
+    display: none;
+  }
+
+  .walk__say span,
+  .walk__tap,
+  .walk__help-blink,
+  .walk__bag [data-got='true'],
+  .walk__person--you .walk__body::before,
+  .home-stars i:nth-child(n) {
+    animation: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .home-logo {
+    font-size: 9rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-stage {
+    --u: 4px;
+  }
+
+  .home-logo {
+    font-size: 10.5rem;
+  }
+
+  .walk__year {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1280px) and (min-height: 840px) {
+  .home-stage {
+    --u: 5px;
+  }
+
+  .home-logo {
+    font-size: 12rem;
+  }
+
+  .walk__name {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1800px) and (min-height: 960px) {
+  .home-stage {
+    --u: 6px;
+  }
+
+  .home-logo {
+    font-size: 15rem;
+  }
+
+  .walk__year {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 2400px) and (min-height: 1200px) {
+  .home-stage {
+    --u: 8px;
+  }
+
+  .home-logo {
+    font-size: 21rem;
+  }
+
+  .walk__name {
+    font-size: 24px;
+  }
+}
+
+@keyframes px-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes px-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── 游戏语言：窗框、光标、按键 ───────────────────────────
+   四条边各用一道平的影子画出来，四个角自然缺一格，就是像素画里的圆角。 */
+
+/* 对话框：游戏在跟你说话的地方（首页对话框、展开面板、弹窗、提示）。 */
+.px-window {
+  --frame: var(--c-ink);
+  background-color: rgb(var(--c-surface));
+  box-shadow: 0 -4px 0 rgb(var(--frame)), 0 4px 0 rgb(var(--frame)), 4px 0 0 rgb(var(--frame)), -4px 0 0 rgb(var(--frame));
+}
+
+/* 框画在盒子外面，留出它占的地方；零优先级，随时能被 mt-* 之类覆盖。 */
+:where(.px-window, .px-panel) {
+  margin: 4px;
+}
+
+:where(.px-btn) {
+  margin: 3px 3px 7px;
+}
+
+/* 普通面板：同一种框，颜色退到背景里。 */
+.px-panel {
+  --frame: var(--c-line);
+  background-color: rgb(var(--c-surface));
+  box-shadow: 0 -4px 0 rgb(var(--frame)), 0 4px 0 rgb(var(--frame)), 4px 0 0 rgb(var(--frame)), -4px 0 0 rgb(var(--frame));
+}
+
+/* 按键：下沿有厚度，按下去就没了。 */
+.px-btn {
+  --key: var(--facade-video);
+  --key-shade: var(--facade-video-shade);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  font-family: theme('fontFamily.sign');
+  font-size: 1.125rem;
+  line-height: 1;
+  color: rgb(22 31 66);
+  background: rgb(var(--key));
+  box-shadow: 0 -3px 0 rgb(var(--key)), 3px 0 0 rgb(var(--key)), -3px 0 0 rgb(var(--key)), 0 3px 0 rgb(var(--key)), 0 7px 0 rgb(var(--key-shade)), 3px 4px 0 rgb(var(--key-shade)), -3px 4px 0 rgb(var(--key-shade));
+  transition: none;
+}
+
+.px-btn--quiet {
+  --key: var(--c-raised);
+  --key-shade: var(--c-line);
+  color: rgb(var(--c-ink));
+}
+
+.px-btn:active,
+.px-btn[aria-pressed='true'] {
+  transform: translateY(4px);
+  box-shadow: 0 -3px 0 rgb(var(--key)), 3px 0 0 rgb(var(--key)), -3px 0 0 rgb(var(--key)), 0 3px 0 rgb(var(--key));
+}
+
+.px-btn:focus-visible {
+  outline: 3px solid rgb(var(--c-ink));
+  outline-offset: 6px;
+}
+
+@media (hover: hover) {
+  .px-btn:hover {
+    filter: brightness(1.08);
+  }
+}
+
+/* 一整块颜色的键：不画边线，靠缺角和下沿的厚度立起来。装着别的东西的小胶囊也用它。 */
+.px-key {
+  --key: var(--c-raised);
+  --key-shade: var(--c-line);
+  background: rgb(var(--key));
+  box-shadow: 0 -3px 0 rgb(var(--key)), 3px 0 0 rgb(var(--key)), -3px 0 0 rgb(var(--key)), 0 3px 0 rgb(var(--key)), 0 6px 0 rgb(var(--key-shade)), 3px 3px 0 rgb(var(--key-shade)), -3px 3px 0 rgb(var(--key-shade));
+}
+
+/* 左下角的录音机。 */
+.sound-dock {
+  --bb: 2px;
+  position: fixed;
+  bottom: 36px;
+  left: 36px;
+  z-index: 40;
+  width: calc(var(--bb) * 24);
+}
+
+.sound-dock__box {
+  display: block;
+  position: relative;
+}
+
+/* 图比手指小，点得到的地方放大到 44px */
+.sound-dock__box::after {
+  content: '';
+  position: absolute;
+  inset: -10px -8px -8px;
+}
+
+.sound-dock__box:focus-visible {
+  outline: 3px solid rgb(var(--c-ink));
+  outline-offset: 5px;
+}
+
+.boombox {
+  display: block;
+  position: relative;
+  width: calc(var(--bb) * 24);
+  height: calc(var(--bb) * 14);
+}
+
+.boombox svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 关着：颜色退进夜里。开着：整台亮起来。 */
+.boombox {
+  --body: var(--c-idle);
+  --shade: var(--c-line);
+  --metal: var(--c-idle);
+  --reel: var(--c-faint);
+  --cone: var(--c-line);
+  --led: var(--c-line);
+}
+
+.boombox[data-playing='true'],
+.boombox[data-loading='true'] {
+  --body: var(--c-douyin);
+  --shade: 196 88 92;
+  --metal: var(--c-muted);
+  --reel: var(--c-ink);
+  --cone: var(--c-video);
+  --led: var(--c-mint);
+}
+
+.bb-h { fill: rgb(var(--metal)); }
+.bb-b { fill: rgb(var(--body)); }
+.bb-d { fill: rgb(var(--shade)); }
+.bb-s, .bb-w { fill: rgb(var(--c-base)); }
+.bb-k { fill: rgb(var(--c-ink)); }
+.bb-l { fill: rgb(var(--led)); }
+.bb-reel { fill: rgb(var(--reel)); }
+.bb-cone { fill: rgb(var(--cone)); }
+.bb-frame-b { visibility: hidden; }
+
+.boombox[data-playing='true'] .bb-frame-a { animation: bb-frame 640ms steps(1) infinite; }
+.boombox[data-playing='true'] .bb-frame-b { animation: bb-frame 640ms steps(1) -320ms infinite; }
+.boombox[data-loading='true'] .bb-l { animation: bb-frame 400ms steps(1) infinite; }
+
+@keyframes bb-frame {
+  0% { visibility: visible; }
+  50% { visibility: hidden; }
+}
+
+/* 音符：一格一格往上飘。 */
+.boombox i {
+  position: absolute;
+  bottom: 100%;
+  left: 25%;
+  width: calc(var(--bb) * 4);
+  height: calc(var(--bb) * 6);
+  background: rgb(var(--c-video));
+  clip-path: polygon(50% 0, 75% 0, 75% 16.7%, 100% 16.7%, 100% 50%, 75% 50%, 75% 100%, 0 100%, 0 66.7%, 50% 66.7%);
+  opacity: 0;
+}
+
+.boombox i + i {
+  left: 62%;
+  background: rgb(var(--c-live));
+}
+
+.boombox[data-playing='true'] i { animation: bb-note 2400ms steps(8) infinite; }
+.boombox[data-playing='true'] i + i { animation-delay: 1200ms; }
+
+@keyframes bb-note {
+  0% { transform: translateY(100%); opacity: 1; }
+  70% { opacity: 1; }
+  90%, 100% { transform: translateY(-150%); opacity: 0; }
+}
+
+/* 旁边翻出来的「声音设定」。 */
+.sound-dock__panel {
+  position: absolute;
+  bottom: 3px;
+  left: calc(100% + 15px);
+  display: grid;
+  width: 9rem;
+  background: rgb(var(--c-raised));
+  box-shadow: 0 -3px 0 rgb(var(--c-raised)), 3px 0 0 rgb(var(--c-raised)), -3px 0 0 rgb(var(--c-raised)), 0 3px 0 rgb(var(--c-raised));
+  font-family: theme('fontFamily.sign');
+  font-size: 1.125rem;
+  line-height: 1;
+  visibility: hidden;
+}
+
+/* 从录音机挪到面板上，中间那条缝不算离开 */
+.sound-dock__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 100% -8px -18px;
+}
+
+.sound-dock__panel button {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.625rem;
+  color: rgb(var(--c-ink));
+}
+
+.sound-dock__panel b {
+  margin-left: auto;
+  font-weight: 400;
+  color: rgb(var(--c-video));
+}
+
+.sound-dock__panel button[aria-pressed='false'] b {
+  color: rgb(var(--c-faint));
+}
+
+.sound-dock__panel button:focus-visible {
+  outline: 3px solid rgb(var(--c-ink));
+  outline-offset: -3px;
+}
+
+.sound-dock[data-open='true'] .sound-dock__panel,
+.sound-dock:has(.sound-dock__box:focus-visible) .sound-dock__panel,
+.sound-dock__panel:focus-within {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .sound-dock__box:hover .boombox { filter: brightness(1.15); }
+  .sound-dock__panel button:hover { background: rgb(var(--c-line)); }
+  .sound-dock__box:hover + .sound-dock__panel,
+  .sound-dock__panel:hover { visibility: visible; }
+}
+
+/* 录音机说的话：和小人说话是同一种气泡。 */
+.dock-say {
+  position: absolute;
+  bottom: calc(100% + 15px);
+  left: 3px;
+  display: flex;
+  align-items: center;
+  color: rgb(22 31 66);
+  background: rgb(var(--c-ink));
+  box-shadow: 0 -3px 0 rgb(var(--c-ink)), 0 3px 0 rgb(var(--c-ink)), 3px 0 0 rgb(var(--c-ink)), -3px 0 0 rgb(var(--c-ink));
+  font-family: theme('fontFamily.sign');
+  font-size: 1.125rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dock-say::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 15px;
+  width: 9px;
+  height: 9px;
+  background: rgb(var(--c-ink));
+  clip-path: polygon(0 0, 100% 0, 100% 33.4%, 66.7% 33.4%, 66.7% 66.7%, 33.4% 66.7%, 33.4% 100%, 0 100%);
+}
+
+.dock-say__open {
+  min-height: 2.75rem;
+  padding: 0 0.25rem 0 0.75rem;
+}
+
+.dock-say__close {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+}
+
+.dock-say button:focus-visible {
+  outline: 3px solid rgb(22 31 66);
+  outline-offset: -5px;
+}
+
+.sound-dock:has(.sound-dock__panel:hover, .sound-dock__box:hover, .sound-dock__panel:focus-within) .dock-say,
+.sound-dock[data-open='true'] .dock-say {
+  bottom: calc(100% + 66px);
+}
+
+@media (min-width: 1280px) {
+  .sound-dock {
+    --bb: 3px;
+    bottom: 32px;
+    left: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boombox svg *,
+  .boombox i {
+    animation: none !important;
+  }
+}
+
+/* 选中框：四个角的方括号，套在封面、房间、格子外面。指到、走到、展开时出现。 */
+.px-pick {
+  position: relative;
+}
+
+.px-pick::after {
+  --arm: 15px;
+  --thick: 4px;
+  content: '';
+  position: absolute;
+  inset: -8px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(var(--pick) 0 0) 0 0 / var(--arm) var(--thick),
+    linear-gradient(var(--pick) 0 0) 0 0 / var(--thick) var(--arm),
+    linear-gradient(var(--pick) 0 0) 100% 0 / var(--arm) var(--thick),
+    linear-gradient(var(--pick) 0 0) 100% 0 / var(--thick) var(--arm),
+    linear-gradient(var(--pick) 0 0) 0 100% / var(--arm) var(--thick),
+    linear-gradient(var(--pick) 0 0) 0 100% / var(--thick) var(--arm),
+    linear-gradient(var(--pick) 0 0) 100% 100% / var(--arm) var(--thick),
+    linear-gradient(var(--pick) 0 0) 100% 100% / var(--thick) var(--arm);
+  background-repeat: no-repeat;
+}
+
+.px-pick,
+.group {
+  --pick: rgb(var(--facade-video));
+}
+
+:focus-visible > .px-pick::after,
+.px-pick:focus-visible::after,
+[aria-expanded='true'] > .px-pick::after,
+.px-pick[aria-expanded='true']::after {
+  opacity: 1;
+  animation: px-pick 0.9s steps(1) infinite;
+}
+
+@media (hover: hover) {
+  a:hover > .px-pick::after,
+  button:hover > .px-pick::after,
+  .px-pick:hover::after {
+    opacity: 1;
+    animation: px-pick 0.9s steps(1) infinite;
+  }
+}
+
+@keyframes px-pick {
+  50% {
+    inset: -5px;
+  }
+}
+
+/* 亮着的方块：全站表示「这里」的记号。 */
+.lamp-lit {
+  background: rgb(var(--facade-video));
+}
+
+/* 菜单光标：当前那一项前面的 ▶。 */
+.nav-door {
+  position: relative;
+}
+
+.nav-door::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 9px;
+  height: 12px;
+  margin-top: -6px;
+  background: rgb(var(--facade-video));
+  clip-path: polygon(0 0, 33.4% 0, 33.4% 25%, 66.7% 25%, 66.7% 41.7%, 100% 41.7%, 100% 58.4%, 66.7% 58.4%, 66.7% 75%, 33.4% 75%, 33.4% 100%, 0 100%);
+  opacity: 0;
+}
+
+.nav-door[aria-current='page']::before,
+.nav-door[aria-selected='true']::before,
+.nav-door:focus-visible::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .nav-door:hover::before {
+    opacity: 1;
+    animation: px-nudge 0.6s steps(1) infinite;
+  }
+}
+
+@keyframes px-nudge {
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+/* 页内标签：选中的那格底下垫一条灯色。 */
+.tab-door {
+  position: relative;
+  font-family: theme('fontFamily.sign');
+  font-size: 1.125rem;
+}
+
+.tab-door::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0;
+  height: 4px;
+  background: transparent;
+}
+
+.tab-door:hover::after {
+  background: rgb(var(--c-line));
+}
+
+.tab-door[aria-selected='true']::after,
+.tab-door[aria-pressed='true']::after,
+.tab-door[aria-current]::after {
+  background: rgb(var(--facade-video));
+}
+
+/* 地面线：节与节之间是一条能踩上去的地。 */
+.slab-top {
+  background-image:
+    linear-gradient(rgb(var(--c-line)), rgb(var(--c-line))),
+    repeating-linear-gradient(to right, rgb(var(--c-line)) 0 12px, transparent 12px 24px);
+  background-size: 100% 6px, 24px 6px;
+  background-position: 0 0, 0 6px;
+  background-repeat: repeat-x;
+}
+
+/* 每一页的大标题。 */
+.room-sign {
+  font-family: theme('fontFamily.sign');
+  font-synthesis: none;
+  font-weight: 400;
+  font-size: 3.75rem;
+  line-height: 1.1;
+  text-shadow: 0.0834em 0.0834em 0 rgb(var(--logo-shade));
+}
+
+@media (min-width: 640px) {
+  .room-sign {
+    font-size: 5.25rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .room-sign {
+    font-size: 6.75rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  .room-sign {
+    font-size: 8.25rem;
+  }
+}
+
+/* ── 大事件：一关一关走过来 ───────────────────────────────
+   每一年是一段地面，左端插着这一年的旗，旗色是当时的时期色。 */
+.story-floor {
+  background-image:
+    linear-gradient(rgb(var(--c-line)), rgb(var(--c-line))),
+    repeating-linear-gradient(to right, rgb(var(--c-line)) 0 12px, transparent 12px 24px);
+  background-size: 100% 6px, 24px 6px;
+  background-position: 0 0, 0 6px;
+  background-repeat: repeat-x;
+}
+
+.story-floor__flag {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 36px;
+  height: 36px;
+  color: rgb(var(--c-faint));
+  --icon-accent: var(--level);
+}
+
+/* 存档位：上半格是那一段日子的一角。三幅画都是 70 格宽，--u 跟着卡片宽度走 */
+.save-slot {
+  --u: 3px;
+}
+
+.save-slot__scene {
+  display: flex;
+  height: 168px;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: rgb(var(--facade-wall));
+  border-bottom: 8px solid var(--era);
+}
+
+/* 手机上横着放：左边那一角，右边写字。三张竖卡叠起来要滑两屏。 */
+@media (max-width: 767px) {
+  .save-slot {
+    --u: 2px;
+    display: grid;
+    grid-template-columns: 9.25rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .save-slot__scene {
+    height: 118px;
+    border-bottom-width: 6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .save-slot {
+    --u: 4px;
+  }
+
+  .save-slot__scene {
+    height: 212px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .save-slot {
+    --u: 5px;
+  }
+
+  .save-slot__scene {
+    height: 262px;
+  }
+}
+
+/* 分段的条：一格一格的。 */
+.hp-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to right, transparent 0 12px, rgb(var(--c-base)) 12px 14px);
+  pointer-events: none;
+}
+
+/* 游戏页的封面：一台屏幕。 */
+.game-screen {
+  box-shadow: 0 -4px 0 rgb(var(--c-ink)), 0 4px 0 rgb(var(--c-ink)), 4px 0 0 rgb(var(--c-ink)), -4px 0 0 rgb(var(--c-ink));
+}
+
+.lost-sign {
+  --u: 6px;
+  border-bottom: 6px solid rgb(var(--c-line));
+}
+
+.px-btn[hidden] {
+  display: none;
+}
+
+.px-btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
 }
 
 /**
  * 键盘可达性：焦点必须看得见，但不要长得像浏览器默认的那种蓝色方框描边。
  * 用 outline 兜底可达性（永远存在、屏幕阅读器与强制颜色模式都认得），
- * 视觉上用 box-shadow 叠两层近白柔光做真正看到的效果——outline 本身透明，
+ * 视觉上用 box-shadow 画「底色缝 + 实线」两层——outline 本身透明，
  * 贴着元素自身的圆角走，不会在圆角按钮外面画一个生硬的直角框。
  * 档案模式里那些自带颜色的选中态（时期色描边 + 阴影）是内容本身的状态，不是这套规则，不受影响。
  */
 :focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
-  box-shadow: 0 0 0 1.5px rgba(230, 228, 239, 0.65), 0 0 0 5px rgba(230, 228, 239, 0.14);
+  box-shadow: 0 0 0 2px rgb(var(--c-base)), 0 0 0 4px rgb(var(--c-ink) / 0.85);
 }
 
 /**
@@ -183,7 +1992,7 @@ body {
  * 选择器带类名（0,2,0）高于上面那条裸 :focus-visible（0,1,0），不依赖样式表顺序。
  */
 .focus-ring-inset:focus-visible {
-  box-shadow: inset 0 0 0 2px rgba(230, 228, 239, 0.85), inset 0 0 0 5px rgba(230, 228, 239, 0.18);
+  box-shadow: inset 0 0 0 2px rgb(var(--c-ink) / 0.9), inset 0 0 0 4px rgb(var(--c-base) / 0.6);
 }
 
 ::-webkit-scrollbar {
@@ -191,14 +2000,14 @@ body {
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #12141c;
+  background: rgb(var(--c-base));
 }
 ::-webkit-scrollbar-thumb {
-  background: #2c3140;
-  border-radius: 6px;
+  background: rgb(var(--c-line));
+  border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3c4256;
+  background: rgb(var(--c-faint));
 }
 
 .tnum {
@@ -258,54 +2067,29 @@ body {
 @keyframes ui-avatar-in {
   from {
     opacity: 0;
-    filter: blur(5px) saturate(0.7);
+    
     transform: scale(1.06);
   }
   to {
     opacity: 1;
-    filter: blur(0) saturate(1);
+    
     transform: none;
-  }
-}
-
-/* 首页三幕的方向性换页：旧页跟着手势侧移，下一页从相反方向轻轻转入。
-   角度保持很小，既看得出“翻过去了”，也不会把正文短暂翻成镜像。 */
-@keyframes home-act-page-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(calc(var(--page-direction, 1) * 4rem), 0.45rem, 0) rotateY(calc(var(--page-direction, 1) * -4deg)) scale(0.985);
-    filter: blur(3px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: none;
   }
 }
 
 /* 封面底下的落点光。快速亮起（滚动还没停就已经在亮了），稳定亮住大半程再化开——
    淡入淡出各占一半的话，用户抬眼时正好赶上最暗的两头，等于没提示。 */
 @keyframes timeline-rail-landed-cover {
-  0% {
-    box-shadow:
-      0 0.5rem 1.25rem -0.75rem transparent,
-      0 0 1.5rem -0.5rem transparent;
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px transparent;
   }
   8%,
   68% {
-    box-shadow:
-      0 1.15rem 2.75rem -0.5rem var(--landed-accent, #5BC8E8),
-      0 0 1.75rem -0.35rem var(--landed-accent-soft, #5BC8E88C);
-  }
-  100% {
-    box-shadow:
-      0 0.5rem 1.25rem -0.75rem transparent,
-      0 0 1.5rem -0.5rem transparent;
+    box-shadow: 0 0 0 4px var(--landed-accent, var(--era-live));
   }
 }
 
-/* 落点周围短暂退场。比落点光短一截，而且晚 260ms 才起——滚动动画通常这时候
-   才停，早了会在滚动过程中糊一层，既看不清也最容易掉帧。 */
 @keyframes timeline-rail-landed-stage {
   0% {
     opacity: 0;
@@ -326,7 +2110,7 @@ body {
   }
   8%,
   68% {
-    background-color: var(--landed-accent-wash, #5BC8E824);
+    background-color: var(--landed-accent-wash, rgb(var(--c-live) / 0.14));
   }
   100% {
     background-color: transparent;
@@ -335,9 +2119,11 @@ body {
 
 @layer utilities {
   /* 触屏扩大点击热区：伪元素往四周多伸出一圈，视觉位置和行距不变。
+     用 any-pointer 而不是 pointer：带触摸屏的笔记本主指针仍是触控板（pointer: fine），
+     只看主指针的话，手指直接点屏幕时热区还是鼠标的大小。
      用法：配合 relative（自身已是 absolute/sticky 的元素不用加）。
      被 overflow:hidden 裁剪的元素（如 line-clamp）不要直接套，把裁剪放到内层。 */
-  @media (pointer: coarse) {
+  @media (any-pointer: coarse) {
     .tap-area::after {
       content: '';
       position: absolute;
@@ -351,43 +2137,73 @@ body {
     }
   }
 
-  /* 兼顾手机与 4K：字号随视口温和增长，不让中文在超宽屏上缩成细小像素。 */
+  /* h2 以上是像素字：字号一档一档跳，不随视口连续变，格子才对得齐。
+     h3 以下是要读的黑体，字号随视口温和增长，不让中文在超宽屏上缩成细小像素。 */
   .text-hero {
-    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-family: theme('fontFamily.sign');
+    font-size: 6rem;
     line-height: 1;
-    letter-spacing: -0.03em;
   }
 
   .text-h1 {
-    font-size: clamp(1.875rem, 3.2vw, 3.5rem);
-    line-height: 1.12;
-    letter-spacing: -0.02em;
+    font-family: theme('fontFamily.sign');
+    /* 手机 30px：十来个字的录像标题能放进一行，不会断在词中间 */
+    font-size: 1.875rem;
+    line-height: 1.3;
+    text-wrap: balance;
   }
 
   .text-h2 {
-    font-size: clamp(1.625rem, 2.5vw, 3rem);
-    line-height: 1.16;
-    letter-spacing: -0.02em;
+    font-family: theme('fontFamily.sign');
+    font-size: 1.5rem;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  /* 手机上段落末行不留一个字。 */
+  @media (max-width: 639px) {
+    p {
+      text-wrap: pretty;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .text-h1 {
+      font-size: 3rem;
+    }
+
+    .text-h2 {
+      font-size: 2.25rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .text-h1 {
+      font-size: 3.75rem;
+    }
+
+    .text-h2 {
+      font-size: 3rem;
+    }
   }
 
   .text-h3 {
-    font-size: clamp(1.1875rem, 1.45vw, 1.875rem);
-    line-height: 1.3;
-    letter-spacing: -0.01em;
+    font-size: clamp(1.125rem, 1.35vw, 1.75rem);
+    line-height: 1.4;
   }
 
   .text-body {
-    font-size: clamp(0.875rem, 0.46vw, 1.0625rem);
-    line-height: 1.75;
+    font-size: clamp(0.9375rem, 0.5vw + 0.5rem, 1.125rem);
+    line-height: 1.8;
   }
 
   .text-meta {
-    font-size: clamp(0.75rem, 0.34vw, 0.875rem);
-    line-height: 1.5;
+    font-size: clamp(0.8125rem, 0.36vw + 0.45rem, 0.9375rem);
+    line-height: 1.55;
   }
 
   .text-control {
-    font-size: clamp(0.8125rem, 0.4vw, 0.9375rem);
+    font-size: clamp(0.875rem, 0.4vw + 0.5rem, 1rem);
     line-height: 1.5;
   }
 
@@ -401,61 +2217,8 @@ body {
    * 用哪一档只看内容角色，不看当前页面有多宽。
    */
   /**
-   * 背景音乐控件里的三根柱子：播放时跳动，暂停时压平成一条线。
-   * 只动 transform（合成层），reduced-motion 下一律静止。
-   */
-  .bgm-bars {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    height: 14px;
-  }
-
-  .bgm-bars i {
-    display: block;
-    width: 2px;
-    height: 100%;
-    border-radius: 1px;
-    background: currentColor;
-    transform: scaleY(0.18);
-    transform-origin: center;
-    transition: transform 240ms var(--ease-out-expo, ease-out);
-  }
-
-  .bgm-bars.is-playing i {
-    animation: bgm-bounce 900ms ease-in-out infinite;
-  }
-
-  .bgm-bars.is-playing i:nth-child(2) {
-    animation-duration: 640ms;
-    animation-delay: 120ms;
-  }
-
-  .bgm-bars.is-playing i:nth-child(3) {
-    animation-duration: 780ms;
-    animation-delay: 260ms;
-  }
-
-  @keyframes bgm-bounce {
-    0%,
-    100% {
-      transform: scaleY(0.28);
-    }
-    50% {
-      transform: scaleY(1);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .bgm-bars.is-playing i {
-      animation: none;
-      transform: scaleY(0.7);
-    }
-  }
-
-  /**
-   * 记忆盒的两张卡：展开前必须对齐同一高度，展开后只让「历史上的今天」自己长高——
-   * 所以不能用 h-full（那会把左边那张也拉成空壳），改成两张共用一个最小高度。
+   * 记忆盒的两张卡始终一样高：栅格拉齐，这里只给一个起码的高度；
+   * 「历史上的今天」展开后在卡片里滚动，不把左边那张拖成空壳。
    * 只在双栏（lg 以上）生效；手机上两张是上下堆叠的，对齐无意义。
    */
   .memory-cards {
@@ -575,221 +2338,6 @@ body {
     animation: ui-panel-in 360ms var(--ease-out-expo) both;
   }
 
-  /* 外框按宽度做查询容器，书页再按自身尺寸做查询容器：
-     页内的最小高度、页角大小都跟着书页走（cqh / cqmin），而不是跟视口或写死的 px。 */
-  .home-act-frame {
-    container-type: inline-size;
-    /* 桌面端舞台不受全站版心约束，但两侧各有依据：
-       左沿 = 版心居中后的外侧余量 + 页边距，和顶部导航、下面各节同一条线（大屏上版心封顶居中，余量会变大）；
-       右沿 = 时间轴宽度 + 一道缝，右侧卡片贴近时间轴。 */
-    --home-act-inset: calc((100vw - min(100vw, var(--site-shell-max))) / 2 + var(--page-pad));
-    --home-act-gutter: calc(var(--timeline-rail-w) + clamp(0.75rem, 1.2vw, 1.75rem));
-    /* 桌面端右侧卡片与身后纸叠共用的实色：等于旧版 surface/35 叠在 base 上的观感，
-       但不透明，身后纸叠的边线不会透进卡面。 */
-    --home-act-card: color-mix(in srgb, theme('colors.surface') 40%, theme('colors.base'));
-  }
-
-  .home-act-deck {
-    container-type: size;
-    isolation: isolate;
-    perspective: 1400px;
-    touch-action: pan-y pinch-zoom;
-  }
-
-  /* 左栏文字只在换幕时淡入；同一幕内翻页只更新进度。 */
-  @keyframes home-act-side-enter {
-    from {
-      opacity: 0;
-      transform: translateY(0.75rem);
-      filter: blur(4px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-      filter: none;
-    }
-  }
-
-  .home-act-side-enter {
-    animation: home-act-side-enter 520ms var(--ease-out-expo) both;
-  }
-
-  .home-act-deck img,
-  .home-act-deck a {
-    -webkit-user-drag: none;
-  }
-
-  .home-act-deck__sheet {
-    border-color: color-mix(in srgb, var(--act-color, #5A5F73) 24%, #2C3140);
-    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.18);
-    transition: opacity 360ms ease, border-color 520ms ease, transform 520ms var(--ease-out-expo);
-  }
-
-  /* 幕首 / 幕尾文字卡：带一层很淡的本幕色，免得和事件卡相比显得空。 */
-  .home-act-text-card {
-    background: linear-gradient(145deg, color-mix(in srgb, var(--act-color, #5A5F73) 10%, transparent), transparent 62%);
-  }
-
-  /* 页叠右下方的整块留白都是“下一页”热区，而不只是一条纸边：
-     从卡片半高处起，向右铺到屏幕边、向下铺到本节底边，由舞台的 overflow-hidden 裁齐。
-     时间轴是 fixed + z-30 且只有轨道本身接收指针，所以它所在的那一段仍归时间轴；
-     页码条只在卡片正下方，与这块区域不重叠。 */
-  .home-act-stack-next {
-    top: 50%;
-    bottom: -100svh;
-    width: 100vw;
-    cursor: pointer;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .home-act-stack-next:focus-visible {
-    outline: none;
-    box-shadow: none;
-  }
-
-  .home-act-deck:has(.home-act-stack-next:hover) .home-act-deck__sheet--next,
-  .home-act-deck:has(.home-act-stack-next:focus-visible) .home-act-deck__sheet--next {
-    border-color: color-mix(in srgb, var(--act-color, #5A5F73) 62%, #E6E4EF);
-    box-shadow: 0 1.8rem 4.5rem rgba(0, 0, 0, 0.24), 0 0 1.4rem color-mix(in srgb, var(--act-color, #5A5F73) 18%, transparent);
-  }
-
-  .home-act-deck:has(.home-act-stack-next:hover) .home-act-page-enter,
-  .home-act-deck:has(.home-act-stack-next:focus-visible) .home-act-page-enter {
-    transform: translate3d(-0.14rem, -0.08rem, 0) rotateY(-0.4deg);
-    transform-origin: left center;
-  }
-
-  /* 书页正文是 overflow-y-auto 的滚动容器，触控行为只向上合并到最近的滚动容器为止，
-     外层 .home-act-deck 的 pan-y 管不到这里。不单独声明的话，手机上在正文区横滑会被
-     浏览器接管并发出 pointercancel，只剩卡片边缘几像素能翻页。 */
-  .home-act-page-enter {
-    touch-action: pan-y pinch-zoom;
-    transform-origin: center bottom;
-    backface-visibility: hidden;
-    will-change: transform, opacity;
-    animation: home-act-page-enter 480ms var(--ease-out-expo) both;
-  }
-
-  /* 电子书式页角：热区本身透明，hover / 键盘聚焦时才把折起的一角露出来。
-     手机没有 hover，保留一枚很淡的页角，提示这里除了滑动也可以直接点。 */
-  .home-act-page-corner {
-    --corner-hit: clamp(6rem, 13cqmin, 10rem);
-    --corner-size: calc(var(--corner-hit) * 0.6);
-    width: var(--corner-hit);
-    height: var(--corner-hit);
-    overflow: hidden;
-    border-radius: 0 0 clamp(1.15rem, 1.8vw, 2rem) 0;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .home-act-page-corner--prev {
-    border-radius: 0 0 0 clamp(1.15rem, 1.8vw, 2rem);
-  }
-
-  .home-act-page-corner::before,
-  .home-act-page-corner::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    height: var(--corner-size);
-    width: var(--corner-size);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 180ms ease, transform 360ms var(--ease-soft-spring), filter 240ms ease;
-  }
-
-  .home-act-page-corner::before {
-    background:
-      linear-gradient(315deg,
-        color-mix(in srgb, var(--act-color, #5A5F73) 24%, #212533) 0 47%,
-        color-mix(in srgb, var(--act-color, #5A5F73) 55%, #E6E4EF) 48% 49%,
-        transparent 50%);
-    filter: drop-shadow(-0.7rem -0.55rem 0.8rem rgba(0, 0, 0, 0.28));
-    right: 0;
-    transform: translate(38%, 38%) scale(0.55);
-    transform-origin: right bottom;
-  }
-
-  .home-act-page-corner::after {
-    right: 0;
-    background: linear-gradient(315deg, transparent 0 48%, color-mix(in srgb, var(--act-color, #5A5F73) 52%, #E6E4EF) 49% 50%, transparent 51%);
-    transform: translate(42%, 42%) scale(0.55);
-    transform-origin: right bottom;
-  }
-
-  .home-act-page-corner--prev::before {
-    left: 0;
-    right: auto;
-    background:
-      linear-gradient(45deg,
-        color-mix(in srgb, var(--act-color, #5A5F73) 24%, #212533) 0 47%,
-        color-mix(in srgb, var(--act-color, #5A5F73) 55%, #E6E4EF) 48% 49%,
-        transparent 50%);
-    filter: drop-shadow(0.7rem -0.55rem 0.8rem rgba(0, 0, 0, 0.28));
-    transform: translate(-38%, 38%) scale(0.55);
-    transform-origin: left bottom;
-  }
-
-  .home-act-page-corner--prev::after {
-    left: 0;
-    right: auto;
-    background: linear-gradient(45deg, transparent 0 48%, color-mix(in srgb, var(--act-color, #5A5F73) 52%, #E6E4EF) 49% 50%, transparent 51%);
-    transform: translate(-42%, 42%) scale(0.55);
-    transform-origin: left bottom;
-  }
-
-  .home-act-page-corner:hover::before,
-  .home-act-page-corner:hover::after,
-  .home-act-page-corner:focus-visible::before,
-  .home-act-page-corner:focus-visible::after {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
-
-  .home-act-page-corner:focus-visible {
-    outline: none;
-    box-shadow: none;
-  }
-  .home-act-deck:has(.home-act-page-corner--next:hover) .home-act-page-enter,
-  .home-act-deck:has(.home-act-page-corner--next:focus-visible) .home-act-page-enter {
-    transform: translateX(-0.2rem) rotateY(-0.65deg);
-    transform-origin: left center;
-  }
-
-  .home-act-deck:has(.home-act-page-corner--prev:hover) .home-act-page-enter,
-  .home-act-deck:has(.home-act-page-corner--prev:focus-visible) .home-act-page-enter {
-    transform: translateX(0.2rem) rotateY(0.65deg);
-    transform-origin: right center;
-  }
-
-
-  /* 卡片不画“激活态”整屏外框。内部页条仍各自保留标准键盘焦点提示。 */
-  .home-act-stage:focus,
-  .home-act-stage:focus-visible,
-  .home-act-deck:focus,
-  .home-act-deck:focus-visible {
-    outline: none;
-    box-shadow: none;
-  }
-
-  /* 1280×720 一类矮桌面仍保留完整事件卡，不让最后两行落进内层滚动区。 */
-  @media (min-width: 1280px) and (max-height: 760px) {
-    .home-act-stage-beat__copy {
-      padding: 1rem 1.25rem;
-    }
-
-    .home-act-stage-beat__copy h3 {
-      margin-top: 0.45rem;
-    }
-
-    .home-act-stage-beat__copy h3 + p,
-    .home-act-stage-beat__copy p + p {
-      margin-top: 0.45rem;
-    }
-  }
-
   /* 全站右侧快速时间轴（TimelineRail）：无贯穿竖线，靠分段色与刻度密度表达结构。 */
   .timeline-rail {
     opacity: 0.48;
@@ -810,7 +2358,7 @@ body {
   }
 
   .timeline-rail__edge {
-    background: linear-gradient(to left, rgba(255,255,255,0.018), transparent 72%);
+    background: rgb(var(--c-surface));
     opacity: 0;
     transition: opacity 280ms ease;
   }
@@ -865,8 +2413,7 @@ body {
     inset: -0.75rem;
     z-index: 1;
     pointer-events: none;
-    background: rgba(18, 20, 28, 0.55);
-    backdrop-filter: blur(3px);
+    background: rgb(var(--c-base) / 0.72);
     animation: timeline-rail-landed-stage 1500ms 260ms ease-out both;
   }
 
@@ -889,11 +2436,11 @@ body {
      它照样会在 3.6 秒后由脚本摘掉。 */
   @media (prefers-reduced-motion: reduce) {
     .timeline-rail-landed .entry-landing-cover {
-      box-shadow: 0 1.15rem 2.75rem -0.5rem var(--landed-accent, #5BC8E8);
+      box-shadow: 0 0 0 4px var(--landed-accent, var(--era-live));
     }
 
     .timeline-rail-landed.entry-landing-row {
-      background-color: var(--landed-accent-wash, #5BC8E824);
+      background-color: var(--landed-accent-wash, rgb(var(--c-live) / 0.14));
     }
   }
 
@@ -948,11 +2495,11 @@ body {
     0%,
     100% {
       opacity: 1;
-      box-shadow: 0 0 0 0 rgba(255, 107, 117, 0.35);
+      box-shadow: 0 0 0 0 rgb(var(--c-douyin) / 0.4);
     }
     50% {
       opacity: 0.55;
-      box-shadow: 0 0 0 6px rgba(255, 107, 117, 0);
+      box-shadow: 0 0 0 6px rgb(var(--c-douyin) / 0);
     }
   }
 
@@ -1002,13 +2549,9 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
+  /* 指到哪扇窗，哪扇窗亮：只提亮，不抬起。 */
   .ui-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
-  }
-
-  .ui-press:hover {
-    transform: translateY(-1px);
+    background-color: rgb(var(--c-raised));
   }
 }
 
@@ -1082,14 +2625,6 @@ button:not(:disabled):active,
      自动回填空隙，不然大格子后面小格子按到达顺序排，容易空出难看的洞。 */
   grid-auto-flow: dense;
   gap: 0.625rem;
-}
-
-/* 时期色以 CSS 变量透出，供内联样式取用（时期分界由数据推导，不写死年份）。 */
-:root {
-  --era-video: #e0a244;
-  --era-live: #5bc8e8;
-  /* 年份未定：中性灰。给它一个时期色等于替它认领了一个时期。 */
-  --era-unknown: #7c8296;
 }
 
 /* 画廊「拼图」入口（components/mosaic/MosaicEntryIcon，在版本标签行的最右端，不写字）：

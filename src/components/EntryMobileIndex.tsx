@@ -149,11 +149,11 @@ export function EntryMobileIndex({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-label={`按年月查找，当前 ${active.year} 年 ${active.month} 月`}
-        className={`ui-press fixed bottom-5 left-1/2 z-40 flex h-11 max-w-[calc(100vw-8.5rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-line/80 bg-surface/90 px-4 text-meta text-ink shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur transition-[opacity,transform] duration-300 md:hidden ${
+        className={`ui-press fixed bottom-5 left-1/2 z-40 flex h-11 max-w-[calc(100vw-8.5rem)] -translate-x-1/2 items-center gap-2 rounded-control border border-line/80 bg-surface px-4 text-meta text-ink shadow-hard transition-[opacity,transform] duration-300 md:hidden ${
           inView && !open ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
         }`}
       >
-        <span aria-hidden className="h-2 w-2 shrink-0 rounded-full" style={{ background: color }} />
+        <span aria-hidden className="h-2.5 w-2 shrink-0 rounded-lamp" style={{ background: color }} />
         <span className="truncate font-mono tnum">
           {active.year}.{String(active.month).padStart(2, '0')}
         </span>
@@ -163,8 +163,8 @@ export function EntryMobileIndex({
 
       {open && (
         <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="按年月查找">
-          <button type="button" aria-label="关闭" onClick={() => setOpen(false)} className="ui-backdrop-in absolute inset-0 bg-base/80 backdrop-blur-sm" />
-          <div className="ui-sheet-in absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto overscroll-contain rounded-t-xl border-t border-line bg-surface px-5 pb-8 pt-4 shadow-[0_-20px_70px_rgba(0,0,0,0.3)]">
+          <button type="button" aria-label="关闭" onClick={() => setOpen(false)} className="ui-backdrop-in absolute inset-0 bg-base" />
+          <div className="ui-sheet-in absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto overscroll-contain rounded-t-xl border-t border-line bg-surface px-5 pb-8 pt-4 shadow-hard">
             <div className="sticky -top-4 z-10 -mx-5 mb-2 flex items-center justify-between border-b border-line bg-surface px-5 pb-3 pt-1">
               <div>
                 <p className="text-sm font-medium text-ink">按年月找</p>
@@ -192,7 +192,7 @@ export function EntryMobileIndex({
                           onClick={() => jump(group)}
                           aria-current={selected ? 'true' : undefined}
                           className={`ui-press flex min-h-12 flex-col items-center justify-center rounded-lg border px-1 py-1.5 tnum transition-colors ${
-                            selected ? 'bg-raised/80 text-ink' : 'border-line bg-base/40 text-muted'
+                            selected ? 'bg-raised text-ink' : 'border-line bg-base/40 text-muted'
                           }`}
                           style={selected ? { borderColor: color } : undefined}
                         >

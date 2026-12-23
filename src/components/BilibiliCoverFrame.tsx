@@ -31,7 +31,7 @@ export function BilibiliCoverFrame({
       src={remoteCover ?? fallbackSrc}
       alt={alt}
       className={className}
-      fallback={<span className="text-meta tracking-widest text-faint">正在读取 B 站封面</span>}
+      fallback={<span className="text-meta text-faint">正在读取 B 站封面</span>}
     />
   )
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { tone } from '@/lib/tone'
 import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import { EntryArchiveCover } from './EntryArchiveCover'
@@ -21,7 +22,7 @@ import { ShareMomentButton } from './ShareMomentButton'
 import { chapterAnchors, clockSeconds, sourceAnchors } from '@/lib/share-moment'
 import { groupSources } from '@/lib/source-groups'
 import { SourceVersions } from './SourceVersions'
-import { eraColors, palette } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 /**
  * 投票校准只在读者展开某一条之后才会出现（EntryDetailBody 本身就是展开后才挂载），
@@ -146,7 +147,7 @@ function AvailableEntryDetailBody({ entry }: { entry: TimelineEntry }) {
           )}
 
           <div className="mt-2 hidden flex-wrap gap-x-2.5 gap-y-1 text-meta text-faint tnum sm:flex">
-            <span style={{ color: platform?.color }}>{platform?.name ?? entry.platform}</span>
+            <span style={{ color: platform && tone(platform.color) }}>{platform?.name ?? entry.platform}</span>
             <span>{entry.date}{entry.time ? ` ${entry.time}` : ''}</span>
             <span>{formatDuration(entry.duration_min)}</span>
           </div>
@@ -217,13 +218,13 @@ function AvailableEntryDetailBody({ entry }: { entry: TimelineEntry }) {
                     onClick={() => setSourceIndex(index)}
                     aria-pressed={active}
                     title={`切换到${groupName}`}
-                    className={`ui-press group/source flex min-h-11 min-w-0 w-full items-center justify-between gap-3 overflow-hidden rounded-xl border px-3 py-2 text-left text-control transition-colors sm:min-h-14 sm:py-2.5 ${active ? 'border-live/55 bg-live/10 text-ink shadow-[0_8px_24px_rgba(91,200,232,.06)]' : 'border-line bg-base/35 text-muted hover:border-muted hover:text-ink'}`}
+                    className={`ui-press group/source flex min-h-11 min-w-0 w-full items-center justify-between gap-3 overflow-hidden rounded-xl border px-3 py-2 text-left text-control transition-colors sm:min-h-14 sm:py-2.5 ${active ? 'border-live/55 bg-live/10 text-ink' : 'border-line bg-base/35 text-muted hover:border-muted hover:text-ink'}`}
                   >
                     <span className="min-w-0">
                       <span className="font-medium" style={{ color: sourceMeta?.color }}>{groupName}</span>
                       <span className="ml-2 text-faint">{sourceMeta?.name ?? '来源'} · {SOURCE_KIND_LABEL[source.kind] ?? source.kind}</span>
                       {source.accountName && <span className="ml-2 text-faint">{source.accountName}</span>}
-                      {(source.parts ?? source.partDetails?.length) && <span className="ml-2 rounded-full border border-line px-1.5 py-0.5 font-mono text-meta text-live">{source.parts ?? source.partDetails?.length}P</span>}
+                      {(source.parts ?? source.partDetails?.length) && <span className="ml-2 rounded-control border border-line px-1.5 py-0.5 font-mono text-meta text-live">{source.parts ?? source.partDetails?.length}P</span>}
                       {sourceCaption(source, entry.title) && (
                         <span className="mt-0.5 block truncate text-meta text-faint">{sourceCaption(source, entry.title)}</span>
                       )}
@@ -278,7 +279,7 @@ function SelectedSourceParts({ source }: { source: TimelineSource | undefined })
     <section className="ui-content-swap mt-3 rounded-xl border border-line bg-base/30 p-2.5" aria-label="当前来源的分 P">
       <div className="flex flex-wrap items-end justify-between gap-2 px-1 pb-2">
         <div>
-          <p className="text-meta uppercase tracking-[0.16em] text-live"><SiteText id="entry-detail-parts-title" /></p>
+          <p className="text-meta text-live"><SiteText id="entry-detail-parts-title" /></p>
           <p className="mt-1 hidden text-meta leading-relaxed text-faint sm:block"><SiteText id="entry-detail-parts-hint" /></p>
         </div>
         <span className="font-mono text-meta text-faint tnum">{source.partDetails.length}P</span>
@@ -345,7 +346,7 @@ function ReviewedChapters({ entry }: { entry: TimelineEntry }) {
   return (
     <section className="rounded-xl border border-line bg-base/30 p-3 sm:p-4" aria-label="游戏章节">
       <div className="border-b border-line pb-3">
-        <p className="text-meta uppercase tracking-[0.16em] text-live"><SiteText id="entry-detail-game-chapters-heading" /></p>
+        <p className="text-meta text-live"><SiteText id="entry-detail-game-chapters-heading" /></p>
         <p className="mt-1 text-meta leading-relaxed text-faint">
           <SiteText id="entry-game-chapters-note" vars={{ platform: platformName }} />
         </p>
@@ -385,7 +386,7 @@ function ReviewedChapters({ entry }: { entry: TimelineEntry }) {
               <div className="flex shrink-0 items-center gap-2">
                 <ShareMomentButton entryId={entry.id} anchor={anchors[chapterIndex]} kind="segment" />
                 {jump && (
-                  <a href={jump} target="_blank" rel="noopener noreferrer" className="ui-press inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-live/40 px-3 py-1.5 text-meta text-live hover:bg-live/10">
+                  <a href={jump} target="_blank" rel="noopener noreferrer" className="ui-press inline-flex min-h-11 shrink-0 items-center justify-center rounded-control border border-live/40 px-3 py-1.5 text-meta text-live hover:bg-live/10">
                     {jumpLabel} ↗
                   </a>
                 )}
@@ -435,9 +436,8 @@ function EntryCover({
       ) : (
         <EntryArchiveCover entry={entry} size="detail" />
       )}
-      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-50 transition-opacity duration-300 group-hover/cover:opacity-80" />
       {destination && (
-        <span className="absolute bottom-3 right-3 rounded-full border border-white/20 bg-black/55 px-2.5 py-1 text-meta text-white backdrop-blur-sm">
+        <span className="absolute bottom-3 right-3 rounded-control bg-base px-2.5 py-1 text-meta text-ink">
           打开主来源 ↗
         </span>
       )}
@@ -461,11 +461,11 @@ export function SegmentBar({ entry }: { entry: TimelineEntry }) {
     return <p className="text-meta text-faint"><SiteText id="entry-detail-segments-empty" /></p>
   }
   const isContentTimeline = entry.bands.some((band) => band.game)
-  const fallbackColors = [eraColors.live, palette.today, eraColors.video, '#9B8AFB', '#72C7A5']
+  const fallbackColors = [eraTone.live, eraTone.today, eraTone.video, 'var(--tone-violet)', 'var(--tone-mint)']
   const colorFor = (game: string | null, index: number) => game ? gameColor(game) : fallbackColors[index % fallbackColors.length]
   return (
     <div>
-      <div className="group/segments flex h-2 w-full overflow-hidden rounded-full bg-raised">
+      <div className="group/segments flex h-2 w-full overflow-hidden rounded-lamp bg-raised">
         {entry.bands.map((b, i) => (
           <span
             key={i}

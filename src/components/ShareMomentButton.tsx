@@ -50,7 +50,7 @@ export function ShareMomentButton({
         aria-label={label}
         title={label}
         data-share-anchor={anchor}
-        className={`ui-press tap-area relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-[opacity,color] focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/row:opacity-100 [@media(hover:hover)]:group-focus-within/row:opacity-100 ${
+        className={`ui-press tap-area relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control transition-[opacity,color] focus-visible:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/row:opacity-100 [@media(hover:hover)]:group-focus-within/row:opacity-100 ${
           copied ? 'text-live [@media(hover:hover)]:opacity-100' : 'text-faint/70 hover:text-live'
         }`}
       >

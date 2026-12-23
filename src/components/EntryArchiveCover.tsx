@@ -1,5 +1,6 @@
 'use client'
 
+import { tone } from '@/lib/tone'
 import { actColorForDate } from '@/lib/narrative'
 import { useSiteTexts } from './LiveContentProvider'
 
@@ -22,7 +23,7 @@ export type ArchiveCoverEntry = {
  */
 export function EntryArchiveCover({ entry, size = 'grid' }: { entry: ArchiveCoverEntry; size?: 'grid' | 'detail' }) {
   const t = useSiteTexts()
-  const color = actColorForDate(entry.date)
+  const color = tone(actColorForDate(entry.date))
   const heading = entry.games.length > 0 ? entry.games.map((game) => game.name).join(' · ') : entry.title
   const reason =
     entry.sourceCount === 0
@@ -32,18 +33,12 @@ export function EntryArchiveCover({ entry, size = 'grid' }: { entry: ArchiveCove
         : t('entry-cover-missing')
 
   return (
-    <span
-      className="relative flex h-full w-full flex-col items-center justify-center px-4"
-      style={{ background: `linear-gradient(180deg, ${color}24, transparent 60%)` }}
-    >
-      <span
-        aria-hidden
-        className="absolute inset-0 opacity-[0.06]"
-        style={{ backgroundImage: `radial-gradient(circle, ${color} 1px, transparent 1px)`, backgroundSize: '14px 14px' }}
-      />
+    <span className="relative flex h-full w-full flex-col items-center justify-center bg-raised px-4">
+      {/* 没有封面的一场：一台没插卡的屏幕，底边用那段时期的颜色。 */}
+      <span aria-hidden className="absolute inset-x-0 bottom-0 h-1.5" style={{ background: color }} />
       {/* 网格卡片下方已经写着日期，左上角还要留给来源数角标；只在详情里写日期。 */}
       {size === 'detail' && (
-        <span className="absolute left-3 top-3 font-mono text-meta tracking-[0.12em] tnum" style={{ color }}>
+        <span className="absolute left-3 top-3 font-mono text-meta tnum" style={{ color }}>
           {entry.date}
         </span>
       )}
@@ -52,7 +47,7 @@ export function EntryArchiveCover({ entry, size = 'grid' }: { entry: ArchiveCove
       >
         {heading}
       </span>
-      <span className="relative mt-2 rounded-full border border-line/80 bg-base/60 px-2 py-0.5 text-[11px] text-faint">
+      <span className="relative mt-2 bg-base px-2 py-0.5 text-[11px] text-muted">
         {reason}
       </span>
     </span>

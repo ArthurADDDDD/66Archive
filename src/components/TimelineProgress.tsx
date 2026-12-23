@@ -38,7 +38,7 @@ export function TimelineProgress() {
     <div
       ref={ref}
       aria-hidden
-      className="ui-progress-bar fixed left-0 top-0 z-50 h-[3px] w-full origin-left bg-gradient-to-r from-video via-live to-today"
+      className="ui-progress-bar fixed left-0 top-0 z-50 h-[3px] w-full origin-left bg-lamp"
       style={{ transform: 'scaleX(0)' }}
     />
   )

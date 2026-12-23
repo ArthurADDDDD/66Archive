@@ -1,0 +1,164 @@
+import { eraColors } from '@/config/site'
+import type { SpriteName } from './pixel-art'
+import type { WalkArtName } from './walk-art'
+
+/**
+ * 首页那条路上能玩的部分：谁站在哪、走到了说什么、跳一下会掉出什么。
+ * 台词只用直播里真说过的，或者已经成了梗的；没有出处的话不替他们编，只冒一个小表情。
+ */
+
+/**
+ * 半路上加入的家人：没走到之前在自己的位置上等，她走到 `join` 就跟上来，从此一直跟着，往回走也跟着。
+ * `spot`、`join` 相对那一站，`lift` 是离地几格。壮壮在枫树下等着组队，最后四个人一起走到头。
+ */
+export const FAMILY: readonly { who: SpriteName; stop: string; spot: number; lift: number; join: number }[] = [
+  { who: 'paopao', stop: 'double-mode', spot: 30, lift: 0, join: -14 },
+  { who: 'duoduo', stop: 'duoduo-lail', spot: 27.5, lift: 11, join: -14 },
+  { who: 'zhuang', stop: 'back-maple', spot: 76, lift: 0, join: 58 },
+]
+
+/** 陪她走一段的人：在 `spot` 等着，她走过去就跟上来（往回走也跟着），一直送到 `until` 才留下（相对那一站）。 */
+export const ESCORTS: readonly { who: SpriteName; stop: string; spot: number; until: number }[] = [
+  { who: 'zhuangGrey', stop: 'zhushi-ji', spot: 17, until: 226 },
+]
+
+/** 路上才会遇见的人：她往前走过 `appear` 才出来，走到跟前碰上了才开口（台词在 LINES 里按人名找）。 */
+export const MEETS: readonly { who: SpriteName; stop: string; spot: number; appear: number }[] = [
+  { who: 'doctor', stop: 'zhushi-ji', spot: 242, appear: 140 },
+]
+
+/** 有些站后面的路要长一点。单位是格。带着疼得走不动的壮壮，到大夫跟前要三四秒。 */
+export const EXTRA_ROAD: Record<string, number> = { 'zhushi-ji': 184 }
+
+/**
+ * 加长的那段路上摆什么（`spot` 相对那一站）。《结石记》里跑了两家：先去急诊，碎石机坏了，再转去碎石中心，大夫在第二家。
+ * `sign` 是写在上面的字，SITE_COPY.texts 的 id；`dx`、`dy` 从这件东西的左上角算。
+ */
+export const ROADSIDE: Record<string, readonly { art: WalkArtName; spot: number; signs?: readonly { text: string; dx: number; dy: number; color: string }[] }[]> = {
+  'zhushi-ji': [
+    { art: 'grass', spot: 50 },
+    { art: 'hospital', spot: 58, signs: [{ text: 'home-walk-hospital', dx: 23, dy: 0, color: '#ff6b6b' }, { text: 'home-walk-emergency', dx: 84, dy: 28, color: '#fff6e6' }] },
+    { art: 'ambulance', spot: 64 },
+    { art: 'lamp', spot: 179 },
+    { art: 'grass', spot: 190 },
+    { art: 'stoneCenter', spot: 201, signs: [{ text: 'home-walk-stone-center', dx: 7, dy: 0, color: '#ffc22e' }] },
+    { art: 'waterDesk', spot: 251 },
+  ],
+}
+
+/** 路边的史莱姆，点一下会蹦。`spot` 相对那一站，都放在两站之间空着的地方。 */
+export const SLIMES: Record<string, { art: Extract<WalkArtName, `slime${string}`>; spot: number }> = {
+  'door-156277': { art: 'slimeBlue', spot: 57 },
+  'darksouls-3': { art: 'slimeTower', spot: 55 },
+  shishizi: { art: 'slimePlush', spot: 52 },
+  'see-you-around': { art: 'slimeAsleep', spot: 57 },
+  'back-again': { art: 'slimeCoral', spot: 57 },
+}
+
+/**
+ * 每一站的招牌。字都出自大事件那张卡的原文；门牌上本来就写着房间号的、花门上挂着 2P 的，不再另挂一块。
+ * `x` 是字的正中，`y` 是牌子顶边，都从那件东西的左上角算，负数是高过它。`on`：字直接写在它身上，不另立牌子。
+ */
+export const SIGNS: Partial<Record<WalkArtName, { text: string; x: number; y: number; on?: string }>> = {
+  desk: { text: 'home-walk-sign-desk', x: 19.5, y: -10 },
+  dune: { text: 'home-walk-sign-dune', x: 26, y: -9 },
+  mailbox: { text: 'home-walk-sign-mailbox', x: 11, y: -8 },
+  bonfire: { text: 'home-walk-sign-bonfire', x: 12, y: -11 },
+  birthday: { text: 'home-walk-sign-birthday', x: 13, y: -8 },
+  castle: { text: 'home-walk-sign-castle', x: 24, y: 19 },
+  clinic: { text: 'home-walk-sign-clinic', x: 27, y: 15.5, on: '#fff6e6' },
+  lion: { text: 'home-walk-sign-lion', x: 12, y: 28.5, on: eraColors.video },
+  car: { text: 'home-walk-sign-car', x: 19, y: -10 },
+  doorAgain: { text: 'home-walk-sign-again', x: 15, y: 0.5, on: eraColors.douyin },
+  pram: { text: 'home-walk-sign-pram', x: 14, y: -11 },
+  maple: { text: 'home-walk-sign-maple', x: 23.5, y: 29 },
+}
+
+/** 脚下写的名字，SITE_COPY.texts 的 id；她自己的用站点配置里的名字。 */
+export const NAMES: Partial<Record<SpriteName, string>> = {
+  paopao: 'home-walk-name-paopao',
+  duoduo: 'home-walk-name-duoduo',
+  zhuang: 'home-walk-name-zhuang',
+  zhuangGrey: 'home-walk-name-zhuang',
+  doctor: 'home-walk-name-doctor',
+}
+
+/**
+ * 直播里的原声：科目二那句是考完当天喊的，壮壮和大夫的几句出自《结石记》那一场，炮炮那句是他自己直播时说的。
+ * 出处：BV1hg4y1q7Rm 0:10、BV1PW411x7Td 1:36 与 26:42、BV1RA4f6bEyT 0:51。`ms` 是这一段的长度。
+ */
+const VOICES = {
+  kemu: { src: '/audio/voice-kemu.mp3', ms: 2400 },
+  brother: { src: '/audio/voice-brother.mp3', ms: 1500 },
+  hold: { src: '/audio/voice-doctor-1.mp3', ms: 1950 },
+  stone: { src: '/audio/voice-doctor-2.mp3', ms: 2980 },
+  honest: { src: '/audio/voice-paopao.mp3', ms: 820 },
+} as const
+
+export const VOICE_FILES: readonly string[] = Object.values(VOICES).map((voice) => voice.src)
+
+export type WalkLine = { who: SpriteName; text?: string; mark?: string; voice?: { src: string; ms: number } }
+
+/** `text` 是 SITE_COPY.texts 的 id（后台可以改），`mark` 是不用文字的小表情；带 `voice` 的，字要和声音里说的一样。
+    键是某一站的 id，或者 MEETS 里那个人的名字。 */
+export const LINES: Record<string, readonly WalkLine[]> = {
+  'zhushi-ji': [{ who: 'zhuangGrey', text: 'home-walk-say-pain', voice: VOICES.brother }],
+  doctor: [
+    { who: 'doctor', text: 'home-walk-say-doctor', voice: VOICES.hold },
+    { who: 'doctor', text: 'home-walk-say-stone', voice: VOICES.stone },
+  ],
+  'kemu-2': [{ who: 'nvliu', text: 'home-walk-say-kemu', voice: VOICES.kemu }],
+  'double-mode': [{ who: 'paopao', text: 'home-walk-say-honest', voice: VOICES.honest }],
+  'see-you-around': [{ who: 'nvliu', text: 'home-walk-say-bye' }],
+  'duoduo-lail': [{ who: 'duoduo', mark: '♥' }],
+}
+
+/** 有原声的那几处：走到跟前要停下来，点一下才说，听完才能接着走。 */
+export const hasVoice = (key: string): boolean => (LINES[key] ?? []).some((line) => line.voice)
+
+/** 《结石记》：大夫让他憋住了跳。大夫开口以后才算数，她跳一下他跟着跳一下，跳够三下石头才掉出来。 */
+export const STONE_STOP = 'zhushi-ji'
+export const STONE_DOCTOR = 'doctor'
+export const STONE_JUMPS = 3
+
+const COLORS: Record<string, string> = {
+  w: '#fff6e6', y: '#ffc22e', o: '#ff8a3c', r: '#ff6b6b', d: '#c23a3a', p: '#ff8fb0', g: '#5fae7d', G: '#3f8a63',
+  b: '#6cc7e8', B: '#3f8fc4', s: '#a9b1c9', S: '#6f7799', n: '#7a5230', k: '#241d33',
+}
+
+/** 每一站跳出来的东西，8×8。 */
+export const FINDS: Record<Exclude<WalkArtName, 'sign' | 'hospital' | 'ambulance' | 'stoneCenter' | 'waterDesk' | 'lamp' | 'lampDark' | 'tree' | 'grass' | 'timeDesk' | 'timeDeskOpen' | `slime${string}`>, readonly string[]> = {
+  // 一盘录好的带子
+  desk: ['........', 'BBBBBBBB', 'BwwwwwwB', 'BwkwwkwB', 'BwwwwwwB', 'BBssssBB', 'BsssssSB', '........'],
+  // 《风之旅人》的红围巾
+  dune: ['.rrrr...', 'rrrrrr..', 'rryyrr..', '.rrrrr..', '...rrrr.', '...rrrrr', '....r.rr', '....y..y'],
+  // 156277 的钥匙
+  door: ['..yyy...', '.y...y..', '.y...y..', '..yyy...', '...y....', '...y....', '...yyy..', '...yy...'],
+  // 心灵砒霜的信
+  mailbox: ['........', 'wwwwwwww', 'wswwwwsw', 'wwswwsww', 'wwwrrwww', 'wwwrrwww', 'wwwwwwww', '........'],
+  // 传火
+  bonfire: ['...o....', '...oo...', '.o.oo...', '.ooyoo..', '.oyyyoo.', 'ooywyyo.', '.oywwyo.', '..oyyo..'],
+  // 生日那晚的红纸皇冠
+  birthday: ['........', 'r..rr..r', 'r..rr..r', 'rr.rr.rr', 'rrrrrrrr', 'ryrryrrr', 'rrrrrrrr', 'dddddddd'],
+  // 大周的旗
+  castle: ['w.......', 'wrrrrrr.', 'wryryrr.', 'wryyyrr.', 'wrrrrrr.', 'w.......', 'w.......', 'w.......'],
+  // 那颗石头
+  clinic: ['........', '..ssss..', '.swssss.', '.ssssSs.', 'sssssSSs', 'sSsssSSs', '.sSSSSs.', '..ssss..'],
+  // 石狮子脚下的绣球
+  lion: ['..yyyy..', '.yryyry.', 'yyrrrryy', 'yrryyrry', 'yrryyrry', 'yyrrrryy', '.yryyry.', '..yyyy..'],
+  // 科目二，一百分
+  car: ['wwwwwwww', 'wwwwwwww', 'wrwrwrww', 'wrwrwrrw', 'wrwrwrww', 'wwwwwwww', 'wrrrrrww', 'wwwwwwww'],
+  arch: ['.rr..rr.', 'rwrrrrrr', 'rrrrrrrr', 'rrrrrrrr', '.rrrrrr.', '..rrrr..', '...rr...', '........'],
+  // 熄灯那晚的月亮
+  doorDark: ['..yyy...', '.yyy....', 'yyy.....', 'yyy.....', 'yyy.....', 'yyyy...y', '.yyyyyy.', '..yyyy..'],
+  // 又亮起来的灯
+  doorAgain: ['..yyyy..', '.yywwyy.', '.ywwwyy.', '.yywyyy.', '..yyyy..', '...ss...', '...SS...', '...ss...'],
+  // 朵朵的花
+  pram: ['..pp....', '.pppp.pp', '.ppyyppp', 'ppyyyypp', 'pppyypp.', 'pp.pppp.', '...gpp..', '...g....'],
+  maple: ['...o....', '.o.o.o..', '.ooooo..', 'oooroooo', '.oorooo.', '..ooroo.', '...oro..', '....r...'],
+}
+
+export type WalkFind = keyof typeof FINDS
+
+export const findColor = (cell: string): string | undefined => COLORS[cell]
+export const isFind = (name: WalkArtName): name is WalkFind => name in FINDS

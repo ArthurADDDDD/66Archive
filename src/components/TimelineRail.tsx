@@ -303,34 +303,31 @@ export function TimelineRail({
         <span aria-hidden className="timeline-rail__edge absolute inset-y-0 right-0 w-full" />
         {marks.map((mark, index) => {
           const top = marks.length > 1 ? (index / (marks.length - 1)) * 100 : 0
-          const active = index === activeIndex
           return (
             <span
               key={mark.id}
               ref={(element) => { markRefs.current[index] = element }}
               aria-hidden
-              className={`timeline-rail__mark absolute right-[clamp(0.5rem,1vw,1.25rem)] rounded-full ${WEIGHT_CLASS[mark.weight ?? 'minor']}`}
+              className={`timeline-rail__mark absolute right-[clamp(0.5rem,1vw,1.25rem)] rounded-control ${WEIGHT_CLASS[mark.weight ?? 'minor']}`}
               style={{
                 top: `${top}%`,
                 background: mark.color,
-                boxShadow: active ? `0 0 0.9rem ${mark.color}88` : undefined,
               }}
             />
           )
         })}
         <span
           aria-hidden
-          className="timeline-rail__cursor absolute right-[clamp(0.5rem,1vw,1.25rem)] rounded-full"
+          className="timeline-rail__cursor absolute right-[clamp(0.5rem,1vw,1.25rem)] rounded-control"
           style={{
             top: `${marks.length > 1 ? (activeIndex / (marks.length - 1)) * 100 : 0}%`,
             background: marks[activeIndex]?.color,
-            boxShadow: `0 0 1rem ${marks[activeIndex]?.color}99`,
           }}
         />
 
         {previewPct != null && previewMark && (
           <div
-            className="pointer-events-none absolute right-[calc(100%-0.4rem)] w-[clamp(15rem,22vw,21rem)] -translate-y-1/2 overflow-hidden rounded-xl border border-line/80 bg-surface/95 text-left shadow-[0_1rem_3rem_rgba(0,0,0,0.36)] backdrop-blur-xl"
+            className="pointer-events-none absolute right-[calc(100%-0.4rem)] w-[clamp(15rem,22vw,21rem)] -translate-y-1/2 overflow-hidden border border-line bg-surface text-left shadow-hard"
             style={{ top: `${previewPct * 100}%` }}
           >
             {previewMark.cover ? (
@@ -343,19 +340,18 @@ export function TimelineRail({
                 widths={PREVIEW_COVER_WIDTHS}
                 sizes="clamp(15rem, 22vw, 21rem)"
               >
-                <span aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-base/95 to-transparent" />
-                <span className="absolute inset-x-3 bottom-3">
+                <span className="absolute inset-x-0 bottom-0 bg-base px-3 py-2.5">
                   <span className="flex flex-wrap items-center gap-1.5">
-                    <span className="inline-flex rounded-full bg-base/75 px-2 py-0.5 font-mono text-meta backdrop-blur tnum" style={{ color: previewMark.color }}>
+                    <span className="inline-flex rounded-control bg-base px-2 py-0.5 font-mono text-meta tnum" style={{ color: previewMark.color }}>
                       {previewMark.meta}
                     </span>
                     {previewMark.badge && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-base/75 px-2 py-0.5 text-[10px] tracking-[0.12em] text-white/90 backdrop-blur">
+                      <span className="inline-flex items-center gap-1 rounded-control bg-raised px-2 py-0.5 text-[0.6875rem] text-ink">
                         <span aria-hidden className="h-1 w-1 rotate-45 bg-current" />{previewMark.badge}
                       </span>
                     )}
                   </span>
-                  <span className="mt-1.5 block text-control font-medium leading-snug text-white">{previewMark.title}</span>
+                  <span className="mt-1.5 block text-control font-medium leading-snug text-ink">{previewMark.title}</span>
                 </span>
               </MediaFrame>
             ) : (
@@ -363,7 +359,7 @@ export function TimelineRail({
                 <span className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-meta tnum" style={{ color: previewMark.color }}>{previewMark.meta}</span>
                   {previewMark.badge && (
-                    <span className="inline-flex items-center gap-1 text-[10px] tracking-[0.12em]" style={{ color: previewMark.color }}>
+                    <span className="inline-flex items-center gap-1 text-[10px]" style={{ color: previewMark.color }}>
                       <span aria-hidden className="h-1 w-1 rotate-45 bg-current" />{previewMark.badge}
                     </span>
                   )}

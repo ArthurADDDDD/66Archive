@@ -123,7 +123,7 @@ export function MosaicView({
         data-show="false"
         data-side="above"
         style={{ display: 'none' }}
-        className="group/card pointer-events-none fixed left-0 top-0 z-50 w-max gap-3 rounded-xl border border-line bg-surface p-3 opacity-0 shadow-[0_18px_55px_rgba(0,0,0,0.35)] data-[show=true]:opacity-100"
+        className="group/card pointer-events-none fixed left-0 top-0 z-50 w-max gap-3 rounded-xl border border-line bg-surface p-3 opacity-0 shadow-hard data-[show=true]:opacity-100"
       >
         {/* 框的宽高由引擎按图片比例写入；占位方块与图片都按「盖满」裁切，不会被拉伸 */}
         <div ref={cardBoxRef} className="relative shrink-0 overflow-hidden rounded-lg bg-raised">
@@ -160,7 +160,7 @@ export function MosaicView({
       <div
         ref={fpsRef}
         style={{ display: 'none' }}
-        className="fixed bottom-4 left-4 z-50 rounded-full border border-line/80 bg-surface/90 px-3 py-1 font-mono text-meta text-muted"
+        className="fixed bottom-4 left-4 z-50 rounded-control border border-line/80 bg-surface px-3 py-1 font-mono text-meta text-muted"
       />
     </>
   )

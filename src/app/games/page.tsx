@@ -11,7 +11,7 @@ import { SiteFooter } from '@/components/primitives'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
 import { LIBRARY_COLUMNS, type LibraryColumns, type LibraryGame } from '@/lib/games'
 import { allGameIds, getGameProfile } from '@/lib/narrative'
-import { LivePageHeading } from '@/components/LiveSection'
+import { LiveRoomHeader } from '@/components/LiveSection'
 
 /** 标题、简介、canonical 与社交卡片都由 `pageMetadata()` 一次给齐（见该文件注释）。 */
 export const metadata: Metadata = pageMetadata({
@@ -76,8 +76,8 @@ export default async function GamesPage() {
         </header>
 
         <section className="site-container-wide px-page pb-8 pt-10 sm:pt-14">
-          <LivePageHeading pageId="games" titleClassName="text-h1 font-semibold" />
-          <p className="measure-body mt-5 text-body text-muted">
+          <LiveRoomHeader pageId="games">
+          <p className="text-body text-muted">
             {/* 日期一律包成不换行：`2010-07-11` 里的连字符是浏览器的断行点，
                 正文折到这里会把日期折成「2010-」+「07-11」两行。 */}
             {/* 「档案收录至 <日期>」是补档进度，读者用不上；跨度那句是真事实，留着。 */}
@@ -97,6 +97,7 @@ export default async function GamesPage() {
               </>
             )}
           </p>
+          </LiveRoomHeader>
         </section>
 
         <section className="site-container-wide px-page pb-20">

@@ -86,9 +86,9 @@ export default function LiveAlertDialog({ onClose, testCode, onTestCode }: { onC
       const rect = event.currentTarget.getBoundingClientRect()
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) onClose()
     } }}
-    className="m-auto max-h-[calc(100dvh-2rem)] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto rounded-[1.75rem] border border-line bg-base p-0 text-ink shadow-[0_30px_100px_rgba(0,0,0,0.5)] backdrop:bg-black/65 backdrop:backdrop-blur-sm">
+    className="m-auto max-h-[calc(100dvh-2rem)] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-line bg-base p-0 text-ink shadow-hard backdrop:bg-black/65 backdrop:">
     <div className="relative p-5 sm:p-7">
-      <button type="button" onClick={onClose} aria-label="关闭开播提醒" className="absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
+      <button type="button" onClick={onClose} aria-label="关闭开播提醒" className="absolute right-2.5 top-2.5 flex h-11 w-11 items-center justify-center rounded-control text-muted hover:bg-surface hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-live">
         <span aria-hidden="true" className="text-h3">×</span>
       </button>
       <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-live/25 bg-live/10 text-live"><Bell className="h-5 w-5" /></div>
@@ -102,13 +102,13 @@ export default function LiveAlertDialog({ onClose, testCode, onTestCode }: { onC
         className="mt-4 grid grid-cols-2 gap-1 rounded-2xl border border-line/80 bg-surface/60 p-1">
         <button ref={emailTab} id={`${id}-email-tab`} type="button" role="tab" aria-selected={activeTab === 'email'} aria-controls={`${id}-email-panel`}
           tabIndex={activeTab === 'email' ? 0 : -1} onClick={() => chooseTab('email')}
-          className={`ui-press flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 text-control font-medium transition-colors ${activeTab === 'email' ? 'bg-live/10 text-ink shadow-[inset_0_0_0_1px_rgba(91,200,232,0.42)]' : 'text-muted hover:bg-raised/60 hover:text-ink'}`}>
+          className={`ui-press flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 text-control font-medium transition-colors ${activeTab === 'email' ? 'bg-live/10 text-ink shadow-[inset_0_0_0_1px_rgb(var(--c-live)/0.42)]' : 'text-muted hover:bg-raised/60 hover:text-ink'}`}>
           <span className="truncate">邮件提醒</span>
           {emailStatus && <span className="shrink-0 text-[0.6875rem] font-normal leading-none text-live">{emailStatus}</span>}
         </button>
         <button ref={pushTab} id={`${id}-push-tab`} type="button" role="tab" aria-selected={activeTab === 'push'} aria-controls={pushReady ? `${id}-push-panel` : undefined}
           tabIndex={activeTab === 'push' ? 0 : -1} onClick={() => chooseTab('push')} disabled={!pushReady}
-          className={`ui-press flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 text-control font-medium transition-colors disabled:cursor-wait ${activeTab === 'push' ? 'bg-live/10 text-ink shadow-[inset_0_0_0_1px_rgba(91,200,232,0.42)]' : 'text-muted hover:bg-raised/60 hover:text-ink'}`}>
+          className={`ui-press flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl px-2 text-control font-medium transition-colors disabled:cursor-wait ${activeTab === 'push' ? 'bg-live/10 text-ink shadow-[inset_0_0_0_1px_rgb(var(--c-live)/0.42)]' : 'text-muted hover:bg-raised/60 hover:text-ink'}`}>
           <span className="truncate">浏览器通知</span>
           {pushStatus && <span className="shrink-0 text-[0.6875rem] font-normal leading-none text-live">{pushStatus}</span>}
         </button>
@@ -117,8 +117,8 @@ export default function LiveAlertDialog({ onClose, testCode, onTestCode }: { onC
       <div role={showTabs ? 'tabpanel' : undefined} id={`${id}-email-panel`} aria-labelledby={showTabs ? `${id}-email-tab` : undefined}
         hidden={activeTab !== 'email'} className="mt-5">
         {mailSent ? <LiveAlertSentNotice email={form.sentTo} onRetry={form.reset}>
-          <button type="button" onClick={onClose} className="ui-press mt-4 min-h-11 w-full rounded-full border border-live/45 bg-live/10 px-5 text-control font-medium text-live hover:border-live/80 hover:bg-live/15">我去邮箱完成确认</button>
-          {pushReady && <button type="button" onClick={() => chooseTab('push')} className="ui-press mt-2 min-h-11 w-full rounded-full border border-line px-5 text-control text-muted hover:border-live/50 hover:text-ink">改用浏览器通知</button>}
+          <button type="button" onClick={onClose} className="ui-press mt-4 min-h-11 w-full rounded-control border border-live/45 bg-live/10 px-5 text-control font-medium text-live hover:border-live/80 hover:bg-live/15">我去邮箱完成确认</button>
+          {pushReady && <button type="button" onClick={() => chooseTab('push')} className="ui-press mt-2 min-h-11 w-full rounded-control border border-line px-5 text-control text-muted hover:border-live/50 hover:text-ink">改用浏览器通知</button>}
         </LiveAlertSentNotice> : <form onSubmit={submit}>
           <div className="rounded-xl border border-live/35 bg-live/5 p-3.5 text-control leading-relaxed">
             <p className="font-semibold text-ink">订阅需要邮件确认，填写邮箱还不算成功</p>
@@ -133,7 +133,7 @@ export default function LiveAlertDialog({ onClose, testCode, onTestCode }: { onC
           <LiveAlertConsent checked={consent} disabled={submitting} onChange={setConsent} className="mt-4" />
           <LiveAlertFormMessages availability={availability} error={error} showChecking className="mt-3" />
           <button type="submit" disabled={availability !== 'ready' || submitting || !consent}
-            className="ui-press mt-4 min-h-12 w-full rounded-full bg-live px-5 py-3 text-control font-semibold text-on-light transition-opacity disabled:cursor-not-allowed disabled:opacity-40">
+            className="ui-press mt-4 min-h-12 w-full rounded-control bg-live px-5 py-3 text-control font-semibold text-on-light transition-opacity disabled:cursor-not-allowed disabled:opacity-40">
             {submitting ? t('site-live-alert-submitting') : availability === 'unavailable' ? '订阅即将开放' : '发送确认邮件（还需确认）'}
           </button>
           <p className="mt-3 text-center text-meta leading-relaxed text-faint">{t('site-live-alert-delay-note')}</p>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSiteTexts } from './LiveContentProvider'
 import { LiveAlertConsent, LiveAlertFormMessages, LiveAlertSentNotice } from './LiveAlertEmailParts'
 import { useLiveAlertEmailSignup } from '@/lib/live-alert-email'
@@ -24,7 +24,9 @@ export function LiveAlertInlineForm({ target, lead, keep, autoFocus = false, col
   className?: string
 }) {
   const t = useSiteTexts()
-  const id = useId()
+  // 每个 target 全站只出现一处，直接拿来当 id。不用 useId：这张表单经 next/dynamic 单独成块，
+  // 服务端与浏览器算出来的 useId 不一样，每次进首页都会报一次水合不一致。
+  const id = target
   const input = useRef<HTMLInputElement>(null)
   const [engaged, setEngaged] = useState(!collapsible)
   const form = useLiveAlertEmailSignup({ keep, onSent: () => trackSiteEvent('nav.click', target) })
@@ -47,7 +49,7 @@ export function LiveAlertInlineForm({ target, lead, keep, autoFocus = false, col
   return (
     <form onSubmit={form.submit} className={className} aria-labelledby={lead ? `${id}-lead` : undefined}>
       {lead && <p id={`${id}-lead`} className="text-control text-muted">{lead}</p>}
-      <div className={`flex flex-col gap-2 sm:flex-row ${lead ? 'mt-2.5' : ''}`}>
+      <div className={`flex gap-3 ${lead ? 'mt-2.5' : ''}`}>
         <label htmlFor={`${id}-email`} className="sr-only">{t('site-live-alert-email-label')}</label>
         <input
           ref={input}
@@ -64,12 +66,12 @@ export function LiveAlertInlineForm({ target, lead, keep, autoFocus = false, col
           onFocus={() => { setEngaged(true); void form.checkAvailability() }}
           onChange={event => { setEngaged(true); form.setEmail(event.target.value) }}
           disabled={form.submitting}
-          className="min-h-11 w-full min-w-0 flex-1 rounded-full border border-line bg-surface/70 px-4 text-control text-ink placeholder:text-faint focus:border-live focus:outline-none focus:ring-2 focus:ring-live/20 disabled:opacity-60"
+          className="min-h-11 w-full min-w-0 flex-1 border border-line bg-surface px-4 text-control text-ink placeholder:text-faint focus:border-ink focus:outline-none disabled:opacity-60"
         />
         <button
           type="submit"
           disabled={form.submitting}
-          className="ui-press min-h-11 shrink-0 rounded-full border border-live/45 bg-live/10 px-5 text-control font-medium text-live transition-colors hover:border-live/80 hover:bg-live/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-live disabled:cursor-wait disabled:opacity-60"
+          className="px-btn px-btn--quiet shrink-0 disabled:cursor-wait disabled:opacity-60"
         >
           {form.submitting ? t('site-live-alert-submitting') : t('site-live-alert-submit')}
         </button>

@@ -1,12 +1,13 @@
 'use client'
 
+import { tint } from '@/lib/tone'
 import { useId, useMemo, useState } from 'react'
 import { filterGameList } from '@/lib/game-list-filter'
 import type { GameAliasMap } from '@/lib/archive-search'
 import { PLATFORM_META } from '@/lib/platforms'
 import { gameColor } from '@/lib/ui'
 import type { Platform } from '@/lib/schema'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 export type Filters = {
   q: string
@@ -54,8 +55,8 @@ export function FilterRail({ filters, set, platformCounts, gameCounts, gameAlias
       <Section label="类型">
         <div className="flex gap-1.5">
           {[
-            { id: 'video', name: '视频', color: eraColors.video },
-            { id: 'live', name: '直播', color: eraColors.live },
+            { id: 'video', name: '视频', color: eraTone.video },
+            { id: 'live', name: '直播', color: eraTone.live },
           ].map((t) => {
             const on = filters.types.includes(t.id)
             return (
@@ -67,9 +68,9 @@ export function FilterRail({ filters, set, platformCounts, gameCounts, gameAlias
                 aria-pressed={on}
                 className="ui-press flex flex-1 items-center justify-center gap-1.5 rounded border py-2.5 text-meta sm:py-1.5"
                 style={{
-                  borderColor: on ? t.color : '#2C3140',
-                  color: on ? t.color : '#9AA0B4',
-                  background: on ? `${t.color}14` : 'transparent',
+                  borderColor: on ? t.color : 'rgb(var(--c-line))',
+                  color: on ? t.color : 'rgb(var(--c-muted))',
+                  background: on ? tint(t.color, 8) : 'transparent',
                 }}
               >
                 <span className="inline-block h-2 w-2 rounded-sm" style={{ background: t.color }} />
@@ -94,9 +95,9 @@ export function FilterRail({ filters, set, platformCounts, gameCounts, gameAlias
                 aria-pressed={on}
                 className="ui-press rounded border px-2 py-2 text-meta tnum sm:py-1"
                 style={{
-                  borderColor: on ? meta?.color : '#2C3140',
-                  color: on ? meta?.color : '#9AA0B4',
-                  background: on ? `${meta?.color}14` : 'transparent',
+                  borderColor: on ? meta?.color : 'rgb(var(--c-line))',
+                  color: on ? meta?.color : 'rgb(var(--c-muted))',
+                  background: on ? tint(meta?.color, 8) : 'transparent',
                 }}
               >
                 {meta?.name ?? p} <span className="opacity-50">{n}</span>
@@ -221,7 +222,7 @@ export function FilterRail({ filters, set, platformCounts, gameCounts, gameAlias
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <h4 className="mb-2 text-meta uppercase tracking-[0.16em] text-faint">{label}</h4>
+      <h4 className="mb-2 text-meta text-faint">{label}</h4>
       {children}
     </div>
   )

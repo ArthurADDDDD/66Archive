@@ -12,7 +12,7 @@ export function LiveAlertFooterLink() {
       onClick={event => openLiveAlertSignup({ returnFocus: event.currentTarget })}
       data-analytics-event="nav.click"
       data-analytics-target="live-alert-footer"
-      className="ui-press -my-2 rounded-sm py-2 transition-colors hover:text-live"
+      className="ui-press flex min-h-11 items-center rounded-sm text-control text-muted transition-colors hover:text-ink"
     >
       <SiteText id="site-footer-live-alert" />
     </button>

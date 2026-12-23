@@ -157,7 +157,7 @@ export function ResumeStrip({ currentId }: { currentId?: string }) {
       //
       // 手机左边让出 BGM 展开后的宽度（left-4 + 两个 h-11 按钮 ≈ 6.5rem）；
       // sm 以上固定宽度贴右。底色用和 BGM 同款的半透明 surface + 背景模糊：不加投影（首屏渐变背景上，深色投影会在胶囊四周切出一圈发暗的色块）；它只出现在页面顶部附近，底下不会有需要盖住的正文。
-      className={`fixed bottom-5 left-[7rem] right-4 z-40 flex h-11 items-center gap-2 rounded-full border border-live/30 bg-surface/75 pl-4 pr-1.5 backdrop-blur-md transition-[opacity,transform] duration-300 sm:bottom-8 sm:left-auto sm:right-8 sm:w-[min(24rem,calc(100vw-14rem))] ${
+      className={`fixed bottom-5 left-[7rem] right-4 z-40 flex h-11 items-center gap-2 rounded-control border border-live/30 bg-surface pl-4 pr-1.5 transition-[opacity,transform] duration-300 sm:bottom-8 sm:left-auto sm:right-8 sm:w-[min(24rem,calc(100vw-14rem))] ${
         nearTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
     >
@@ -178,7 +178,7 @@ export function ResumeStrip({ currentId }: { currentId?: string }) {
         onClick={dismiss}
         aria-label="今天不再提示"
         tabIndex={nearTop ? undefined : -1}
-        className="ui-press flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-meta text-faint transition-colors hover:text-ink"
+        className="ui-press flex h-9 w-9 shrink-0 items-center justify-center rounded-control text-meta text-faint transition-colors hover:text-ink"
       >
         ✕
       </button>
@@ -236,7 +236,7 @@ export function SeenDot({ id, className = '' }: { id: string; className?: string
       title={item.watched ? '你点开看过这一场' : '你翻过这一条'}
       className={`inline-flex shrink-0 items-center gap-1 text-meta text-faint ${className}`}
     >
-      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${item.watched ? 'bg-live' : 'bg-muted/60'}`} />
+      <span aria-hidden className={`h-1.5 w-1.5 rounded-lamp ${item.watched ? 'bg-live' : 'bg-muted/60'}`} />
       <span className="sr-only">{item.watched ? '你点开看过这一场' : '你翻过这一条'}</span>
     </span>
   )
@@ -299,14 +299,14 @@ export function TrailSection() {
                 clearTrail()
                 setConfirming(false)
               }}
-              className="ui-press rounded-full border border-today/50 bg-today/10 px-4 py-1.5 text-control text-ink hover:border-today"
+              className="ui-press rounded-control border border-today/50 bg-today/10 px-4 py-1.5 text-control text-ink hover:border-today"
             >
               确认清空
             </button>
             <button
               type="button"
               onClick={() => setConfirming(false)}
-              className="ui-press rounded-full border border-line px-4 py-1.5 text-control text-muted hover:border-muted hover:text-ink"
+              className="ui-press rounded-control border border-line px-4 py-1.5 text-control text-muted hover:border-muted hover:text-ink"
             >
               算了
             </button>
@@ -315,7 +315,7 @@ export function TrailSection() {
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className="ui-press rounded-full border border-line px-4 py-1.5 text-control text-muted hover:border-muted hover:text-ink"
+            className="ui-press rounded-control border border-line px-4 py-1.5 text-control text-muted hover:border-muted hover:text-ink"
           >
             清空足迹
           </button>

@@ -19,13 +19,12 @@ export function StatsSection({
   children: React.ReactNode
 }) {
   return (
-    <section className="border-t border-line">
+    <section className="slab-top">
       <div className="site-container-wide px-page py-[clamp(3rem,8vh,7rem)]">
-        <p className="flex items-center gap-2 text-meta uppercase tracking-[0.16em] text-faint">
-          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: accent }} />
-          一个问题
-        </p>
-        <h2 className="mt-3 max-w-[min(100%,72rem)] text-[clamp(2rem,3vw,4rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">{question}</h2>
+        <h2 className="flex items-start gap-4 text-h2 text-ink">
+          <span aria-hidden className="mt-[0.2em] h-[0.8em] w-[0.4em] shrink-0" style={{ background: accent }} />
+          {question}
+        </h2>
         {legend && <p className="measure-body mt-3 text-meta text-muted">{legend}</p>}
         <div className="mt-6 w-full">{children}</div>
       </div>

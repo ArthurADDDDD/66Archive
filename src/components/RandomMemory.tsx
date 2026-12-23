@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Eyebrow } from './primitives'
 import { SiteText } from './SiteText'
 
 export type MemoryCandidate = { id: string; date: string; title: string }
@@ -23,20 +22,18 @@ export function RandomMemory({ pool, total }: { pool: MemoryCandidate[]; total: 
   const [pick, setPick] = useState<MemoryCandidate | null>(null)
 
   return (
-    <div className="flex flex-col rounded-2xl border border-dashed border-line bg-surface/25 p-6 sm:p-8 lg:min-h-[var(--memory-card-h)]">
-      <Eyebrow><SiteText id="home-random-eyebrow" /></Eyebrow>
+    <div className="px-panel flex flex-col p-6 sm:p-9 lg:min-h-[var(--memory-card-h)]">
       {/* 卡片内标题降到 h3——和「回到过去，只需要一晚。」这个节标题差一级 */}
-      <h3 className="mt-3 text-h3 font-semibold text-ink"><SiteText id="home-random-title" /></h3>
+      <h3 className="text-h3 text-ink"><SiteText id="home-random-title" /></h3>
       <p className="measure-body mt-3 text-body text-muted">
         <SiteText id="home-random-body" vars={{ total: total.toLocaleString() }} />
       </p>
       <button
         data-analytics-event="random.refresh"
         onClick={() => setPick(pool[Math.floor(Math.random() * pool.length)] ?? null)}
-        className="ui-press group mt-5 w-fit rounded-full border border-line bg-surface/60 px-5 py-2.5 text-meta text-muted transition-colors hover:border-live/60 hover:text-ink"
+        className="px-btn mt-6 w-fit"
       >
         <SiteText id="home-random-action" />
-        <span className="ml-2 inline-block font-mono transition-transform group-hover:translate-y-0.5">↯</span>
       </button>
 
       {pick && (
@@ -47,12 +44,12 @@ export function RandomMemory({ pool, total }: { pool: MemoryCandidate[]; total: 
           data-analytics-target={`entry:${pick.id}`}
           className="ui-press group mt-auto pt-8"
         >
-          <div className="rounded-xl border border-line/80 bg-surface/50 p-4 transition-colors hover:border-muted/70">
-            <p className="font-mono text-meta text-faint tnum">{pick.date}</p>
-            <p className="mt-1.5 text-body font-medium leading-snug text-ink transition-colors group-hover:text-white">
+          <div key={pick.id} className="ui-content-swap border-l-[3px] border-lamp pl-4">
+            <p className="text-control text-muted tnum">{pick.date}</p>
+            <p className="mt-1 text-h3 leading-snug text-ink">
               {pick.title}
             </p>
-            <p className="mt-2 text-meta text-live"><SiteText id="home-random-open" /></p>
+            <p className="mt-2 text-control text-live"><SiteText id="home-random-open" /></p>
           </div>
         </Link>
       )}

@@ -1,5 +1,6 @@
 'use client'
 
+import { tone } from '@/lib/tone'
 import { getGameFootageCopy } from '@/lib/game-footage-copy'
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ResponsiveCover } from './ResponsiveCover'
@@ -138,7 +139,7 @@ export function EntryGrid({
                 </span>
                 <div
                   id={`entry-preview-${expandedEntry.id}`}
-                  className="ui-panel-in overflow-hidden rounded-xl border border-line bg-surface/85 shadow-[0_18px_55px_rgba(0,0,0,0.22)]"
+                  className="ui-panel-in overflow-hidden rounded-xl border border-line bg-surface shadow-hard"
                 >
                   <div className="flex items-start justify-between gap-3 border-b border-line/70 px-4 py-2.5">
                     <p className="min-w-0 flex-1 truncate text-meta text-faint tnum">
@@ -147,7 +148,7 @@ export function EntryGrid({
                     <button
                       type="button"
                       onClick={() => onToggle(expandedEntry.id)}
-                      className="ui-press shrink-0 rounded-full border border-line px-2.5 py-1 text-meta text-muted transition-colors hover:border-muted hover:text-ink"
+                      className="ui-press shrink-0 rounded-control border border-line px-2.5 py-1 text-meta text-muted transition-colors hover:border-muted hover:text-ink"
                     >
                       收起
                     </button>
@@ -189,7 +190,7 @@ function ScopedCard({
     >
       <span
         className={`entry-landing-cover relative block aspect-video w-full overflow-hidden rounded-lg border bg-raised transition-[border-color,box-shadow] duration-300 ${
-          expanded ? 'border-live/70 shadow-[0_10px_30px_rgba(91,200,232,0.16)]' : 'border-line/70 group-hover:border-muted'
+          expanded ? 'border-live/70 ' : 'border-line/70 group-hover:border-muted'
         }`}
       >
         {scoped.cover ? (
@@ -206,8 +207,7 @@ function ScopedCard({
         ) : (
           <span className="flex h-full items-center justify-center px-4 text-center text-h3 text-ink/80">{scoped.title}</span>
         )}
-        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/70 to-transparent" />
-        <span className="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[11px] font-medium text-white tnum">{scoped.durationLabel}</span>
+        <span className="absolute bottom-1.5 right-1.5 bg-base px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink tnum">{scoped.durationLabel}</span>
       </span>
       <span className="mt-2 block min-w-0">
         <span className="line-clamp-2 text-control leading-snug text-ink transition-colors group-hover:text-live">{scoped.title}</span>
@@ -254,7 +254,7 @@ function EntryCard({
       {/* entry-landing-cover：年月轴跳到这张卡时，只有封面从底下透出光（见 globals.css） */}
       <span
         className={`entry-landing-cover relative block aspect-video w-full overflow-hidden rounded-lg border bg-raised transition-[border-color,box-shadow] duration-300 ${
-          expanded ? 'border-live/70 shadow-[0_10px_30px_rgba(91,200,232,0.16)]' : 'border-line/70 group-hover:border-muted'
+          expanded ? 'border-live/70 ' : 'border-line/70 group-hover:border-muted'
         }`}
       >
         {displayCover ? (
@@ -278,27 +278,25 @@ function EntryCard({
           <EntryArchiveCover entry={entry} />
         )}
 
-        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/70 to-transparent" />
-
         {/* 时长是这张卡上唯一的度量衡；未知时不画一个假的短条，直接写「时长未知」。 */}
-        <span className="absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[11px] font-medium text-white tnum">
+        <span className="absolute bottom-1.5 right-1.5 bg-base px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink tnum">
           {entry.gameFootageNotice ? getGameFootageCopy(entry).label : entry.duration_min ? formatClock(entry.duration_min) : '时长未知'}
         </span>
 
         <span className="absolute left-1.5 top-1.5 flex items-center gap-1">
           {sourceGroupCount > 1 && (
-            <span className="rounded bg-black/70 px-1.5 py-0.5 font-mono text-[11px] font-medium text-live tnum">{sourceGroupCount} 源</span>
+            <span className="bg-base px-1.5 py-0.5 font-mono text-[11px] font-medium text-live tnum">{sourceGroupCount} 源</span>
           )}
-          {dead && <span className="rounded bg-black/70 px-1.5 py-0.5 text-[11px] text-faint">链接已失效</span>}
-          {!dead && entry.missingFootage && <span className="rounded bg-black/70 px-1.5 py-0.5 text-[11px] text-faint">录像不全</span>}
+          {dead && <span className="bg-base px-1.5 py-0.5 text-[11px] text-faint">链接已失效</span>}
+          {!dead && entry.missingFootage && <span className="bg-base px-1.5 py-0.5 text-[11px] text-faint">录像不全</span>}
         </span>
 
         {/* 点开＝就地展开，不跳站外。这句提示只在悬停时出现，免得每张卡都挂着一行说明。 */}
         <span
           aria-hidden
-          className={`pointer-events-none absolute inset-0 flex items-center justify-center bg-base/45 text-meta text-white opacity-0 backdrop-blur-[1px] transition-opacity duration-300 ${expanded ? '' : 'group-hover:opacity-100'}`}
+          className={`pointer-events-none absolute inset-0 flex items-center justify-center bg-base/45 text-meta text-white opacity-0 transition-opacity duration-300 ${expanded ? '' : 'group-hover:opacity-100'}`}
         >
-          <span className="rounded-full border border-white/25 bg-black/55 px-3 py-1.5">
+          <span className="rounded-control border border-white/25 bg-black/55 px-3 py-1.5">
             {sourceGroupCount > 1 ? `展开 ${sourceGroupCount} 个来源` : '展开详情'}
           </span>
         </span>
@@ -315,7 +313,7 @@ function EntryCard({
         <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-meta text-faint tnum">
           <span className="font-mono">{dateLabel}</span>
           <span className="text-line">·</span>
-          <span style={{ color: platform?.color }}>{platform?.name ?? entry.platform}</span>
+          <span style={{ color: platform && tone(platform.color) }}>{platform?.name ?? entry.platform}</span>
           {/* 翻过 / 看过的淡标记。纯本地，见 lib/trail.ts——翻到第三页时能一眼看出从哪儿断的。 */}
           <SeenDot id={entry.id} />
         </span>

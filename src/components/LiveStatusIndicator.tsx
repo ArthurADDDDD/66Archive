@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSiteCopy, useSiteTexts } from './LiveContentProvider'
 import { roomHost } from '@/config/site'
+import { plainEyebrow } from '@/lib/site-copy'
 import { openLiveAlertSignup } from '@/lib/live-alert-open'
 import { publishLiveStatus } from '@/lib/live-status-latest'
 
@@ -206,6 +207,8 @@ export function LiveStatusIndicator() {
   useEffect(() => {
     const forceHint = process.env.NODE_ENV !== 'production'
       && new URLSearchParams(window.location.search).get('hint') === 'live'
+    // 手机上这个气泡会压住页面大标题，而站名本来就点得到，不弹
+    if (!forceHint && window.matchMedia('(max-width: 639px)').matches) return
     try {
       if (!forceHint && window.localStorage.getItem(FIRST_VISIT_HINT_KEY)) return
       if (!forceHint) window.localStorage.setItem(FIRST_VISIT_HINT_KEY, 'shown')
@@ -388,7 +391,7 @@ export function LiveStatusIndicator() {
         aria-label={label}
         title={label}
         data-live-status={mode}
-        className={`ui-press flex h-11 items-center gap-2 rounded-sm text-sm font-semibold tracking-tight transition-colors ${
+        className={`ui-press flex h-11 items-center gap-2 whitespace-nowrap font-sign text-[1.125rem] leading-none transition-colors sm:text-[1.5rem] ${
           live
             ? 'text-ink hover:text-today'
             : offline
@@ -396,14 +399,14 @@ export function LiveStatusIndicator() {
               : 'text-muted hover:text-ink'
         }`}
       >
-        <span className="relative flex h-3 w-3 items-center justify-center" aria-hidden>
-          {live && <span className="absolute h-3 w-3 animate-ping rounded-full bg-today/20 motion-reduce:animate-none" />}
-          <span className={`relative h-1.5 w-1.5 rounded-full ${
+        <span className="relative flex h-4 w-2.5 items-center justify-center" aria-hidden>
+          {live && <span className="absolute h-5 w-3.5 animate-ping rounded-lamp bg-today/25 motion-reduce:animate-none" />}
+          <span className={`relative h-3.5 w-2 rounded-lamp ${
             live
-              ? 'bg-today shadow-[0_0_10px_rgba(255,107,117,0.8)]'
+              ? 'bg-today '
               : offline
-                ? 'bg-faint/60'
-                : 'border border-muted bg-transparent'
+                ? 'bg-faint/70'
+                : 'bg-line'
           }`} />
         </span>
         <span>{siteName}</span>
@@ -412,7 +415,7 @@ export function LiveStatusIndicator() {
       {statusHint && !open && (
         <p
           role="status"
-          className="ui-sheet-in pointer-events-none absolute left-0 top-full z-50 mt-1.5 whitespace-nowrap rounded-lg border border-line/80 bg-base/95 px-3 py-2 text-meta font-normal tracking-normal text-muted shadow-[0_12px_36px_rgba(0,0,0,0.24)] backdrop-blur-xl"
+          className="ui-sheet-in pointer-events-none absolute left-0 top-full z-50 mt-1.5 whitespace-nowrap rounded-lg border border-line/80 bg-base px-3 py-2 text-meta font-normal tracking-normal text-muted shadow-hard"
         >
           {statusHint}
         </p>
@@ -423,21 +426,21 @@ export function LiveStatusIndicator() {
           ref={dialogRef}
           role="dialog"
           aria-label="直播状态"
-          className="ui-sheet-in fixed z-[80] w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-line/90 bg-base/95 shadow-[0_24px_80px_rgba(0,0,0,0.38)] backdrop-blur-xl"
+          className="ui-sheet-in px-window fixed z-[80] w-[min(22rem,calc(100vw-2.5rem))]"
           style={dialogPosition}
         >
           <div className="p-5 sm:p-6">
             <div className="flex items-start gap-3">
-              <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+              <span className={`mt-1.5 h-2.5 w-2 shrink-0 rounded-lamp ${
                 live
-                  ? 'bg-today shadow-[0_0_10px_rgba(255,107,117,0.8)]'
+                  ? 'bg-today '
                   : offline
                     ? 'bg-faint/70'
-                    : 'border border-muted bg-transparent'
+                    : 'bg-line'
               }`} />
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-meta uppercase tracking-[0.16em] text-faint">{t('site-live-eyebrow')}</p>
-                <h2 className="mt-2 text-h3 font-semibold text-ink">
+                <p className="text-meta text-faint">{plainEyebrow(t('site-live-eyebrow'))}</p>
+                <h2 className="mt-1 text-h3 font-semibold text-ink">
                   {live
                     ? liveTitle || t('site-live-title-live')
                     : offline
@@ -475,7 +478,7 @@ export function LiveStatusIndicator() {
                 onClick={() => setOpen(false)}
                 data-analytics-event="nav.click"
                 data-analytics-target="home"
-                className="ui-press flex min-h-11 w-full items-center justify-between rounded-full border border-line bg-surface px-4 text-control font-medium text-ink transition-colors hover:border-live/60 hover:bg-raised"
+                className="ui-press flex min-h-11 w-full items-center justify-between rounded-control border border-line bg-surface px-4 text-control font-medium text-ink transition-colors hover:border-live/60 hover:bg-raised"
               >
                 {t('site-live-home')}
                 <span aria-hidden>→</span>
@@ -486,7 +489,7 @@ export function LiveStatusIndicator() {
                   href={roomUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="ui-press flex min-h-11 w-full items-center justify-between rounded-full bg-ink px-4 text-control font-medium text-on-light"
+                  className="ui-press flex min-h-11 w-full items-center justify-between rounded-control bg-ink px-4 text-control font-medium text-on-light"
                 >
                   {live ? t('site-live-room') : t('site-live-room-confirm')}
                   <span aria-hidden>↗</span>
@@ -542,7 +545,7 @@ export function LiveStatusIndicator() {
 
 function LiveWindowStat({ label, value }: { label: string; value: LiveWindow }) {
   return (
-    <div className="bg-surface/80 p-3.5">
+    <div className="bg-surface p-3.5">
       <dt className="font-mono text-meta text-faint">
         {label}
         {!value.covered && <span className="ml-1 text-faint/70">（仅观测期）</span>}

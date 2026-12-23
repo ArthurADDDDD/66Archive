@@ -203,7 +203,7 @@ export function SubmissionForm({
         <button
           type="button"
           onClick={() => setConfigAttempt((value) => value + 1)}
-          className="ui-press mt-2 rounded-full border border-line px-4 py-1.5 text-control text-muted hover:border-muted hover:text-ink"
+          className="ui-press mt-2 rounded-control border border-line px-4 py-1.5 text-control text-muted hover:border-muted hover:text-ink"
         >
           重试
         </button>
@@ -320,7 +320,7 @@ export function SubmissionForm({
         <button
           type="submit"
           disabled={!canSubmit}
-          className="ui-press min-h-10 rounded-full bg-ink px-5 text-control font-semibold text-[#12141C] disabled:cursor-not-allowed disabled:opacity-35"
+          className="px-btn"
         >
           {status === 'submitting'
             ? photos.length > 0
@@ -386,7 +386,7 @@ function SubmissionReceipt({
       <button
         type="button"
         onClick={onAgain}
-        className="ui-press mt-4 min-h-10 rounded-full border border-line px-5 text-control text-muted hover:border-muted hover:text-ink"
+        className="ui-press mt-4 min-h-10 rounded-control border border-line px-5 text-control text-muted hover:border-muted hover:text-ink"
       >
         {againLabel}
       </button>

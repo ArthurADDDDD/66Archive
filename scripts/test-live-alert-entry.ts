@@ -66,8 +66,9 @@ assert.ok(!fs.existsSync('src/components/LiveAlertSignup.tsx'), '首页不再用
 assert.match(hero, /<LiveAlertInlineForm target="live-alert-home"/, '首页首屏应是就地订阅表单')
 assert.match(archiveRow, /<LiveAlertInlineForm target="live-alert-archive"/, '录播室顶部应是就地订阅表单')
 for (const file of ['src/components/ArchiveLoader.tsx', 'src/components/Timeline.tsx']) {
-  assert.match(read(file), /<ArchiveLiveAlert \/>/, `${file}：加载外壳与 Timeline 都要有同一行，接管时才不跳`)
+  assert.match(read(file), /<ArchiveHead \/>/, `${file}：加载外壳与 Timeline 都要用同一个页头，接管时才不跳`)
 }
+assert.match(read('src/components/ArchiveParts.tsx'), /<ArchiveLiveAlert \/>/, '录播室页头里要有开播提醒那一行')
 // 就地表单不能把推送或弹窗拉进首页 / 录播室的首屏包
 for (const [file, source] of [['LiveAlertInlineForm', inline], ['LiveAlertEmailParts', parts], ['live-alert-email', signup], ['ArchiveLiveAlert', archiveRow]] as const) {
   assert.ok(!/from ['"][^'"]*(LiveAlertPushSection|live-push|LiveAlertDialog)['"]/.test(source), `${file} 不应引入推送模块或弹窗本体`)

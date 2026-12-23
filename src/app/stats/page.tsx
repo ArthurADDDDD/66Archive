@@ -7,8 +7,7 @@ import Link from 'next/link'
 import { SiteNav } from '@/components/SiteNav'
 import { BackToTop, MobileQuickNav } from '@/components/ScrollAffordances'
 import { SiteFooter } from '@/components/primitives'
-import { LivePageHeader } from '@/components/LiveSection'
-import { YearBarChart } from '@/components/YearCharts'
+import { LiveRoomHeader } from '@/components/LiveSection'
 import { YearLane, YearAxis, EraFlow } from '@/components/YearLane'
 import { CoverageGaps } from '@/components/CoverageMap'
 import { PopularContent } from '@/components/PopularContent'
@@ -20,7 +19,7 @@ import { popularIndexUrl } from '@/lib/popular-index-url'
 import { LiveStatsSection as Section } from '@/components/LiveStatsSection'
 import { buildCoverage } from '@/lib/coverage'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
-import { fanName, eraColors, palette } from '@/config/site'
+import { fanName, eraTone } from '@/config/site'
 import { getGameProfile } from '@/lib/narrative'
 import { buildSeriesList } from '@/lib/series'
 import { allGameIds } from '@/lib/narrative'
@@ -51,7 +50,6 @@ export default async function StatsPage() {
   const bakedCopy = await fetchBakedPageCopy([
     'stats',
     'stats-q-recorded',
-    'stats-q-busiest-year',
     'stats-q-related-footage',
     'stats-q-returning-games',
     'stats-q-eras',
@@ -84,13 +82,6 @@ export default async function StatsPage() {
   for (let year = firstArchiveYear; year <= lastArchiveYear; year++) {
     if (!observedYears.has(year)) emptyYears.push(year)
   }
-  let topYear = yearRows[0]?.[0] ?? 0
-  let topCount = 0
-  for (const [y, r] of yearRows) if (r.count > topCount) {
-    topCount = r.count
-    topYear = y
-  }
-
   // —— 02 / 03 游戏 ——
   const profiles = allGameIds(ds)
     .map((id) => getGameProfile(ds, timeline, id))
@@ -145,21 +136,21 @@ export default async function StatsPage() {
     {
       id: 'video',
       label: '视频时期',
-      color: eraColors.video,
+      color: eraTone.video,
       from: 2010,
       entries: timeline.filter((e) => e.date < firstLiveDate),
     },
     {
       id: 'douyu',
       label: '斗鱼时期',
-      color: eraColors.live,
+      color: eraTone.live,
       from: 2015,
       entries: timeline.filter((e) => e.date >= firstLiveDate && (firstDouyinDate === '' || e.date < firstDouyinDate)),
     },
     {
       id: 'douyin',
       label: '现在',
-      color: eraColors.douyin,
+      color: eraTone.douyin,
       from: 2024,
       entries: timeline.filter((e) => firstDouyinDate !== '' && e.date >= firstDouyinDate),
     },
@@ -211,11 +202,7 @@ export default async function StatsPage() {
         </header>
 
         <section className="site-container-wide px-page pb-[clamp(3rem,7vh,7rem)] pt-[clamp(2.5rem,6vh,6rem)]">
-          <LivePageHeader
-            pageId="stats"
-            eyebrowColor={palette.today}
-            wide
-          />
+          <LiveRoomHeader pageId="stats" />
           {/* 这一页说的是「我们」，那就先说此刻这里有谁、一共来过多少人。两者都拿不到就都不出现。 */}
           <PresenceIndicator pageKey="stats" mode="global" className="mt-6" />
           <SiteReach className="mt-2" />
@@ -231,12 +218,12 @@ export default async function StatsPage() {
         <PopularContent
           labelIndexUrl={popularIndexUrl()}
           questionId="stats-q-popular" fallback={`${fanName}们最爱点开哪些记录？`}
-          accent="#7BD88F"
+          accent="var(--tone-mint)"
           legend={<SiteText id="stats-popular-legend" />}
         />
 
         {/* 01 你的足迹——纯本地，不上报 */}
-        <Section questionId="stats-q-trail" fallback="你自己翻过哪些？" accent="#A78BFA">
+        <Section questionId="stats-q-trail" fallback="你自己翻过哪些？" accent="var(--tone-violet)">
           <TrailSection />
         </Section>
 
@@ -250,20 +237,13 @@ export default async function StatsPage() {
               读者拿它做不了任何事。校对口径（已确认时长、公开下限）属于征集语境。
         */}
 
-        {/* 01 哪一年留下的记录最多？ */}
-        <Section questionId="stats-q-busiest-year" fallback="哪一年留下的记录最多？" accent={eraColors.video}>
-          <YearBarChart rows={yearRows} topYear={topYear} />
-          <Observation>
-            <SiteText id="stats-busiest-summary" vars={{ year: topYear, count: topCount.toLocaleString() }} />
-            {' '}
-            {emptyYears.length > 0
-              ? <SiteText id="stats-busiest-gaps" vars={{ years: emptyYears.join('、') }} />
-              : <SiteText id="stats-busiest-full" />}
-          </Observation>
-        </Section>
+        {/*
+          「哪一年留下的记录最多？」不再单独成节：把每一年按条数排出高低、给第一名挂「最多」，
+          读起来就是年度考核。每一年的样子在下面「时代如何变化」那张图里都有，那里说的是换了主场。
+        */}
 
         {/* 02 哪些游戏的相关录像最长？ */}
-        <Section questionId="stats-q-related-footage" fallback="哪些游戏的相关录像最长？" accent={palette.today}>
+        <Section questionId="stats-q-related-footage" fallback="哪些游戏的相关录像最长？" accent={eraTone.today}>
           <div className="space-y-3">
             {longest.map((p, i) => (
               <Link prefetch={false} key={p.id} href={`/games/${p.id}/`} className="group block">
@@ -272,15 +252,15 @@ export default async function StatsPage() {
                     <span className="font-mono text-meta text-faint tnum">{String(i + 1).padStart(2, '0')}</span>
                     {p.name}
                   </span>
-                  <span className="text-meta text-faint tnum">
-                    {p.sessions} 场 · 相关录像 {p.footageLabel}
+                  <span className="shrink-0 whitespace-nowrap text-meta text-faint tnum">
+                    <span className="max-sm:hidden">{p.sessions} 场 · 相关录像 </span>{p.footageLabel}
                   </span>
                 </div>
                 {/* 条形与排序采用同一个已归属录像时长，不叠加未拆分的估计上限。 */}
-                <div className="relative mt-1.5 h-[6px] overflow-hidden rounded-full bg-raised">
+                <div className="hp-bar relative mt-2 h-3 overflow-hidden bg-raised">
                   <span
-                    className="absolute inset-y-0 left-0 rounded-full transition-[filter] group-hover:brightness-150"
-                    style={{ width: `${(p.timeView.associatedMinutes / maxMinutes) * 100}%`, background: palette.today }}
+                    className="absolute inset-y-0 left-0 rounded-control transition-[filter] group-hover:brightness-150"
+                    style={{ width: `${(p.timeView.associatedMinutes / maxMinutes) * 100}%`, background: eraTone.today }}
                   />
                 </div>
               </Link>
@@ -295,7 +275,7 @@ export default async function StatsPage() {
         {SHOW_RETURNING_GAMES && (
           <Section
             questionId="stats-q-returning-games" fallback="哪些游戏，隔了几年还会回来？"
-            accent={eraColors.live}
+            accent={eraTone.live}
             legend={`一格一年（${firstArchiveYear} — ${lastArchiveYear}）· 亮起来＝这一年打过，暗格＝这一年没碰过`}
           >
             <YearAxis from={firstArchiveYear} to={lastArchiveYear} className="mb-1.5" />
@@ -320,7 +300,7 @@ export default async function StatsPage() {
                         else acc.push({ year: y, count: 1 })
                         return acc
                       }, [])}
-                      color={eraColors.live}
+                      color={eraTone.live}
                       unit="场"
                       compact
                       showAxis={false}
@@ -336,33 +316,28 @@ export default async function StatsPage() {
         )}
 
         {/* 04 时代如何变化？ */}
-        <Section questionId="stats-q-eras" fallback="时代如何变化？" accent={eraColors.douyin}>
-          <div className="grid gap-3 sm:grid-cols-3">
+        <Section questionId="stats-q-eras" fallback="时代如何变化？" accent={eraTone.douyin}>
+          <div className="grid gap-5 sm:grid-cols-3">
             {eras.map((era) => (
               <Link
                 key={era.id}
                 href={`/archive/?y=${era.from}`}
                 prefetch={false}
-                className="rounded-xl border border-line/80 bg-surface/40 p-5 transition-colors hover:border-muted/60"
+                className="px-panel px-pick ui-press block p-5"
               >
-                <p className="flex items-center gap-2 text-meta uppercase tracking-[0.16em]" style={{ color: era.color }}>
-                  <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: era.color }} />
-                  {era.label}
-                </p>
-                <p className="mt-3 font-mono text-h3 font-bold text-ink tnum">{era.count.toLocaleString()}</p>
-                {/* 只说条数，不再并排一个「N 小时」：小时数与条数说的是同一件事的
-                    两个侧面，而且更像在结算工时。年份跨度由内容算出，见上面 eraLabel。 */}
-                <p className="mt-1 text-meta text-faint tnum">条记录 · {era.years}</p>
+                <p className="font-sign text-[1.5rem] leading-tight text-ink">{era.label}</p>
+                {/* 不写条数：三个总数并排，看的就是哪一段干得多。年份跨度由内容算出，见上面 eraLabel。 */}
+                <p className="mt-1.5 text-control tnum" style={{ color: era.color }}>{era.years}</p>
               </Link>
             ))}
           </div>
-          <div className="mt-6 rounded-xl border border-line/80 bg-surface/40 p-[clamp(0.875rem,1.2vw,1.25rem)]">
+          <div className="px-panel mt-7 p-[clamp(0.875rem,1.2vw,1.25rem)]">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
               <p className="text-body font-medium text-ink"><SiteText id="stats-eras-chart-title" /></p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 {eras.map((era) => (
                   <span key={era.id} className="flex items-center gap-2 text-meta text-faint">
-                    <span aria-hidden className="h-2.5 w-2.5 rounded-[0.1875rem]" style={{ background: era.color }} />
+                    <span aria-hidden className="h-2.5 w-2.5 rounded-lamp" style={{ background: era.color }} />
                     {era.label}
                   </span>
                 ))}
@@ -389,7 +364,7 @@ export default async function StatsPage() {
         {SHOW_LONGEST_RUNNING_SERIES && (
         <Section
           questionId="stats-q-longest-series" fallback="哪些节目坚持得最久？"
-          accent="#A78BFA"
+          accent="var(--tone-violet)"
           legend={`一格一年（${firstArchiveYear} — ${lastArchiveYear}）· 柱子越高，这一年更新得越多`}
         >
           <YearAxis from={firstArchiveYear} to={lastArchiveYear} className="mb-1.5" />
@@ -407,7 +382,7 @@ export default async function StatsPage() {
                     from={firstArchiveYear}
                     to={lastArchiveYear}
                     perYear={s.perYear}
-                    color="#A78BFA"
+                    color="var(--tone-violet)"
                     unit="期"
                     compact
                     showAxis={false}
@@ -425,7 +400,7 @@ export default async function StatsPage() {
         {/* 07 档案还有多少空白？ */}
         <Section
           questionId="stats-q-gaps" fallback="档案还有多少空白？"
-          accent={eraColors.live}
+          accent={eraTone.live}
           legend={<SiteText id="stats-gaps-legend" />}
         >
           <CoverageGaps coverage={coverage} />
@@ -453,7 +428,7 @@ export default async function StatsPage() {
 function Observation({ children }: { children: React.ReactNode }) {
   return (
     <p className="measure-body mt-6 border-l-2 border-line pl-4 text-body text-muted">
-      <span className="text-meta uppercase tracking-[0.16em] text-faint"><SiteText id="stats-observation-label" />{' '}</span>
+      <span className="text-meta text-faint"><SiteText id="stats-observation-label" />{' '}</span>
       {children}
     </p>
   )

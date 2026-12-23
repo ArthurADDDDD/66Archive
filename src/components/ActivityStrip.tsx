@@ -4,7 +4,7 @@
  */
 export function ActivityStrip({
   perYear,
-  color = '#8B8FA3',
+  color = 'var(--era-unknown)',
   className = '',
 }: {
   perYear: { year: number; count: number }[]
@@ -26,7 +26,7 @@ export function ActivityStrip({
       aria-label={`活跃年份 ${years}`}
     >
       <span className="flex min-w-0 items-center gap-2 text-meta text-muted">
-        <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: color, boxShadow: `0 0 0.625rem ${color}66` }} />
+        <span className="h-2.5 w-2 shrink-0 rounded-lamp" style={{ background: color }} />
         活跃年份
       </span>
       {/* 只报活跃年份，不再并一个「· N 期」：调用方自己那一行已经写过期数，

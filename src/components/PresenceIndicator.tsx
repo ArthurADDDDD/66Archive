@@ -85,7 +85,7 @@ export function PresenceIndicator({ pageKey, mode, className = '' }: PresenceInd
 
   return (
     <span className={`inline-flex items-center gap-1.5 text-meta text-faint opacity-70 ${className}`}>
-      <span aria-hidden="true" className="h-1 w-1 shrink-0 rounded-full bg-faint" />
+      <span aria-hidden="true" className="h-1.5 w-1 shrink-0 rounded-lamp bg-faint" />
       <span>{label}</span>
     </span>
   )

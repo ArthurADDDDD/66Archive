@@ -85,7 +85,7 @@ export function ChronicleMobileNav({
       role="group"
       aria-label="切换时代"
       aria-hidden={!inView}
-      className={`fixed bottom-5 left-1/2 z-40 flex max-w-[calc(100vw-7rem)] -translate-x-1/2 items-center gap-0.5 rounded-full border border-line/80 bg-surface/90 p-1 shadow-[0_12px_32px_rgba(0,0,0,0.35)] backdrop-blur transition-[opacity,transform] duration-300 lg:hidden ${
+      className={`fixed bottom-5 left-1/2 z-40 flex max-w-[calc(100vw-7rem)] -translate-x-1/2 items-center gap-0.5 rounded-control border border-line/80 bg-surface p-1 shadow-hard transition-[opacity,transform] duration-300 lg:hidden ${
         inView ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
     >
@@ -100,10 +100,10 @@ export function ChronicleMobileNav({
             onClick={() => {
               if (!selected) onEraChange(item.id)
             }}
-            className={`ui-press flex h-9 min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-meta transition-colors ${selected ? 'bg-raised text-ink' : 'text-muted'}`}
+            className={`ui-press flex h-11 min-w-0 items-center gap-1.5 whitespace-nowrap rounded-control px-2.5 text-meta transition-colors ${selected ? 'bg-raised text-ink' : 'text-muted'}`}
           >
             {/* 窄屏上三段要挤进一颗胶囊，圆点只给当前那段 */}
-            {selected && <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: item.color }} />}
+            {selected && <span aria-hidden className="h-3 w-[0.4375rem] shrink-0 rounded-lamp" style={{ background: item.color }} />}
             <span data-era-label className="truncate" title={item.label}>{short ? item.shortLabel : item.label}</span>
           </button>
         )

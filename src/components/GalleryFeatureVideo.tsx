@@ -36,7 +36,7 @@ export function GalleryFeatureVideo() {
             >
               <span
                 aria-hidden
-                className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-base/80 px-2 py-0.5 font-mono text-meta text-ink tnum backdrop-blur-sm sm:bottom-4 sm:right-4"
+                className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-base px-2 py-0.5 font-mono text-meta text-ink tnum sm:bottom-4 sm:right-4"
               >
                 {V.duration}
               </span>

@@ -91,19 +91,19 @@ export function LiveAlertPushSection({ availability, testCode, onTestCode, onSub
       <label htmlFor={`${id}-code`} className="sr-only">测试码</label>
       <input id={`${id}-code`} value={codeInput} onChange={event => setCodeInput(event.target.value)} maxLength={10} autoCapitalize="characters" autoComplete="off" placeholder="测试码"
         className="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-base px-3 text-body text-ink placeholder:text-faint focus:border-live focus:outline-none" />
-      <button type="submit" className="ui-press min-h-11 rounded-full border border-line px-4 text-control text-ink">确定</button>
+      <button type="submit" className="ui-press min-h-11 rounded-control border border-line px-4 text-control text-ink">确定</button>
     </form>}
     {(state === 'off' || state === 'push-service') && <>
-      <button type="button" onClick={enable} disabled={!!action} className="ui-press mt-3 min-h-11 w-full rounded-full bg-live px-5 py-2.5 text-control font-semibold text-on-light disabled:cursor-not-allowed disabled:opacity-40">
+      <button type="button" onClick={enable} disabled={!!action} className="ui-press mt-3 min-h-11 w-full rounded-control bg-live px-5 py-2.5 text-control font-semibold text-on-light disabled:cursor-not-allowed disabled:opacity-40">
         {action === 'enable' ? '正在开启…' : state === 'push-service' ? '重试' : '开启浏览器通知'}
       </button>
       <p className="mt-2 text-meta leading-relaxed text-faint">只对当前浏览器生效，可随时关闭。点击后浏览器会询问是否允许通知。</p>
     </>}
     {state === 'on' && <div className="mt-3 flex flex-wrap gap-2">
-      <button type="button" onClick={test} disabled={!!action} className="ui-press min-h-11 flex-1 rounded-full border border-live/40 px-4 text-control text-live disabled:opacity-40">{action === 'test' ? '正在请求…' : '发送测试通知'}</button>
-      <button type="button" onClick={disable} disabled={!!action} className="ui-press min-h-11 flex-1 rounded-full border border-line px-4 text-control text-muted disabled:opacity-40">{action === 'disable' ? '正在关闭…' : '关闭'}</button>
+      <button type="button" onClick={test} disabled={!!action} className="ui-press min-h-11 flex-1 rounded-control border border-live/40 px-4 text-control text-live disabled:opacity-40">{action === 'test' ? '正在请求…' : '发送测试通知'}</button>
+      <button type="button" onClick={disable} disabled={!!action} className="ui-press min-h-11 flex-1 rounded-control border border-line px-4 text-control text-muted disabled:opacity-40">{action === 'disable' ? '正在关闭…' : '关闭'}</button>
     </div>}
-    {state === 'denied' && <button type="button" onClick={recheck} className="ui-press mt-3 min-h-11 rounded-full border border-line px-4 text-control text-muted">重新检查</button>}
-    {offerEmail && <button type="button" onClick={onUseEmail} className="ui-press mt-2 min-h-11 w-full rounded-full border border-line px-4 text-control text-muted hover:border-live/50 hover:text-ink">改用邮件提醒</button>}
+    {state === 'denied' && <button type="button" onClick={recheck} className="ui-press mt-3 min-h-11 rounded-control border border-line px-4 text-control text-muted">重新检查</button>}
+    {offerEmail && <button type="button" onClick={onUseEmail} className="ui-press mt-2 min-h-11 w-full rounded-control border border-line px-4 text-control text-muted hover:border-live/50 hover:text-ink">改用邮件提醒</button>}
   </section>
 }

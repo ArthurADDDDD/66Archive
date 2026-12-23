@@ -7,7 +7,7 @@ import { MONTH_CN } from '@/lib/ui'
 import { TimelineRail, type TimelineRailMark } from './TimelineRail'
 // 只能引类型：从 EntryMobileIndex 引任何值，打包时整个模块都会被拉回这一块，按需加载就白做了。
 import type { MonthGroup } from './EntryMobileIndex'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 /** 与 EntryMobileIndex 里的同名常量一致：右侧轨道从 md 起才出现。 */
 const RAIL_HIDDEN_QUERY = '(max-width: 767px)'
@@ -32,7 +32,7 @@ const EntryMobileIndex = dynamic(() => import('./EntryMobileIndex').then((module
 export function EntryMonthRail({
   entries,
   indexEntries = entries,
-  color = eraColors.live,
+  color = eraTone.live,
   unit = '条',
   onMissingTarget,
 }: {
@@ -97,7 +97,7 @@ export function EntryMonthRail({
 export function EntryTimeline({
   entries,
   indexEntries = entries,
-  color = eraColors.live,
+  color = eraTone.live,
   unit = '条',
   renderEntry,
   onMissingTarget,

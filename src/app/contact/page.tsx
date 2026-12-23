@@ -9,10 +9,10 @@ import { CorrectionSubmission } from '@/components/CorrectionSubmission'
 import { MaintainerCredits } from '@/components/MaintainerCredits'
 import { SiteFooter } from '@/components/primitives'
 import { BackToTop, MobileQuickNav } from '@/components/ScrollAffordances'
-import { LivePageIntro, LivePageNote, LiveRepoCard } from '@/components/LiveSection'
+import { LiveRoomHeader, LivePageNote, LiveRepoCard } from '@/components/LiveSection'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
 import { PLATFORM_META } from '@/lib/platforms'
-import { eraColors, palette } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 /** 标题、简介、canonical 与社交卡片都由 `pageMetadata()` 一次给齐（见该文件注释）。 */
 export const metadata: Metadata = pageMetadata({
@@ -72,9 +72,7 @@ export default async function ContactPage() {
         </header>
 
         <section className="site-container px-page pb-20 pt-16 sm:pt-24">
-          <div className="pointer-events-none absolute right-0 top-0 h-48 w-48 rounded-full bg-today/10 blur-[60px] sm:h-72 sm:w-72 sm:blur-[100px]" />
-
-          <LivePageIntro pageId="contact" eyebrowColor={palette.today} />
+          <LiveRoomHeader pageId="contact" />
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2">
             <CorrectionSubmission />
@@ -82,9 +80,9 @@ export default async function ContactPage() {
             <Link
               href="/archive/"
               prefetch={false}
-              className="ui-card ui-press group rounded-2xl border border-live/30 bg-live/5 p-6 hover:border-live/60 sm:col-span-2"
+              className="px-panel px-pick ui-press group p-6 sm:col-span-2"
             >
-              <span className="text-meta uppercase tracking-[0.16em] text-live"><SiteText id="contact-review-kicker" /></span>
+              <span className="text-meta text-live"><SiteText id="contact-review-kicker" /></span>
               <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <h2 className="text-h3 font-medium"><SiteText id="contact-review-title" /></h2>
@@ -100,7 +98,7 @@ export default async function ContactPage() {
           <section aria-label="贡献者与来源致谢" className="mt-16 flex flex-col border-t border-line pt-10">
             <LivePageNote
               pageId="contact-credits"
-              eyebrowColor={eraColors.video}
+              eyebrowColor={eraTone.video}
               className="order-2 mt-8 sm:order-none sm:mt-0"
               footer={(
                 <>
@@ -115,9 +113,9 @@ export default async function ContactPage() {
             <div className="order-1 grid gap-4 sm:order-none sm:mt-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
               <MaintainerCredits />
 
-              <div className="rounded-2xl border border-line bg-surface/55 p-6">
+              <div className="px-panel p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-meta uppercase tracking-[0.16em] text-faint"><SiteText id="contact-sources-kicker" /></span>
+                  <span className="text-meta text-faint"><SiteText id="contact-sources-kicker" /></span>
                   <span className="text-meta text-faint tnum">
                     <SiteText
                       id="contact-sources-count"
@@ -151,10 +149,10 @@ export default async function ContactPage() {
           </section>
 
           <div className="mt-12 flex flex-wrap gap-3">
-            <Link prefetch={false} href="/chronicle/" className="ui-press rounded-full bg-ink px-5 py-2.5 text-control font-medium text-[#12141C] hover:bg-white hover:shadow-[0_12px_38px_rgba(91,200,232,0.18)]">
+            <Link prefetch={false} href="/chronicle/" className="px-btn">
               <SiteText id="contact-chronicle-link" />
             </Link>
-            <Link prefetch={false} href="/" className="ui-press rounded-full border border-line px-5 py-2.5 text-control text-muted hover:border-muted hover:text-ink">
+            <Link prefetch={false} href="/" className="px-btn px-btn--quiet">
               <SiteText id="contact-home-link" />
             </Link>
           </div>

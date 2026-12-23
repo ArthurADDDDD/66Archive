@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 const read = (file) => readFileSync(file, 'utf8')
 
 const css = read('src/app/globals.css')
-assert.match(css, /@media \(pointer: coarse\)\s*\{\s*\.tap-area::after/, 'globals.css 缺少触屏 .tap-area::after 规则')
+assert.match(css, /@media \(any-pointer: coarse\)\s*\{\s*\.tap-area::after/, 'globals.css 缺少触屏 .tap-area::after 规则')
 assert.match(css, /\.tap-area-tight::after/, 'globals.css 缺少 .tap-area-tight::after 规则')
 
 // 文件 -> 必须带 tap-area 的元素片段
@@ -14,7 +14,7 @@ const required = [
   ['src/components/GalleryFeatureCredits.tsx', 'ui-press tap-area relative whitespace-nowrap', '素材出处里的「档案馆条目」链接'],
   ['src/components/GalleryFeatureCredits.tsx', 'ui-press tap-area relative block rounded-sm text-ink', '素材出处里的来源标题链接'],
   ['src/components/GalleryFeatureVideo.tsx', 'ui-press tap-area relative rounded-sm hover:text-live', '主视频标题链接'],
-  ['src/components/GalleryBoard.tsx', 'ui-press tap-area relative rounded-full px-2.5', '画质档位按钮'],
+  ['src/components/GalleryBoard.tsx', 'ui-press tap-area relative rounded-control px-2.5', '画质档位按钮'],
   ['src/components/GalleryFeatureVideo.tsx', 'ui-press tap-area relative mt-6', '「去观看」链接'],
   ['src/components/GalleryBoard.tsx', 'ui-press tap-area relative shrink-0', '「这一年的大事件」链接'],
   ['src/app/gallery/page.tsx', 'ui-press tap-area relative mt-6', '「提供线索」链接'],

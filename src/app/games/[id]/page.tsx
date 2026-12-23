@@ -15,13 +15,14 @@ import { getPublicDataset, toTimelineEntries } from '@/lib/data'
 import { pageMetadata, SITE_DESCRIPTION } from '@/lib/page-metadata'
 import { proxyImageSrcSet } from '@/lib/platforms'
 import { actColorForDate, allGameIds, getGameProfile } from '@/lib/narrative'
+import { tone } from '@/lib/tone'
 import { buildGameRails } from '@/lib/relations'
 import { coverShareImage } from '@/lib/share-image'
 import { recordingsForGame } from '@/lib/game-recordings'
 import { gameFootageEntry } from '@/lib/game-footage'
 import { sharedSourceIds } from '@/lib/source-scope'
 import { gameDescription } from '@/lib/entry-description'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 import { RETIRED_GAME_PAGES } from '@/lib/games'
 
 /**
@@ -100,14 +101,14 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
     year: Number(year),
     count: row.count,
     pct: (row.count / maxYearCount) * 100,
-    color: actColorForDate(row.anchorDate),
+    color: tone(actColorForDate(row.anchorDate)),
   }))
 
   const ctaHref = profile.curated
     ? `/archive/?q=${encodeURIComponent(profile.name)}`
     : `/archive/?g=${profile.id}`
 
-  // 稀疏游戏（场次 <= 1）：紧凑 hero——只留下一个晚上，不硬凑 4 个指标和年份分布。
+  // 稀疏游戏（场次 <= 1）：紧凑 hero——只留下一个晚上，不硬凑年份分布。
   const sparse = profile.sessions <= 1
 
   // 根 layout 只烤全站通用的那几句；这一页的固定文字（`game-`）在这里补上。
@@ -132,8 +133,8 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         ) : (
           <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-16">
             <div>
-              <p className="text-meta uppercase tracking-[0.16em] text-video"><SiteText id="game-eyebrow" vars={{ name: profile.name }} /></p>
-              <h1 className="measure-hero mt-4 text-h1 font-semibold"><SiteText id="game-question" /></h1>
+              <h1 className="text-h1 text-ink">{profile.name}</h1>
+              <p className="mt-3 text-h3 text-ink/85"><SiteText id="game-question" /></p>
               {profile.oneLiner ? (
                 <p className="measure-body mt-5 text-body text-muted">{profile.oneLiner}</p>
               ) : (
@@ -156,20 +157,13 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
 
       {/* 年份分布点一下就筛下面的场次列表——两块隔着服务端渲染的内容，用 context 串 */}
       <EntryFilterProvider anchorId="game-sessions" defaultOrder="asc">
-        {/* 第二屏：指标（在问题之后，而非之前）；稀疏游戏跳过 */}
+        {/* 第二屏：陪过哪些年，点一年就只看那一年。不列总时长、总场次——那是在算工时。稀疏游戏跳过 */}
         {!sparse && profile.sessions > 0 && (
-          <section className="border-t border-line bg-surface/25 py-14 sm:py-20">
+          <section className="slab-top bg-surface/40 py-14 sm:py-20">
             <div className="site-container px-page">
-              <p className="text-meta uppercase tracking-[0.16em] text-faint"><SiteText id="game-together-title" /></p>
-              <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                <Stat value={profile.footageLabel} label={<SiteText id="game-stat-footage" />} />
-                <Stat value={profile.sessions.toLocaleString()} label={<SiteText id="game-stat-sessions" />} />
-                <Stat value={profile.firstDate ?? '—'} label={<SiteText id="game-stat-first" />} />
-                <Stat value={profile.lastDate ?? '—'} label={<SiteText id="game-stat-last" />} />
-              </dl>
-              <p className="measure-body mt-4 text-meta text-faint"><SiteText id="game-time-hint" /></p>
-              <div className="mt-10 max-w-xl">
-                <p className="text-meta uppercase tracking-[0.16em] text-faint"><SiteText id="game-years-title" /></p>
+              <h2 className="text-h2 text-ink"><SiteText id="game-together-title" /></h2>
+              <div className="mt-3 max-w-2xl">
+                <p className="text-meta text-faint"><SiteText id="game-years-title" /></p>
                 <YearBars rows={yearRows} />
               </div>
             </div>
@@ -178,25 +172,24 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
 
         {/* 这些晚上：整行就地展开播放预览，底部 CTA 才负责前往编年史 */}
         {profile.entries.length > 0 && (
-          <section id="game-sessions" className="scroll-mt-6 border-t border-line py-14 sm:py-20">
+          <section id="game-sessions" className="slab-top scroll-mt-6 py-14 sm:py-20">
             <div className="site-container px-page">
               <GameSessions entries={profile.entries.map(encodeArchiveEntry)} game={{ id: profile.id, name: profile.name }}
-                recordings={Object.fromEntries(profile.entries.map(entry => [entry.id, recordingsForGame(entry, profile, ds.timelines.get(entry.id))]))} color={eraColors.video} />
+                recordings={Object.fromEntries(profile.entries.map(entry => [entry.id, recordingsForGame(entry, profile, ds.timelines.get(entry.id))]))} color={eraTone.video} />
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href={ctaHref}
                   prefetch={false}
-                  className="ui-press group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-control font-medium text-on-light hover:shadow-[0_16px_50px_rgba(230,228,239,0.12)]"
+                  className="px-btn"
                 >
                   <SiteText id="game-chronicle-cta" />
-                  <span className="font-mono text-meta transition-transform group-hover:translate-x-1">→</span>
                 </Link>
                 {/* 场次列表降序，最后一条就是最早的一场；只有一场时没有「第一」可言 */}
                 {profile.entries.length > 1 && (
                   <Link
                     href={`/e/${profile.entries[profile.entries.length - 1].id}/`}
                     prefetch={false}
-                    className="ui-press inline-flex min-h-10 items-center rounded-full border border-line px-5 text-control text-muted hover:border-muted hover:text-ink"
+                    className="px-btn px-btn--quiet"
                   >
                     <SiteText id="game-first-session" />
                   </Link>
@@ -243,18 +236,12 @@ function HeroMedia({ profile }: { profile: NonNullable<ReturnType<typeof getGame
           className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-video/15 via-raised to-live/10 p-8">
+        <div className="flex h-full w-full items-center justify-center bg-raised p-8">
           <span className="text-center text-h2 font-bold text-ink/85">{profile.name}</span>
         </div>
       )}
-      <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base/55 via-transparent to-transparent" />
-      {profile.entries.length > 0 && (
-        <span className="absolute bottom-3 left-3 hidden rounded-sm bg-base/70 px-2 py-1 text-meta text-ink/90 tnum backdrop-blur-sm sm:inline-flex">
-          {profile.sessions} 场 · 相关录像 {profile.footageLabel}
-        </span>
-      )}
       {profile.heroLinkLabel && (
-        <span className="absolute bottom-3 right-3 rounded-sm bg-base/70 px-2 py-1 text-meta text-live backdrop-blur-sm">
+        <span className="absolute bottom-3 right-3 rounded-sm bg-base px-2 py-1 text-meta text-live">
           <span className="sm:hidden"><SiteText id="game-clip-link" /> ↗</span>
           <span className="hidden sm:inline">{profile.heroLinkLabel} ↗</span>
         </span>
@@ -262,7 +249,7 @@ function HeroMedia({ profile }: { profile: NonNullable<ReturnType<typeof getGame
     </>
   )
 
-  const className = 'group relative block aspect-video overflow-hidden rounded-xl border border-line/80 bg-surface/40'
+  const className = 'group relative m-1 block aspect-video overflow-hidden bg-surface game-screen' + (profile.cover ? '' : ' max-sm:aspect-[3/1]')
   return profile.heroHref ? (
     <a
       href={profile.heroHref}
@@ -278,15 +265,6 @@ function HeroMedia({ profile }: { profile: NonNullable<ReturnType<typeof getGame
   )
 }
 
-function Stat({ value, label }: { value: string; label: React.ReactNode }) {
-  return (
-    <div>
-      <dt className="font-mono text-h3 font-bold text-ink tnum">{value}</dt>
-      <dd className="mt-1 text-meta uppercase tracking-[0.16em] text-faint">{label}</dd>
-    </div>
-  )
-}
-
 /** 稀疏游戏首屏封面：`max-w-[26.25rem]` = 420 px 上限，手机上接近整宽。 */
 const SPARSE_HERO_WIDTHS = [480, 840] as const
 const SPARSE_HERO_SIZES = '(min-width: 640px) 420px, 92vw'
@@ -296,8 +274,7 @@ function SparseHero({ profile }: { profile: NonNullable<ReturnType<typeof getGam
   const hasEntry = profile.sessions > 0
   return (
     <div className="measure-hero">
-      <p className="text-meta uppercase tracking-[0.16em] text-video"><SiteText id="game-eyebrow" vars={{ name: profile.name }} /></p>
-      <h1 className="mt-3 text-h1 font-semibold text-ink">{profile.name}</h1>
+      <h1 className="text-h1 font-semibold text-ink">{profile.name}</h1>
       <p className="mt-3 text-body text-muted">
         {hasEntry
           ? <SiteText id="game-single-summary-date" vars={{ date: profile.firstDate ?? '' }} />
@@ -325,7 +302,7 @@ function SparseHero({ profile }: { profile: NonNullable<ReturnType<typeof getGam
             className="aspect-video w-full max-w-[26.25rem] rounded-xl border border-line/80 bg-raised object-cover"
           />
         ) : (
-          <div className="flex aspect-video w-full max-w-[26.25rem] items-center justify-center rounded-xl border border-line/80 bg-raised p-8">
+          <div className="flex aspect-video w-full max-w-[26.25rem] items-center justify-center bg-raised p-8 max-sm:aspect-[3/1] max-sm:p-4">
             <span className="text-center text-h3 font-bold text-ink/85">{profile.name}</span>
           </div>
         )}

@@ -16,9 +16,9 @@ export function EntityPill({
     <Link
       href={href}
       prefetch={false}
-      className="ui-press group inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border border-line bg-surface/60 px-3.5 py-2.5 text-control text-muted transition-colors hover:border-muted hover:text-ink sm:min-h-0 sm:py-1.5"
+      className="ui-press group inline-flex min-h-[2.75rem] items-center gap-2 rounded-control border border-line bg-surface/60 px-3.5 py-2.5 text-control text-muted transition-colors hover:border-muted hover:text-ink sm:min-h-0 sm:py-1.5"
     >
-      {color && <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: color }} />}
+      {color && <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-lamp" style={{ background: color }} />}
       {label}
       {hint && <span className="font-mono text-meta text-faint tnum">{hint}</span>}
       <span aria-hidden className="font-mono text-meta text-faint/70 transition-transform group-hover:translate-x-0.5">→</span>

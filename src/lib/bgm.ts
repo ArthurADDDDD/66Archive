@@ -88,3 +88,9 @@ export function nextTrack(currentId: string): BgmTrack {
   chosenThisLoad = track
   return track
 }
+
+/** 页面里有别的声音要放（首页那台电视）：背景音乐先停着，等它说放完了再接上 */
+export const BGM_YIELD_EVENT = 'chronicle-66-bgm-yield'
+export function yieldBgm(on: boolean) {
+  window.dispatchEvent(new CustomEvent<boolean>(BGM_YIELD_EVENT, { detail: on }))
+}

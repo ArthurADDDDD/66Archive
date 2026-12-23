@@ -389,7 +389,7 @@ export function GalleryLiveWall({
             />
           </p>
 
-          <div className={`mb-6 flex items-center gap-2 sm:mb-8 sm:items-start sm:gap-3 ${full ? 'sticky top-0 z-10 -mx-page bg-base/95 px-page py-3 backdrop-blur' : ''}`}>
+          <div className={`mb-6 flex items-center gap-2 sm:mb-8 sm:items-start sm:gap-3 ${full ? 'sticky top-0 z-10 -mx-page bg-base px-page py-3' : ''}`}>
             {/* 手机上年份按钮排成一行横滑：十二个按钮折成四行会把图墙推出首屏。 */}
             <nav
               className="-my-1 flex min-w-0 flex-1 gap-2 overflow-x-auto py-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
@@ -403,7 +403,7 @@ export function GalleryLiveWall({
                     event.preventDefault()
                     jumpToYear(bucket.year)
                   }}
-                  className="ui-press shrink-0 whitespace-nowrap rounded-full border border-line/80 px-3 py-1.5 text-meta text-muted tnum transition-colors hover:border-today/60 hover:text-today"
+                  className="ui-press shrink-0 whitespace-nowrap rounded-control border border-line/80 px-3 py-1.5 text-meta text-muted tnum transition-colors hover:border-today/60 hover:text-today"
                 >
                   {bucket.year}<span className="hidden sm:inline"> · {bucket.cells.length}</span>
                 </a>
@@ -411,14 +411,14 @@ export function GalleryLiveWall({
             </nav>
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               {qualityControl && <div className="hidden sm:flex">{qualityControl}</div>}
-              <div className="flex items-center gap-0.5 rounded-full border border-line/80 bg-surface/50 p-0.5" role="group" aria-label="格子大小">
+              <div className="flex items-center gap-0.5 rounded-control border border-line/80 bg-surface/50 p-0.5" role="group" aria-label="格子大小">
                 {(Object.keys(SIZE_LABEL) as TileSize[]).map((value) => (
                   <button
                     key={value}
                     type="button"
                     onClick={() => setSize(value)}
                     aria-pressed={size === value}
-                    className={`ui-press min-h-8 min-w-8 rounded-full px-2 text-meta transition-colors ${
+                    className={`ui-press min-h-8 min-w-8 rounded-control px-2 text-meta transition-colors ${
                       size === value ? 'bg-raised text-ink' : 'text-faint hover:text-muted'
                     }`}
                   >
@@ -431,7 +431,7 @@ export function GalleryLiveWall({
                 onClick={full ? exitFull : enterFull}
                 aria-pressed={full}
                 aria-label={full ? '退出全屏' : '全屏'}
-                className="ui-press min-h-9 shrink-0 whitespace-nowrap rounded-full border border-line/80 bg-surface/50 px-3 text-meta text-muted transition-colors hover:border-today/60 hover:text-today"
+                className="ui-press min-h-9 shrink-0 whitespace-nowrap rounded-control border border-line/80 bg-surface/50 px-3 text-meta text-muted transition-colors hover:border-today/60 hover:text-today"
               >
                 {full ? '✕' : '⤢'}<span className="hidden sm:inline">{full ? ' 退出全屏' : ' 全屏'}</span>
               </button>
@@ -607,7 +607,7 @@ function HoverTip({
   if (!state || suppressed) return null
   return (
     <div
-      className="pointer-events-none fixed z-40 max-w-[18rem] rounded-md border border-line bg-surface/95 px-3 py-2 text-meta shadow-lg backdrop-blur"
+      className="pointer-events-none fixed z-40 max-w-[18rem] rounded-md border border-line bg-surface px-3 py-2 text-meta shadow-lg"
       style={{ left: Math.min(state.x + 14, window.innerWidth - 300), top: state.y + 16 }}
     >
       <TileLabel tile={tiles[state.index]} />
@@ -673,7 +673,7 @@ function LiveLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`${tile[1]} ${tile[2]}`}
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-base/95 px-page md:bg-base/85 md:backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-base px-page md:bg-base md:"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
@@ -694,7 +694,7 @@ function LiveLightbox({
         type="button"
         onClick={onClose}
         aria-label="关闭"
-        className="ui-press absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border border-line/80 bg-surface/80 text-muted hover:text-ink sm:right-6 sm:top-6"
+        className="ui-press absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-control border border-line/80 bg-surface text-muted hover:text-ink sm:right-6 sm:top-6"
       >
         ✕
       </button>
@@ -719,7 +719,7 @@ function LiveLightbox({
             type="button"
             onClick={() => onStep(-1)}
             aria-label="上一格"
-            className="ui-press flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line/80 text-muted hover:text-ink"
+            className="ui-press flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-line/80 text-muted hover:text-ink"
           >
             ‹
           </button>
@@ -728,7 +728,7 @@ function LiveLightbox({
             type="button"
             onClick={() => onStep(1)}
             aria-label="下一格"
-            className="ui-press flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line/80 text-muted hover:text-ink"
+            className="ui-press flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-line/80 text-muted hover:text-ink"
           >
             ›
           </button>

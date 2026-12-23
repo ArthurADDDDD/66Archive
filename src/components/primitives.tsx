@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { oldSiteUrl } from '@/config/site'
 import { SiteText } from './SiteText'
 import { LiveAlertFooterLink } from './LiveAlertFooterLink'
 
@@ -7,10 +8,8 @@ import { LiveAlertFooterLink } from './LiveAlertFooterLink'
  * 页面人格只发生在这些原语之上的组合方式里。
  * 刻意不抽象成 <Card/>——每个房间的观看方式不同。
  *
- * 两条排版硬规则（改动于「前端显示优化」）：
- * 1. font-mono 只用于纯数字 / 日期 / 拉丁字母。IBM Plex Mono 没有中文字形，
- *    带中文的 mono 小字实际掉到系统字体渲染，手机上又小又糊、基线还和数字对不齐。
- *    含中文的 meta 一律走正文字体 + tnum。
+ * 两条排版硬规则：
+ * 1. 没有等宽字体：font-mono 现在就是正文字体 + 等宽数字，只用在日期、计数上。
  * 2. 字号走 tailwind 的六档字阶（hero/h1/h2/h3/body/meta），不再写 text-[Npx] sm:text-[Mpx]。
  */
 
@@ -18,7 +17,7 @@ export function Container({ children, className = '' }: { children: React.ReactN
   return <div className={`site-container px-page ${className}`}>{children}</div>
 }
 
-/** 眉标：中英混排，所以字距只加在拉丁部分——中文被 tracking 拉散会更难读。 */
+/** 小标：只在它说了标题没说的事时才用；中英重复的那种先过 plainEyebrow。 */
 export function Eyebrow({
   children,
   color,
@@ -31,8 +30,8 @@ export function Eyebrow({
   className?: string
 }) {
   return (
-    <p className={`flex items-center gap-2 text-meta uppercase tracking-[0.16em] ${className}`} style={color ? { color } : undefined}>
-      {dot && <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: color ?? '#9AA0B4' }} />}
+    <p className={`flex items-center gap-2 text-meta ${className}`} style={color ? { color } : undefined}>
+      {dot && <span aria-hidden className="h-3 w-[0.4375rem] shrink-0 rounded-lamp" style={{ background: color ?? 'rgb(var(--c-muted))' }} />}
       {children}
     </p>
   )
@@ -54,35 +53,47 @@ export function Meta({
   return <p className={`text-meta tnum ${mono ? 'font-mono' : ''} text-faint ${className}`}>{children}</p>
 }
 
-/** 页面头部：眉标 + 大标题 + 一句引导（可选右侧插槽） */
-export function PageHeader({
-  eyebrow,
-  eyebrowColor,
+/**
+ * 房间的门牌：每一页进门先看到这间叫什么（招牌大字），再是那句标题，引子在右边。
+ * 栏目名是 h1——读者在标签页、大纲和屏幕阅读器里要找的就是它。
+ */
+export function RoomHeader({
+  sign,
   title,
   lede,
-  right,
-  wide = false,
+  children,
+  aside,
+  className = '',
 }: {
-  eyebrow: string
-  eyebrowColor?: string
-  title: React.ReactNode
+  sign: React.ReactNode
+  title?: React.ReactNode
   lede?: React.ReactNode
-  right?: React.ReactNode
-  wide?: boolean
+  /** 引子下面的补充（统计一句话、入口链接）。 */
+  children?: React.ReactNode
+  /** 占掉右栏的东西；给了它，引子就回到左栏。 */
+  aside?: React.ReactNode
+  className?: string
 }) {
+  const notes = (
+    <>
+      {lede && <div className="text-body text-muted">{lede}</div>}
+      {children}
+    </>
+  )
+  const hasNotes = Boolean(lede) || Boolean(children)
   return (
-    <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-      <div className="measure-hero">
-        <Eyebrow color={eyebrowColor}>{eyebrow}</Eyebrow>
-        <h1 className={`mt-4 font-semibold text-ink ${wide ? 'text-[clamp(2.25rem,4.2vw,5rem)] leading-[1.08] tracking-[-0.025em]' : 'text-h1'}`}>{title}</h1>
-        {lede && <div className="measure-body mt-5 text-body text-muted">{lede}</div>}
+    <div className={`grid gap-x-[clamp(2rem,5vw,6rem)] gap-y-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end ${className}`}>
+      <div className="min-w-0">
+        <h1 className="room-sign text-ink">{sign}</h1>
+        {title && <p className="mt-4 text-h3 text-ink/90 sm:mt-5">{title}</p>}
+        {aside && hasNotes && <div className="measure-body mt-4 space-y-4">{notes}</div>}
       </div>
-      {right}
+      {aside ?? (hasNotes && <div className="min-w-0 max-w-[42rem] space-y-4 lg:pb-1">{notes}</div>)}
     </div>
   )
 }
 
-/** 章节标题：眉标 + 二级标题 + 可选正文 */
+/** 章节标题：标题在左，引子在宽屏上落到右边同一条线。 */
 export function SectionHeading({
   eyebrow,
   eyebrowColor,
@@ -99,7 +110,7 @@ export function SectionHeading({
   return (
     <div className={className}>
       {eyebrow && <Eyebrow color={eyebrowColor}>{eyebrow}</Eyebrow>}
-      <h2 className="mt-3 text-h2 font-semibold text-ink">{title}</h2>
+      <h2 className="mt-2 text-h2 text-ink">{title}</h2>
       {body && <div className="measure-body mt-3 text-body text-muted">{body}</div>}
     </div>
   )
@@ -108,8 +119,8 @@ export function SectionHeading({
 /** 引语：真实内容的一句话，承担情绪 */
 export function StoryQuote({ children, color }: { children: React.ReactNode; color?: string }) {
   return (
-    <blockquote className="border-l-2 pl-5" style={{ borderColor: color ?? '#7C8296' }}>
-      <p className="text-h3 font-medium leading-relaxed text-ink">{children}</p>
+    <blockquote className="border-l-[3px] pl-5" style={{ borderColor: color ?? 'var(--era-unknown)' }}>
+      <p className="text-h3 leading-relaxed text-ink">{children}</p>
     </blockquote>
   )
 }
@@ -147,36 +158,31 @@ export function ArchiveRow({
       {right ?? (
         <span
           aria-hidden
-          className="order-2 ml-auto shrink-0 font-mono text-meta text-faint/60 transition-transform group-hover:translate-x-1 sm:order-none sm:ml-0"
-          style={accent ? { color: accent } : undefined}
-        >
-          →
-        </span>
+          className="order-2 ml-auto h-3 w-[0.4375rem] shrink-0 self-center rounded-lamp bg-line transition-colors group-hover:bg-[color:var(--row-accent)] sm:order-none sm:ml-0"
+          style={{ '--row-accent': accent ?? 'rgb(var(--facade-video))' } as React.CSSProperties}
+        />
       )}
     </Link>
   )
 }
 
-/** 全站页脚。六个页面原本各写一份同样的 markup，这里收成一处，
- * 顺便把手机端点击热区补到 44px（视觉不变，靠负 margin 抵消）。 */
+/** 全站页脚：地面线以下。手机上几个链接各占 44px 高，左右两列，拇指点得准。 */
 export function SiteFooter() {
+  const link = 'ui-press flex min-h-11 items-center rounded-sm text-control text-muted transition-colors hover:text-ink'
   return (
-    <footer
-      data-site-footer
-      className="site-container flex flex-col justify-between gap-4 px-page py-10 text-meta text-faint sm:flex-row"
-    >
-      <span className="measure-body">
-        <SiteText id="site-footer-disclaimer" />
-        <br className="hidden sm:block" />
-        <SiteText id="site-footer-takedown" />
-      </span>
-      <div className="flex shrink-0 flex-wrap items-start gap-x-5 gap-y-1">
-      <LiveAlertFooterLink />
-      <Link prefetch={false} href="/updates/" className="ui-press -my-2 rounded-sm py-2 transition-colors hover:text-live"><SiteText id="site-footer-updates" /></Link>
-      <Link prefetch={false} href="/privacy/" className="ui-press -my-2 rounded-sm py-2 transition-colors hover:text-live">隐私说明</Link>
-      <Link prefetch={false} href="/contact/" className="ui-press -my-2 shrink-0 rounded-sm py-2 transition-colors hover:text-live">
-        <SiteText id="site-footer-contact" />
-      </Link>
+    <footer data-site-footer className="slab-top bg-surface/40">
+      <div className="site-container grid gap-x-16 gap-y-6 px-page pb-24 pt-8 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:pt-10">
+        <div className="max-w-[46rem] space-y-1 text-meta text-faint">
+          <p><SiteText id="site-footer-disclaimer" /></p>
+          <p><SiteText id="site-footer-takedown" /></p>
+        </div>
+        <div className="grid grid-cols-2 gap-x-8 self-start sm:flex sm:flex-wrap sm:gap-x-7 lg:-mt-2.5">
+          <LiveAlertFooterLink />
+          <Link prefetch={false} href="/updates/" className={link}><SiteText id="site-footer-updates" /></Link>
+          <Link prefetch={false} href="/privacy/" className={link}>隐私说明</Link>
+          <Link prefetch={false} href="/contact/" className={link}><SiteText id="site-footer-contact" /></Link>
+          <a href={oldSiteUrl} className={link}><SiteText id="site-footer-old" /></a>
+        </div>
       </div>
     </footer>
   )

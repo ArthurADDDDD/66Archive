@@ -1,0 +1,520 @@
+import { eraColors } from '@/config/site'
+import { spriteCells, spriteSize, type SpriteFrame, type SpriteName } from './pixel-art'
+import { CLOCK_FACE, DRAWER, GATE_ART, TUNNEL_ART } from './tunnel-art'
+import { CAST, castArt } from './tunnel-cast'
+import type { Rect } from './walk-art'
+import { OUTFIT_H, OUTFIT_W, outfitRects, type Outfit } from './walk-outfits'
+import { slimeKing, slimeSmall, type SlimeColor } from './walk-slimes'
+
+/**
+ * 时光隧道：一圈一圈的平色块往外推，一家人坐在抽屉里往前飞。画面全由 `pos`（飞到哪了）算出来，
+ * 所以往回倒的时候，钟倒着转、衣服换回来，都不用另写。
+ *
+ * 轻点一下飞到下一段回忆，按住一直飞，松手停在最近的那一段。
+ */
+export type TripStop = { id: string; date: string | null; color: string; title: string; body: string | null }
+
+/** 坐在抽屉里的人，从左到右 */
+const RIDERS: readonly { who: SpriteName; x: number; y: number }[] = [
+  { who: 'paopao', x: 6, y: -8 },
+  { who: 'duoduo', x: 21, y: -4 },
+  { who: 'nvliu', x: 32, y: -8 },
+  { who: 'zhuang', x: 50, y: -8 },
+]
+/** 捡到的史莱姆坐哪：抽屉边上、大家头顶上。`front` 是趴在面板前头的 */
+const SEATS: readonly { x: number; y: number; front?: boolean }[] = [
+  { x: 64, y: -9 }, { x: 7, y: -16 }, { x: 51, y: -16 }, { x: 20, y: -12 }, { x: 12, y: -4, front: true }, { x: 53, y: -4, front: true }, { x: -1, y: -9 }, { x: 33, y: -17 },
+]
+
+/** 从现在往小时候飞：快到哪一段回忆时，先飞过什么。编辑判断：大致按那几年在玩的东西排 */
+const OUTFITS: Record<string, Outfit | null> = {
+  'anniversary-2016-live': 'block', 'getting-over-it': 'armor', 'celeste-chronicle': 'axe', nasdaq: 'farmer', 'jump-king': 'bean', 'kuanian-2020': 'kungfu',
+}
+const GATES: Record<string, keyof typeof GATE_ART> = { 'feeding-milk': 'note', 'anniversary-2023-eight-years': 'fish', 'taiwan-2013': 'pants' }
+const SLIMES: Record<string, SlimeColor> = {
+  'maplestory-memory': 'blue', 'taiwan-2013': 'green', 'geometry-dash-2017': 'lemon', 'first-chicken-2017': 'coral', 'celeste-chronicle': 'silver', 'kuanian-2020': 'lilac', 'black-myth-era': 'coral', 'feeding-milk': 'blue',
+}
+const KING_BEFORE = 'split-fiction-2025'
+
+const GAP = 11
+/** 停下来看一段回忆时，离它多远 */
+const FOCUS = 3.4
+/** 飞过她身边的东西（衣服）离多近算穿上了 */
+const TOUCH = 2.1
+const RING = 1.6
+const FAR = 40
+const ENTER_MS = 1300
+
+const CREAM = '#fff6e6'
+const INK = '#241d33'
+const NIGHT = '#10183a'
+/** 每个时期一种颜色，由近到远越来越亮；全是平色 */
+const PALETTES = {
+  video: [['#2b1d56', '#352466'], ['#432c7e', '#503594'], ['#6242ad', '#7350c0'], ['#8a68d2', '#a181e2']],
+  live: [['#1c2560', '#232d70'], ['#2b3788', '#3341a0'], ['#3f50b8', '#4c60cc'], ['#6379dc', '#7b92ea']],
+  douyin: [['#45204e', '#54275c'], ['#6b3070', '#7f3a80'], ['#984891', '#b0569f'], ['#cb6cae', '#de86bc']],
+} as const
+const SPARKS = [CREAM, eraColors.video, eraColors.live, eraColors.douyin] as const
+
+const noise = (n: number) => {
+  const value = Math.sin(n * 127.1 + 311.7) * 43758.5453
+  return value - Math.floor(value)
+}
+
+type Sprite = HTMLCanvasElement
+function sprite(w: number, h: number, paint: (ctx: CanvasRenderingContext2D) => void): Sprite {
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d')
+  if (ctx) paint(ctx)
+  return canvas
+}
+function fill(ctx: CanvasRenderingContext2D, rects: readonly Rect[], dx = 0, dy = 0) {
+  for (const [x, y, w, h, color] of rects) {
+    ctx.fillStyle = color
+    ctx.fillRect(x + dx, y + dy, w, h)
+  }
+}
+function disc(ctx: CanvasRenderingContext2D, size: number, r: number, color: string) {
+  ctx.fillStyle = color
+  for (let y = 0; y < size; y++) {
+    const half = Math.sqrt(Math.max(0, r * r - (y + 0.5 - size / 2) ** 2))
+    if (half >= 0.5) ctx.fillRect(Math.round(size / 2 - half), y, Math.round(half) * 2, 1)
+  }
+}
+/** 一颗回忆泡泡：深色圆底，一圈这个时期的颜色 */
+const bubble = (size: number, w: number, h: number, rects: readonly Rect[], ring: string) => sprite(size, size, (ctx) => {
+  disc(ctx, size, size / 2 - 1.5, NIGHT)
+  // 画只留在圆里面，圈再垫到最底下
+  ctx.globalCompositeOperation = 'source-atop'
+  fill(ctx, rects, Math.round((size - w) / 2), Math.round((size - h) / 2))
+  ctx.globalCompositeOperation = 'destination-over'
+  disc(ctx, size, size / 2, ring)
+})
+/** 挂着的台标：木牌、图、下面一行字 */
+const board = (art: { w: number; h: number; rects: readonly Rect[] }, words: string) => sprite(48, 50, (ctx) => {
+  fill(ctx, [[8, 0, 2, 6, '#7a5230'], [38, 0, 2, 6, '#7a5230'], [0, 5, 48, 45, eraColors.video], [1, 6, 46, 43, NIGHT]])
+  fill(ctx, art.rects, Math.round((48 - art.w) / 2), 8)
+  // 像素字在小画布上写，再把边缘的半透明去掉，放大以后才是方方正正的
+  const text = sprite(46, 14, (pen) => {
+    pen.font = '12px "Nvliu Pixel", sans-serif'
+    pen.textAlign = 'center'
+    pen.textBaseline = 'middle'
+    pen.fillStyle = CREAM
+    pen.fillText(words, 23, 7)
+    const image = pen.getImageData(0, 0, 46, 14)
+    for (let i = 3; i < image.data.length; i += 4) image.data[i] = image.data[i] > 110 ? 255 : 0
+    pen.putImageData(image, 0, 0)
+  })
+  ctx.drawImage(text, 1, 35)
+})
+
+export type Tunnel = {
+  hold: (direction: -1 | 0 | 1) => void
+  tap: (direction: -1 | 1) => void
+  /** 手指或滚轮直接推多少（正数往前） */
+  push: (by: number) => void
+  settle: (speed?: number) => void
+  /** 空格：前面有史莱姆就接住它，没有就大家一起蹦一下 */
+  act: () => void
+  /** 点了画面上的某处；没点中东西返回 false */
+  press: (x: number, y: number) => boolean
+  destroy: () => void
+}
+
+export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, foot, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onEnd }: {
+  stops: readonly TripStop[]
+  signs: Record<keyof typeof GATE_ART, string>
+  still: boolean
+  /** 画面底下留给按钮的高度 */
+  foot: number
+  onStop: (index: number | null) => void
+  onYear: (year: string) => void
+  onReady: () => void
+  onNear: (near: boolean) => void
+  onCatch: (color: SlimeColor) => void
+  onDress: (outfit: Outfit | null) => void
+  onHop: () => void
+  onEnd: () => void
+}): Tunnel | null {
+  const ctx = canvas.getContext('2d', { alpha: false })
+  if (!ctx || !stops.length) return null
+
+  const zOf = (i: number) => 9 + i * GAP
+  const restOf = (i: number) => zOf(i) - FOCUS
+  const last = stops.length - 1
+  const exitZ = zOf(last) + GAP
+  const length = exitZ - 0.3
+  const first = restOf(0)
+
+  /** 画布不认 CSS 变量：时期色先算成实际的颜色 */
+  const plain = (color: string) => {
+    const probe = document.createElement('i')
+    probe.style.color = color
+    canvas.parentElement?.append(probe)
+    const real = getComputedStyle(probe).color
+    probe.remove()
+    return real
+  }
+  const draft = (art: { w: number; h: number; rects: readonly Rect[] }) => sprite(art.w, art.h, (pen) => fill(pen, art.rects))
+
+  /* ── 沿路的东西 ── */
+  /** `rest`：停在它跟前时正好落在 x、y，不被隧道的弯带偏 */
+  type Thing = { z: number; x: number; y: number; scale: number; art: Sprite; rest?: true; kind: 'memory' | 'gate' | 'outfit' | 'slime' | 'cast'; color?: SlimeColor; outfit?: Outfit; caught?: number; poke?: number }
+  const things: Thing[] = []
+  const eraStarts: { z: number; era: keyof typeof PALETTES }[] = [{ z: -99, era: 'douyin' }]
+  const dressing: { z: number; outfit: Outfit | null }[] = []
+  stops.forEach((stop, i) => {
+    const art = TUNNEL_ART[stop.id]
+    const side = i % 2 ? -1 : 1
+    if (art) things.push({ kind: 'memory', z: zOf(i), x: side, y: 0, scale: 1, rest: true, art: bubble(48, art.w, art.h, art.rects, plain(stop.color)) })
+    const { beside, boss } = CAST[stop.id] ?? {}
+    if (beside) things.push({ kind: 'cast', z: zOf(i) + 0.3, x: -side * 1.04, y: 0.02, scale: 1.35, rest: true, art: draft(castArt(beside)) })
+    const between = zOf(i) - GAP / 2
+    const gate = GATES[stop.id]
+    if (gate) {
+      things.push({ kind: 'gate', z: between, x: 0, y: -0.2, scale: 1.25, art: board(GATE_ART[gate], signs[gate]) })
+      if (gate === 'fish') eraStarts.push({ z: between, era: 'live' })
+      // 开播以前的那几年，她还穿自己的衣服
+      if (gate === 'pants') { eraStarts.push({ z: between, era: 'video' }); dressing.push({ z: between, outfit: null }) }
+    }
+    const outfit = OUTFITS[stop.id]
+    if (outfit) {
+      things.push({ kind: 'outfit', z: between, x: 0, y: 0.17, scale: 0.72, outfit, art: bubble(30, OUTFIT_W, OUTFIT_H, outfitRects(outfit), eraColors.video) })
+      dressing.push({ z: between, outfit })
+    }
+    const color = SLIMES[stop.id]
+    if (color) things.push({ kind: 'slime', z: zOf(i) + 2.4, x: -side * 0.42, y: 0.2, scale: 1.3, color, art: sprite(12, 10, (pen) => fill(pen, slimeSmall(color))) })
+    if (boss) things.push({ kind: 'cast', z: between, x: 0, y: -0.12, scale: boss === 'dragon' || boss === 'guardian' ? 1.3 : 2.4, art: draft(castArt(boss)) })
+    if (stop.id === KING_BEFORE) things.push({ kind: 'cast', z: between, x: 0, y: -0.12, scale: 1.5, art: sprite(36, 29, (pen) => fill(pen, slimeKing(), 1, 1)) })
+  })
+  const slimes = things.filter((thing) => thing.kind === 'slime')
+  const clocks = Array.from({ length: 12 }, (_, i) => sprite(17, 17, (pen) => {
+    fill(pen, CLOCK_FACE.rects)
+    const hand = (turn: number, reach: number, color: string) => {
+      const angle = turn * Math.PI * 2 - Math.PI / 2
+      pen.fillStyle = color
+      for (let step = 0; step <= reach; step += 0.5) pen.fillRect(Math.round(8 + Math.cos(angle) * step), Math.round(8 + Math.sin(angle) * step), 1, 1)
+    }
+    hand(i / 12, 5, INK)
+    hand(i / 12 / 4 + 0.3, 3, '#ff6b6b')
+  }))
+  const people = new Map<string, Sprite>()
+  const personArt = (who: SpriteName, frame: SpriteFrame) => {
+    const key = `${who}:${frame}`
+    let art = people.get(key)
+    if (!art) {
+      const size = spriteSize(who)
+      art = sprite(size.w, size.h, (pen) => fill(pen, spriteCells(who, frame, CREAM).map(([x, y, color]) => [x, y, 1, 1, color] as Rect)))
+      people.set(key, art)
+    }
+    return art
+  }
+  const outfits = new Map<Outfit, Sprite>()
+  const outfitArt = (name: Outfit) => {
+    let art = outfits.get(name)
+    if (!art) { art = sprite(OUTFIT_W, OUTFIT_H, (pen) => fill(pen, outfitRects(name))); outfits.set(name, art) }
+    return art
+  }
+  const back = sprite(82, 28, (pen) => fill(pen, DRAWER.back, 6, 8))
+  const front = sprite(82, 28, (pen) => fill(pen, DRAWER.front, 6, 8))
+
+  /* ── 状态 ── */
+  let w = 0
+  let h = 0
+  let ratio = 1
+  let px = 4
+  let unit = 6
+  let seat = 4
+  let pos = still ? first : first - 9
+  let speed = 0
+  let held: -1 | 0 | 1 = 0
+  let goal: number | null = null
+  let entering = still ? 0 : performance.now()
+  let hopped = -9999
+  let clock = 0
+  let frame = 0
+  let before = 0
+  let ended = false
+  let shownStop: number | null | undefined
+  let shownYear = ''
+  let shownNear: boolean | undefined
+  let dressed: Outfit | null = null
+  let dressedAt = -9999
+  const riding: { art: Sprite; from: { x: number; y: number; size: number }; at: number }[] = []
+
+  const yearOf = (i: number) => Number(stops[i].date?.slice(0, 4) ?? 0)
+  const nearest = (at: number) => Math.max(0, Math.min(last, Math.round((at - first) / GAP)))
+  const eraAt = (z: number) => { let era = eraStarts[0].era; for (const one of eraStarts) if (z >= one.z) era = one.era; return era }
+  const bendX = (z: number) => Math.sin(z * 0.13) * w * 0.2 + Math.sin(z * 0.051) * w * 0.3
+  const bendY = (z: number) => Math.sin(z * 0.097 + 1) * h * 0.16
+  const rim = () => Math.max(w, h) * 0.44
+  /** 竖屏上面有一整块字，隧道的正中往下让一点 */
+  const middle = () => h * (w < h ? 0.505 : 0.45)
+  const sideways = () => Math.min(w * 0.22, h * 0.44)
+  /** 隧道里的一点落在屏幕上哪里 */
+  const project = (z: number, x: number, y: number) => {
+    const near = FOCUS / (z - pos)
+    return { x: w / 2 + (bendX(z) - bendX(pos) + x) * near, y: middle() + (bendY(z) - bendY(pos) + y) * near, near }
+  }
+  const boxOf = (thing: Thing) => {
+    const from = thing.z - FOCUS
+    const [bx, by] = thing.rest ? [bendX(thing.z) - bendX(from), bendY(thing.z) - bendY(from)] : [0, 0]
+    const at = project(thing.z, thing.x * sideways() - bx, thing.y * h - by)
+    const bob = still || thing.kind === 'memory' || thing.kind === 'gate' ? 0 : Math.sin(clock * 3 + thing.z) * 3 * at.near
+    const width = thing.art.width * unit * thing.scale * at.near * (thing.kind === 'slime' ? 0.62 : 1)
+    const height = (width * thing.art.height) / thing.art.width
+    return { x: at.x - width / 2, y: at.y - height / 2 + bob, width, height }
+  }
+  const drawer = () => {
+    const width = DRAWER.w * seat
+    const bob = still ? 0 : Math.round(Math.sin(clock * 2.1) * 1.6)
+    const sway = Math.max(-1, Math.min(1, (bendX(pos + 6) - bendX(pos)) / (w * 0.2)))
+    return { x: Math.round((w - width) / 2 + sway * w * 0.05), y: Math.round(h - foot - 21 * seat + (bob - Math.min(4, Math.abs(speed) * 0.35)) * seat * 0.8) }
+  }
+
+  /* ── 画 ── */
+  const circle = (cx: number, cy: number, r: number, color: string) => {
+    ctx.fillStyle = color
+    const top = Math.max(0, Math.floor((cy - r) / px) * px)
+    const bottom = Math.min(h, cy + r)
+    for (let y = top; y < bottom; y += px) {
+      const dy = y + px / 2 - cy
+      const half = Math.round(Math.sqrt(Math.max(0, r * r - dy * dy)) / px) * px
+      if (half > 0) ctx.fillRect(Math.round((cx - half) / px) * px, y, half * 2, px)
+    }
+  }
+  const colorAt = (z: number, n: number, up = 0) => {
+    const d = z - pos
+    const tier = Math.min(3, (d < 3 ? 0 : d < 7 ? 1 : d < 15 ? 2 : 3) + up)
+    return PALETTES[eraAt(z)][tier][((n % 2) + 2) % 2]
+  }
+  const draw = () => {
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+    ctx.imageSmoothingEnabled = false
+    const R = rim()
+    const from = Math.ceil((pos + 0.5) / RING)
+    ctx.fillStyle = colorAt(from * RING - RING, from - 1)
+    ctx.fillRect(0, 0, w, h)
+    const deep = Math.min(FAR, exitZ - pos)
+    for (let n = from; n * RING - pos < deep; n++) {
+      const z = n * RING
+      const at = project(z, 0, 0)
+      const r = R * at.near
+      circle(at.x, at.y, r, colorAt(z, n))
+      // 五条旋臂：一圈比一圈转过去一点
+      if (r > w + h || r < px * 5) continue
+      const next = project(z + RING, 0, 0)
+      ctx.fillStyle = colorAt(z, n, 1)
+      const block = Math.max(px, Math.min(6, Math.round((r * 0.08) / px)) * px)
+      for (let arm = 0; arm < 5; arm++) {
+        const angle = n * 0.42 + (arm * Math.PI * 2) / 5
+        for (const k of [0.06, 0.3, 0.54]) {
+          const reach = r + (R * next.near - r) * k
+          const x = at.x + (next.x - at.x) * k + Math.cos(angle + k * 0.42) * reach * 0.96
+          const y = at.y + (next.y - at.y) * k + Math.sin(angle + k * 0.42) * reach * 0.96
+          ctx.fillRect(Math.round((x - block / 2) / px) * px, Math.round((y - block / 2) / px) * px, block, block)
+        }
+      }
+    }
+    // 尽头的亮光，飞到跟前就把整个画面盖住
+    const end = project(pos + deep, 0, 0)
+    circle(end.x, end.y, R * end.near * (deep < FAR ? 1 : 0.8), CREAM)
+
+    for (let i = 0; i < 64; i++) {
+      const cycle = 26
+      const d = ((((noise(i) * cycle - pos) % cycle) + cycle) % cycle) + 0.9
+      if (d > deep) continue
+      const angle = noise(i + 70) * Math.PI * 2
+      const reach = R * (0.5 + noise(i + 140) * 0.42)
+      const trail = Math.min(1.6, Math.abs(speed) * 0.1)
+      ctx.fillStyle = SPARKS[i % SPARKS.length]
+      for (let k = 0; k < (trail > 0.2 ? 4 : 1); k++) {
+        const at = project(pos + d + (trail * k) / 4, Math.cos(angle) * reach, Math.sin(angle) * reach)
+        const size = Math.max(px, Math.round((px * at.near * 0.9) / px) * px)
+        ctx.fillRect(Math.round(at.x / px) * px, Math.round(at.y / px) * px, size, size)
+      }
+    }
+
+    const list: { d: number; paint: () => void }[] = []
+    for (let i = Math.floor(pos / 7); i * 7 + 3 - pos < 30; i++) {
+      const z = i * 7 + 3
+      if (z - pos < 0.7 || z - pos > deep) continue
+      const angle = i * 2.4
+      list.push({ d: z - pos, paint: () => {
+        const at = project(z, Math.cos(angle) * R * 0.74, Math.sin(angle) * R * 0.74)
+        const size = 17 * unit * 0.62 * at.near
+        ctx.drawImage(clocks[(((Math.floor(pos * 2.4) + i * 5) % 12) + 12) % 12], at.x - size / 2, at.y - size / 2, size, size)
+      } })
+    }
+    for (const thing of things) {
+      const d = thing.z - pos
+      if (d < (thing.kind === 'outfit' ? TOUCH : 0.6) || d > Math.min(26, deep) || thing.caught !== undefined) continue
+      list.push({ d, paint: () => {
+        const box = boxOf(thing)
+        // 被点了一下：压扁再弹回来
+        const squash = thing.poke === undefined ? 0 : Math.max(0, 1 - (clock - thing.poke) / 0.35) * 0.3
+        ctx.drawImage(thing.art, box.x - (box.width * squash) / 2, box.y + box.height * squash, box.width * (1 + squash), box.height * (1 - squash))
+      } })
+    }
+    list.sort((a, b) => b.d - a.d).forEach((one) => one.paint())
+    if (exitZ - pos > 1.1) drawRiders()
+  }
+  const drawRiders = () => {
+    const at = drawer()
+    const put = (art: Sprite, x: number, y: number, grow = 1) => ctx.drawImage(art, Math.round(at.x + x * seat - (art.width * seat * (grow - 1)) / 2), Math.round(at.y + y * seat - art.height * seat * (grow - 1)), art.width * seat * grow, art.height * seat * grow)
+    put(back, -6, -8)
+    const fast = Math.abs(speed) > 7
+    const blink = !still && clock % 3.4 < 0.14
+    RIDERS.forEach((one, i) => {
+      const t = (clock * 1000 - hopped - i * 70) / 460
+      const lift = t > 0 && t < 1 ? Math.sin(t * Math.PI) * 9 : 0
+      if (one.who === 'nvliu' && dressed) {
+        // 刚换上的那一下鼓一鼓
+        const pop = Math.max(0, 1 - (clock - dressedAt) / 0.3) * 0.25
+        put(outfitArt(dressed), one.x - 2, one.y - 2 - lift, 1 + pop)
+      } else put(personArt(one.who, lift || fast ? 'jump' : blink && one.who === 'nvliu' ? 'blink' : 'stand'), one.x, one.y - lift)
+    })
+    const rider = (index: number) => {
+      const one = riding[index]
+      const place = SEATS[index % SEATS.length]
+      const t = Math.min(1, (clock - one.at) / 0.45)
+      const wobble = still || t < 1 ? 0 : Math.round(Math.sin(clock * 5 + index * 2) * 0.6)
+      const to = { x: at.x + place.x * seat, y: at.y + (place.y + wobble) * seat, size: one.art.width * seat }
+      const x = one.from.x + (to.x - one.from.x) * t
+      const y = one.from.y + (to.y - one.from.y) * t - Math.sin(t * Math.PI) * h * 0.14
+      const size = one.from.size + (to.size - one.from.size) * t
+      ctx.drawImage(one.art, Math.round(x), Math.round(y), size, (size * one.art.height) / one.art.width)
+    }
+    riding.forEach((_, i) => { if (!SEATS[i % SEATS.length].front) rider(i) })
+    put(front, -6, -8)
+    riding.forEach((_, i) => { if (SEATS[i % SEATS.length].front) rider(i) })
+  }
+
+  /* ── 往外报告 ── */
+  const report = () => {
+    const near = nearest(pos)
+    // 两段回忆之间，年份跟着往回数；小时候那一段没有年份
+    const along = Math.max(0, Math.min(last, (pos - first) / GAP))
+    const [from, to] = [yearOf(Math.floor(along)), yearOf(Math.ceil(along))]
+    const year = from && to ? String(Math.round(from + (to - from) * (along % 1))) : ''
+    if (year !== shownYear) { shownYear = year; onYear(year) }
+    const stop = !entering && Math.abs(pos - restOf(near)) < 2.6 ? near : null
+    if (stop !== shownStop) { shownStop = stop; onStop(stop) }
+    const slime = !entering && slimes.some((one) => one.caught === undefined && one.z - pos > 1 && one.z - pos < 8)
+    if (slime !== shownNear) { shownNear = slime; onNear(slime) }
+    let outfit: Outfit | null = null
+    for (const one of dressing) if (pos > one.z - TOUCH) outfit = one.outfit
+    if (outfit !== dressed) { dressed = outfit; dressedAt = clock; if (!entering) onDress(outfit) }
+    if (!ended && pos >= length) { ended = true; onEnd() }
+  }
+
+  /* ── 动 ── */
+  const tick = (now: number) => {
+    const dt = Math.min(0.05, (now - before) / 1000)
+    before = now
+    clock += dt
+    const was = pos
+    if (entering) {
+      const t = Math.min(1, (now - entering) / ENTER_MS)
+      pos = first - 9 * (1 - t) ** 3
+      if (t === 1) { entering = 0; onReady() }
+    } else if (held) {
+      // 经过一段回忆时慢下来，看得清
+      const beside = Math.abs(pos - restOf(nearest(pos)))
+      const want = held * (beside < 1.7 ? 3.6 : 10)
+      speed += (want - speed) * Math.min(1, dt * 7)
+      pos += speed * dt
+    } else if (goal !== null) {
+      const gap = goal - pos
+      const pace = Math.min(12, Math.max(1.2, Math.abs(gap) * 3.4))
+      pos = Math.abs(gap) <= pace * dt ? goal : pos + Math.sign(gap) * pace * dt
+      if (pos === goal) goal = null
+    }
+    if (!entering) pos = Math.max(first, Math.min(length, pos))
+    if (!held) speed = dt ? (pos - was) / dt : 0
+    report()
+    draw()
+    if (!ended) frame = requestAnimationFrame(tick)
+  }
+  const refresh = () => { if (still) { report(); draw() } }
+  const measure = () => {
+    w = canvas.clientWidth
+    h = canvas.clientHeight
+    ratio = Math.min(2, window.devicePixelRatio || 1)
+    canvas.width = Math.round(w * ratio)
+    canvas.height = Math.round(h * ratio)
+    px = Math.max(2, Math.round(Math.min(w, h) / 190))
+    unit = Math.min(w * 0.46, h * 0.42) / 48
+    seat = Math.max(2, Math.floor(Math.min((w * 0.66) / DRAWER.w, (h * 0.2) / 30)))
+    draw()
+  }
+  const go = (to: number) => {
+    held = 0
+    if (still) { pos = to; refresh() } else goal = to
+  }
+  const settle = (extra = 0) => {
+    const at = pos + extra
+    go(at > restOf(last) + 3 ? length : restOf(nearest(at)))
+  }
+  const take = (thing: Thing) => {
+    const box = boxOf(thing)
+    thing.caught = clock
+    riding.push({ art: thing.art, from: { x: box.x, y: box.y, size: box.width }, at: still ? -9 : clock })
+    if (thing.color) onCatch(thing.color)
+    refresh()
+  }
+  const hop = () => { hopped = clock * 1000; onHop() }
+
+  const observer = new ResizeObserver(measure)
+  observer.observe(canvas)
+  measure()
+  report()
+  if (still) onReady()
+  else { before = performance.now(); frame = requestAnimationFrame(tick) }
+
+  return {
+    hold: (direction) => {
+      if (entering || ended) return
+      if (still) { if (direction) go(direction > 0 && nearest(pos) === last ? length : restOf(Math.max(0, nearest(pos) + direction))); return }
+      if (direction) { held = direction; goal = null } else if (held) { const way = held; held = 0; settle(way * 2.2) }
+    },
+    tap: (direction) => {
+      if (entering || ended) return
+      const base = nearest(goal ?? pos)
+      const next = base + direction
+      go(next > last ? length : restOf(Math.max(0, next)))
+    },
+    push: (by) => {
+      if (entering || ended) return
+      held = 0
+      goal = null
+      pos = Math.max(first, Math.min(length, pos + by))
+      refresh()
+    },
+    settle: (fling = 0) => { if (!entering && !ended) settle(fling) },
+    act: () => {
+      if (entering) { entering = 1; return }
+      const ready = slimes.filter((one) => one.caught === undefined && one.z - pos > 0.9 && one.z - pos < 8).sort((a, b) => a.z - b.z)[0]
+      if (ready) take(ready)
+      else hop()
+    },
+    press: (x, y) => {
+      if (entering) { entering = 1; return true }
+      for (const thing of things) {
+        const d = thing.z - pos
+        if ((thing.kind !== 'slime' && thing.kind !== 'cast') || thing.caught !== undefined || d < 0.7 || d > 14) continue
+        const box = boxOf(thing)
+        if (x < box.x - 16 || x > box.x + box.width + 16 || y < box.y - 16 || y > box.y + box.height + 16) continue
+        if (thing.kind === 'slime') take(thing)
+        else { thing.poke = clock; onHop() }
+        return true
+      }
+      const at = drawer()
+      if (x > at.x && x < at.x + DRAWER.w * seat && y > at.y - 12 * seat && y < at.y + 20 * seat) { hop(); return true }
+      return false
+    },
+    destroy: () => { ended = true; cancelAnimationFrame(frame); observer.disconnect() },
+  }
+}

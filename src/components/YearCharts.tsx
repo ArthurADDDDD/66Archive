@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { actColorForDate } from '@/lib/narrative'
+import { tone } from '@/lib/tone'
 
 type YearRow = [number, { count: number; minutes: number; known: number }]
 
@@ -41,7 +42,7 @@ export function YearBarChart({ rows, topYear }: { rows: YearRow[]; topYear: numb
                   不会因为「最多」徽标而被自己挡住。 */}
               <span
                 role="tooltip"
-                className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-raised px-2 py-1 text-meta text-ink opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-raised px-2 py-1 text-meta text-ink opacity-0 shadow-hard transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
               >
                 {year} 年 · <span className="font-mono tnum">{row.count.toLocaleString()}</span> 条
               </span>
@@ -49,7 +50,7 @@ export function YearBarChart({ rows, topYear }: { rows: YearRow[]; topYear: numb
                   （下面的 flex-1）因此每一列都一样，徽标才不会贴到柱顶上去。 */}
               <span className="flex h-4 items-end justify-center">
                 {year === topYear && (
-                  <span className="whitespace-nowrap rounded-sm bg-ink px-1.5 py-0.5 text-meta font-semibold text-[#12141C] tnum">
+                  <span className="whitespace-nowrap rounded-sm bg-ink px-1.5 py-0.5 text-meta font-semibold text-on-light tnum">
                     最多
                   </span>
                 )}
@@ -59,7 +60,7 @@ export function YearBarChart({ rows, topYear }: { rows: YearRow[]; topYear: numb
                   className="block w-full rounded-t-sm transition-[opacity,filter] group-hover:brightness-150"
                   style={{
                     height: `${Math.max(3, (row.count / max) * 100)}%`,
-                    background: actColorForDate(`${year}-06-01`),
+                    background: tone(actColorForDate(`${year}-06-01`)),
                   }}
                 />
               </span>

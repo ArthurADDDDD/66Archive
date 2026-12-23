@@ -42,7 +42,7 @@ export function GalleryFeatureCredits({ stages }: { stages: readonly Stage[] }) 
               role="tab"
               aria-selected={on}
               onClick={() => setActive(s.key)}
-              className={`ui-press shrink-0 whitespace-nowrap rounded-full border px-3 py-1.5 text-meta transition-colors sm:text-control ${
+              className={`ui-press shrink-0 whitespace-nowrap rounded-control border px-3 py-1.5 text-meta transition-colors sm:text-control ${
                 on ? 'border-live/60 bg-live/10 text-ink' : 'border-line/70 text-muted hover:border-line hover:text-ink'
               }`}
             >
@@ -58,7 +58,7 @@ export function GalleryFeatureCredits({ stages }: { stages: readonly Stage[] }) 
       <div role="tabpanel" className="mt-3 max-h-[30rem] overflow-y-auto overscroll-contain rounded-lg border border-line/50 bg-base/40">
         {groupStage(stage.credits).map(([who, rows]) => (
           <section key={who} aria-label={who}>
-            <h4 className="sticky top-0 z-10 flex items-baseline justify-between gap-3 border-b border-line/50 bg-surface/95 px-3 py-1.5 text-meta font-medium text-ink backdrop-blur-sm sm:px-4">
+            <h4 className="sticky top-0 z-10 flex items-baseline justify-between gap-3 border-b border-line/50 bg-surface px-3 py-1.5 text-meta font-medium text-ink sm:px-4">
               <span className="truncate">{who}</span>
               <span className="shrink-0 font-normal text-faint tnum">{rows.length}</span>
             </h4>

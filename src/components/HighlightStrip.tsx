@@ -1,18 +1,19 @@
 'use client'
 
+import { tone } from '@/lib/tone'
 import { useState } from 'react'
 import Link from 'next/link'
 import { EXTRA_HIGHLIGHTS } from '@/lib/highlight-extras'
 import { actColor, MEME_CATEGORIES, type HomepageData, type MemeCategory, type ResolvedBeat } from '@/lib/narrative'
 import { applyLiveHighlights } from '@/lib/live-content'
 import { contentOpenProps } from '@/lib/analytics-target'
-import { Eyebrow } from './primitives'
+import { LiveSectionHeading } from './LiveSection'
 import { Reveal } from './Reveal'
-import { useCopyBlock, useLiveContent, useSiteTexts } from './LiveContentProvider'
+import { useLiveContent, useSiteTexts } from './LiveContentProvider'
 import { MemeMontage } from './MemeMontage'
 import { MemeSubmissionButton, MemeSubmissionPanel } from './MemeSubmissionEntry'
 import { SiteText } from './SiteText'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 /**
  * 把补充梗插回对应的叙事位置；如果以后某个锚点被撤掉，兜底追加，避免整条高光消失。
@@ -56,7 +57,6 @@ export function HighlightStrip({
   memeMontages: HomepageData['memeMontages']
 }) {
   const { narrative } = useLiveContent()
-  const copy = useCopyBlock('homeSections', 'home-highlights')
   const beats = applyLiveHighlights(withExtraHighlights(baseline), narrative?.highlights, emphasisVars, narrative?.deletedIds ?? [])
   const [activeCategory, setActiveCategory] = useState<MemeCategory>(MEME_CATEGORIES[0].id)
   const [submissionOpen, setSubmissionOpen] = useState(false)
@@ -65,17 +65,16 @@ export function HighlightStrip({
   const activeBeats = beats.filter((beat) => beat.category === active.id)
   if (!MEME_CATEGORIES.some((category) => beats.some((beat) => beat.category === category.id))) return null
   return (
-    <section id="home-highlights" className="scroll-mt-4 border-t border-line py-12 sm:py-16">
+    <section id="home-highlights" className="slab-top scroll-mt-4 py-14 sm:py-[clamp(4.5rem,8vw,8rem)]">
       <div className="home-content-container px-page">
         <Reveal>
-          {copy.eyebrow && <Eyebrow color={eraColors.live}>{copy.eyebrow}</Eyebrow>}
-          {copy.title && <h2 className="measure-hero mt-3 text-h2 font-semibold">{copy.title}</h2>}
-          {copy.lede && <p className="measure-body mt-3 text-body text-muted">{copy.lede}</p>}
+          <LiveSectionHeading sectionId="home-highlights" eyebrowColor={eraTone.live} />
         </Reveal>
 
         <div className="mt-8">
-          <div className="flex flex-wrap items-start gap-3">
-            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="直播间梗分类">
+          {/* 分类是同一面墙上的四个标签：文字 + 窗，当前那个亮着；手机上一行放得下，不换行。 */}
+          <div className="bleed-page no-scrollbar overflow-x-auto border-b border-line">
+            <div className="bleed-inset flex w-max gap-1 sm:-ml-3" role="tablist" aria-label="直播间梗分类">
               {MEME_CATEGORIES.map((category) => {
                 const selected = category.id === active.id
                 return (
@@ -85,7 +84,7 @@ export function HighlightStrip({
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveCategory(category.id)}
-                    className={`ui-press rounded-full border px-3 py-2 text-meta transition-colors sm:px-4 ${selected ? 'border-live/55 bg-live/10 text-ink' : 'border-line text-muted hover:border-muted hover:text-ink'}`}
+                    className={`tab-door ui-press h-12 whitespace-nowrap px-3 text-control transition-colors sm:px-4 ${selected ? 'text-ink' : 'text-muted hover:text-ink'}`}
                   >
                     {category.label}
                   </button>
@@ -93,10 +92,7 @@ export function HighlightStrip({
               })}
             </div>
           </div>
-          <div className="mt-5 border-l border-line/70 pl-4 sm:pl-5" role="tabpanel" aria-label={active.label}>
-            <p className="text-control font-medium text-ink">{active.label}</p>
-            <p className="mt-1 measure-body text-meta leading-relaxed text-faint">{active.description}</p>
-          </div>
+          <p className="measure-body mt-5 text-control leading-relaxed text-muted" role="tabpanel" aria-label={active.label}>{active.description}</p>
 
           {active.id === 'xinling-pishuang' && (
             <MemeMontage
@@ -133,11 +129,11 @@ export function HighlightStrip({
           梗这一块靠一个人记不全，投稿口不该是藏起来的按钮。所以从 tab 行撤下来，
           改成梗墙看完之后的一句正面邀请：先看完，再被问一句「你记得的呢」。
         */}
-        <div className="mt-8 rounded-2xl border border-line bg-surface/35 p-5 sm:p-6">
+        <div className="px-panel mt-10 p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             <div className="min-w-0">
-              <p className="text-control font-medium text-ink"><SiteText id="home-highlights-invite-title" /></p>
-              <p className="measure-body mt-1.5 text-meta leading-relaxed text-faint">
+              <p className="text-h3 text-ink"><SiteText id="home-highlights-invite-title" /></p>
+              <p className="measure-body mt-1.5 text-control leading-relaxed text-muted">
                 <SiteText id="home-highlights-invite-body" />
               </p>
             </div>
@@ -170,45 +166,42 @@ function Row({ beat }: { beat: ResolvedBeat }) {
   const showEmphasis = Boolean(beat.cover && beat.emphasis)
 
   return (
-    <div className="group border-b border-line/60 transition-colors">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4 sm:grid-cols-[120px_minmax(0,1fr)_auto] sm:py-5">
-        <span className="hidden font-mono text-meta text-faint tnum sm:block">{beat.date}</span>
-
-        {/* 标题整行始终只控制开合；播放入口只放在下方展开内容里。 */}
-        <button
-          type="button"
-          onClick={toggle}
-          aria-expanded={isOpen}
-          aria-controls={`highlight-panel-${beat.id}`}
-          className="ui-press min-w-0 rounded-lg py-1 text-left transition-colors group-hover:text-white"
-        >
-          <span
-            className="flex flex-wrap items-baseline gap-x-2 text-meta uppercase tracking-[0.16em]"
-            style={{ color: actColor(beat.act) }}
-          >
-            <span className="font-mono normal-case tracking-normal text-faint tnum sm:hidden">{beat.date}</span>
+    <div className="border-b border-line/70">
+      {/* 整行一个开合按钮：标题、小图、加号都点得到，不必去够右边那个小方块。播放入口只在展开的内容里。 */}
+      <button
+        type="button"
+        onClick={toggle}
+        aria-expanded={isOpen}
+        aria-controls={`highlight-panel-${beat.id}`}
+        className="group flex w-full items-center gap-4 py-3.5 text-left transition-colors sm:gap-6 sm:py-4"
+      >
+        <span className="hidden w-[6.5rem] shrink-0 text-control text-muted tnum sm:block">{beat.date}</span>
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-baseline gap-x-3 text-meta" style={{ color: tone(actColor(beat.act)) }}>
+            <span className="text-muted tnum sm:hidden">{beat.date}</span>
             {beat.kicker}
           </span>
-          <span className="mt-1 block text-h3 font-medium text-ink transition-colors group-hover:text-white">
-            {beat.title}
-          </span>
-        </button>
-
-        {/* 右侧图标保留为独立开合触控目标。 */}
-        <button
-          type="button"
-          onClick={toggle}
-          aria-expanded={isOpen}
-          aria-controls={`highlight-panel-${beat.id}`}
-          aria-label={isOpen ? '收起' : '展开'}
-          className="ui-press flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line font-mono text-base text-faint transition-[transform,color,border-color] hover:border-muted hover:text-ink"
-        >
-          <span aria-hidden className={`transition-transform ${isOpen ? 'rotate-45' : ''}`}>+</span>
-        </button>
-      </div>
+          <span className="mt-0.5 block text-h3 text-ink">{beat.title}</span>
+        </span>
+        {beat.cover && !isOpen && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={beat.cover}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="aspect-video w-[5.5rem] shrink-0 object-cover opacity-80 transition-opacity group-hover:opacity-100 sm:w-[8rem]"
+          />
+        )}
+        <span aria-hidden className="relative h-4 w-4 shrink-0 text-muted group-hover:text-ink">
+          <span className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 bg-current" />
+          <span className={`absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 bg-current transition-transform duration-200 ${isOpen ? 'scale-y-0' : ''}`} />
+        </span>
+      </button>
 
       {isOpen && (
-        <div id={`highlight-panel-${beat.id}`} className="grid gap-5 pb-6 pl-0 sm:grid-cols-[120px_minmax(0,1fr)] sm:pb-8">
+        <div id={`highlight-panel-${beat.id}`} className="grid gap-5 pb-6 pl-0 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-6 sm:pb-8">
           <span aria-hidden className="hidden sm:block" />
           <div className={`measure-hero grid gap-5 ${beat.cover ? 'sm:grid-cols-[minmax(220px,360px)_minmax(0,1fr)]' : ''}`}>
             {beat.cover && (
@@ -220,7 +213,7 @@ function Row({ beat }: { beat: ResolvedBeat }) {
                   rel={beat.external ? 'noreferrer' : undefined}
                   aria-label={`播放：${beat.title}`}
                   {...contentOpenProps(beat.href)}
-                  className="group/highlight-cover block aspect-video overflow-hidden rounded-lg border border-line/70"
+                  className="group/highlight-cover block aspect-video overflow-hidden rounded-md"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -228,7 +221,7 @@ function Row({ beat }: { beat: ResolvedBeat }) {
                     alt=""
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover object-center transition duration-300 group-hover/highlight-cover:scale-[1.025]"
+                    className="h-full w-full object-cover object-center "
                   />
                 </Link>
               ) : (
@@ -238,7 +231,7 @@ function Row({ beat }: { beat: ResolvedBeat }) {
                   alt=""
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="aspect-video w-full rounded-lg border border-line/70 object-cover object-center"
+                  className="aspect-video w-full rounded-md object-cover object-center"
                 />
               )
             )}
@@ -254,7 +247,7 @@ function Row({ beat }: { beat: ResolvedBeat }) {
                   className="ui-press -m-2 block rounded-lg p-2 text-left transition-colors hover:text-live"
                 >
                   {showEmphasis && (
-                    <p className="font-display text-h3 font-bold leading-tight" style={{ color: actColor(beat.act) }}>
+                    <p className="font-sign text-h2" style={{ color: tone(actColor(beat.act)) }}>
                       {beat.emphasis}
                     </p>
                   )}
@@ -263,7 +256,7 @@ function Row({ beat }: { beat: ResolvedBeat }) {
               ) : (
                 <>
                   {showEmphasis && (
-                    <p className="font-display text-h3 font-bold leading-tight" style={{ color: actColor(beat.act) }}>
+                    <p className="font-sign text-h2" style={{ color: tone(actColor(beat.act)) }}>
                       {beat.emphasis}
                     </p>
                   )}
@@ -277,9 +270,9 @@ function Row({ beat }: { beat: ResolvedBeat }) {
                   target={beat.external ? '_blank' : undefined}
                   rel={beat.external ? 'noreferrer' : undefined}
                   {...contentOpenProps(beat.href)}
-                  className="ui-press mt-5 inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-meta text-live transition-colors hover:border-muted"
+                  className="px-btn mt-6 w-fit"
                 >
-                  <SiteText id="home-highlights-play" /> <span aria-hidden>↗</span>
+                  <SiteText id="home-highlights-play" />
                 </Link>
               )}
             </div>

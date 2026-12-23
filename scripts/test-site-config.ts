@@ -145,8 +145,17 @@ assert.ok(visited.has('src/lib/narrative.ts') && visited.has('src/config/site.ts
 const theme = resolveConfig(tailwindConfig).theme
 assert.ok(theme.fontSize.base, 'text-base 必须仍然是标准字号')
 assert.equal(theme.textColor.base, undefined, 'text-base 不得同时生成深色文字')
-assert.equal(theme.textColor['on-light'], SITE_CONFIG.palette.base, '亮色按钮的深字必须跟随站点色板')
-assert.equal(theme.backgroundColor.base, SITE_CONFIG.palette.base, 'bg-base 仍使用原站点背景色')
-assert.equal(theme.textColor.ink, SITE_CONFIG.palette.ink, '正文颜色保持不变')
+const token = (name: string) => `rgb(var(--c-${name}) / <alpha-value>)`
+assert.equal(theme.textColor['on-light'], token('base'), '亮色按钮的深字必须跟随站点色板')
+assert.equal(theme.backgroundColor.base, token('base'), 'bg-base 必须跟随站点色板')
+assert.equal(theme.textColor.ink, token('ink'), '正文颜色必须跟随站点色板')
+// 样式表里的变量与 site.ts 的 hex 是同一份颜色：主题色、PWA、分享图用 hex，页面用变量，两边不能各走各的。
+const cssColors = fs.readFileSync('src/app/globals.css', 'utf8')
+for (const [name, hex] of [...Object.entries(SITE_CONFIG.palette), ...Object.entries(SITE_CONFIG.eraColors)]) {
+  const triple = cssColors.match(new RegExp(`--c-${name}: (\\d+) (\\d+) (\\d+);`))
+  if (!triple) continue
+  const fromCss = `#${triple.slice(1).map((value) => Number(value).toString(16).padStart(2, '0')).join('')}`
+  assert.equal(fromCss, hex.toLowerCase(), `globals.css 的 --c-${name} 与 site.ts 对不上`)
+}
 
 console.log('site config ok')

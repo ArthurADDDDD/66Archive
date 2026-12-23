@@ -153,7 +153,7 @@ export function PopularSkeleton() {
             </div>
             <div className="mt-1.5 flex items-center gap-3 pl-9">
               <span className="w-[6.5rem] shrink-0 text-meta">&nbsp;</span>
-              <span className="h-[6px] min-w-0 flex-1 overflow-hidden rounded-full bg-raised" />
+              <span className="h-[6px] min-w-0 flex-1 overflow-hidden rounded-control bg-raised" />
             </div>
           </li>
         ))}
@@ -293,9 +293,9 @@ export function PopularContent({
                     {KIND_LABEL[item.kind]}
                     {label?.d ? ` · ${label.d}` : ''}
                   </span>
-                  <span className="h-[6px] min-w-0 flex-1 overflow-hidden rounded-full bg-raised">
+                  <span className="h-[6px] min-w-0 flex-1 overflow-hidden rounded-control bg-raised">
                     <span
-                      className="block h-full rounded-full transition-[width,filter] group-hover:brightness-150"
+                      className="block h-full rounded-lamp transition-[width,filter] group-hover:brightness-150"
                       style={{ width: `${(item.count / max) * 100}%`, background: accent }}
                     />
                   </span>

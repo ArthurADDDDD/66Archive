@@ -39,7 +39,7 @@ export default function UpdatesPage() {
         </Link>
 
         <header className="mt-8 sm:mt-10">
-          <p className="text-meta font-medium tracking-widest text-live"><SiteText id="updates-eyebrow" /></p>
+          <p className="text-meta font-medium text-live"><SiteText id="updates-eyebrow" /></p>
           <h1 className="mt-3 text-h1 font-semibold text-ink"><SiteText id="updates-title" /></h1>
           <p className="mt-5 max-w-2xl text-body leading-relaxed text-muted">
             <SiteText id="updates-lede" />
@@ -66,7 +66,7 @@ export default function UpdatesPage() {
             <a
               key={month}
               href={`#updates-${month}`}
-              className="ui-press inline-flex min-h-10 items-center gap-2 rounded-full border border-line/80 bg-surface/50 px-4 font-mono text-meta text-muted transition-colors hover:border-live/50 hover:text-live focus-visible:outline focus-visible:outline-2 focus-visible:outline-live"
+              className="ui-press inline-flex min-h-10 items-center gap-2 rounded-control border border-line/80 bg-surface/50 px-4 font-mono text-meta text-muted transition-colors hover:border-live/50 hover:text-live focus-visible:outline focus-visible:outline-2 focus-visible:outline-live"
             >
               {month.replace('-', '.')}
               <span className="text-faint">{items.length}</span>

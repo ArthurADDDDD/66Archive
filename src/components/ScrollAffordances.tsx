@@ -204,7 +204,7 @@ function PageNavCapsule({
             triggerRef.current?.focus()
           }}
           inert={!shown}
-          className="pointer-events-auto relative inline-flex max-w-full items-center overflow-visible rounded-full border border-line/80 bg-base/85 shadow-[0_10px_32px_rgba(0,0,0,0.2)] backdrop-blur-xl"
+          className="px-key pointer-events-auto relative inline-flex max-w-full items-center"
         >
           <button
             ref={triggerRef}
@@ -215,28 +215,16 @@ function PageNavCapsule({
             aria-busy={Boolean(pendingItem)}
             aria-label={pendingItem ? `${pendingItem.label}打开中` : `${current.label}，打开页面导航`}
             onClick={() => setOpen((value) => !value)}
-            className={`ui-press flex h-11 min-w-24 items-center justify-between gap-3 rounded-full px-3.5 text-meta transition-[background-color,color] sm:h-9 ${
-              open ? 'bg-raised/95 text-ink' : 'text-muted hover:bg-raised/70 hover:text-ink'
-            }`}
+            className={`flex h-10 items-center gap-3 px-3 font-sign text-[1.125rem] leading-none text-ink ${pendingItem ? 'motion-safe:animate-pulse' : ''}`}
           >
-            <span className="flex items-center gap-2">
-              <i className={`h-1.5 w-1.5 rounded-full bg-live ${pendingItem ? 'motion-safe:animate-pulse' : ''}`} aria-hidden />
-              <span aria-live="polite">{pendingItem ? `${pendingItem.label}打开中` : current.label}</span>
-            </span>
-            <svg
-              width="11"
-              height="11"
-              viewBox="0 0 12 12"
-              fill="none"
-              aria-hidden
-              className={`stroke-current transition-transform ${open ? 'rotate-180' : ''}`}
-            >
-              <path d="m2.5 4.5 3.5 3 3.5-3" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            <span aria-live="polite">{pendingItem ? `${pendingItem.label}打开中` : current.label}</span>
+            <svg viewBox="0 0 7 4" width="14" height="8" fill="currentColor" shapeRendering="crispEdges" aria-hidden className={open ? 'rotate-180' : ''}>
+              <path d="M0 0h7v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z" />
             </svg>
           </button>
 
           {tools && (
-            <div className="flex min-w-0 items-center border-l border-line/80 px-0.5">
+            <div className="flex min-w-0 items-center px-0.5">
               {tools}
             </div>
           )}
@@ -245,7 +233,7 @@ function PageNavCapsule({
             <nav
               id={navigationId}
               aria-label="页面导航"
-              className="ui-sheet-in absolute left-0 top-full mt-2 w-56 overflow-hidden rounded-2xl border border-line/90 bg-base/95 p-2 shadow-[0_20px_60px_rgba(0,0,0,0.32)] backdrop-blur-xl"
+              className="ui-sheet-in px-key absolute left-0 top-full mt-4 w-52 p-2"
             >
               <ul className="grid gap-0.5">
                 {items.map((item) => {
@@ -258,12 +246,11 @@ function PageNavCapsule({
                         aria-current={selected ? 'page' : undefined}
                         aria-busy={pendingHref === item.href || undefined}
                         onClick={() => beginNavigation(item.href, selected)}
-                        className={`ui-press flex min-h-10 items-center justify-between rounded-xl px-3 text-control transition-colors ${
-                          selected ? 'bg-raised text-ink' : 'text-muted hover:bg-surface hover:text-ink'
+                        className={`nav-door flex min-h-11 items-center pl-5 pr-3 font-sign text-[1.125rem] leading-none ${
+                          selected ? 'text-ink' : 'text-muted hover:text-ink'
                         }`}
                       >
                         <NavItemLabel label={item.label} />
-                        {selected && <span className="h-1.5 w-1.5 rounded-full bg-live" aria-hidden />}
                       </Link>
                     </li>
                   )
@@ -303,14 +290,13 @@ export function BackToTop() {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
         window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
       }}
-      className={`ui-press fixed bottom-5 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-line/80 bg-surface/80 text-muted backdrop-blur transition-[opacity,transform,color,border-color] duration-300 hover:border-live/60 hover:text-ink sm:bottom-8 sm:right-8 ${
-        shown ? 'translate-y-0 opacity-70 hover:opacity-100' : 'pointer-events-none translate-y-2 opacity-0'
+      className={`px-btn px-btn--quiet !fixed bottom-6 right-4 z-40 h-11 w-11 !p-0 hover:border-live/60 hover:text-ink sm:bottom-8 sm:right-8 ${
+        shown ? '' : 'pointer-events-none opacity-0'
       }`}
     >
       <span className="sr-only">回到顶部</span>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="stroke-current">
-        <path d="M12 19V5" strokeWidth="2" strokeLinecap="round" />
-        <path d="m5 12 7-7 7 7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <svg viewBox="0 0 7 7" width="21" height="21" fill="currentColor" shapeRendering="crispEdges" aria-hidden="true">
+        <path d="M3 0h1v1h1v1h1v1h1v1h-2v3h-3v-3h-2v-1h1v-1h1v-1h1z" />
       </svg>
     </button>
   )

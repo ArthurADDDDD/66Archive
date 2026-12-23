@@ -113,7 +113,7 @@ export function CorrectionSubmission() {
           }}
         />
       </Suspense>
-      <span className="text-meta uppercase tracking-[0.16em] text-live"><SiteText id="contact-submit-kicker" /></span>
+      <span className="text-meta text-live"><SiteText id="contact-submit-kicker" /></span>
       <h2 className="mt-3 text-h3 font-medium"><SiteText id="contact-submit-title" /></h2>
       <p className="measure-body mt-2 text-body text-muted">
         <SiteText id="contact-submit-intro" />

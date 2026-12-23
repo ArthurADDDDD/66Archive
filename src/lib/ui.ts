@@ -1,5 +1,5 @@
 import type { TimelineEntry } from './data'
-import { eraColors, palette } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 /**
  * 时长条在常见区间内保持线性，但设置上限，避免补齐长直播时长后
@@ -39,8 +39,8 @@ export function formatClock(min?: number): string {
  * 用有限调色板而不是随机 HSL，避免整页失控成彩虹。
  */
 const GAME_COLORS = [
-  '#7FB2E5', '#C6A0E8', '#7FD6B8', '#E8B96B',
-  '#E58F8F', '#8FCBE8', '#B9CE7F', '#D89BC4',
+  'var(--game-1)', 'var(--game-2)', 'var(--game-3)', 'var(--game-4)',
+  'var(--game-5)', 'var(--game-6)', 'var(--game-7)', 'var(--game-8)',
 ]
 
 /**
@@ -51,8 +51,8 @@ const GAME_COLORS = [
  * 服务端和客户端也不会各渲染出一种颜色。相邻年份必然落在不同色相上。
  */
 const YEAR_COLORS = [
-  eraColors.live, eraColors.video, '#A78BFA', '#7FD6B8',
-  eraColors.douyin, '#8FB8E8', palette.today, '#B9CE7F',
+  eraTone.live, eraTone.video, 'var(--tone-violet)', 'var(--tone-mint)',
+  eraTone.douyin, 'var(--game-1)', eraTone.today, 'var(--game-7)',
 ]
 
 /** 年份未定的那一桶不参与配色：它不是某一年，给个中性灰。 */
@@ -63,7 +63,7 @@ export function yearColor(year: string | null): string {
 }
 
 export function gameColor(id: string | null): string {
-  if (!id) return '#3C4256' // 非游戏时段（杂谈等）用中性灰
+  if (!id) return 'var(--tone-idle)' // 非游戏时段（杂谈等）用中性灰
   let h = 0
   for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0
   return GAME_COLORS[h % GAME_COLORS.length]

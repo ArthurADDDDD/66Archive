@@ -32,14 +32,14 @@ export function TodayInHistoryList({ rows }: { rows: TodayHistoryRow[] }) {
   if (withRecord.length === 0) return null
 
   return (
-    <div className="mt-6 border-t border-line/60 pt-5">
+    <div className="mt-5 border-t border-line pt-4">
       <p className="text-meta text-faint">
         {expanded ? '从最早的一年数到去年：' : '最早的两次是：'}
       </p>
-      <ul className="mt-3 flex flex-col gap-1.5">
+      <ul className={`mt-2 flex flex-col ${expanded ? 'lg:max-h-[13rem] lg:overflow-y-auto lg:pr-3 lg:[scrollbar-width:thin]' : ''}`}>
         {shown.map((row) => (
-          <li key={row.year} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-            <span className="w-11 shrink-0 font-mono text-meta text-faint tnum">{row.year}</span>
+          <li key={row.year} className="flex flex-wrap items-baseline gap-x-3 border-b border-line/50 py-2 last:border-0">
+            <span className="w-12 shrink-0 text-control text-faint tnum">{row.year}</span>
             {row.item ? (
               <>
                 <Link
@@ -47,7 +47,7 @@ export function TodayInHistoryList({ rows }: { rows: TodayHistoryRow[] }) {
                   prefetch={false}
                   data-analytics-event="content.open"
                   data-analytics-target={`entry:${row.item.id}`}
-                  className="ui-press tap-area-tight relative min-w-0 rounded-sm text-meta leading-relaxed text-ink/80 transition-colors hover:text-live"
+                  className="ui-press tap-area-tight relative min-w-0 rounded-sm text-control text-ink transition-colors hover:text-live"
                 >
                   {row.item.title}
                 </Link>
@@ -64,9 +64,9 @@ export function TodayInHistoryList({ rows }: { rows: TodayHistoryRow[] }) {
       </ul>
       <button
         onClick={() => setExpanded((v) => !v)}
-        className="ui-press tap-area relative mt-3 rounded-sm text-meta text-live transition-colors hover:text-ink"
+        className="ui-press tap-area relative mt-3 min-h-11 rounded-sm text-control text-live transition-colors hover:text-ink"
       >
-        {expanded ? '收起 ↑' : `展开这一天的全部 ${rows.length} 年 ↓`}
+        {expanded ? '收起' : `展开这一天的全部 ${rows.length} 年`}
       </button>
     </div>
   )
@@ -81,12 +81,12 @@ function GameTagLine({ games }: { games: string[] }) {
       {shown.map((name) => (
         <span
           key={name}
-          className="rounded-full border border-line/70 px-2 py-px text-[0.6875rem] leading-relaxed text-faint"
+          className="text-meta text-faint"
         >
           {name}
         </span>
       ))}
-      {rest > 0 && <span className="text-[0.6875rem] text-faint tnum">+{rest}</span>}
+      {rest > 0 && <span className="text-meta text-faint tnum">+{rest}</span>}
     </span>
   )
 }

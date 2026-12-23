@@ -52,7 +52,7 @@ export function EntryClue({
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls={`entry-clue-${entry.id}`}
-          className={`ui-press min-h-10 shrink-0 rounded-full border px-4 text-meta transition-colors ${open ? 'border-line text-muted hover:text-ink' : 'border-live/55 text-live hover:bg-live/10'}`}
+          className={`ui-press min-h-10 shrink-0 rounded-control border px-4 text-meta transition-colors ${open ? 'border-line text-muted hover:text-ink' : 'border-live/55 text-live hover:bg-live/10'}`}
         >
           {open ? t('entry-clue-close') : t('entry-clue-open')}
         </button>

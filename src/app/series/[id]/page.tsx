@@ -19,7 +19,7 @@ import { buildSeries, seriesDisplayName, seriesUnit } from '@/lib/series'
 import { coverShareImage } from '@/lib/share-image'
 import { formatDuration } from '@/lib/ui'
 import { KeepDates } from '@/components/KeepDates'
-import { eraColors } from '@/config/site'
+import { eraTone } from '@/config/site'
 
 export const dynamicParams = false
 
@@ -76,7 +76,7 @@ export default async function SeriesDetailPage({ params }: { params: Promise<{ i
   const isPishuang = id === 'xinling-pishuang'
   const isTogetherSee = id === 'together-see'
   const unit = seriesUnit(id)
-  const color = s.category === 'video' ? eraColors.video : s.category === 'themed' ? eraColors.live : '#A78BFA'
+  const color = s.category === 'video' ? eraTone.video : s.category === 'themed' ? eraTone.live : 'var(--tone-violet)'
   const dark = isPishuang
 
   // 时间轴里标了本节目的场次：本页只展示那几段（没有标的场次保持整场）。计数仍按场次，上面的 s.count 不变。
@@ -123,10 +123,10 @@ export default async function SeriesDetailPage({ params }: { params: Promise<{ i
 
   return (
     <LiveCopySeed copy={bakedCopy}>
-      <main className={`ui-page-in min-h-screen overflow-x-clip ${dark ? 'bg-[#0C0E15]' : ''}`}>
+      <main className={`ui-page-in min-h-screen overflow-x-clip `}>
         <MobileQuickNav active="series" />
         <BackToTop />
-        <header className={`ui-slide-down relative z-20 site-header-container flex items-center justify-between px-page py-5 ${dark ? 'sticky top-0 border-b border-line/60 bg-[#0C0E15]/95 backdrop-blur' : ''}`}>
+        <header className={`ui-slide-down relative z-20 site-header-container flex items-center justify-between px-page py-5 ${dark ? 'sticky top-0 border-b border-line/60 bg-base' : ''}`}>
           <SiteNav active="series" />
           <Link prefetch={false} href="/series/" className="ui-press hidden whitespace-nowrap rounded-sm text-meta text-live lg:block">
             <SiteText id="series-detail-back" />
@@ -136,7 +136,7 @@ export default async function SeriesDetailPage({ params }: { params: Promise<{ i
         {/* Hero */}
         <section className="site-container px-page pb-10 pt-12 sm:pb-14 sm:pt-16">
           <SeriesKindEyebrow kind={s.category === 'video' ? 'video' : s.category === 'themed' ? 'themed' : 'live'} color={color} />
-          <h1 className="measure-hero mt-4 text-h1 font-bold tracking-[-0.01em] text-ink">{s.name}</h1>
+          <h1 className="measure-hero mt-4 text-h1 text-ink">{s.name}</h1>
           <div className="mt-6 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-meta text-muted tnum">
             <span className="text-body text-ink">{s.count} {unit}</span>
             <span>

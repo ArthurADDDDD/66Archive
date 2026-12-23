@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { actColorForDate } from '@/lib/narrative'
+import { tone } from '@/lib/tone'
 
 /**
  * 数据页的「按年跨度」图形。
@@ -58,16 +59,16 @@ export function YearLane({
           <span
             key={year}
             title={count > 0 ? `${year} 年 · ${count.toLocaleString()} ${unit}` : `${year} 年 · 没有记录`}
-            className={`flex ${height} flex-col justify-end overflow-hidden rounded-[0.25rem] ${
+            className={`flex ${height} flex-col justify-end overflow-hidden rounded-lamp ${
               count > 0 ? 'bg-raised/55' : 'bg-base/40 ring-1 ring-inset ring-line/70'
             }`}
           >
             {count > 0 ? (
               <span
-                className="block w-full rounded-[0.25rem]"
+                className="block w-full rounded-lamp"
                 style={{
                   height: `${Math.max(28, (count / max) * 100)}%`,
-                  background: color ?? actColorForDate(`${year}-06-15`),
+                  background: color ?? tone(actColorForDate(`${year}-06-15`)),
                 }}
               />
             ) : (
@@ -147,7 +148,7 @@ export function EraFlow({ rows }: { rows: EraColumn[] }) {
                 {/* 悬浮/聚焦时的精确读数：总数，混了不止一个时期时再列一遍分段。 */}
                 <span
                   role="tooltip"
-                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-raised px-2 py-1 text-meta text-ink opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                  className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-line bg-raised px-2 py-1 text-meta text-ink opacity-0 shadow-hard transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
                 >
                   {row.year} 年 · <span className="font-mono tnum">{total.toLocaleString()}</span> 条
                   {present.length > 1 && (
@@ -157,12 +158,12 @@ export function EraFlow({ rows }: { rows: EraColumn[] }) {
                   )}
                 </span>
                 {total === 0 ? (
-                  <span className="block h-[0.375rem] w-full rounded-[0.1875rem] bg-raised/60 ring-1 ring-inset ring-line/50" />
+                  <span className="block h-[0.375rem] w-full rounded-lamp bg-raised/60 ring-1 ring-inset ring-line/50" />
                 ) : (
                   present.map((segment) => (
                     <span
                       key={segment.id}
-                      className="block w-full rounded-[0.1875rem]"
+                      className="block w-full rounded-lamp"
                       style={{
                         height: `${(segment.count / max) * 100}%`,
                         minHeight: '0.25rem',
