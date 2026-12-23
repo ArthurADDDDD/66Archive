@@ -305,10 +305,12 @@
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1fEkszsEFq"
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV16FktzNEiL"
       kind: replay
       account: bili-fan-heiji
@@ -331,10 +333,12 @@
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1PWCEzQEiZ"
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1xTCHzFE96"
       kind: replay
       status: dead
@@ -369,6 +373,7 @@
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1mbCszrEeC"
       kind: replay
       status: alive
@@ -377,6 +382,7 @@
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1dgCsz9E96"
       kind: replay
       status: alive
@@ -409,10 +415,12 @@
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1ywyAzyEJJ"
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1MdywzUEMC"
       kind: replay
       account: bili-fan-bulanbot
@@ -443,10 +451,12 @@
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1BAmfzwEqP"
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1kRmZzqEjQ"
       kind: replay
       account: bili-fan-bulanbot
@@ -477,10 +487,12 @@
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV12MUez1E4N"
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1qmUYzFEvf"
       kind: replay
       account: bili-fan-bulanbot
@@ -512,10 +524,12 @@
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1RcU7zLEiT"
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1XTU7z3EJg"
       kind: replay
       account: bili-fan-heiji
@@ -542,6 +556,7 @@
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV19JUxzNEDr"
       kind: replay
       account: bili-fan-bulanbot
@@ -550,6 +565,7 @@
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1xdUszQEyh"
       kind: replay
       account: bili-fan-heiji
@@ -573,6 +589,7 @@
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1neSAznEsg"
       kind: replay
       account: bili-fan-bulanbot
@@ -582,6 +599,7 @@
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1xsSAz4EHB"
       kind: replay
       account: bili-fan-bulanbot

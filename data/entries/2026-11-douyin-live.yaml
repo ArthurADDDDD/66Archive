@@ -331,6 +331,7 @@
       account: bili-fan-clean-replay
       cover: "http://i2.hdslb.com/bfs/archive/ef6070cf16a46be13ef63909fae7df4f0210308a.jpg"
       parts: 5
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1BGWZ6XEdw"
       kind: replay
       status: alive
@@ -343,6 +344,7 @@
       account: bili-fan-clean-replay
       cover: "http://i0.hdslb.com/bfs/archive/d2a99d26e8a393388e05e5ec465a7586ea60d17c.jpg"
       parts: 5
+      label: 弹幕版
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
 
@@ -373,12 +375,14 @@
       account: bili-fan-clean-replay
       cover: "http://i1.hdslb.com/bfs/archive/055a109826ab931c6fd246344824e9b9c7fa295a.jpg"
       parts: 4
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1BzWB6YEhD"
       kind: replay
       status: alive
       account: bili-fan-clean-replay
       cover: "http://i2.hdslb.com/bfs/archive/e464ad83ac212b62d98b9d47a50da3c151ca0469.jpg"
       parts: 4
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1dcWB6bER9"
       kind: replay
       status: alive
@@ -415,12 +419,14 @@
       account: bili-fan-clean-replay
       cover: "http://i0.hdslb.com/bfs/archive/3d7f77922e48f4b4069e67a4e5d0df3b8e5fa4f4.jpg"
       parts: 5
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1VhsV6dEwS"
       kind: replay
       status: alive
       account: bili-fan-clean-replay
       cover: "http://i0.hdslb.com/bfs/archive/2afbf2529f7c292671afa847f641dea587a831a6.jpg"
       parts: 5
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1aesV69ERy"
       kind: replay
       status: alive
@@ -459,12 +465,14 @@
       account: bili-fan-clean-replay
       cover: "http://i1.hdslb.com/bfs/archive/ef4f7c3c282e510baf5f04e109e576cbf8458f3a.jpg"
       parts: 4
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1KKss6kEaG"
       kind: replay
       status: alive
       account: bili-fan-clean-replay
       cover: "http://i1.hdslb.com/bfs/archive/9100667cff33d1417614b4744cd3cd0c323a3b6f.jpg"
       parts: 4
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1bFss62E1e"
       kind: replay
       status: alive
@@ -1260,6 +1268,7 @@
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1o9yHzDE9c?p=1"
       kind: replay
       status: alive
@@ -1353,6 +1362,7 @@
       account: bili-fan-clean-replay
       cover: "http://i0.hdslb.com/bfs/archive/ff0b67bca95a32fcd39056ffa7fae509c5adf24a.jpg"
       parts: 4
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1FzyQzCEYs"
       kind: replay
       status: alive
@@ -1789,10 +1799,12 @@
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1rC1tz2Eom"
       kind: replay
       status: alive
       account: bili-fan-clean-replay
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1vi14zaEEr"
       kind: replay
       status: alive
@@ -1966,10 +1978,12 @@
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 纯净版
     - url: "https://www.bilibili.com/video/BV1z31XzyEaR"
       kind: replay
       account: bili-fan-clean-replay
       status: alive
+      label: 弹幕版
     - url: "https://www.bilibili.com/video/BV1BV1XzVEZk"
       kind: replay
       account: bili-fan-bulanbot
