@@ -155,7 +155,7 @@ const BODY = ['.KKKSSSSKKK.', '.KKRRRRRRKK.', '.KTTTTTTTTK.', '..SRRRRRRS..', '.
 const JUMP_BODY = ['.KKKSSSSKKK.', 'SRRRRRRRRRRS', '.KTTTTTTTTK.', '..RRRRRRRR..', '...TTTTTT...']
 
 /** 炮炮：蓬松的刘海 */
-const PAO_HEAD = ['...KKKKKK...', '..KKKKKKKK..', '.KKKKKKKKKK.', '..KKKKSKKK..']
+const PAO_HEAD = ['..KKKKKKK...', '.KKKKKKKKKK.', '.KKKKKKKKKK.', '.KKKSKKSKKK.']
 /** 大夫：头上戴着额镜 */
 const DOCTOR_HEAD = ['...KKKKKK...', '..KKKKKKKK..', '..KKKMMKKK..', '..KSSMMSSK..']
 /** 壮壮：剃得很短的平头 */
@@ -164,6 +164,12 @@ const MAN_FACE = {
   front: ['..SSSSSSSS..', '..SESSSSES..', '..SSSSSSSS..'],
   right: ['..SSSSSSSS..', '..SSSESSES..', '..SSSSSSSS..'],
   left: ['..SSSSSSSS..', '..SESSESSS..', '..SSSSSSSS..'],
+} as const
+/** 炮炮：头顶蓬蓬的，碎刘海盖住额头，鬓角一直到耳朵 */
+const PAO_FACE = {
+  front: ['.KSSSSKSSSK.', '.SSESSSSESS.', '..SSSSSSSS..'],
+  right: ['.KKSSSSKSSK.', '.KSSSESSES..', '..SSSSSSSS..'],
+  left: ['.KSSKSSSSKK.', '..SESSESSSK.', '..SSSSSSSS..'],
 } as const
 /** D 是胸口的图案：平时和衣服同色 */
 const MAN_BODY = ['...SSSSSS...', '..RRRDDRRR..', '.RRRRDDRRRR.', '.SRRRRRRRRS.', '...RRRRRR...']
@@ -184,6 +190,13 @@ const LEGS = {
   jump: ['..NNN..NNN..', '..WW....WW..', '............'],
   skirt: ['..NNNNNNNN..', '..NNNNNNNN..', '...WW..WW...'],
 } as const
+/** 短裤、光着小腿、拖鞋（F） */
+const SHORTS = {
+  stand: ['..NNN..NNN..', '...SS..SS...', '..FFF..FFF..'],
+  step1: ['..NNN..NNN..', '..SS....SS..', '..FF....FFF.'],
+  step2: ['..NNN..NNN..', '..SS....SS..', '.FFF....FF..'],
+  jump: ['..NNN..NNN..', '..SS....SS..', '..FF....FF..'],
+} as const
 
 /** 朵朵：小小一个，刚到大人的腰 */
 const TOT = {
@@ -202,16 +215,22 @@ type Sprite = { frames: Partial<Record<SpriteFrame, readonly string[]>> & { stan
 
 const SKIN = { K: '#241d33', S: '#ffdcc4', E: '#241d33', W: '#fff6e6' }
 
-const man = (head: readonly string[]): Sprite['frames'] => ({
-  stand: [...head, ...MAN_FACE.front, ...MAN_BODY, ...LEGS.stand],
-  right0: [...head, ...MAN_FACE.right, ...MAN_BODY, ...LEGS.stand],
-  right1: [...head, ...MAN_FACE.right, ...MAN_BODY, ...LEGS.step1],
-  right2: [...head, ...MAN_FACE.right, ...MAN_BODY, ...LEGS.step2],
-  left0: [...head, ...MAN_FACE.left, ...MAN_BODY, ...LEGS.stand],
-  left1: [...head, ...MAN_FACE.left, ...MAN_BODY, ...LEGS.step1],
-  left2: [...head, ...MAN_FACE.left, ...MAN_BODY, ...LEGS.step2],
-  jump: [...head, ...MAN_FACE.front, ...MAN_JUMP_BODY, ...LEGS.jump],
+const man = (head: readonly string[], face: Readonly<Record<'front' | 'right' | 'left', readonly string[]>> = MAN_FACE, legs: Readonly<Record<'stand' | 'step1' | 'step2' | 'jump', readonly string[]>> = LEGS): Sprite['frames'] => ({
+  stand: [...head, ...face.front, ...MAN_BODY, ...legs.stand],
+  right0: [...head, ...face.right, ...MAN_BODY, ...legs.stand],
+  right1: [...head, ...face.right, ...MAN_BODY, ...legs.step1],
+  right2: [...head, ...face.right, ...MAN_BODY, ...legs.step2],
+  left0: [...head, ...face.left, ...MAN_BODY, ...legs.stand],
+  left1: [...head, ...face.left, ...MAN_BODY, ...legs.step1],
+  left2: [...head, ...face.left, ...MAN_BODY, ...legs.step2],
+  jump: [...head, ...face.front, ...MAN_JUMP_BODY, ...legs.jump],
 })
+/** 炮炮的上衣短一截，下面接短裤 */
+const shortTop = (rows: readonly string[]) => rows.map((row, y) => (y === rows.length - 4 ? row.replaceAll('R', 'N') : row))
+const paoFrames = (): Sprite['frames'] => {
+  const all = man(PAO_HEAD, PAO_FACE, SHORTS)
+  return { ...Object.fromEntries(Object.entries(all).map(([frame, rows]) => [frame, shortTop(rows)])), stand: shortTop(all.stand) }
+}
 
 const SPRITES: Record<SpriteName, Sprite> = {
   nvliu: {
@@ -228,7 +247,7 @@ const SPRITES: Record<SpriteName, Sprite> = {
     },
     colors: { ...SKIN, R: '#ffc22e', T: '#fffdf5', N: '#3a4a86' },
   },
-  paopao: { frames: man(PAO_HEAD), colors: { ...SKIN, R: '#58b56f', D: '#58b56f', N: '#3a4a86' } },
+  paopao: { frames: paoFrames(), colors: { ...SKIN, R: '#d9403c', D: '#d9403c', N: '#3a4a86', F: '#4fb3c9' } },
   zhuang: { frames: man(ZHUANG_HEAD), colors: { ...SKIN, R: '#4fa3d8', D: '#4fa3d8', N: '#3a4a86' } },
   /** 早些年直播间里那件灰 T，胸口一个红褐色的图案 */
   zhuangGrey: { frames: man(ZHUANG_HEAD), colors: { ...SKIN, R: '#8d93a3', D: '#b5463c', N: '#3a4a86' } },

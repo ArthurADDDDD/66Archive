@@ -12,9 +12,10 @@ const bvid = V.url.split('/').at(-1)
  * 哔哩哔哩的外链播放器。不登录只有 360P，当小电视看正好；要看清楚的人去原站。
  * 手机上默认那个播放器要再点一下才放，换它的 H5 版，打开电视就能看。
  */
+const onPhone = () => /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)
 function playerUrl(from: number) {
-  const page = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'www.bilibili.com/blackboard/html5mobileplayer.html' : 'player.bilibili.com/player.html'
-  return `https://${page}?isOutside=true&bvid=${bvid}&p=1&autoplay=1&danmaku=0&t=${from}`
+  const page = onPhone() ? 'www.bilibili.com/blackboard/html5mobileplayer.html' : 'player.bilibili.com/player.html'
+  return `https://${page}?isOutside=true&bvid=${bvid}&p=1&autoplay=1&danmaku=0${from ? `&t=${from}` : ''}`
 }
 
 /** 屏幕上的封面：直接取图床的小图（这一张比走代理快，代理偶尔还会裂图），取不到再走代理，都不行就黑着屏 */
@@ -49,6 +50,9 @@ export function HomeTv() {
   const cover = COVERS[coverTry]
   const coverRef = useRef<HTMLImageElement>(null)
   const settle = useRef(0)
+  /** 换台后左下角那块频道牌 */
+  const [plate, setPlate] = useState(false)
+  const fade = useRef(0)
   const on = channel !== null
 
   // 电视开着的时候，站里的背景音乐让一让
@@ -57,7 +61,7 @@ export function HomeTv() {
     yieldBgm(true)
     return () => yieldBgm(false)
   }, [on])
-  useEffect(() => () => window.clearTimeout(settle.current), [])
+  useEffect(() => () => { window.clearTimeout(settle.current); window.clearTimeout(fade.current) }, [])
   // 页面还没接管时就已经裂掉的图，不会再触发 onError
   useEffect(() => {
     const img = coverRef.current
@@ -69,12 +73,17 @@ export function HomeTv() {
     window.clearTimeout(settle.current)
     setChannel(next)
     setSnow(next !== null)
+    window.clearTimeout(fade.current)
+    setPlate(next !== null)
     // 播放器迟迟没有回音，雪花也不能一直挡着
     if (next !== null) settle.current = window.setTimeout(() => setSnow(false), 6000)
   }
   const loaded = () => {
     window.clearTimeout(settle.current)
     settle.current = window.setTimeout(() => setSnow(false), 500)
+    // 手机上的播放器跳到中间时，会在左下角挂八秒「已为你定位至……」，频道牌正好待到它走
+    window.clearTimeout(fade.current)
+    fade.current = window.setTimeout(() => setPlate(false), channel && onPhone() ? 10500 : 3500)
   }
 
   return (
@@ -104,6 +113,7 @@ export function HomeTv() {
                   </button>
                 )}
                 {snow && <Snow />}
+                {on && plate && <p key={`plate-${channel}`} aria-hidden className="tv__plate"><b>{channel + 1}</b>{V.chapters[channel].name}</p>}
               </div>
             </div>
             <div className="tv__panel">

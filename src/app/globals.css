@@ -829,6 +829,31 @@ body {
   animation: tv-on 260ms steps(5);
 }
 
+/* 老电视换台时角上打出来的频道；大小和位置要盖得住播放器左下角的那条提示（离左边 8、离底 48，宽 223 高 36） */
+.tv__plate {
+  position: absolute;
+  bottom: 44px;
+  left: 4px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 236px;
+  height: 44px;
+  padding: 0 1rem 0 0.75rem;
+  font-family: theme('fontFamily.sign');
+  font-size: 1.25rem;
+  line-height: 1;
+  color: rgb(var(--c-ink));
+  background: #17131f;
+  animation: walk-type 1ms steps(1) 200ms both;
+}
+
+.tv__plate b {
+  font-size: 2.25rem;
+  font-weight: 400;
+  color: rgb(var(--facade-video));
+}
+
 @keyframes tv-on {
   from {
     transform: scaleY(0.02);
