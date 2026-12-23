@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic'
 import type { WalkStop } from '@/lib/home-walk'
 import type { TripStop } from '@/lib/tunnel'
-import { WALK_ART, type WalkArt } from '@/lib/walk-art'
+import { MOON, WALK_ART, type WalkArt } from '@/lib/walk-art'
 import { HomeWalk } from './HomeWalk'
 import { useSiteCopy, useSiteText } from './LiveContentProvider'
 import { PixelArt } from './PixelArt'
@@ -44,6 +44,8 @@ export function HomeHero({ historyYears, stops, trip }: { historyYears: number; 
       {/* 手机上第一屏只有名字、路和对话框，订阅在它下面、滑一下才到（见 .home-play）；宽屏订阅在天空右侧。 */}
       <div className="home-content-container max-lg:contents lg:flex lg:flex-1 lg:items-end lg:justify-between lg:gap-10 lg:px-page lg:pb-2">
         <h1 className="home-logo px-page pt-3 sm:pt-10 lg:px-0 lg:pt-0">{copy.hero.title}</h1>
+        {/* 月亮夹在名字和订阅之间，随她走的路慢慢往回挪（HomeWalk 写 --way），两边都碰不到 */}
+        <div aria-hidden className="home-moon"><PixelArt art={MOON} /></div>
         {/* 「找录像」12-03、「开始 ↓」12-06 先后按站长意见去掉：首屏只留标题、简介和就地订阅。 */}
         <div className="relative order-last w-full bg-[rgb(var(--facade-ground))] px-page pb-10 pt-14 lg:order-none lg:max-w-[26rem] lg:bg-transparent lg:px-0 lg:pb-3 lg:pt-0">
           <PixelArt art={MAILBOX} className="home-mailbox lg:hidden" />

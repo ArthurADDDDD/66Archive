@@ -655,3 +655,10 @@ export function artPaths(rects: readonly Rect[]): { color: string; d: string }[]
   }
   return out
 }
+
+/** 陪她走完全程的月亮，颜色跟着天色换（见 globals.css 的 .home-sky） */
+export const MOON: WalkArt = {
+  w: 16,
+  h: 16,
+  rects: [[5, 0, 6, 1, 'var(--moon)'], [3, 1, 10, 1, 'var(--moon)'], [2, 2, 12, 1, 'var(--moon)'], [1, 3, 14, 2, 'var(--moon)'], [0, 5, 16, 6, 'var(--moon)'], [1, 11, 14, 2, 'var(--moon)'], [2, 13, 12, 1, 'var(--moon)'], [3, 14, 10, 1, 'var(--moon)'], [5, 15, 6, 1, 'var(--moon)'], [9, 3, 4, 3, 'var(--moon-dim)'], [8, 4, 1, 2, 'var(--moon-dim)'], [4, 8, 3, 4, 'var(--moon-dim)'], [3, 9, 1, 2, 'var(--moon-dim)'], [10, 11, 2, 2, 'var(--moon-dim)']],
+}

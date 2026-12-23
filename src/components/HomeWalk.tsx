@@ -36,7 +36,7 @@ const WalkTimeMachine = dynamic(() => openDrawer().then((mod) => mod.WalkTimeMac
 
 /** 以「格」为单位的布局 */
 const START = 30
-/** 读者一动，就趁空把声音备好 */
+/** 页面打开稍后、或读者先动了，就趁空把声音备好 */
 const WARM_ON = ['pointermove', 'touchstart', 'keydown'] as const
 const STEP = 92
 const FIRST = START + 66
@@ -338,6 +338,7 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
       setTrophy(kept.trophy ? 'kept' : 'none')
       if (had.length > 0) setTaught(true)
       if (x > START + 1) setStarted(true)
+      setAt(places.filter((place) => place <= x + 26).length - 1)
     }
     resume(loadWalkProgress())
     const keep = () => { saveWalkProgress({ x, read: [...read], heard: [...heard], ...keepRef.current, found: [...keepRef.current.found] }) }
@@ -413,6 +414,19 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
     const limit = () => Math.min(nextGate()?.x ?? exitAt, places[unread()] ?? exitAt)
     /** 路只铺到能走到的地方：手指划到头自然就停 */
     const pave = () => { world.style.width = `${Math.ceil(scrollOf(limit()) + view)}px` }
+
+    /** 天色跟着年代走，月亮陪她走完全程 */
+    const stage = root.closest<HTMLElement>('.home-stage')
+    const moon = stage?.querySelector<HTMLElement>('.home-moon')
+    const shine = () => {
+      if (!stage) return
+      const passed = places.filter((place) => place <= x + 26).length - 1
+      const year = Number(stops[passed]?.date.slice(0, 4) ?? 0)
+      const sky = year < 2015 ? 'video' : year < 2024 ? 'douyu' : 'home'
+      if (stage.dataset.sky !== sky) stage.dataset.sky = sky
+      const way = ((x - START) / (exitAt - START)).toFixed(3)
+      if (moon && moon.dataset.way !== way) { moon.dataset.way = way; moon.style.setProperty('--way', way) }
+    }
 
     /** 路滚到哪，人就在哪：全从 scrollLeft 算 */
     const place = () => {
@@ -490,6 +504,7 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
       const nearest = nearestStop(x)
       const reached = x < FIRST - 26 ? -1 : Math.abs(x - places[nearest]) < 26 ? nearest : null
       if (reached !== null) setAt(reached)
+      shine()
       setScene((reached !== null ? stops[reached]?.id : null) ?? null)
       const gate = nextGate()
       setAsking(locked ? null : gate ? (Math.abs(x - gate.x) < 1.5 ? gate.key : null) : x > exitAt - 1.5 ? DESK : null)
@@ -746,6 +761,7 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
     observer.observe(scroller)
     window.addEventListener('pagehide', keep)
     for (const kind of WARM_ON) window.addEventListener(kind, warmWalkSound, { once: true, passive: true })
+    const warming = window.setTimeout(warmWalkSound, 1200)
     const blink = still ? 0 : window.setInterval(() => {
       if (document.hidden || walking || airborne) return
       paint('nvliu', 'nvliu', 'blink')
@@ -755,6 +771,7 @@ export function HomeWalk({ stops, trip, endLabel, portrait, intro }: {
       keep()
       window.removeEventListener('pagehide', keep)
       for (const kind of WARM_ON) window.removeEventListener(kind, warmWalkSound)
+      window.clearTimeout(warming)
       stop()
       window.clearTimeout(diving)
       window.clearTimeout(readTimer)
