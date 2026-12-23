@@ -19,6 +19,8 @@ import { sourceCaption } from '@/lib/source-caption'
 import { SiteText } from './SiteText'
 import { ShareMomentButton } from './ShareMomentButton'
 import { chapterAnchors, clockSeconds, sourceAnchors } from '@/lib/share-moment'
+import { groupSources } from '@/lib/source-groups'
+import { SourceVersions } from './SourceVersions'
 import { eraColors, palette } from '@/config/site'
 
 /**
@@ -120,6 +122,7 @@ function AvailableEntryDetailBody({ entry }: { entry: TimelineEntry }) {
   const gameGenres = useGameGenres()
   const genres = [...new Set(entry.games.flatMap((game) => gameGenres[game.id] ?? []))]
   const sourceAnchorList = sourceAnchors(entry.sources.map((item) => item.url))
+  const sourceGroups = groupSources(entry.sources)
 
   return (
     <div className="grid items-start sm:grid-cols-[minmax(220px,36%)_1fr]">
@@ -175,9 +178,37 @@ function AvailableEntryDetailBody({ entry }: { entry: TimelineEntry }) {
         {entry.sources.length > 0 && (
           <div className="mt-4 border-t border-line pt-4">
             <div className="grid gap-2 sm:grid-cols-2">
-              {entry.sources.map((source, index) => {
+              {sourceGroups.map((group, groupIndex) => {
+                const index = group.indexes[0]
+                const source = entry.sources[index]
                 const sourcePlatform = detectPlatform(source.url)
                 const sourceMeta = sourcePlatform ? PLATFORM_META[sourcePlatform] : undefined
+                const groupName = groupIndex === 0 ? '主链接' : `备选 ${groupIndex}`
+                if (group.indexes.length > 1) {
+                  return (
+                    <div
+                      key={group.key}
+                      role="group"
+                      aria-label={`${source.accountName} 的 ${group.indexes.length} 个版本`}
+                      className={`min-w-0 rounded-xl border px-3 py-2 text-control sm:py-2.5 ${group.indexes.includes(sourceIndex) ? 'border-live/55' : 'border-line bg-base/35'}`}
+                    >
+                      <p>
+                        <span className="font-medium" style={{ color: sourceMeta?.color }}>{groupName}</span>
+                        <span className="ml-2 text-faint">{sourceMeta?.name ?? '来源'} · {SOURCE_KIND_LABEL[source.kind] ?? source.kind}</span>
+                        <span className="ml-2 text-faint">{source.accountName}</span>
+                      </p>
+                      <SourceVersions
+                        sources={entry.sources}
+                        indexes={group.indexes}
+                        selectedIndex={sourceIndex}
+                        onSelect={setSourceIndex}
+                        pageTitle={entry.title}
+                        entryId={entry.id}
+                        anchors={sourceAnchorList}
+                      />
+                    </div>
+                  )
+                }
                 const active = index === sourceIndex
                 return (
                   <div key={source.url} className="group/row flex min-w-0 items-center gap-1">
@@ -185,11 +216,11 @@ function AvailableEntryDetailBody({ entry }: { entry: TimelineEntry }) {
                     type="button"
                     onClick={() => setSourceIndex(index)}
                     aria-pressed={active}
-                    title={`切换到${index === 0 ? '主链接' : `备选 ${index}`}`}
+                    title={`切换到${groupName}`}
                     className={`ui-press group/source flex min-h-11 min-w-0 w-full items-center justify-between gap-3 overflow-hidden rounded-xl border px-3 py-2 text-left text-control transition-colors sm:min-h-14 sm:py-2.5 ${active ? 'border-live/55 bg-live/10 text-ink shadow-[0_8px_24px_rgba(91,200,232,.06)]' : 'border-line bg-base/35 text-muted hover:border-muted hover:text-ink'}`}
                   >
                     <span className="min-w-0">
-                      <span className="font-medium" style={{ color: sourceMeta?.color }}>{index === 0 ? '主链接' : `备选 ${index}`}</span>
+                      <span className="font-medium" style={{ color: sourceMeta?.color }}>{groupName}</span>
                       <span className="ml-2 text-faint">{sourceMeta?.name ?? '来源'} · {SOURCE_KIND_LABEL[source.kind] ?? source.kind}</span>
                       {source.accountName && <span className="ml-2 text-faint">{source.accountName}</span>}
                       {(source.parts ?? source.partDetails?.length) && <span className="ml-2 rounded-full border border-line px-1.5 py-0.5 font-mono text-meta text-live">{source.parts ?? source.partDetails?.length}P</span>}

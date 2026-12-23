@@ -6,6 +6,7 @@ import { recordedSec, gameSessionSpans } from '@/lib/game-time'
 import { notFound } from 'next/navigation'
 import { buildSourceGroups, getPublicDataset } from '@/lib/data'
 import { visibleGameIds } from '@/lib/games'
+import { groupSources } from '@/lib/source-groups'
 import { PLATFORM_META } from '@/lib/platforms'
 import { formatClock, gameColor } from '@/lib/ui'
 import { actColorForDate } from '@/lib/narrative'
@@ -212,7 +213,7 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
                 accent={entry.duration_min ? accent : undefined}
               />
               {segments.length > 0 && <Fact value={String(segments.length)} label="分段" />}
-              <Fact value={String(sources.length)} label="来源" />
+              <Fact value={String(groupSources(sources).length)} label="来源" />
             </dl>
 
             {(games.length > 0 || seriesDef || entry.tags.length > 0) && (

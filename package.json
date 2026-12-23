@@ -34,6 +34,7 @@
     "test:entry-day-link": "tsx scripts/test-entry-day-link.ts",
     "test:lazy-calibration": "tsx scripts/test-lazy-calibration-chunk.ts",
     "test:share-moment": "tsx scripts/test-share-moment.ts",
+    "test:source-groups": "tsx scripts/test-source-groups.ts",
     "test:updates-feed": "tsx scripts/test-updates-feed.ts",
     "test:live-alert-entry": "tsx scripts/test-live-alert-entry.ts",
     "test:popular-placeholder": "tsx scripts/test-popular-placeholder.tsx",

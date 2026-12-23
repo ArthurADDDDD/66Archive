@@ -13,6 +13,8 @@ import { SiteText } from './SiteText'
 import { sourceCaption } from '@/lib/source-caption'
 import { segmentAnchors, sourceAnchors } from '@/lib/share-moment'
 import { ShareMomentButton } from './ShareMomentButton'
+import { groupSources } from '@/lib/source-groups'
+import { SourceVersions } from './SourceVersions'
 
 /**
  * 一场记录的「观看台」。
@@ -102,6 +104,7 @@ export function EntryWatch({
   const active = hovered ?? pinned
   const segmentIds = useMemo(() => segmentAnchors(segments.map((s) => s.atSec)), [segments])
   const sourceIds = useMemo(() => sourceAnchors(sources.map((s) => s.url)), [sources])
+  const sourceGroups = useMemo(() => groupSources(sources), [sources])
   const source = sources[sourceIndex]
   const sourcePlatform = source ? detectPlatform(source.url) : null
   const sourceMeta = sourcePlatform ? PLATFORM_META[sourcePlatform] : undefined
@@ -311,7 +314,7 @@ export function EntryWatch({
         />
 
         <div className="mt-6">
-          <SectionTitle title={t('entry-sources-title')} hint={chapterBasis && sources.length > 1 ? t('entry-chapter-sources-hint') : sources.length > 1 ? t('entry-sources-hint', { count: sources.length }) : undefined} />
+          <SectionTitle title={t('entry-sources-title')} hint={chapterBasis && sources.length > 1 ? t('entry-chapter-sources-hint') : sourceGroups.length > 1 ? t('entry-sources-hint', { count: sourceGroups.length }) : undefined} />
 
           {!source ? (
             <p className="mt-4 rounded-xl border border-line bg-surface/40 px-4 py-4 text-body text-muted">
@@ -352,9 +355,37 @@ export function EntryWatch({
                   而这里就是一组普通按钮，Tab 逐个走。EntryRow 的来源切换也是这套。 */}
               {sources.length > 1 && (
                 <div role="group" aria-label="选择来源" className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-                  {sources.map((s, i) => {
+                  {sourceGroups.map((group) => {
+                    const i = group.indexes[0]
+                    const s = sources[i]
                     const platform = detectPlatform(s.url)
                     const meta = platform ? PLATFORM_META[platform] : undefined
+                    if (group.indexes.length > 1) {
+                      return (
+                        <div
+                          key={group.key}
+                          role="group"
+                          aria-label={`${s.accountName} 的 ${group.indexes.length} 个版本`}
+                          className={`min-w-0 rounded-xl border px-3 py-2.5 ${group.indexes.includes(sourceIndex) ? 'border-live/55' : 'border-line bg-surface/40'}`}
+                        >
+                          <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-meta">
+                            <span className="font-semibold" style={{ color: meta?.color }}>{meta?.name ?? hostLabel(s.url)}</span>
+                            <span className="text-muted">{SOURCE_KIND_LABEL[s.kind] ?? s.kind}</span>
+                            <span className="text-faint">{s.accountName}</span>
+                          </p>
+                          <SourceVersions
+                            sources={sources}
+                            indexes={group.indexes}
+                            selectedIndex={sourceIndex}
+                            onSelect={setSourceIndex}
+                            pageTitle={entryTitle}
+                            entryId={entryId}
+                            anchors={sourceIds}
+                            anchorIds
+                          />
+                        </div>
+                      )
+                    }
                     const selected = i === sourceIndex
                     return (
                       <div key={s.url} id={sourceIds[i]} className="group/row flex min-w-0 scroll-mt-24 items-center gap-1 rounded-xl target:bg-live/10">

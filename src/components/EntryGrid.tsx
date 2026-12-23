@@ -8,6 +8,7 @@ import { EntryDetailBody, useEntrySource } from './EntryDetail'
 import { EntryArchiveCover } from './EntryArchiveCover'
 import { SeenDot } from './Trail'
 import { visibleGameIds } from '@/lib/games'
+import { groupSources } from '@/lib/source-groups'
 import { PLATFORM_META } from '@/lib/platforms'
 import { formatClock, gameColor } from '@/lib/ui'
 import type { Platform } from '@/lib/schema'
@@ -234,6 +235,7 @@ function EntryCard({
 }) {
   const { displayCover } = useEntrySource(entry)
   const platform = PLATFORM_META[entry.platform as Platform]
+  const sourceGroupCount = groupSources(entry.sources).length
   const dead = entry.sourceCount > 0 && entry.deadCount === entry.sourceCount
   const compactGameIds = new Set(visibleGameIds(entry.games.map((game) => game.id)))
   const compactGames = entry.games.filter((game) => compactGameIds.has(game.id))
@@ -284,8 +286,8 @@ function EntryCard({
         </span>
 
         <span className="absolute left-1.5 top-1.5 flex items-center gap-1">
-          {entry.sourceCount > 1 && (
-            <span className="rounded bg-black/70 px-1.5 py-0.5 font-mono text-[11px] font-medium text-live tnum">{entry.sourceCount} 源</span>
+          {sourceGroupCount > 1 && (
+            <span className="rounded bg-black/70 px-1.5 py-0.5 font-mono text-[11px] font-medium text-live tnum">{sourceGroupCount} 源</span>
           )}
           {dead && <span className="rounded bg-black/70 px-1.5 py-0.5 text-[11px] text-faint">链接已失效</span>}
           {!dead && entry.missingFootage && <span className="rounded bg-black/70 px-1.5 py-0.5 text-[11px] text-faint">录像不全</span>}
@@ -297,7 +299,7 @@ function EntryCard({
           className={`pointer-events-none absolute inset-0 flex items-center justify-center bg-base/45 text-meta text-white opacity-0 backdrop-blur-[1px] transition-opacity duration-300 ${expanded ? '' : 'group-hover:opacity-100'}`}
         >
           <span className="rounded-full border border-white/25 bg-black/55 px-3 py-1.5">
-            {entry.sourceCount > 1 ? `展开 ${entry.sourceCount} 个来源` : '展开详情'}
+            {sourceGroupCount > 1 ? `展开 ${sourceGroupCount} 个来源` : '展开详情'}
           </span>
         </span>
       </span>
