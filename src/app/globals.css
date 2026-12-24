@@ -2593,6 +2593,16 @@ body {
   }
 }
 
+/* 时光隧道、山坡盖在上面的时候，底下那条路不画也不动 */
+.home-play[data-covered] > .walk :is(.walk__back, .walk__sky, .walk__world, .walk__cast) {
+  content-visibility: hidden;
+}
+
+.home-play[data-covered] > .walk *,
+.home-play[data-covered] > .walk *::before {
+  animation-play-state: paused !important;
+}
+
 .home-dock {
   background: rgb(var(--facade-ground));
 }
@@ -2918,7 +2928,7 @@ body {
   height: calc(var(--s) * 2);
   background: #fff6e6;
   box-shadow: calc(var(--s) * 2) calc(var(--s) * -1) 0 #ffe3a3, calc(var(--s) * 4) calc(var(--s) * -2) 0 calc(var(--s) * -0.25) #ffe3a3, calc(var(--s) * 6) calc(var(--s) * -3) 0 calc(var(--s) * -0.5) #8ea0e6, calc(var(--s) * 8) calc(var(--s) * -4) 0 calc(var(--s) * -0.5) #6478cc, calc(var(--s) * 10) calc(var(--s) * -5) 0 calc(var(--s) * -0.5) #4456a6;
-  visibility: hidden;
+  opacity: 0;
   animation: hill-meteor infinite;
 }
 
@@ -2928,27 +2938,29 @@ body {
 
 @keyframes hill-meteor {
   0% {
-    visibility: visible;
+    opacity: 1;
     transform: none;
     animation-timing-function: steps(18);
   }
   6% {
-    visibility: visible;
+    opacity: 1;
     transform: translate(calc(var(--u) * -96), calc(var(--u) * 48));
   }
   6.01%, 100% {
-    visibility: hidden;
+    opacity: 0;
     transform: translate(calc(var(--u) * -96), calc(var(--u) * 48));
   }
 }
 
 @keyframes hill-meteor-once {
+  from, 99.9% {
+    opacity: 1;
+  }
   from {
-    visibility: visible;
     transform: none;
   }
   to {
-    visibility: hidden;
+    opacity: 0;
     transform: translate(calc(var(--u) * -96), calc(var(--u) * 48));
   }
 }
@@ -3033,13 +3045,15 @@ body {
   width: calc(var(--u) * 2);
   height: calc(var(--u) * 3);
   background: linear-gradient(#ff9d4d 66%, #ffe3a3 0);
-  visibility: hidden;
+  opacity: 0;
   animation: hill-lantern steps(60) infinite;
 }
 
 @keyframes hill-lantern {
+  0%, 99.9% {
+    opacity: 1;
+  }
   0% {
-    visibility: visible;
     transform: none;
   }
   30% {
@@ -3048,11 +3062,8 @@ body {
   60% {
     transform: translate(calc(var(--u) * 1), calc(var(--u) * -36));
   }
-  92% {
-    visibility: visible;
-  }
   100% {
-    visibility: hidden;
+    opacity: 0;
     transform: translate(calc(var(--u) * 7), calc(var(--u) * -62));
   }
 }

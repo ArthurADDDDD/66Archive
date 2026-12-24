@@ -56,7 +56,12 @@ export function WalkTimeMachine({ stops, pal, helmets, bare, onBare, onArrive, o
     hushWalkVoice()
     // 出口要用的照片先取回来
     preloadMosaic()
+    // 等它把整个屏幕都盖住了，底下那条路就先歇着
+    const road = dialog.parentElement
+    const covered = window.setTimeout(() => road?.setAttribute('data-covered', ''), 700)
     return () => {
+      window.clearTimeout(covered)
+      road?.removeAttribute('data-covered')
       document.body.style.overflow = overflow
       delete document.getElementById('home-top')?.dataset.docked
     }
