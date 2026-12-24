@@ -251,8 +251,10 @@ type Walk = {
   dive: (done: () => void) => void
   /** 从时光隧道出来：回到书桌前，或者从头再走 */
   leave: (again: boolean) => void
+  /** 走到最后一幕了：从此都算解锁 */
+  finish: () => void
 }
-const IDLE: Walk = { to: () => {}, toX: () => {}, step: () => {}, drive: () => {}, stop: () => {}, jump: () => {}, act: () => {}, sink: () => false, tune: () => {}, run: () => {}, carry: () => false, fetch: () => {}, use: () => {}, ride: () => {}, fall: () => {}, hands: () => [], spoils: () => {}, recoil: () => {}, settle: () => {}, hold: () => {}, grounded: () => true, refresh: () => {}, reach: () => {}, hopOne: () => {}, jolt: () => {}, where: () => 0, dive: () => {}, leave: () => {} }
+const IDLE: Walk = { to: () => {}, toX: () => {}, step: () => {}, drive: () => {}, stop: () => {}, jump: () => {}, act: () => {}, sink: () => false, tune: () => {}, run: () => {}, carry: () => false, fetch: () => {}, use: () => {}, ride: () => {}, fall: () => {}, hands: () => [], spoils: () => {}, recoil: () => {}, settle: () => {}, hold: () => {}, grounded: () => true, refresh: () => {}, reach: () => {}, hopOne: () => {}, jolt: () => {}, where: () => 0, dive: () => {}, finish: () => {}, leave: () => {} }
 
 export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   stops: readonly WalkStop[]
@@ -344,6 +346,10 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const [helmets, setHelmets] = useState<readonly Wearer[] | null>(null)
   /** 快走到扎昆了，先把它取来 */
   const [close, setClose] = useState(false)
+  /** 头盔摘下来了：在隧道里、最后一幕按的，回到路上也不戴 */
+  const [bare, setBare] = useState(false)
+  const bareRef = useRef(bare)
+  useEffect(() => { bareRef.current = bare }, [bare])
   /** 塔顶的旗升起来了；正在放烟花；跳进水里溅起来的那一下 */
   const [flag, setFlag] = useState(false)
   const [party, setParty] = useState(false)
@@ -659,6 +665,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       keepRef.current = { found: had, trophy: kept.trophy, stone: kept.stone, helmets: wearing }
       setHelmets(wearing)
       if (wearing) zakumRef.current?.reset(true)
+      if (wearing?.length) setClose(true)
+      if (kept.bare) setBare(true)
+      bareRef.current = kept.bare === true
       setFound(had)
       setStone(kept.stone)
       setTrophy(kept.trophy ? 'kept' : 'none')
@@ -669,7 +678,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       if (kept.pal) { palRef.current = kept.pal; setPal(kept.pal) }
       setHired(heard.has(TAXI.id))
       setAt(places.filter((place) => place <= x + 26).length - 1)
-      doorsRef.current = Object.fromEntries(Object.keys(DOORS).filter((id) => read.has(stops.findIndex((stop) => stop.id === id))).map((id) => [id, DOOR_DONE]))
+      doorsRef.current = Object.fromEntries(Object.keys(DOORS).filter((id) => kept.done || read.has(stops.findIndex((stop) => stop.id === id))).map((id) => [id, DOOR_DONE]))
       setDoors(doorsRef.current)
     }
     const palHome = props.find((prop) => prop.id === PAL)
@@ -681,8 +690,29 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const saved = loadWalkProgress()
     /** Moga 在船上了 */
     let boated = saved?.moga === true
+    /** 走完过一次 */
+    let finished = saved?.done === true
     resume(saved)
-    const keep = () => { saveWalkProgress({ x, read: [...read], heard: [...heard], found: [...keepRef.current.found], trophy: keepRef.current.trophy, stone: keepRef.current.stone, pal: palRef.current, ...(boated ? { moga: true } : {}), ...(worn ? { skin: worn } : {}), ...(keepRef.current.helmets ? { zakum: [...keepRef.current.helmets] } : {}) }) }
+    const keep = () => { saveWalkProgress({ x, read: [...read], heard: [...heard], found: [...keepRef.current.found], trophy: keepRef.current.trophy, stone: finished ? 'out' : keepRef.current.stone, pal: palRef.current, ...(boated ? { moga: true } : {}), ...(worn ? { skin: worn } : {}), ...(finished ? { zakum: DROPS.map(({ who }) => who) } : keepRef.current.helmets ? { zakum: [...keepRef.current.helmets] } : {}), ...(bareRef.current ? { bare: true } : {}), ...(finished ? { done: true } : {}) }) }
+    /** 路上所有会拦人站住听的、要过的坎 */
+    const everything = [...gates.map((gate) => gate.key), ...Object.keys(LINES), ...props.flatMap((prop) => [...(talks(prop) ? [seenKey(prop.id)] : []), ...(prop.bars ? [prop.id] : [])]), TAXI.id]
+    /** 走完过一次：坎都开着，剧情都演完了，扎昆也打过了，捡到的一样不少 */
+    const unlock = () => {
+      for (const key of everything) heard.add(key)
+      tuned = hailed = true
+      setHired(true)
+      looksRef.current = { ...looksRef.current, ...Object.fromEntries(props.filter((prop) => prop.bars || (prop.stays && talks(prop))).map((prop) => [prop.id, prop.looks.length - 1])) }
+      setLooks(looksRef.current)
+      doorsRef.current = Object.fromEntries(Object.keys(DOORS).map((id) => [id, DOOR_DONE]))
+      setDoors(doorsRef.current)
+      const all = DROPS.map(({ who }) => who)
+      keepRef.current = { ...keepRef.current, stone: 'out', helmets: all }
+      setStone('out')
+      setHelmets(all)
+      zakumRef.current?.reset(true)
+      footing = null
+      keep()
+    }
     const rides = ridesOf(root, stops, places, still, (what) => {
       if (what === 'landed' || what === 'moga') setFished(true)
       if (what === 'moga') { boated = true; playWalkSound('splash'); playWalkSound('win'); setFound((list) => (list.includes(CATCH) ? list : [...list, CATCH])) } else if (ROD_SOUND[what]) playWalkSound(ROD_SOUND[what])
@@ -1059,6 +1089,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const haloes = () => {
       for (const who of keepRef.current.helmets ?? []) {
         const [aura, node] = [cast.get(`aura:${who}`), cast.get(who)]
+        // 人还没来，光圈也不能先来
+        if (aura && node) aura.style.visibility = node.style.visibility === 'hidden' ? 'hidden' : ''
         if (aura && node) aura.style.transform = `${node.style.transform} ${who === 'nvliu' ? node.querySelector<HTMLElement>('.walk__body')?.style.transform ?? '' : ''}`
       }
     }
@@ -1074,7 +1106,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     /** 坐进有车顶的车：从车门那儿挪到座位上，不往上蹦，头不能从车顶穿出去 */
     const settleIn = (node: HTMLElement | undefined, dx: number, dy: number) => {
       if (still) return
-      node?.querySelector('.walk__body')?.animate([{ transform: `translate(${dx * unit}px, ${dy * unit}px)` }, { transform: 'translate(0, 0)' }], { duration: 260, easing: 'steps(4)', composite: 'add' })
+      node?.querySelector('.walk__body')?.animate([{ transform: `translate(${dx * unit}px, ${dy * unit * 0.5}px)` }, { transform: 'translate(0, 0)' }], { duration: 260, easing: 'steps(4)', composite: 'add' })
     }
     /** 一个人上车：车往后长出一个位子，他跳进去 */
     const climb = (who: SpriteName) => {
@@ -1971,6 +2003,12 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         })
         diving = window.setTimeout(done, 460 + order.length * 300 + 480)
       },
+      finish: () => {
+        if (finished) return
+        finished = true
+        for (const key of everything) heard.add(key)
+        keep()
+      },
       leave: (again) => {
         locked = false
         listening = false
@@ -1991,12 +2029,6 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           arm(false)
           x = position = START
           scroller.scrollLeft = scrollOf(START)
-          heard.clear()
-          tuned = hailed = false
-          setHired(false)
-          read.clear()
-          worn = null
-          setSkin({ name: null, flash: 0 })
           for (const mate of mates) {
             mate.joined = false
             const node = cast.get(mate.who)
@@ -2020,7 +2052,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           greeted.clear()
           for (const one of cars) delete one.dataset.gone
           rides.reset()
-          boated = false
+          if (boated) rides.stow()
           boarding = atDoor = false
           carAt = homeAt
           carWay = turn = 1
@@ -2029,12 +2061,10 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           eaten.clear()
           for (const one of treats) delete one.dataset.eaten
           for (const one of dark) delete one.dataset.lit
-          palRef.current = PAL_HOME
           footing = null
           openedRef.current = []
-          keepRef.current = { ...keepRef.current, helmets: null }
-          zakumRef.current?.reset(false)
         }
+        if (finished) unlock()
         x = again ? START : exitAt
         scroller.scrollLeft = scrollOf(x)
         plant()
@@ -2390,8 +2420,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const mine = who === 'nvliu'
     const saysNow = saying?.who === who
     /** 头上戴着、背着什么：说的话、称号要让到它们上面去 */
-    const [hat, back] = [close && key === who && (helmets?.some((one) => one === who) ?? false), key === 'nvliu' && pal.held]
-    const cap = key === 'nvliu' && rank === HAT_RANK && !pal.held && !helmets?.length
+    const [hat, back] = [close && !bare && key === who && (helmets?.some((one) => one === who) ?? false), key === 'nvliu' && pal.held]
+    const cap = key === 'nvliu' && rank === HAT_RANK && !pal.held && (bare || !helmets?.length)
     const urged = mine && !saysNow && !saying && (urge || (driving && !drove && !hint && !armed) || (!fished && (rod === 'cast' || rod === 'pull')) || hint !== null)
     const titled = mine && Boolean(rank ?? skin.name) && !saying && !hint && !urge && (!driving || drove)
     return (
@@ -2412,7 +2442,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
             {key === 'nvliu' && pal.held && <WalkPal part="arms" />}
             {close && key === who && <WalkGear who={who} armed={armed} helmet={hat} />}
             {cap && <PixelArt art={CAP} className="walk__cap" />}
-            {key === 'nvliu' && pal.held && <WalkPal part="face" helmet={helmets?.includes('nvliu')} />}
+            {key === 'nvliu' && pal.held && <WalkPal part="face" helmet={!bare && helmets?.includes('nvliu')} />}
           </div>
           {key === 'nvliu' && started && <WalkPot />}
           {started && who !== 'nvliu' && !key.startsWith('wait:') && <WalkFloat />}
@@ -2577,7 +2607,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         </div>
         <div className="walk__cast" data-power={power?.kind}>
           <WalkBoat name={t('home-walk-moga')} />
-          {close && (helmets ?? []).map((who) => {
+          {close && !bare && (helmets ?? []).map((who) => {
             const size = spriteSize(who)
             return <span key={who} aria-hidden ref={(node) => { if (node) castRef.current.set(`aura:${who}`, node as unknown as HTMLDivElement); else castRef.current.delete(`aura:${who}`) }} className="walk__person walk__aura" style={{ width: `calc(var(--u) * ${size.w})`, height: `calc(var(--u) * ${size.h})`, marginLeft: `calc(var(--u) * ${-size.w / 2})` }}><WalkAura who={who} /></span>
           })}
@@ -2637,12 +2667,16 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           stops={trip}
           pal={pal.held}
           helmets={helmets ?? BARE}
+          bare={bare}
+          onBare={setBare}
+          onArrive={() => walkRef.current.finish()}
           onLeave={(again) => {
             setTripping(false)
             setDrawer(false)
             setTalking(false)
             talkingRef.current = false
-            if (again) { setFound([]); setTrophy('none'); setStone('in'); setShaken(0); setNudged(false); setAt(-1); setStarted(false); setRank(null); setHelmets(null); setStruck(false); setFlag(false); setOut({}); setOpened([]); setPower(null); setPal(PAL_HOME); setNear(false); looksRef.current = {}; setLooks({}); doorsRef.current = {}; setDoors({}); toldRef.current = {} }
+            // 路上的东西摆回原样，捡到的、走过的都留着（见 unlock）
+            if (again) { setShaken(0); setNudged(false); setAt(-1); setStarted(false); setRank(null); setStruck(false); setFlag(false); setOut({}); setOpened([]); setPower(null); setNear(false); looksRef.current = {}; setLooks({}); toldRef.current = {} }
             walkRef.current.leave(again)
           }}
         />

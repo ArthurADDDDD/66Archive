@@ -611,6 +611,8 @@ export const SITE_COPY: SiteCopy = {
     { id: 'home-trip-leave', group: '首页 · 时光机', label: '回到外面那条路的按钮', text: '回到路上' },
     { id: 'home-trip-down', group: '首页 · 时光机', label: '出口最下面的箭头（读屏用）', text: '往下看' },
     { id: 'home-trip-again', group: '首页 · 时光机', label: '从头再走的按钮', text: '再走一遍' },
+    { id: 'home-trip-helmet-off', group: '首页 · 时光机', label: '摘下扎昆头盔的按钮', text: '摘掉头盔' },
+    { id: 'home-trip-helmet-on', group: '首页 · 时光机', label: '把扎昆头盔戴回去的按钮', text: '戴上头盔' },
     { id: 'home-walk-say-bye', group: '首页 · 顶部', label: '那条路 · 熄灯那晚她说的话', text: 'see you around~' },
     { id: 'home-live-alert-lead', group: '首页 · 顶部', label: '开播提醒 · 输入框上方一句', text: '下次开播，发一封信告诉你。' },
     { id: 'home-search-link', group: '首页 · 顶部', label: '右上角链接', text: '搜一场你记得的 →' },

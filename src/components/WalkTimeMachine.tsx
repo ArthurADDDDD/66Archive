@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { startTunnel, type TripStop, type Tunnel } from '@/lib/tunnel'
 import type { Wearer } from '@/lib/zakum-field'
 import type { SlimeColor } from '@/lib/walk-slimes'
@@ -14,6 +14,7 @@ const WAITING: readonly SlimeColor[] = ['green', 'coral']
 
 /** 比这还短就算点一下 */
 const TAP_MS = 180
+const NONE: readonly Wearer[] = []
 
 const quiet = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -21,12 +22,17 @@ const quiet = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
  * 路尽头那张书桌的抽屉里面：从现在出发，一路飞回小时候，出口是一片夜空，照片在天上拼出她的名字。
  * 隧道怎么画、怎么动见 lib/tunnel.ts。
  */
-export function WalkTimeMachine({ stops, pal, helmets, onLeave }: {
+export function WalkTimeMachine({ stops, pal, helmets, bare, onBare, onArrive, onLeave }: {
   stops: readonly TripStop[]
   /** 一路抱着艾瑞克来的 */
   pal: boolean
   /** 打完扎昆捡到的头盔，谁戴着 */
   helmets: readonly Wearer[]
+  /** 把头盔摘下来收着：隧道里换的那些衣服、皮套才看得见 */
+  bare: boolean
+  onBare: (bare: boolean) => void
+  /** 到了最后一幕 */
+  onArrive: () => void
   /** `again`：从头再走一遍；否则回到书桌前 */
   onLeave: (again: boolean) => void
 }) {
@@ -53,6 +59,11 @@ export function WalkTimeMachine({ stops, pal, helmets, onLeave }: {
     }
   }, [])
   const arrive = useCallback(() => setArrived(true), [])
+  const arriveRef = useRef(onArrive)
+  useEffect(() => { arriveRef.current = onArrive }, [onArrive])
+  useEffect(() => { if (arrived) arriveRef.current() }, [arrived])
+  const worn = bare ? NONE : helmets
+  const swap = helmets.length > 0 ? <button type="button" className="px-btn px-btn--quiet trip__helmet" aria-pressed={!bare} onClick={(event) => { if (event.detail > 0) event.currentTarget.blur(); playWalkSound('dress'); onBare(!bare) }}>{t(bare ? 'home-trip-helmet-on' : 'home-trip-helmet-off')}</button> : null
   /**
    * 从山坡往下滑：这一幕从弹层换成页面自己的第一屏（同一个 dialog，不重画），再往下滚。
    * 之后上上下下都是普通滚动，滑回来还是这片夜空；要回路上就按底下的按钮。
@@ -79,8 +90,8 @@ export function WalkTimeMachine({ stops, pal, helmets, onLeave }: {
   return (
     <dialog ref={dialogRef} tabIndex={-1} className="trip" aria-label={t('home-trip-label')} onCancel={(event) => { event.preventDefault(); onLeave(false) }}>
       {arrived
-        ? <NightHill slimes={caught.length ? caught : WAITING} pal={pal} helmets={helmets} docked={docked} onLeave={onLeave} onDown={descend} />
-        : <Flight stops={stops} pal={pal} helmets={helmets} onCatch={take} onEnd={arrive} onLeave={() => onLeave(false)} />}
+        ? <NightHill slimes={caught.length ? caught : WAITING} pal={pal} helmets={worn} swap={swap} docked={docked} onLeave={onLeave} onDown={descend} />
+        : <Flight stops={stops} pal={pal} helmets={worn} swap={swap} onCatch={take} onEnd={arrive} onLeave={() => onLeave(false)} />}
     </dialog>
   )
 }
@@ -110,7 +121,7 @@ const ownWords = (t: (id: string) => string): Record<string, Partial<TripStop>> 
   'nes-night': { title: t('home-trip-nes'), body: t('home-trip-nes-body') },
 })
 
-function Flight({ stops: dated, pal, helmets, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]; pal: boolean; helmets: readonly Wearer[]; onCatch: (color: SlimeColor) => void; onEnd: () => void; onLeave: () => void }) {
+function Flight({ stops: dated, pal, helmets, swap, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]; pal: boolean; helmets: readonly Wearer[]; swap: ReactNode; onCatch: (color: SlimeColor) => void; onEnd: () => void; onLeave: () => void }) {
   const t = useSiteTexts()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const footRef = useRef<HTMLDivElement>(null)
@@ -127,6 +138,8 @@ function Flight({ stops: dated, pal, helmets, onCatch, onEnd, onLeave }: { stops
   const [met, setMet] = useState(false)
   /** 提示整趟只出现一次：第一只飞过去了，就不再说 */
   const hinted = useRef(false)
+  const wornRef = useRef(helmets)
+  useEffect(() => { wornRef.current = helmets; tunnelRef.current?.wear(helmets) }, [helmets])
   const pants = t('home-trip-sign-pants')
   const fish = t('home-trip-sign-fish')
   const note = t('home-trip-sign-note')
@@ -152,7 +165,7 @@ function Flight({ stops: dated, pal, helmets, onCatch, onEnd, onLeave }: { stops
         signs: { pants, fish, note },
         replay,
         pal,
-        helmets,
+        helmets: wornRef.current,
         still: quiet(),
         foot: footRef.current?.offsetHeight ?? 90,
         onStop: setAt,
@@ -168,7 +181,7 @@ function Flight({ stops: dated, pal, helmets, onCatch, onEnd, onLeave }: { stops
       if (early.current) tunnelRef.current?.hold(early.current)
     })
     return () => { live = false; tunnelRef.current?.destroy(); tunnelRef.current = null }
-  }, [fish, helmets, note, onCatch, onEnd, pal, pants, replay, stops, words])
+  }, [fish, note, onCatch, onEnd, pal, pants, replay, stops, words])
 
   // 键盘：→ ↑ 往前，← ↓ 往回，按着飞、松手停；点一下飞到下一段。空格接史莱姆。
   useEffect(() => {
@@ -280,6 +293,7 @@ function Flight({ stops: dated, pal, helmets, onCatch, onEnd, onLeave }: { stops
         )}
       </div>
       {ready && near !== 0 && !met && <p className="trip__hint" style={{ '--side': near } as CSSProperties}>{t('home-trip-slime')}</p>}
+      {ready && swap}
       <div ref={footRef} className="trip__foot">
         <Steer way={-1} tunnel={tunnelRef} disabled={!ready || at === 0} onUse={() => setSteered(true)} className="px-btn px-btn--quiet">◀ {t('home-trip-back')}</Steer>
         <button type="button" className="px-btn px-btn--quiet" onClick={onLeave}>{t('home-trip-leave')}</button>

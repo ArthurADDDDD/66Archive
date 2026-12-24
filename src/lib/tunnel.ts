@@ -174,10 +174,12 @@ export type Tunnel = {
   press: (x: number, y: number) => boolean
   /** 指针在不在放完了的屏幕上：那儿点一下就从头放 */
   over: (x: number, y: number) => boolean
+  /** 摘下、戴上头盔 */
+  wear: (helmets: readonly Wearer[]) => void
   destroy: () => void
 }
 
-export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, pal, helmets, still, foot, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onReplay, onEnd }: {
+export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, pal, helmets: given, still, foot, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onReplay, onEnd }: {
   stops: readonly TripStop[]
   signs: Record<keyof typeof GATE_ART, string>
   /** 放完以后屏幕当中那个按钮上的字 */
@@ -202,6 +204,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, p
   const ctx = canvas.getContext('2d', { alpha: false })
   if (!ctx || !stops.length) return null
 
+  let helmets = given
   const zOf = (i: number) => 9 + i * GAP
   const restOf = (i: number) => zOf(i) - FOCUS
   const last = stops.length - 1
@@ -778,6 +781,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, p
       const [d, box] = [thing.z - pos, boxOf(thing)]
       return Boolean(thing.clip?.done) && d >= 1 && d <= 6 && x >= box.x && x <= box.x + box.width && y >= box.y && y <= box.y + box.height
     }),
+    wear: (list) => { helmets = list; hopped = clock * 1000; refresh() },
     destroy: () => { ended = true; cancelAnimationFrame(frame); observer.disconnect() },
   }
 }

@@ -2716,6 +2716,29 @@ body {
   -webkit-touch-callout: none;
 }
 
+/* 摘下、戴上头盔：放在抽屉右边的空处，不挤底下那排 */
+.trip > .trip__helmet {
+  position: absolute;
+  bottom: calc(5.75rem + env(safe-area-inset-bottom));
+  left: calc(50% + min(36vw, 17rem));
+  translate: -50% 0;
+}
+
+.hill__keys {
+  display: flex;
+  gap: 0.75rem;
+}
+
+@media (max-width: 639px) {
+  .trip > .trip__helmet {
+    right: 0.875rem;
+    left: auto;
+    padding-inline: 0.5rem;
+    font-size: 0.75rem;
+    translate: none;
+  }
+}
+
 .trip__go {
   animation: px-bob 0.8s steps(1) infinite;
 }

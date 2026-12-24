@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { eraColors } from '@/config/site'
 import { APRICOT, BALLOON, FALLEN, FISHBALL, PETALS } from '@/lib/hill-art'
 import { CITY, CITY_LIGHTS, LANTERNS } from '@/lib/hill-city'
@@ -35,7 +35,7 @@ const hop = (node: Element | null | undefined, delay = 0) => {
 const KING = { w: 36, h: 29, rects: slimeKing().map(([x, y, w, h, color]) => [x + 1, y + 1, w, h, color] as const) }
 
 /** 出口：夜里的山坡，一家人站着看天，照片在天上拼成她的名字。 */
-export function NightHill({ slimes, pal, helmets, docked, onLeave, onDown }: { slimes: readonly SlimeColor[]; /** 一路抱着艾瑞克来的 */ pal: boolean; helmets: readonly Wearer[]; docked: boolean; onLeave: (again: boolean) => void; onDown: () => void }) {
+export function NightHill({ slimes, pal, helmets, swap, docked, onLeave, onDown }: { slimes: readonly SlimeColor[]; /** 一路抱着艾瑞克来的 */ pal: boolean; helmets: readonly Wearer[]; /** 摘下、戴上头盔的按钮 */ swap: ReactNode; docked: boolean; onLeave: (again: boolean) => void; onDown: () => void }) {
   const t = useSiteTexts()
   const groupRef = useRef<HTMLDivElement>(null)
   const cheer = useCallback(() => groupRef.current?.querySelectorAll('[data-hop]').forEach((node, i) => hop(node, i * 70)), [])
@@ -159,7 +159,10 @@ export function NightHill({ slimes, pal, helmets, docked, onLeave, onDown }: { s
         ))}
       </div>
       <div className="hill__foot">
-        <button type="button" className="px-btn" onClick={() => onLeave(true)}>{t('home-trip-again')}</button>
+        <div className="hill__keys">
+          <button type="button" className="px-btn" onClick={() => onLeave(true)}>{t('home-trip-again')}</button>
+          {swap}
+        </div>
         <button type="button" className="hill__down" aria-label={t('home-trip-down')} onClick={onDown}>▼</button>
       </div>
     </div>
