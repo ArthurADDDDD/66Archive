@@ -10,6 +10,8 @@ import { animateOver } from '@/lib/old-browser'
 import { PixelArt } from './PixelArt'
 
 type Stops = readonly { id: string }[]
+/** 一打开就铺好的这一段路有几格：3840 宽的屏幕也只看得到 480 格 */
+export const FIRST_SIGHT = 620
 /** 离水边多少格以内，看得见水 */
 const SIGHT = 260
 const cells = (n: number) => `calc(var(--u) * ${n})`
@@ -18,8 +20,8 @@ const along = (stops: Stops, places: readonly number[], road: { stop: string; fr
   return i < 0 ? null : { from: places[i] + road.from, to: places[i] + road.to, at: places[i] }
 }
 
-/** 路面高出来的地方、那段水、小河、没人坐的罐子：都在路上，跟着路滚。形状见 walk-terrain */
-export const WalkTerrain = memo(function WalkTerrain({ stops, places }: { stops: Stops; places: readonly number[] }) {
+/** 路面高出来的地方、那段水、小河、没人坐的罐子：都在路上，跟着路滚。形状见 walk-terrain，`reach` 见 WalkScenery */
+export const WalkTerrain = memo(function WalkTerrain({ stops, places, reach }: { stops: Stops; places: readonly number[]; reach: number }) {
   const slopes = useMemo(() => slopesOf(stops, places).map((slope) => ({ x: slope.from, art: slopeArt(slope) })), [places, stops])
   const lake = along(stops, places, WATER)
   const brook = along(stops, places, BROOK)
@@ -32,8 +34,8 @@ export const WalkTerrain = memo(function WalkTerrain({ stops, places }: { stops:
         </div>
       )}
       {brook && <div aria-hidden className="walk__water walk__water--brook" style={{ left: cells(brook.from), width: cells(brook.to - brook.from) }} />}
-      {slopes.map(({ x, art }) => <PixelArt key={x} art={art} className="walk__thing" style={{ left: cells(x) }} />)}
-      {pot && <span aria-hidden data-pot-rest className="walk__thing" style={{ left: cells(pot.at + POT_REST.before) }}><PixelArt art={POT} /></span>}
+      {slopes.map(({ x, art }) => x < reach && <PixelArt key={x} art={art} data-far={x > FIRST_SIGHT ? '' : undefined} className="walk__thing" style={{ left: cells(x) }} />)}
+      {pot && <span aria-hidden data-pot-rest data-roams="" className="walk__thing" style={{ left: cells(pot.at + POT_REST.before) }}><PixelArt art={POT} /></span>}
     </>
   )
 })
@@ -134,6 +136,8 @@ export function ridesOf(root: HTMLElement, stops: Stops, places: readonly number
   /** 锤子正撑着，先别换姿势 */
   let shoving = 0
   let spot = { x: 0, way: 1, screen: (m: number) => m }
+  /** 没人坐的那口罐子摆在哪头 */
+  let parkedAt = ''
   /** 甩竿那一下她在第几格：走开了就收竿 */
   let stood = 0
   let running = 0
@@ -217,15 +221,26 @@ export function ridesOf(root: HTMLElement, stops: Stops, places: readonly number
     }
     label()
   }
+  /** 走进、走出坐罐子那一段 */
+  const pots = (x: number) => {
+    if (!road || !rest || !you) return
+    const now = x >= road.from && x <= road.to
+    if (now !== sitting) { sitting = now; you.toggleAttribute('data-potted', now); rest.style.visibility = now ? 'hidden' : '' }
+    const left = now ? null : cells(road.at + (x > road.to ? POT_REST.after : POT_REST.before))
+    if (left && left !== parkedAt) { parkedAt = left; rest.style.left = left }
+  }
   return {
     lay: (m) => (water && m > water.from && m < water.to && Math.abs(m - hull) > half - 2 ? SOAKED : ground(m)),
     place: (x, screen, facing, unit) => {
       size = unit
       if (water && boat && moga) {
         hull = Math.max(water.from + half, Math.min(water.to - half, x))
-        boat.style.transform = `translateX(${screen(hull - half)}px)`
         const now = x > water.from && x < water.to
         nigh = x > water.from - SIGHT && x < water.to + SIGHT
+        // 水不在眼前：船和 Moga 整个收起来，不跟着每一帧挪
+        for (const node of [boat, moga, tag]) node?.toggleAttribute('data-far', !nigh)
+        if (!nigh && !afloat) return pots(x)
+        boat.style.transform = `translateX(${screen(hull - half)}px)`
         if (nigh && !still) wake()
         if (rod.phase !== 'idle' && (!now || Math.abs(x - stood) > 1.5)) reel()
         const way = facing === 'right' ? 1 : -1
@@ -234,11 +249,7 @@ export function ridesOf(root: HTMLElement, stops: Stops, places: readonly number
         swim()
         if (now) draw()
       }
-      if (road && rest && you) {
-        const now = x >= road.from && x <= road.to
-        if (now !== sitting) { sitting = now; you.toggleAttribute('data-potted', now); rest.style.visibility = now ? 'hidden' : '' }
-        if (!now) rest.style.left = cells(road.at + (x > road.to ? POT_REST.after : POT_REST.before))
-      }
+      pots(x)
     },
     swing: (beat, airborne) => { if (sitting && you && !shoving) you.dataset.swing = String(airborne || beat === null ? 0 : beat % 4) },
     jump: (again) => {

@@ -197,34 +197,35 @@ body {
 /* 天色跟着她走：视频时代是傍晚，斗鱼那些年是深夜，有了家以后天亮一点，接上最后山坡那片夜空。
    都是一整块平色，换的时候一格一格地换。 */
 .home-sky {
-  --moon: #f3d9a4;
-  --moon-dim: #ddbb7c;
-  --sky-wall: #3a2f66;
   background-color: #2c2350;
   transition: background-color 1400ms steps(8);
 }
 
 .home-sky[data-sky='douyu'] {
-  --moon: #eaf2ff;
-  --moon-dim: #bfd0ec;
-  --sky-wall: #1b4163;
   background-color: #12304b;
 }
 
 .home-sky[data-sky='home'] {
-  --moon: #ffe9b0;
-  --moon-dim: #f2cc78;
-  --sky-wall: #33408a;
   background-color: #263170;
 }
 
 .home-sky .walk__far {
-  color: var(--sky-wall);
+  color: #3a2f66;
   transition: color 1400ms steps(8);
 }
 
-/* 月亮挂在右上角，右边和页边距对齐 */
+.home-sky[data-sky='douyu'] .walk__far {
+  color: #1b4163;
+}
+
+.home-sky[data-sky='home'] .walk__far {
+  color: #33408a;
+}
+
+/* 月亮挂在右上角，右边和页边距对齐。颜色写在它自己身上：写在整片天上的话，天色一换，路上几千样东西都要重算一遍 */
 .home-moon {
+  --moon: #f3d9a4;
+  --moon-dim: #ddbb7c;
   --u: 3px;
   position: absolute;
   z-index: -1;
@@ -266,6 +267,16 @@ body {
     --u: 14px;
     top: 5rem;
   }
+}
+
+.home-sky[data-sky='douyu'] .home-moon {
+  --moon: #eaf2ff;
+  --moon-dim: #bfd0ec;
+}
+
+.home-sky[data-sky='home'] .home-moon {
+  --moon: #ffe9b0;
+  --moon-dim: #f2cc78;
 }
 
 /* 地址栏、工具栏都在的手机：小图标排得高，月亮收小，留在它们上面 */
@@ -429,6 +440,7 @@ body {
   width: 0;
   height: 0;
   opacity: 0.62;
+  transition: opacity 900ms steps(6);
   will-change: transform;
 }
 
@@ -477,13 +489,46 @@ body {
   outline-offset: -6px;
 }
 
-/* 宽度由 HomeWalk 按能走到哪来铺，后面的东西先裁掉，不然它们会把路撑开。 */
+/* 宽度由 HomeWalk 按能走到哪来铺，后面的东西先裁掉，不然它们会把路撑开。
+   自己占一层：手机上路是脚本在滚（见 pointer: coarse 那段），普通屏的电脑上浏览器也不肯把透明的滚动区单独放一层，不写的话每走一步整条路都要重画。 */
 .walk__world {
+  will-change: transform;
   position: relative;
   height: 100%;
   overflow: hidden;
   overflow: clip;
   user-select: none;
+}
+
+/* 离画面远的先收起来，见 lib/walk-sight.ts。站台按钮自己留着：读屏顺着念的时候一站都不少 */
+.walk__world > [data-far]:not([data-stop]),
+.walk__world > [data-stop][data-far] > *,
+.walk__lands > [data-far],
+.walk__cast > [data-far] {
+  display: none;
+}
+
+/* 整个首屏翻过去了、切到后台了：天上、路上、水里的小动画都停着等 */
+.home-stage[data-away] *,
+.home-stage[data-away] *::before,
+.home-stage[data-away] *::after {
+  animation-play-state: paused !important;
+}
+
+/* 这台机器跟不上了，见 lib/walk-pace.ts：背景里的小动静先停着，再不行把路后面那片大周淡出去。停在哪一格算哪一格，不跳 */
+.home-stage[data-lite] .home-stars i,
+.home-stage[data-lite] .walk__torch,
+.home-stage[data-lite] .walk__water,
+.home-stage[data-lite] .walk__world .px-frame,
+.home-stage[data-lite] .walk__debut > :first-child,
+.home-stage[data-lite] .walk__treat:not([data-eaten]) > svg {
+  animation-play-state: paused;
+}
+
+.home-stage[data-lite='2'] .walk__lands {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 900ms steps(6), visibility 0s 900ms;
 }
 
 /* 路和它上面的天：点哪都算点在路上 */
@@ -608,6 +653,13 @@ body {
 
 .walk__person--you {
   z-index: 2;
+}
+
+/* 每走一步都要挪的几个人各占一层：挪的时候只换位置，不重画 */
+.walk__person--you,
+.walk__person--mate,
+.walk__aura {
+  will-change: transform;
 }
 
 /* 谁在说话、等着被点，谁就在最上面，不被她头顶的箭头挡住 */
@@ -825,9 +877,16 @@ body {
   animation: aura-seal 0.9s steps(1) infinite;
 }
 
+/* 一闪一闪的都用 opacity，不用 visibility：前者交给显卡，后者每一帧都要主线程算一遍样式 */
 @keyframes aura-ring {
-  0% { visibility: visible; }
-  33.33% { visibility: hidden; }
+  0% {
+    opacity: 1;
+  }
+
+  33.33%,
+  100% {
+    opacity: 0;
+  }
 }
 
 @keyframes aura-seal {
@@ -1785,9 +1844,8 @@ body {
     display: none;
   }
 
-  /* 路面不能拖着走，上下划照样翻页 */
+  /* 路面不能拖着走，上下划照样翻页。不写 `overflow-x: hidden`：那样浏览器不肯让它单独滚，每一步都要重画 */
   .walk__scroller {
-    overflow-x: hidden;
     touch-action: pan-y pinch-zoom;
   }
 
@@ -2578,19 +2636,9 @@ body {
 }
 
 .home-stage[data-docked] .home-logo,
+.home-stage[data-docked] .home-logo__66,
 .home-stage[data-docked] .home-play > :not(.trip) {
   visibility: hidden;
-}
-
-@media (max-width: 1023px) {
-  .home-play {
-    position: relative;
-  }
-
-  .trip[data-docked] {
-    top: calc(var(--sky) * -1);
-    height: calc(100% + var(--sky));
-  }
 }
 
 @media (min-width: 1024px) {
@@ -3692,15 +3740,15 @@ body {
 .bb-l { fill: rgb(var(--led)); }
 .bb-reel { fill: rgb(var(--reel)); }
 .bb-cone { fill: rgb(var(--cone)); }
-.bb-frame-b { visibility: hidden; }
+.bb-frame-b { opacity: 0; }
 
 .boombox[data-playing='true'] .bb-frame-a { animation: bb-frame 640ms steps(1) infinite; }
 .boombox[data-playing='true'] .bb-frame-b { animation: bb-frame 640ms steps(1) -320ms infinite; }
 .boombox[data-loading='true'] .bb-l { animation: bb-frame 400ms steps(1) infinite; }
 
 @keyframes bb-frame {
-  0% { visibility: visible; }
-  50% { visibility: hidden; }
+  0% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
 
 /* 音符：一格一格往上飘。 */
