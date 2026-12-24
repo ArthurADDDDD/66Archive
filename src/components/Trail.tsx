@@ -125,7 +125,11 @@ function dismissedSnapshot(): boolean {
   }
 }
 
-export function ResumeStrip({ currentId }: { currentId?: string }) {
+/**
+ * `beside`：首页第一屏的底下是走路、跳的按键，浮在那儿会把它们盖住，所以首页上贴在右上角那个链接的左边，
+ * 不浮起来；手机和窄窗口的首页没有空地方，就不出现，录播室里照旧。
+ */
+export function ResumeStrip({ currentId, beside = false }: { currentId?: string; beside?: boolean }) {
   const mounted = useMounted()
   const trail = useTrail()
   const dismissed = useSyncExternalStore(subscribeDismiss, dismissedSnapshot, () => true)
@@ -144,6 +148,20 @@ export function ResumeStrip({ currentId }: { currentId?: string }) {
   const nearTop = useNearTopAndAwayFromEnd()
 
   if (!mounted || dismissed || !target || target.id === currentId) return null
+
+  if (beside) {
+    return (
+      <aside aria-label="接着上次看" className="absolute right-full top-1/2 mr-5 hidden w-max max-w-[14.5rem] -translate-y-1/2 items-center xl:flex">
+        <Link prefetch={false} href={`/e/${target.id}/`} className="ui-press flex min-w-0 items-baseline gap-2 text-meta text-ink transition-colors hover:text-live">
+          <span className="shrink-0 text-live"><SiteText id="trail-resume" /></span>
+          <span className="min-w-0 truncate">{target.title}</span>
+        </Link>
+        <button type="button" onClick={dismiss} aria-label="今天不再提示" className="ui-press flex h-9 w-9 shrink-0 items-center justify-center text-meta text-faint transition-colors hover:text-ink">
+          ✕
+        </button>
+      </aside>
+    )
+  }
 
   // 挂到 body：页面入场动画的 transform 会把 fixed 限制在 main 里（同 BackToTop）。
   return createPortal(

@@ -123,20 +123,18 @@ export default async function HomePage() {
         <div className="home-sky relative flex flex-col lg:min-h-[max(100svh,36rem)]">
           <header className="ui-slide-down relative z-20 site-header-container flex items-center justify-between px-page py-5">
             <SiteNav active="home" />
-            <Link
-              href="/archive/"
-              prefetch={false}
-              className="ui-press tap-area relative hidden whitespace-nowrap rounded-sm text-meta tnum text-live lg:block"
-            >
-              <SiteText id="home-search-link" />
-            </Link>
+            <div className="relative hidden lg:block">
+              {/* 回来的人会看到「接着上次」；第一次来的人什么都不会看到，首屏保持干净。 */}
+              <ResumeStrip beside />
+              <Link
+                href="/archive/"
+                prefetch={false}
+                className="ui-press tap-area relative block whitespace-nowrap rounded-sm text-meta tnum text-live"
+              >
+                <SiteText id="home-search-link" />
+              </Link>
+            </div>
           </header>
-
-          {/*
-            回来的人会看到「接着上次」。浮层，不进文档流——第一次来的人
-            什么都不会看到，首屏保持干净。
-          */}
-          <ResumeStrip />
 
           {/* 第一屏：人物，不是数据。PC 端连同导航占满一整个视口，不提前露出 ACT I。 */}
           <HomeHero historyYears={data.totals.years} stops={walkStops} trip={tripStops} />
