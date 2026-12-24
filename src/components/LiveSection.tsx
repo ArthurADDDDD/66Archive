@@ -39,7 +39,7 @@ export function LiveSectionHeading({
         {eyebrow && <Eyebrow color={eyebrowColor} className="mb-2">{eyebrow}</Eyebrow>}
         <h2 className={titleClassName}>{block.title}</h2>
       </div>
-      {block.lede && <p className="max-w-[42rem] text-body text-muted lg:pb-1.5">{block.lede}</p>}
+      {block.lede && <p className="max-w-[42rem] text-body text-muted lg:justify-self-end lg:pb-1.5">{block.lede}</p>}
     </div>
   )
 }

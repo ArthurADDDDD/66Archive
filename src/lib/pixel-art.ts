@@ -173,6 +173,13 @@ const PAO_FACE = {
   right: ['.KKSSSSKSSK.', '.KSSSESSES..', '..SSSSSSSS..'],
   left: ['.KSSKSSSSKK.', '..SESSESSSK.', '..SSSSSSSS..'],
 } as const
+/** 《寻找霹雳侠》里的壮壮：黑帽子一圈黄边、插根白羽毛，戴着护目镜等人弹皮筋 */
+const PLUME_HEAD = ['.WWKKKKKK...', '..WHHHHHH...', '.KKKKKKKKKK.', '..KSSSSSSK..']
+const GOGGLES = {
+  front: ['..GGGGGGGG..', '..GLEGGELG..', '..SSSSSSSS..'],
+  right: ['..GGGGGGGG..', '..GGLEGELG..', '..SSSSSSSS..'],
+  left: ['..GGGGGGGG..', '..GLEGELGG..', '..SSSSSSSS..'],
+} as const
 /** D 是胸口的图案：平时和衣服同色 */
 const MAN_BODY = ['...SSSSSS...', '..RRRDDRRR..', '.RRRRDDRRRR.', '.SRRRRRRRRS.', '...RRRRRR...']
 const MAN_JUMP_BODY = ['...SSSSSS...', 'S.RRRDDRRR.S', '.RRRRDDRRRR.', '..RRRRRRRR..', '...RRRRRR...']
@@ -224,7 +231,7 @@ export const SPRITE_H = 17
 /** 走路四拍：迈左脚（1）→ 并步（0）→ 迈右脚（2）→ 并步（0） */
 export type SpriteFrame = 'stand' | 'blink' | 'right0' | 'right1' | 'right2' | 'left0' | 'left1' | 'left2' | 'jump' | 'point'
 export type SkinName = 'skinCat' | 'skinPrincess' | 'skinBrown' | 'skinWhite' | 'skinPink' | 'skinGold'
-export type SpriteName = 'nvliu' | 'paopao' | 'duoduo' | 'zhuang' | 'zhuangGrey' | 'doctor' | 'tutor' | 'xiaowo' | 'xiaozai' | SkinName
+export type SpriteName = 'nvliu' | 'paopao' | 'duoduo' | 'zhuang' | 'zhuangGrey' | 'musketeer' | 'doctor' | 'tutor' | 'xiaowo' | 'xiaozai' | SkinName
 type Sprite = { frames: Partial<Record<SpriteFrame, readonly string[]>> & { stand: readonly string[] }; colors: Record<string, string> }
 
 const SKIN = { K: '#241d33', S: '#ffdcc4', E: '#241d33', W: '#fff6e6' }
@@ -327,6 +334,7 @@ const SPRITES: Record<SpriteName, Sprite> = {
   zhuang: { frames: man(ZHUANG_HEAD), colors: { ...SKIN, R: '#4fa3d8', D: '#4fa3d8', N: '#3a4a86' } },
   /** 早些年直播间里那件灰 T，胸口一个红褐色的图案 */
   zhuangGrey: { frames: man(ZHUANG_HEAD), colors: { ...SKIN, R: '#8d93a3', D: '#b5463c', N: '#3a4a86' } },
+  musketeer: { frames: man(PLUME_HEAD, GOGGLES), colors: { ...SKIN, H: '#ffc22e', G: '#8fb4ff', L: '#dff3ff', R: '#2f6fd0', D: '#ffc22e', N: '#5b4aa0' } },
   doctor: { frames: man(DOCTOR_HEAD), colors: { ...SKIN, R: '#dce8f6', D: '#4fa3d8', M: '#9fb4cf', N: '#4a5a96' } },
   tutor: { frames: man(TUTOR_HEAD, { front: ['..LLLSSLLL..', '..LELSSLEL..', '..LLLSSLLL..'], right: ['..SLLLSLLL..', '..SLELSLEL..', '..SLLLSLLL..'], left: ['..LLLSLLLS..', '..LELSLELS..', '..LLLSLLLS..'] }), colors: { ...SKIN, H: '#b9bfd0', L: '#dff3ff', R: '#5a4a6e', D: '#c23a3a', N: '#3b3550' } },
   xiaowo: kitten({ T: '#a3978a', D: '#5b4f46', L: '#eadfce', E: '#3d5a34' }),

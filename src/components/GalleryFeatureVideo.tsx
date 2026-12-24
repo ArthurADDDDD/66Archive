@@ -49,7 +49,7 @@ export function GalleryFeatureVideo() {
               </a>
             </h2>
             <p className="mt-3 text-meta text-faint tnum">
-              {V.platform} · {V.uploader} · {V.date} · {V.duration}
+              {V.platform} · {V.date} · {V.duration}
             </p>
             <div className="mt-5 space-y-2 text-body text-muted">
               {V.blurb.map((line) => (

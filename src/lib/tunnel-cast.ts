@@ -378,22 +378,25 @@ const ROWS = {
     '....kkkkkkkk....',
     '...kkkkkkkkkk...',
   ],
-  swordsman: [
-    '......KKKK......',
-    '.....KKKKKK.....',
-    '....KKKKKKKK....',
-    '....KSSSSSSK....',
-    '....SKSSSSKS....',
-    '....SSSSSSSS....',
-    '.....SSSSSS.....',
-    '..G.nnnnnnnn....',
-    '..GnnnrrrrnnnSS.',
-    '..GSnnnrrnnn....',
-    '..G.nnnnnnnn....',
-    '..b.rrrrrrrr....',
-    '....nnnnnnnn....',
-    '....nnn..nnn....',
-    '...kkk....kkk...',
+  /** 寅子那天用的人：一头红发，白衣服，背着剑满屋顶跑（BV1cj411d7pX 3:48–5:00） */
+  redhead: [
+    '......rr..rr.....g',
+    '...rr.rrrrrr.rr.gg',
+    '...rrrrrorrrrrr.gg',
+    '..rrrrorrrorrrrgg.',
+    '.rrrrrrrrrrrrrrgg.',
+    '..rrrSSSSSSSrrgg..',
+    '..rrSSKSSSKSSrgg..',
+    '...rSSSSSSSSSgg...',
+    '....rSSSSSSS.gg...',
+    '.....WWWWWWWbb....',
+    '...WWWWWGWWWWSb...',
+    '..SSWWWWGWWWW.....',
+    '..S..GKKKKKG......',
+    '.....WWWWWWW......',
+    '.....KKKKKKKK.....',
+    '....KKK...KKK.....',
+    '...kkk.....kkk....',
   ],
   valkyrie: [
     'yy...............yy.',
@@ -470,8 +473,9 @@ export const CAST: Record<string, { beside?: CastName; boss?: CastName }> = {
   'spring-dance-2019': { beside: 'wolf' },
   'jump-king': { beside: 'junimo' },
   'kuanian-2020': { beside: 'bean' },
-  // 这四段的对面不站游戏角色，摆的是那天的东西；723 那位一点就跑
-  'number-723': { beside: 'swordsman' },
+  // 《永劫无间》里的寅子：她一说「你跑屁呀」，他就甩出飞索荡走了
+  'number-723': { beside: 'redhead' },
+  // 这三段的对面不站游戏角色，摆的是那天的东西
   'anniversary-2022-warm-wind': { beside: 'mic' },
   'birthday-2022-pikachu': { beside: 'cake' },
   'wedding-2022': { beside: 'bouquet' },
@@ -482,5 +486,5 @@ export const CAST: Record<string, { beside?: CastName; boss?: CastName }> = {
   'ocarina-remake-launch': { beside: 'robotCat' },
 }
 
-/** 点一下会怎样：撒花瓣、吹灭蜡烛、飘音符、撒腿就跑；别的都是压扁了弹一下 */
-export const CAST_TRICKS: Partial<Record<CastName, 'petals' | 'blow' | 'notes' | 'run'>> = { bouquet: 'petals', cake: 'blow', mic: 'notes', swordsman: 'run' }
+/** 点一下会怎样：撒花瓣、吹灭蜡烛、飘音符、甩出飞索荡走；别的都是压扁了弹一下 */
+export const CAST_TRICKS: Partial<Record<CastName, 'petals' | 'blow' | 'notes' | 'hook'>> = { bouquet: 'petals', cake: 'blow', mic: 'notes', redhead: 'hook' }

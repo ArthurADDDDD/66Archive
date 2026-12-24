@@ -1,6 +1,7 @@
 import { eraColors } from '@/config/site'
 import type { SpriteName } from './pixel-art'
 import type { WalkArtName } from './walk-art'
+import { TOWN_STEPS } from './walk-dazhou'
 
 /**
  * 首页那条路上能玩的部分：谁站在哪、走到了说什么、跳一下会掉出什么。
@@ -33,34 +34,76 @@ export const ESCORTS: readonly { who: SpriteName; stop: string; spot: number; un
   { who: 'zhuangGrey', stop: 'zhushi-ji', spot: 17, until: 226 },
 ]
 
-/** 路上才会遇见的人：她往前走过 `appear` 才出来（不写就一直在那儿），走到跟前碰上了才开口（台词在 LINES 里按人名找）。 */
-export const MEETS: readonly { who: SpriteName; stop: string; spot: number; appear?: number }[] = [
-  { who: 'tutor', stop: 'dazhou-mc', spot: 108 },
+/** 路上才会遇见的人：她往前走过 `appear` 才出来（不写就一直在那儿），走到跟前碰上了才开口（台词在 LINES 里按人名找），`early` 是提早几格就开口。 */
+export const MEETS: readonly { who: SpriteName; stop: string; spot: number; appear?: number; early?: number }[] = [
+  { who: 'musketeer', stop: 'cat-fishing', spot: 348, early: 34 },
+  { who: 'tutor', stop: 'dazhou-mc', spot: 302 },
   { who: 'doctor', stop: 'zhushi-ji', spot: 242, appear: 140 },
 ]
 
 /** 有些站后面的路要长一点，给路边的东西（walk-props）腾地方。单位是格。带着疼得走不动的壮壮，到大夫跟前要三四秒。 */
-export const EXTRA_ROAD: Record<string, number> = { 'journey-video-2013': 34, 'door-156277': 44, 'xinling-first': 60, 'dazhou-mc': 96, 'zhushi-ji': 236, shishizi: 106, 'kemu-2': 56 }
+export const EXTRA_ROAD: Record<string, number> = { 'journey-video-2013': 136, 'door-156277': 44, 'xinling-first': 60, 'dazhou-formed': 132, 'darksouls-3': 58, 'dazhou-revival-2016': 104, 'brother-first': 10, 'cat-fishing': 440, 'dazhou-mc': 272, 'getting-over-it': 108, 'zhushi-ji': 236, shishizi: 268, 'animal-crossing': 140, 'kemu-2': 216, licence: 128, 'back-again': 44 }
 
 /**
  * 加长的那段路上摆什么（`spot` 相对那一站）。《结石记》里跑了两家：先去急诊，碎石机坏了，再转去碎石中心，大夫在第二家。
  * `sign` 是写在上面的字，SITE_COPY.texts 的 id；`dx`、`dy` 从这件东西的左上角算。`drives`：她走过来的时候往前开多少格。
  */
 export const ROADSIDE: Record<string, readonly { art: WalkArtName; spot: number; drives?: number; signs?: readonly { text: string; dx: number; dy: number; color: string }[] }[]> = {
+  // 沙丘上不长草也没有路灯，只有风和几根挂着红布的石柱（见 walk-dunes）
+  'journey-video-2013': [],
   'xinling-first': [
     { art: 'lamp', spot: 52 },
-    { art: 'grass', spot: 118 },
+    { art: 'grass', spot: 111 },
   ],
+  'darksouls-3': [{ art: 'grass', spot: 124 }],
+  'dazhou-formed': [
+    { art: 'grass', spot: 58 },
+    { art: 'grass', spot: 96 },
+    { art: 'tree', spot: 108 },
+    { art: 'grass', spot: 148 },
+    { art: 'tree', spot: 160 },
+  ],
+  'dazhou-revival-2016': [
+    { art: 'grass', spot: 55 },
+    { art: 'grass', spot: 178 },
+  ],
+  'brother-first': [{ art: 'grass', spot: 72 }],
+  // 前半截是水（见 walk-boat）；上了岸路边空着，远处那座城从后面慢慢过去
+  'cat-fishing': [
+    { art: 'grass', spot: 236 },
+    { art: 'grass', spot: 400 },
+    { art: 'tree', spot: 436 },
+    { art: 'grass', spot: 484 },
+  ],
+  'getting-over-it': [
+    { art: 'grass', spot: 2 },
+    { art: 'grass', spot: 156 },
+  ],
+  'animal-crossing': [],
   'dazhou-mc': [
-    { art: 'grass', spot: 63 },
-    { art: 'lamp', spot: 74 },
-    { art: 'grass', spot: 166 },
+    { art: 'grass', spot: 148 },
+    { art: 'lamp', spot: 232 },
+    { art: 'grass', spot: 290 },
+    { art: 'grass', spot: 354 },
   ],
   shishizi: [
     { art: 'lamp', spot: 42 },
     { art: 'catBed', spot: 139 },
     { art: 'grass', spot: 131 },
-    { art: 'grass', spot: 188 },
+    { art: 'grass', spot: 276 },
+  ],
+  'kemu-2': [
+    { art: 'grass', spot: 127 },
+    { art: 'lamp', spot: 228 },
+  ],
+  licence: [
+    { art: 'grass', spot: 58 },
+    { art: 'grass', spot: 190 },
+  ],
+  // 门开了，等着她的人站在门后面这一段（见 walk-doors）
+  'back-again': [
+    { art: 'lamp', spot: 103 },
+    { art: 'grass', spot: 98 },
   ],
   'zhushi-ji': [
     { art: 'grass', spot: 50 },
@@ -73,13 +116,18 @@ export const ROADSIDE: Record<string, readonly { art: WalkArtName; spot: number;
   ],
 }
 
-/** 路边的史莱姆，点一下会蹦。`spot` 相对那一站，都放在两站之间空着的地方。 */
+/** 能跳上去站着的地方，`from`、`to` 从那一站算，`top` 离地几格 */
+export const LEDGES: Record<string, readonly { id: string; from: number; to: number; top: number }[]> = {
+  'dazhou-mc': TOWN_STEPS,
+}
+
+/** 路边的史莱姆，点一下会蹦，踩一脚会把人弹起来（睡着的那只不弹）。`spot` 相对那一站，都放在两站之间空着的地方。 */
 export const SLIMES: Record<string, { art: Extract<WalkArtName, `slime${string}`>; spot: number }> = {
   'door-156277': { art: 'slimeBlue', spot: 57 },
   'darksouls-3': { art: 'slimeTower', spot: 55 },
   shishizi: { art: 'slimePlush', spot: 107 },
   'see-you-around': { art: 'slimeAsleep', spot: 57 },
-  'back-again': { art: 'slimeCoral', spot: 57 },
+  'back-again': { art: 'slimeCoral', spot: 106 },
 }
 
 /**
@@ -98,7 +146,6 @@ export const SIGNS: Partial<Record<WalkArtName, { text: string; x: number; y: nu
   mailbox: { text: 'home-walk-sign-mailbox', x: 11, y: -8 },
   bonfire: { text: 'home-walk-sign-bonfire', x: 12, y: -11 },
   birthday: { text: 'home-walk-sign-birthday', x: 13, y: -8 },
-  castle: { text: 'home-walk-sign-castle', x: 24, y: 19 },
   clinic: { text: 'home-walk-sign-clinic', x: 27, y: 15.5, on: '#fff6e6' },
   lion: { text: 'home-walk-sign-lion', x: 12, y: 28.5, on: eraColors.video },
   car: { text: 'home-walk-sign-car', x: 19, y: -10 },
@@ -114,17 +161,19 @@ export const NAMES: Partial<Record<SpriteName, string>> = {
   zhuang: 'home-walk-name-zhuang',
   zhuangGrey: 'home-walk-name-zhuang',
   doctor: 'home-walk-name-dr',
+  musketeer: 'home-walk-name-zhuang',
   tutor: 'home-walk-name-tutor',
   xiaowo: 'home-walk-name-wo',
 }
 
 /**
- * 直播里的原声：科目二那句是考完当天喊的，壮壮和大夫的几句出自《结石记》那一场，炮炮那句是他自己直播时说的。
- * 出处：BV1hg4y1q7Rm 0:10、BV1PW411x7Td 1:36 与 26:42、BV1RA4f6bEyT 0:51。`ms` 是这一段的长度。
+ * 直播里的原声：科目二那句是考完当天喊的；大夫的几句是她在《结石记》那一场里学的；「姐，疼」是壮壮自己说的——
+ * 他后来重温这一段，学自己当年捂着腰子往姐姐屋里钻；炮炮那句是他自己直播时说的。
+ * 出处：BV1hg4y1q7Rm 0:10、BV1PW411x7Td 26:42、BV185dYB7EHj 9:57、BV1RA4f6bEyT 0:51。`ms` 是这一段的长度。
  */
 const VOICES = {
   kemu: { src: '/audio/voice-kemu.mp3', ms: 2400 },
-  brother: { src: '/audio/voice-brother.mp3', ms: 1500 },
+  brother: { src: '/audio/voice-zhuang.mp3', ms: 2480 },
   hold: { src: '/audio/voice-doctor-1.mp3', ms: 1950 },
   stone: { src: '/audio/voice-doctor-2.mp3', ms: 2980 },
   honest: { src: '/audio/voice-paopao.mp3', ms: 820 },
@@ -134,10 +183,20 @@ export const VOICE_FILES: readonly string[] = Object.values(VOICES).map((voice) 
 
 export type WalkLine = { who: SpriteName; text?: string; mark?: string; voice?: { src: string; ms: number } }
 
+/** 《寻找霹雳侠》那道题：答错一次，壮壮挨一下皮筋、抱怨一句；答对了他说最后那句。都是那期节目里的原话，BV1S5CYY9EMS 24:37、24:44、47:00、1:22:02 */
+export const QUIZ: { wrong: readonly (readonly WalkLine[])[]; right: readonly WalkLine[] } = {
+  wrong: [
+    [{ who: 'musketeer', text: 'home-walk-say-quiz-promised' }, { who: 'nvliu', text: 'home-walk-say-quiz-trust' }],
+    [{ who: 'musketeer', text: 'home-walk-say-quiz-brother' }],
+    [{ who: 'musketeer', text: 'home-walk-say-quiz-dropped' }],
+  ],
+  right: [{ who: 'musketeer', text: 'home-walk-say-quiz-brain' }],
+}
+
 /** `text` 是 SITE_COPY.texts 的 id（后台可以改），`mark` 是不用文字的小表情；带 `voice` 的，字要和声音里说的一样。
     键是某一站的 id，或者 MEETS 里那个人的名字。 */
 export const LINES: Record<string, readonly WalkLine[]> = {
-  'zhushi-ji': [{ who: 'zhuangGrey', text: 'home-walk-say-pain', voice: VOICES.brother }],
+  'zhushi-ji': [{ who: 'zhuangGrey', text: 'home-walk-say-teng', voice: VOICES.brother }],
   doctor: [
     { who: 'doctor', text: 'home-walk-say-doctor', voice: VOICES.hold },
     { who: 'doctor', text: 'home-walk-say-stone', voice: VOICES.stone },
@@ -146,14 +205,14 @@ export const LINES: Record<string, readonly WalkLine[]> = {
   'double-mode': [{ who: 'paopao', text: 'home-walk-say-honest', voice: VOICES.honest }],
   'see-you-around': [{ who: 'nvliu', text: 'home-walk-say-bye' }],
   'duoduo-lail': [{ who: 'duoduo', mark: '♥' }],
-  // 「我推荐你读……」：2017.11，BV12Y411F7WZ
-  // 只说一句，不拦路；是哪三本，自己去点书
-  tutor: [{ who: 'tutor', text: 'home-walk-say-read' }],
+  // 2017.11，BV12Y411F7WZ。就这几个字，不补全：懂的人自己会接；是哪三本，去点书
+  musketeer: [{ who: 'musketeer', text: 'home-walk-say-quiz-talk' }, { who: 'nvliu', text: 'home-walk-say-quiz-sure' }],
+  tutor: [{ who: 'tutor', text: 'home-walk-say-recommend' }],
   // 点小涡，它应一声
   xiaowo: [{ who: 'xiaowo', text: 'home-walk-say-meow' }],
 }
 
-/** 有原声的那几处：走到跟前要停下来，点一下才说，听完才能接着走。 */
+/** 有原声的那几处：走到跟前就开口，每人只自己说一回，想再听就点他。 */
 export const hasVoice = (key: string): boolean => (LINES[key] ?? []).some((line) => line.voice)
 
 /** 《结石记》：大夫让他憋住了跳。大夫开口以后才算数，她跳一下他跟着跳一下，跳够三下石头才掉出来。 */
@@ -167,7 +226,7 @@ const COLORS: Record<string, string> = {
 }
 
 /** 每一站跳出来的东西，8×8。 */
-export const FINDS: Record<Exclude<WalkArtName, 'sign' | 'skinBox' | 'catBed' | 'star' | 'hospital' | 'ambulance' | 'stoneCenter' | 'waterDesk' | 'lamp' | 'lampDark' | 'tree' | 'grass' | 'timeDesk' | 'timeDeskOpen' | `slime${string}`>, readonly string[]> = {
+export const FINDS: Record<'plot' | 'licence' | 'pier' | 'cairn' | 'house' | Exclude<WalkArtName, 'sign' | 'skinBox' | 'catBed' | 'star' | 'hospital' | 'ambulance' | 'stoneCenter' | 'waterDesk' | 'lamp' | 'lampDark' | 'tree' | 'grass' | 'timeDesk' | 'timeDeskOpen' | `slime${string}`>, readonly string[]> = {
   // 一盘录好的带子
   desk: ['........', 'BBBBBBBB', 'BwwwwwwB', 'BwkwwkwB', 'BwwwwwwB', 'BBssssBB', 'BsssssSB', '........'],
   // 《风之旅人》的红围巾
@@ -176,6 +235,16 @@ export const FINDS: Record<Exclude<WalkArtName, 'sign' | 'skinBox' | 'catBed' | 
   door: ['..yyy...', '.y...y..', '.y...y..', '..yyy...', '...y....', '...y....', '...yyy..', '...yy...'],
   // 心灵砒霜的信
   mailbox: ['........', 'wwwwwwww', 'wswwwwsw', 'wwswwsww', 'wwwrrwww', 'wwwrrwww', 'wwwwwwww', '........'],
+  // 挖到的钻石
+  plot: ['........', '..bbbb..', '.bwwbbB.', 'bwwbbbBB', 'bbbbbbBB', '.bbbbBB.', '..bbBB..', '...BB...'],
+  // 小猫钓上来的鱼
+  pier: ['........', '..oooo.o', '.ooooooo', 'okoooooo', 'ooooooo.', '.ooooooo', '..oooo.o', '........'],
+  // 那把大锤
+  cairn: ['.ssssss.', '.swssSS.', '.ssssSS.', '...nn...', '...nn...', '...nn...', '...nn...', '...nn...'],
+  // 装着家具的叶子
+  house: ['.....gg.', '..ggggg.', '.gggggg.', 'gggggGg.', 'ggggGgg.', 'gggGggg.', '.gGgg...', '.G......'],
+  // 那本驾照
+  licence: ['........', 'ssssssss', 'syyswwww', 'syyswrrw', 'sssswrrw', 'syyswwww', 'ssssssss', '........'],
   // 传火
   bonfire: ['...o....', '...oo...', '.o.oo...', '.ooyoo..', '.oyyyoo.', 'ooywyyo.', '.oywwyo.', '..oyyo..'],
   // 生日那晚的红纸皇冠
@@ -201,4 +270,4 @@ export const FINDS: Record<Exclude<WalkArtName, 'sign' | 'skinBox' | 'catBed' | 
 export type WalkFind = keyof typeof FINDS
 
 export const findColor = (cell: string): string | undefined => COLORS[cell]
-export const isFind = (name: WalkArtName): name is WalkFind => name in FINDS
+export const isFind = (name: string): name is WalkFind => name in FINDS

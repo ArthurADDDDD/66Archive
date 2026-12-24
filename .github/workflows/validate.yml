@@ -128,6 +128,10 @@ jobs:
       - name: Verify site text registry
         run: npm run test:site-texts
 
+      # 首页那条路：每个顶都跳得上去、不会卡住；钓鱼和扎昆怎么按都过得去。
+      - name: Verify the home walk is always passable
+        run: npm run test:home-walk
+
       - name: Verify the entry 404 day link
         run: npm run test:entry-day-link
 

@@ -9,9 +9,12 @@ import type { WalkArtName } from './walk-art'
  * 挑哪几件是编辑判断：能让没见过她的人想认识她，也让她自己看到会笑一下的。
  * 日期、标题、配图、链接取自大事件的同一张卡；正文这里另有一份短的（`home-stop-*`），大事件页上还是原来的长文。
  */
+/** `plot`、`kit` 是大周那几站，画在 walk-dazhou；`licence` 在 walk-licence；`pier` 在 walk-boat，`cairn` 在 walk-pot，`house` 在 walk-isle */
+export type StopArt = WalkArtName | 'plot' | 'kit' | 'licence' | 'pier' | 'cairn' | 'house'
+
 export type WalkStop = {
   id: string
-  art: WalkArtName
+  art: StopArt
   date: string
   color: string
   kicker: string | null
@@ -24,18 +27,28 @@ export type WalkStop = {
   words: { title?: string; body?: string }
 }
 
-/** `cover`：大事件那张卡没有配图时，对话框里用的图。`title`、`body`：这里自己的字，短到手机上三行放得下。 */
-const STOPS: readonly { id: string; art: WalkArtName; cover?: string; title?: string; body?: string }[] = [
+/** `cover`：对话框里用的图；大事件那张卡没有配图、或者配的不是这件事时才写。`title`、`body`：这里自己的字，短到手机上三行放得下。
+ * `own`：大事件里没有这张卡，日期和链接写在这儿。 */
+export const STOPS: readonly { id: string; art: StopArt; cover?: string; title?: string; body?: string; own?: { date: string; href: string } }[] = [
   { id: 'first-video-chronicle', art: 'desk', body: 'home-stop-first-video' },
   { id: 'journey-video-2013', art: 'dune', body: 'home-stop-journey' },
   { id: 'door-156277', art: 'door', body: 'home-stop-door' },
   { id: 'xinling-first', art: 'mailbox', body: 'home-stop-xinling' },
+  { id: 'dazhou-formed', art: 'plot', cover: '/gallery/photos/g55-t2015_221.thumb.jpg', title: 'home-stop-plot-title', body: 'home-stop-plot', own: { date: '2015.07.28', href: '/e/2015-07-28-live-01/' } },
   { id: 'darksouls-3', art: 'bonfire' },
+  { id: 'dazhou-revival-2016', art: 'kit', cover: '/gallery/photos/g55-f20160629_live-01_01.thumb.jpg', body: 'home-stop-kit' },
   { id: 'brother-first', art: 'birthday', body: 'home-stop-brother' },
+  // 水路那一段，日期和她说的话见 walk-boat；配图是 BV1Lx41127qP P1 49:55 把它钓上来的那一刻
+  { id: 'cat-fishing', art: 'pier', title: 'home-stop-fishing-title', body: 'home-stop-fishing', cover: '/images/home/moga.jpg', own: { date: '2017.02.11', href: '/e/2017-02-11-live-01/' } },
   { id: 'dazhou-mc', art: 'castle', body: 'home-stop-dazhou', title: 'home-stop-dazhou-title' },
+  { id: 'getting-over-it', art: 'cairn', cover: '/gallery/photos/g55-bc20171117_BV1vx411L7k1.thumb.jpg' },
   { id: 'zhushi-ji', art: 'clinic', body: 'home-stop-jieshi' },
   { id: 'shishizi', art: 'lion', body: 'home-stop-lion' },
+  // 出处见 walk-isle
+  { id: 'animal-crossing', art: 'house', title: 'home-stop-isle-title', body: 'home-stop-isle', cover: 'https://i0.hdslb.com/bfs/archive/9855e543a4b83dc599ea2b26fba2daeea8ee9152.png@480w_300h_1c.webp', own: { date: '2020.03.22', href: '/e/2020-03-22-live-01/' } },
   { id: 'kemu-2', art: 'car', body: 'home-stop-kemu' },
+  // 日期和出处见 walk-licence
+  { id: 'licence', art: 'licence', cover: '/gallery/photos/2022-03-31_1357_706249_01.thumb.jpg', title: 'home-stop-licence-title', body: 'home-stop-licence', own: { date: '2022.03.31', href: '/e/2022-04-01-live-01/' } },
   { id: 'double-mode', art: 'arch', body: 'home-stop-double' },
   { id: 'see-you-around', art: 'doorDark', body: 'home-stop-bye' },
   { id: 'back-again', art: 'doorAgain', body: 'home-stop-again' },
@@ -44,9 +57,11 @@ const STOPS: readonly { id: string; art: WalkArtName; cover?: string; title?: st
 ]
 
 /** 某张卡在大事件里没了就跳过那一站，不拿别的顶上。 */
-export function homeWalkStops(acts: readonly ResolvedAct[], colorOf: (beat: ResolvedBeat) => string): WalkStop[] {
+export function homeWalkStops(acts: readonly ResolvedAct[], colorOf: (beat: Pick<ResolvedBeat, 'date' | 'storyYear'>) => string): WalkStop[] {
   const byId = new Map(acts.flatMap((act) => act.beats).map((beat) => [beat.id, beat]))
-  return STOPS.flatMap(({ id, art, cover, title, body }) => {
+  return STOPS.flatMap(({ id, art, cover, title, body, own }) => {
+    const words = { ...(title ? { title } : {}), ...(body ? { body } : {}) }
+    if (own) return [{ id, art, date: own.date, color: colorOf({ date: own.date }), kicker: null, title: '', body: null, href: own.href, external: false, cover: cover ?? null, words }]
     const beat = byId.get(id)
     if (!beat) return []
     return [{
@@ -59,8 +74,8 @@ export function homeWalkStops(acts: readonly ResolvedAct[], colorOf: (beat: Reso
       body: beat.body?.trim() || null,
       href: beat.href,
       external: beat.external,
-      cover: beat.cover ?? cover ?? null,
-      words: { ...(title ? { title } : {}), ...(body ? { body } : {}) },
+      cover: cover ?? beat.cover ?? null,
+      words,
     }]
   })
 }
@@ -68,7 +83,7 @@ export function homeWalkStops(acts: readonly ResolvedAct[], colorOf: (beat: Reso
 /**
  * 时光隧道里飞过的回忆，从现在往回排。大多有几秒她的画面（trip-clips.ts），小时候的那几段是画出来的小剧场（trip-scenes.ts）。
  * 标题取自大事件；`date` 和 `own` 是大事件里没有卡片的，字写在 SITE_COPY.texts。小时候那几段是后来在直播里讲起的，不写讲它的日期。
- * 第一幕已经有的站（壮壮第一次来、2024 年回来）这里不重复。
+ * 第一幕已经有的站（壮壮第一次来、2024 年回来）这里不重复；抡大锤两边都有：路上能自己爬一遍，这里是当时的画面。
  */
 const TRIP: readonly { id: string; date?: string; undated?: true; own?: true }[] = [
   { id: 'ocarina-remake-launch' },

@@ -209,6 +209,8 @@ export function LiveStatusIndicator() {
       && new URLSearchParams(window.location.search).get('hint') === 'live'
     // 手机上这个气泡会压住页面大标题，而站名本来就点得到，不弹
     if (!forceHint && window.matchMedia('(max-width: 639px)').matches) return
+    // 首页站名底下就是她的大名字，气泡正好压在上面；换到别的页再说
+    if (!forceHint && pathname === '/') return
     try {
       if (!forceHint && window.localStorage.getItem(FIRST_VISIT_HINT_KEY)) return
       if (!forceHint) window.localStorage.setItem(FIRST_VISIT_HINT_KEY, 'shown')
@@ -219,7 +221,7 @@ export function LiveStatusIndicator() {
     return () => {
       cancelAnimationFrame(showFrame)
     }
-  }, [showStatusHint])
+  }, [pathname, showStatusHint])
 
   useEffect(() => {
     if (snapshot?.status !== 'live') return

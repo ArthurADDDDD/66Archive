@@ -39,7 +39,8 @@ const ANTENNA = {
 /**
  * 首页第二屏：一台老电视，里面放《这么多个日夜》。
  * 点了「打开电视」才去取播放器，没点的人不会碰到第三方页面；旋钮旁边几个频道直接跳到片子的几个阶段。
- * 素材的逐条出处仍在画廊底部（GalleryFeatureVideo）。
+ * 这一屏正好占满一整个视口：墙上是标题，电视立在地上，能放多大放多大。
+ * 上传的人是维护者自己，页面上不写；素材的逐条出处在画廊底部（GalleryFeatureVideo）。
  */
 export function HomeTv() {
   const t = useSiteTexts()
@@ -87,8 +88,8 @@ export function HomeTv() {
   }
 
   return (
-    <section id="home-tv" aria-labelledby="home-tv-title" className="slab-top tv-room scroll-mt-4">
-      <div className="home-content-container px-page pt-14 sm:pt-16">
+    <section id="home-tv" aria-labelledby="home-tv-title" className="slab-top tv-room">
+      <div className="tv-wall home-content-container px-page pt-14 sm:pt-16">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
           <div className="min-w-0">
             <h2 id="home-tv-title" className="font-sign text-[2.25rem] leading-none text-ink sm:text-[3rem]">{t('home-tv-title')}</h2>
@@ -97,46 +98,46 @@ export function HomeTv() {
           <a href={V.url} target="_blank" rel="noopener noreferrer" data-analytics-event="source.open" data-analytics-target="bilibili" className="px-btn max-sm:hidden">{t('home-tv-hd')}</a>
         </div>
 
-        <div className="tv">
-          <span aria-hidden className="tv__antenna"><PixelArt art={ANTENNA} /></span>
-          <span aria-hidden className="tv__plush"><PixelArt name="slimePlush" /></span>
-          <div className="tv__box">
-            <div className="tv__front">
-              <div className="tv__glass">
-                {on ? (
-                  <iframe key={channel} src={playerUrl(V.chapters[channel].from)} title={V.title} allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen onLoad={loaded} />
-                ) : (
-                  <button type="button" className="tv__off" onClick={() => tune(0)}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {cover && <img ref={coverRef} src={cover} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setCoverTry((n) => n + 1)} />}
-                    <span className="px-btn">▶<span className="max-sm:sr-only">{t('home-tv-on')}</span></span>
-                  </button>
-                )}
-                {snow && <Snow />}
-                {on && plate && <p key={`plate-${channel}`} aria-hidden className="tv__plate"><b>{channel + 1}</b>{V.chapters[channel].name}</p>}
+        <div className="tv-spot">
+          <div className="tv">
+            <span aria-hidden className="tv__antenna"><PixelArt art={ANTENNA} /></span>
+            <span aria-hidden className="tv__plush"><PixelArt name="slimePlush" /></span>
+            <div className="tv__box">
+              <div className="tv__front">
+                <div className="tv__glass">
+                  {on ? (
+                    <iframe key={channel} src={playerUrl(V.chapters[channel].from)} title={V.title} allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen onLoad={loaded} />
+                  ) : (
+                    <button type="button" className="tv__off" onClick={() => tune(0)}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {cover && <img ref={coverRef} src={cover} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setCoverTry((n) => n + 1)} />}
+                      <span className="px-btn">▶<span className="max-sm:sr-only">{t('home-tv-on')}</span></span>
+                    </button>
+                  )}
+                  {snow && <Snow />}
+                  {on && plate && <p key={`plate-${channel}`} aria-hidden className="tv__plate"><b>{channel + 1}</b>{V.chapters[channel].name}</p>}
+                </div>
+              </div>
+              <div className="tv__panel">
+                <span aria-hidden className="tv__knob" style={{ transform: `rotate(${(channel ?? 0) * 90}deg)` }}><PixelArt art={KNOB} /></span>
+                <div className="tv__channels">
+                  {V.chapters.map((chapter, i) => (
+                    <button key={chapter.name} type="button" aria-pressed={i === channel} onClick={() => tune(i)}>
+                      <b>{i + 1}</b><span>{chapter.name}</span>
+                    </button>
+                  ))}
+                </div>
+                <button type="button" className="tv__power" disabled={!on} onClick={() => tune(null)}>{t('home-tv-off')}</button>
+                <span aria-hidden className="tv__grille" />
               </div>
             </div>
-            <div className="tv__panel">
-              <span aria-hidden className="tv__knob" style={{ transform: `rotate(${(channel ?? 0) * 90}deg)` }}><PixelArt art={KNOB} /></span>
-              <div className="tv__channels">
-                {V.chapters.map((chapter, i) => (
-                  <button key={chapter.name} type="button" aria-pressed={i === channel} onClick={() => tune(i)}>
-                    <b>{i + 1}</b><span>{chapter.name}</span>
-                  </button>
-                ))}
-              </div>
-              <button type="button" className="tv__power" disabled={!on} onClick={() => tune(null)}>{t('home-tv-off')}</button>
-              <span aria-hidden className="tv__grille" />
-            </div>
+            <div aria-hidden className="tv__stand" />
           </div>
-          <div aria-hidden className="tv__stand" />
         </div>
       </div>
       <div className="tv-floor">
-        <div className="home-content-container px-page flex flex-wrap items-center gap-x-6 gap-y-4 py-6">
-          <a href={V.url} target="_blank" rel="noopener noreferrer" data-analytics-event="source.open" data-analytics-target="bilibili" className="px-btn w-full sm:hidden">{t('home-tv-hd')}</a>
-          <p className="text-meta text-ink/85">{V.uploader} · {V.date} · {V.duration}</p>
-          <a href="/gallery/#gallery-feature-video-title" target="_blank" className="tap-area relative text-meta text-ink/85 underline decoration-ink/40 underline-offset-4 hover:text-ink">{t('home-tv-credits')}</a>
+        <div className="home-content-container px-page py-6 sm:hidden">
+          <a href={V.url} target="_blank" rel="noopener noreferrer" data-analytics-event="source.open" data-analytics-target="bilibili" className="px-btn w-full">{t('home-tv-hd')}</a>
         </div>
       </div>
     </section>

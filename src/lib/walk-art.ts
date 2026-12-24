@@ -21,7 +21,7 @@ const DIGITS: Record<string, readonly string[]> = {
   P: ['##.', '#.#', '##.', '#..', '#..'],
 }
 
-function digits(text: string, x: number, y: number, color: string): Rect[] {
+export function digits(text: string, x: number, y: number, color: string): Rect[] {
   return [...text].flatMap((char, i) => DIGITS[char].flatMap((row, dy) => [...row].flatMap((cell, dx) => (cell === '#' ? [[x + i * 4 + dx, y + dy, 1, 1, color] as Rect] : []))))
 }
 
@@ -104,14 +104,16 @@ function drawerFront(y: number): Rect[] {
   ]
 }
 
-const door = (frame: string, inside: string, leaf: string, plate: string, number: string | null): WalkArt => ({
+/** `leafW`：门板占几格。7 是敞开，18 是关严 */
+export const door = (frame: string, inside: string, leaf: string, plate: string, number: string | null, leafW = 7): WalkArt => ({
   w: 30,
   h: 36,
   rects: [
     [3, 9, 24, 27, frame],
     [6, 12, 18, 24, inside],
-    [6, 12, 7, 24, leaf],
-    [11, 23, 1, 3, frame],
+    [6, 12, leafW, 24, leaf],
+    // 关严了才看得见门板上的两道框
+    ...(leafW === 18 ? [[8, 15, 14, 1, frame], [8, 22, 14, 1, frame], [8, 15, 1, 8, frame], [21, 15, 1, 8, frame], [8, 27, 14, 1, frame], [8, 34, 14, 1, frame], [8, 27, 1, 8, frame], [21, 27, 1, 8, frame], [20, 24, 2, 2, frame]] as Rect[] : [[4 + leafW, 23, 1, 3, frame]] as Rect[]),
     [0, 0, 30, 9, frame],
     [1, 1, 28, 7, '#141c3c'],
     ...(number ? digits(number, 3, 2, plate) : [[9, 3, 12, 3, plate] as Rect]),

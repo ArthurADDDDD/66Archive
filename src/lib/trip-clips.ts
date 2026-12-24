@@ -24,7 +24,7 @@ export const TRIP_CLIPS: Record<string, TripClip> = {
   'wedding-2022': { frames: 47, from: 'https://www.bilibili.com/video/BV1toay6REAB', say: [[14, 47]] },
   'birthday-2022-pikachu': { frames: 47, from: 'https://www.bilibili.com/video/BV1Lt4y1c7yn' },
   'anniversary-2022-warm-wind': { frames: 48, from: 'https://www.bilibili.com/video/BV1tu411m7im' },
-  'number-723': { frames: 64, from: 'https://www.bilibili.com/video/BV1cj411d7pX', say: [[17, 31], [32, 46], [47, 64]] },
+  'number-723': { frames: 55, from: 'https://www.bilibili.com/video/BV1cj411d7pX', say: [[1, 16], [18, 33], [34, 43], [44, 55]] },
   'kuanian-2020': { frames: 44, from: 'https://www.bilibili.com/video/BV1ty4y127jD' },
   'jump-king': { frames: 47, from: 'https://www.bilibili.com/video/BV1d4411R75b' },
   'spring-dance-2019': { frames: 48, from: 'https://www.bilibili.com/video/BV1o4411M7Sw' },

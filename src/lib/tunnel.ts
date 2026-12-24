@@ -39,7 +39,7 @@ const SEATS: readonly { x: number; y: number; front?: boolean }[] = [
 
 /** 从现在往小时候飞：快到哪一段回忆时，先飞过什么。编辑判断：大致按那几年在玩的东西排 */
 const OUTFITS: Record<string, Outfit | null> = {
-  'geometry-dash-2017': 'block', 'getting-over-it': 'armor', 'anniversary-2018-gala': 'axe', 'spring-dance-2019': 'farmer', 'jump-king': 'bean', 'kuanian-2020': 'kungfu',
+  'geometry-dash-2017': 'block', 'getting-over-it': 'armor', 'anniversary-2018-gala': 'axe', 'spring-dance-2019': 'farmer', 'jump-king': 'bean', 'kuanian-2020': 'kungfu', 'number-723': 'blade',
 }
 const GATES: Record<string, keyof typeof GATE_ART> = { postpartum: 'note', 'anniversary-2023-eight-years': 'fish', 'binge-game': 'pants' }
 const SLIMES: Record<string, SlimeColor> = {
@@ -196,7 +196,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
 
   /* ── 沿路的东西 ── */
   /** `rest`：停在它跟前时正好落在 x、y，不被隧道的弯带偏 */
-  type Clip = { scene?: { play: TripScene; view: Sprite }; stop: number; frames: number; say: { from: number; to: number; art: Sprite }[]; sheet: HTMLImageElement; ready: boolean; asked: boolean; from: number | null; done: boolean }
+  type Clip = { scene?: { play: TripScene; view: Sprite }; stop: number; frames: number; say: { from: number; to: number; art: Sprite }[]; sheet: HTMLImageElement; ready: boolean; asked: boolean; from: number | null; done: boolean; /** 站在屏幕旁边、会被她一句话说跑的那位；`ran` 是哪一遍里已经跑过了 */ runner?: Thing; ran?: number | null }
   type Thing = { clip?: Clip; trick?: (typeof CAST_TRICKS)[keyof typeof CAST_TRICKS]; alt?: Sprite; z: number; x: number; y: number; scale: number; art: Sprite; rest?: true; low?: boolean; kind: 'memory' | 'gate' | 'outfit' | 'slime' | 'cast'; color?: SlimeColor; outfit?: Outfit; caught?: number; poke?: number }
   const things: Thing[] = []
   const eraStarts: { z: number; era: keyof typeof PALETTES }[] = [{ z: -99, era: 'douyin' }]
@@ -215,6 +215,8 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
     } else if (art) things.push({ kind: 'memory', z: zOf(i), x: side, y: 0, scale: 1, rest: true, art: bubble(48, art.w, art.h, art.rects, plain(stop.color)) })
     const { beside, boss } = CAST[stop.id] ?? {}
     if (beside) things.push({ kind: 'cast', z: zOf(i) + (screened ? -0.05 : 0.3), x: -side * 1.04, y: 0.02, low: screened, scale: 1.35, rest: true, art: draft(castArt(beside)), trick: CAST_TRICKS[beside], ...(beside === 'cake' ? { alt: draft(castArt('cakeOut')) } : {}) })
+    const [shown, stander] = things.slice(-2)
+    if (beside && CAST_TRICKS[beside] === 'hook' && shown?.clip) shown.clip.runner = stander
     const between = zOf(i) - GAP / 2
     const gate = GATES[stop.id]
     if (gate) {
@@ -420,11 +422,24 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
     const age = clock - since
     if (still || age > 2.6) return false
     const one = box.width / thing.art.width
-    if (thing.trick === 'run') {
-      // 撒腿就跑，跑出去一截再溜达回来
-      const away = Math.sin(Math.min(1, age / 2.6) * Math.PI)
-      const dx = (thing.x > 0 ? 1 : -1) * away * w * 0.32
-      ctx.drawImage(thing.art, box.x + dx, box.y - Math.abs(Math.sin(age * 13)) * 3 * one, box.width, box.height)
+    if (thing.trick === 'hook') {
+      // 飞索先甩出去，人跟着荡走；过一会儿从上面跳回来
+      const way = thing.x > 0 ? -1 : 1
+      const [thrown, gone, back] = [Math.min(1, age / 0.24), Math.min(1, Math.max(0, age - 0.24) / 0.8), Math.max(0, age - 2.2) / 0.4]
+      if (gone === 1 && back === 0) return true
+      const x = box.x + (back ? 0 : way * w * 0.75 * gone)
+      const y = box.y - (back ? (1 - back * back) * (box.y + box.height) : (gone * gone * (box.y + box.height)) - Math.sin(gone * Math.PI) * box.height * 0.35)
+      if (!back) {
+        const [hand, high] = [{ x: x + box.width / 2 + way * box.width * 0.3, y: y + box.height * 0.6 }, { x: box.x + box.width / 2 + way * w * 0.62, y: box.y - h * 0.46 }]
+        const [dx, dy] = [(high.x - hand.x) * thrown, (high.y - hand.y) * thrown]
+        const links = Math.max(1, Math.round(Math.hypot(dx, dy) / (one * 2)))
+        for (let i = 0; i <= links; i++) {
+          ctx.fillStyle = i === links ? '#ffc22e' : i % 2 ? '#b9c3da' : CREAM
+          const size = Math.ceil(one * (i === links ? 3 : 1))
+          ctx.fillRect(Math.round(hand.x + (dx * i) / links), Math.round(hand.y + (dy * i) / links), size, size)
+        }
+      }
+      ctx.drawImage(thing.art, x, y, box.width, box.height)
       return true
     }
     if (thing.trick === 'blow' && thing.alt) ctx.drawImage(thing.alt, box.x, box.y, box.width, box.height)
@@ -467,6 +482,8 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
     if (!clip.scene) ctx.drawImage(clip.sheet, (frame % CLIP_COLS) * CLIP_W, Math.floor(frame / CLIP_COLS) * CLIP_H, CLIP_W, CLIP_H, inner.x, inner.y, inner.w, inner.h)
     const line = clip.say.find((one) => frame >= one.from && frame < one.to)
     if (line) ctx.drawImage(line.art, inner.x, inner.y + inner.h - (line.art.height + 2) * one, inner.w, line.art.height * one)
+    // 她喊出第一句，站在旁边的那位就溜了；每放一遍溜一次
+    if (clip.runner && line === clip.say[1] && line && clip.ran !== clip.from) { clip.ran = clip.from; clip.runner.poke = clock }
     // 放完了，停在最后一格，角上一个小三角：点一下再看一遍
     if (clip.done && clock % 1.2 < 0.8) ctx.drawImage(playMark, inner.x + 4 * one, inner.y + 4 * one, 9 * one, 11 * one)
   }

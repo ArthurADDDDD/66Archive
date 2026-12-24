@@ -4,7 +4,7 @@ import type { Rect } from './walk-art'
  * 时光隧道里的换装：她穿进各种游戏里的样子。点子来自水友画的一张鼠标垫，这里按自己的像素小人重新画。
  * 每身 18×20，脚底和平时的她对齐；拿在手里的东西可以伸到身子外面。
  */
-export type Outfit = 'block' | 'armor' | 'axe' | 'farmer' | 'bean' | 'kungfu'
+export type Outfit = 'block' | 'armor' | 'axe' | 'farmer' | 'bean' | 'kungfu' | 'blade'
 export const OUTFIT_W = 18
 export const OUTFIT_H = 20
 
@@ -139,6 +139,27 @@ const ROWS: Record<Outfit, readonly string[]> = {
     '....ttt.Rttt....',
     '....tt..R.tt....',
     '....KK....KK....',
+  ],
+  // 《永劫无间》里她用的妖刀姬：红鬼面、长黑发、白袖子、蓝裙子镶红边，一把比人还高的刀
+  blade: [
+    '....r......r..r.',
+    '....rr.KK.rr.rr.',
+    '....KKKKKKKK.ro.',
+    '...KKKKKKKKKKor.',
+    '...KKSSSSSSKKrr.',
+    '...KKSESSESKKo..',
+    '...KKSSSSSSKrr..',
+    '...KK.SSSS.Kor..',
+    '...KWWWWWWWWrW..',
+    '..KKWWWRWWWWrWW.',
+    '..KWWWRRRWWSbWW.',
+    '..KWWSyyyyyyb...',
+    '..K..nnnnnn.....',
+    '..K.nnnnnnnn....',
+    '..K.nnnnnnnn....',
+    '....rrrrrrrr....',
+    '....WSS..SSW....',
+    '.....KK..KK.....',
   ],
 }
 

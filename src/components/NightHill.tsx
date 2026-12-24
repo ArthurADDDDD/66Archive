@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { eraColors } from '@/config/site'
 import { APRICOT, BALLOON, FALLEN, FISHBALL, PETALS } from '@/lib/hill-art'
+import { CITY, CITY_LIGHTS, LANTERNS } from '@/lib/hill-city'
+import { CLOUDS, FULL_MOON, METEORS } from '@/lib/hill-sky'
 import { useHillPlay } from '@/lib/use-hill-play'
 import { drawSprite, spriteSize, type SpriteName } from '@/lib/pixel-art'
 import { slimeKing, slimeSmall, type SlimeColor } from '@/lib/walk-slimes'
@@ -88,9 +90,13 @@ export function NightHill({ slimes, docked, onLeave, onDown }: { slimes: readonl
   return (
     <div ref={hillRef} className="hill">
       <svg aria-hidden className="hill__stars" shapeRendering="crispEdges" viewBox="0 0 240 100" preserveAspectRatio="xMidYMin slice">
-        {Array.from({ length: 46 }, (_, i) => <rect key={i} x={(i * 53) % 240} y={(i * 29 + (i % 5) * 7) % 96} width="1" height="1" fill={i % 4 ? '#8ea0e6' : '#ffe3a3'} />)}
+        {Array.from({ length: 46 }, (_, i) => <rect key={i} x={(i * 53) % 240} y={(i * 29 + (i % 5) * 7) % 96} width="1" height="1" fill={i % 4 ? '#8ea0e6' : '#ffe3a3'} className={i % 3 ? undefined : 'hill__twinkle'} style={i % 3 ? undefined : { animationDuration: `${2.3 + (i % 5) * 0.9}s`, animationDelay: `-${i % 7}s` }} />)}
       </svg>
+      <Sky />
       <div className="hill__sky"><WalkPhotoWall /></div>
+      <Moon />
+      <svg aria-hidden className="hill__far" shapeRendering="crispEdges" viewBox="0 0 480 34">{BACK_HILLS}</svg>
+      <City />
       <svg aria-hidden className="hill__far" shapeRendering="crispEdges" viewBox="0 0 480 34">{FAR_HILLS}</svg>
       <Balloon />
       <svg aria-hidden className="hill__near" shapeRendering="crispEdges" viewBox="0 0 480 16">{NEAR_HILL}</svg>
@@ -141,6 +147,60 @@ export function NightHill({ slimes, docked, onLeave, onDown }: { slimes: readonl
 
 const HEART = { w: 7, h: 6, rects: [[1, 0, 2, 1, '#ff6f83'], [4, 0, 2, 1, '#ff6f83'], [0, 1, 7, 2, '#ff6f83'], [1, 3, 5, 1, '#ff6f83'], [2, 4, 3, 1, '#ff6f83'], [3, 5, 1, 1, '#ff6f83'], [1, 1, 1, 1, '#ffd0d8']] } as const
 
+/** 云和流星，都在照片后面 */
+function Sky() {
+  return (
+    <div aria-hidden className="hill__air">
+      {CLOUDS.map((cloud) => (
+        <i key={cloud.top} className="hill__cloud" style={{ top: `${cloud.top}%`, animationDuration: `${cloud.seconds}s`, animationDelay: `-${cloud.from}s` }}><PixelArt art={cloud.art} /></i>
+      ))}
+      {METEORS.map((one) => <i key={one.left} className="hill__meteor" style={{ left: `${one.left}%`, top: `${one.top}%`, animationDuration: `${one.every}s`, animationDelay: `${one.wait}s` }} />)}
+    </div>
+  )
+}
+
+/** 月亮上趴着一只睡着的史莱姆；点一下它蹦起来，天上下一阵流星 */
+const SLEEPER = { w: 12, h: 10, rects: [...slimeSmall('lilac').slice(0, -2), [3, 6, 2, 1, '#241d33'], [7, 6, 2, 1, '#241d33']] } as const
+const SHOWER = [[92, -4, 0], [70, -6, 160], [99, 14, 300], [54, -5, 480], [83, 6, 620], [66, 10, 860]] as const
+function Moon() {
+  const [shower, setShower] = useState(0)
+  return (
+    <>
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden
+        className="hill__moon"
+        onClick={(event) => { playWalkSound('coin'); hop(event.currentTarget.querySelector('[data-sleeper]')); if (!quiet()) setShower((n) => n + 1) }}
+      >
+        <PixelArt art={FULL_MOON} />
+        <span data-sleeper className="hill__sleeper"><PixelArt art={SLEEPER} /></span>
+      </button>
+      {shower > 0 && (
+        <div key={shower} aria-hidden className="hill__air">
+          {SHOWER.map(([left, top, wait]) => <i key={wait} className="hill__meteor hill__meteor--once" style={{ left: `${left}%`, top: `${top}%`, animationDelay: `${wait}ms` }} />)}
+        </div>
+      )}
+    </>
+  )
+}
+
+/** 山后头的那座城，灯一盏一盏亮起来；点一下，城里放一阵烟花 */
+const SPARKS = ['#ffd27a', '#ff8fb0', '#7fe3ff', '#b3ecc0'] as const
+function City() {
+  const [party, setParty] = useState(0)
+  return (
+    <button type="button" tabIndex={-1} aria-hidden className="hill__city" onClick={() => { playWalkSound('coin'); if (!quiet()) setParty((n) => n + 1) }}>
+      <PixelArt art={CITY} />
+      <svg className="hill__lights" shapeRendering="crispEdges" viewBox={`0 0 ${CITY.w} ${CITY.h}`}>
+        {CITY_LIGHTS.map((light, i) => <rect key={i} x={light.x} y={light.y} width={light.w} height={light.h} fill={light.color} className={light.flicker ? 'hill__lamp hill__lamp--b' : 'hill__lamp'} style={{ animationDelay: `${light.wait}ms${light.flicker ? `, ${light.wait + 2000}ms` : ''}` }} />)}
+      </svg>
+      {LANTERNS.map((one) => <i key={one.x} className="hill__lantern" style={{ left: `calc(var(--u) * ${one.x})`, animationDuration: `${one.seconds}s`, animationDelay: `${one.wait}s` }} />)}
+      {party > 0 && <span key={party}>{Array.from({ length: 5 }, (_, i) => <i key={i} className="hill__spark" style={{ left: `calc(var(--u) * ${78 + ((i * 31 + party * 13) % 72)})`, top: `calc(var(--u) * ${-10 + ((i * 7) % 12)})`, color: SPARKS[(i + party) % 4], animationDelay: `${i * 260}ms` }} />)}</span>}
+    </button>
+  )
+}
+
 /** 一只发光的气球，从山后头慢慢升上来，灯一颗一颗亮；点一下换个颜色 */
 const TINTS = ['blue', 'pink', 'gold', 'green'] as const
 function Balloon() {
@@ -184,9 +244,9 @@ const slope = (height: (x: number) => number, bottom: number, step: number) => {
   for (let x = 0; x < 480; x += step) { const h = Math.round(height(x)); d += `M${x} ${bottom - h}h${step}v${h}h-${step}z` }
   return d
 }
+const BACK_HILLS = <path fill="#2f3b86" d={slope((x) => 17 + 9 * Math.sin(x * 0.031 + 1) + 5 * Math.sin(x * 0.083), 34, 4)} />
 const FAR_HILLS = (
   <>
-    <path fill="#2f3b86" d={slope((x) => 17 + 9 * Math.sin(x * 0.031 + 1) + 5 * Math.sin(x * 0.083), 34, 4)} />
     <path fill="#28547a" d={slope((x) => 9 + 6 * Math.sin(x * 0.026 + 3.6) + 2 * Math.sin(x * 0.09), 34, 4)} />
     {/* 山脚下的几盏灯 */}
     {[62, 71, 96, 133, 141, 338, 352, 389, 398, 421].map((x, i) => <rect key={x} x={x} y={27 + (i % 3) * 2} width="1" height="2" fill={eraColors.video} />)}

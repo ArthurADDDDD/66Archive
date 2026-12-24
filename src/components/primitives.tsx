@@ -88,7 +88,7 @@ export function RoomHeader({
         {title && <p className="mt-4 text-h3 text-ink/90 sm:mt-5">{title}</p>}
         {aside && hasNotes && <div className="measure-body mt-4 space-y-4">{notes}</div>}
       </div>
-      {aside ?? (hasNotes && <div className="min-w-0 max-w-[42rem] space-y-4 lg:pb-1">{notes}</div>)}
+      {aside ?? (hasNotes && <div className="min-w-0 max-w-[42rem] space-y-4 lg:justify-self-end lg:pb-1">{notes}</div>)}
     </div>
   )
 }

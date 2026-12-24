@@ -2,7 +2,7 @@
  * 首页那条路走到哪了：点「去看看」去翻一场录像，回来还站在原地，捡到的东西也还在。
  * 只记在这个标签页里；自己按刷新就是想重来，从头开始。
  */
-const KEY = '66archive:walk:v1'
+const KEY = '66archive:walk:v2'
 
 export interface WalkProgress {
   x: number
@@ -13,6 +13,8 @@ export interface WalkProgress {
   stone: 'in' | 'due' | 'out'
   /** 正穿着哪个皮套 */
   skin?: string
+  /** 扎昆打完了：谁已经戴上头盔 */
+  zakum?: string[]
 }
 
 /** 刷新这件事一次载入只算一回，之后在站内来回走照样接着上次 */
@@ -28,7 +30,7 @@ export function parseWalkProgress(raw: string | null): WalkProgress | null {
     if (!Array.isArray(value.read) || !value.read.every((item) => Number.isInteger(item))) return null
     if (!strings(value.heard) || !strings(value.found)) return null
     if (value.stone !== 'in' && value.stone !== 'due' && value.stone !== 'out') return null
-    return { x: value.x, read: value.read, heard: value.heard, found: value.found, trophy: value.trophy === true, stone: value.stone, ...(typeof value.skin === 'string' ? { skin: value.skin } : {}) }
+    return { x: value.x, read: value.read, heard: value.heard, found: value.found, trophy: value.trophy === true, stone: value.stone, ...(typeof value.skin === 'string' ? { skin: value.skin } : {}), ...(strings(value.zakum) ? { zakum: value.zakum } : {}) }
   } catch {
     return null
   }

@@ -83,7 +83,7 @@ const ownWords = (t: (id: string) => string): Record<string, Partial<TripStop>> 
   'wedding-2022': { title: t('home-trip-wedding'), body: t('home-trip-wedding-body'), say: [t('home-trip-say-wedding-1')] },
   'birthday-2022-pikachu': { body: t('home-trip-pikachu-body') },
   'anniversary-2022-warm-wind': { body: t('home-trip-warm-body') },
-  'number-723': { body: t('home-trip-723-body'), say: [t('home-trip-say-723-1'), t('home-trip-say-723-2'), t('home-trip-say-723-3')] },
+  'number-723': { body: t('home-trip-723-line'), say: [t('home-trip-say-723-game'), t('home-trip-say-723-run'), t('home-trip-say-723-man'), t('home-trip-say-723-boast')] },
   'kuanian-2020': { body: t('home-trip-kuanian-body') },
   'spring-dance-2019': { title: t('home-trip-dance'), body: t('home-trip-dance-body') },
   'anniversary-2018-gala': { body: t('home-trip-2018-body'), say: [t('home-trip-say-piano-1'), t('home-trip-say-piano-2')] },

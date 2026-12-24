@@ -22,7 +22,6 @@ export const GALLERY_FEATURE_VIDEO = {
   url: 'https://www.bilibili.com/video/BV1toay6REAB',
   cover: 'https://i2.hdslb.com/bfs/archive/b336ed65146ffaef917e55378631eecb7d5794f2.jpg',
   platform: '哔哩哔哩',
-  uploader: '可达鸭来溜溜',
   date: '2026.10.02',
   duration: '9:43',
   blurb: [

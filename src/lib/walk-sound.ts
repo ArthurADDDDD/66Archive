@@ -6,12 +6,14 @@
 const OFF_KEY = '66archive:walk-sound-off:v1'
 export const WALK_SOUND_EVENT = '66archive:walk-sound'
 
-export type WalkSound = 'jump' | 'land' | 'talk' | 'join' | 'clear' | 'coin' | 'ending' | 'drawer' | 'warp' | 'slime' | 'dress' | 'meow' | 'meowBack'
+export type WalkSound = 'jump' | 'again' | 'land' | 'talk' | 'join' | 'clear' | 'coin' | 'ending' | 'drawer' | 'warp' | 'slime' | 'dress' | 'meow' | 'meowBack' | 'splash' | 'shoot' | 'hit' | 'meso' | 'crumble' | 'roar' | 'fall' | 'win'
 
 /** 每段是一串 [起始毫秒, 频率, 时长毫秒, 滑到的频率?] */
 type Note = readonly [at: number, hz: number, ms: number, to?: number]
 const TUNES: Record<WalkSound, readonly Note[]> = {
   jump: [[0, 260, 150, 620]],
+  // 空中再跳一次，高一点、短一点
+  again: [[0, 420, 120, 940]],
   land: [[0, 130, 50, 90]],
   talk: [[0, 520, 34], [62, 470, 34], [124, 560, 34], [186, 500, 34]],
   join: [[0, 523, 80], [90, 659, 80], [180, 784, 80], [270, 1047, 170]],
@@ -25,10 +27,23 @@ const TUNES: Record<WalkSound, readonly Note[]> = {
   meowBack: [[0, 470, 110, 760], [110, 760, 330, 430]],
   // 史莱姆弹一下
   slime: [[0, 300, 90, 640], [95, 640, 120, 420]],
+  // 跳进水里
+  splash: [[0, 900, 60, 200], [50, 260, 160, 90], [130, 700, 50, 1100], [200, 620, 50, 980]],
+  // 打扎昆：放箭、打中、钱袋子炸开、手碎掉、它吼一声、倒下、打完了
+  shoot: [[0, 900, 45, 340]],
+  hit: [[0, 210, 40, 110]],
+  meso: [[0, 1500, 36, 2100], [34, 190, 90, 60]],
+  crumble: [[0, 170, 120, 60], [90, 120, 160, 45]],
+  roar: [[0, 82, 520, 50], [40, 123, 520, 66]],
+  fall: [[0, 260, 1200, 40], [200, 130, 1200, 36]],
+  win: [[0, 523, 90], [100, 659, 90], [200, 784, 90], [300, 1047, 260], [600, 880, 90], [700, 1047, 420]],
   dress: [[0, 784, 55], [60, 988, 55], [120, 1175, 55], [180, 1568, 120]],
   // 飞出隧道、看见夜空时慢慢响的一小段
   ending: [[0, 523, 380], [400, 659, 380], [800, 784, 380], [1200, 1047, 760], [2000, 880, 380], [2400, 784, 380], [2800, 659, 760], [3600, 698, 380], [4000, 659, 380], [4400, 587, 380], [4800, 523, 1100]],
 }
+
+/** 一句话里响好几声的、打起来一串一串的，要更轻 */
+const QUIET: Partial<Record<WalkSound, number>> = { talk: 0.018, shoot: 0.012, hit: 0.01, meso: 0.014, crumble: 0.026 }
 
 let context: AudioContext | null = null
 
@@ -131,7 +146,7 @@ export function hushWalkVoice() {
 }
 
 export function playWalkSound(name: WalkSound) {
-  play(TUNES[name], name === 'talk' ? 0.018 : 0.032)
+  play(TUNES[name], QUIET[name] ?? 0.032)
 }
 
 function play(notes: readonly Note[], loud: number) {
