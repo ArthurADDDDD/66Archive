@@ -170,8 +170,11 @@ const BATTLE = { src: '/audio/voice-zakum-tune.mp3', again: [12.4049, 18.1635] }
 const [LOUD, BENEATH] = [0.55, 0.14]
 /** 站里的音乐淡出、这一段淡入，打完再换回来：两边差不多同时，听着是接过去的 */
 const CROSS = 1.2
-let wanted = false
-let band: { source: AudioBufferSourceNode; volume: GainNode } | null = null
+/** `wanted`：她在扎昆跟前；`muted`：有人按了录音机，不想听；`live`：两样合起来，这会儿该不该响 */
+let [wanted, muted, live] = [false, false, false]
+/** `at`、`from`：哪一刻起从第几秒放的，按停了再打开要从那儿接着放 */
+let band: { source: AudioBufferSourceNode; volume: GainNode; at: number; from: number } | null = null
+let resume = 0
 
 /** 有人说话的时候让一让 */
 function swell() {
@@ -182,9 +185,29 @@ export function warmBattle() {
   loadWalkVoices([BATTLE.src])
 }
 
+/** 走到跟前响起来，打完、走开就停；走开了再回来从头放 */
 export function playBattle(on: boolean) {
-  if (wanted === on) return
+  if (wanted !== on) resume = 0
   wanted = on
+  follow()
+}
+
+/** 录音机关了、又打开：接着刚才的地方放 */
+export function muteBattle(on: boolean) {
+  if (on && band && context) {
+    const [from, to] = BATTLE.again
+    const past = band.from + context.currentTime - band.at
+    resume = past < to ? past : from + ((past - from) % (to - from))
+  }
+  muted = on
+  follow()
+}
+export const battleMuted = () => muted
+
+function follow() {
+  const on = wanted && !muted
+  if (live === on) return
+  live = on
   if (!on) {
     if (band && context) {
       band.volume.gain.cancelScheduledValues(context.currentTime)
@@ -197,7 +220,7 @@ export function playBattle(on: boolean) {
   warmBattle()
   const audio = ready()
   void voices.get(BATTLE.src)?.then((clip) => (audio ? decode(audio, clip.slice(0)) : null)).then((buffer) => {
-    if (!wanted || band || !audio || !buffer) return
+    if (!live || band || !audio || !buffer) return
     const source = audio.createBufferSource()
     const volume = audio.createGain()
     source.buffer = buffer
@@ -206,8 +229,8 @@ export function playBattle(on: boolean) {
     source.loopEnd = BATTLE.again[1]
     volume.gain.value = 0
     source.connect(volume).connect(audio.destination)
-    source.start()
-    band = { source, volume }
+    source.start(0, resume)
+    band = { source, volume, at: audio.currentTime, from: resume }
     volume.gain.setTargetAtTime(speaking ? BENEATH : LOUD, audio.currentTime, CROSS / 4)
   }).catch(() => {})
 }

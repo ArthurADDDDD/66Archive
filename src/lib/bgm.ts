@@ -99,5 +99,5 @@ export function yieldBgm(on: boolean, who: string) {
 }
 /** 播放器比那边晚装好的话，听不见上面那一声，自己来看一眼 */
 export const bgmYielded = () => louder.size > 0
-/** 这会儿响的是打扎昆那段：录音机看着还是开着的，按它就是关它 */
+/** 这会儿轮到打扎昆那段响：录音机管的是它，见 BgmPlayer 的 toggle */
 export const fightPlaying = () => louder.has('zakum')

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExter
 import { usePathname } from 'next/navigation'
 import { BGM_OFF_KEY, BGM_ON_KEY, BGM_VOLUME, BGM_YIELD_EVENT, bgmYielded, fightPlaying, nextTrack, pickTrack, type BgmTrack } from '@/lib/bgm'
 import { trackSiteEvent } from '@/lib/site-analytics'
-import { playBattle, playWalkSound, setWalkSound, walkSoundOn, WALK_SOUND_EVENT } from '@/lib/walk-sound'
+import { battleMuted, muteBattle, playWalkSound, setWalkSound, walkSoundOn, WALK_SOUND_EVENT } from '@/lib/walk-sound'
 import { Boombox } from './Boombox'
 import { SiteText } from './SiteText'
 
@@ -46,6 +46,9 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
   const playAfterTrackChangeRef = useRef(false)
   /** 页面里有别的声音在放：这会儿按什么键都不把音乐叫回来 */
   const yieldedRef = useRef(false)
+  /** 这会儿轮到扎昆的音乐；它响起来之前，站里的音乐开没开、本机记的是什么 */
+  const fightRef = useRef(false)
+  const beforeRef = useRef<{ wants: boolean; on: string | null; off: string | null }>({ wants: false, on: null, off: null })
   const fadeRef = useRef<number | null>(null)
   /** 同一时刻只留一个 play() promise；慢网下连点不会叠出多轮起播请求。 */
   const playAttemptRef = useRef<Promise<boolean> | null>(null)
@@ -242,7 +245,7 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     }
     const back = () => {
       if (yieldedRef.current || !activatedRef.current || !wantsRef.current || document.hidden) return
-      if (el.paused) void tryPlay()
+      if (el.paused) void tryPlay().then((on) => { if (!on) setPlaying(false) })
       else fadeIn()
     }
 
@@ -252,12 +255,30 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     window.addEventListener('focus', back)
     window.addEventListener('pagehide', leave)
     window.addEventListener('pageshow', back)
+    /** 扎昆的音乐响着的时候，录音机就是开着的，不管站里的音乐原来开没开；打完换回站里那首的样子 */
+    const watchFight = () => {
+      const now = fightPlaying()
+      if (now === fightRef.current) return
+      fightRef.current = now
+      if (!now) { setPlaying(!el.paused || (wantsRef.current && activatedRef.current)); return }
+      setPlaying(!battleMuted())
+      // 按停了走开、又回来：还是停着，再打开要恢复的也还是第一次那会儿的样子
+      if (battleMuted()) return
+      beforeRef.current = { wants: wantsRef.current, on: null, off: null }
+      try {
+        Object.assign(beforeRef.current, { on: window.localStorage.getItem(BGM_ON_KEY), off: window.localStorage.getItem(BGM_OFF_KEY) })
+      } catch {
+        // 记不住就只管这一次
+      }
+    }
     const onYield = (event: Event) => {
       yieldedRef.current = (event as CustomEvent<boolean>).detail
+      watchFight()
       if (yieldedRef.current) fadeAway()
       else back()
     }
     yieldedRef.current = bgmYielded()
+    watchFight()
     window.addEventListener(BGM_YIELD_EVENT, onYield)
     return () => {
       document.removeEventListener('visibilitychange', onVisibility)
@@ -320,6 +341,8 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     if (!track) return
     activatedRef.current = true
     wantsRef.current = true
+    beforeRef.current = { wants: true, on: '1', off: null }
+    muteBattle(false)
     playAfterTrackChangeRef.current = true
     try {
       window.localStorage.removeItem(BGM_OFF_KEY)
@@ -333,15 +356,18 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
   function toggle() {
     const el = audioRef.current
     if (!el) return
-    if (fightPlaying()) {
-      const on = !playing
+    // 扎昆的音乐响着：按一下停的是它，再按一下它接着响。停了，站里的音乐打完也不回来；又打开，就当没按过
+    if (fightRef.current) {
+      const [on, before] = [battleMuted(), beforeRef.current]
       activatedRef.current = true
-      wantsRef.current = on
+      muteBattle(!on)
       setPlaying(on)
-      if (!on) playBattle(false)
+      wantsRef.current = on && before.wants
       try {
-        window.localStorage.setItem(on ? BGM_ON_KEY : BGM_OFF_KEY, '1')
-        window.localStorage.removeItem(on ? BGM_OFF_KEY : BGM_ON_KEY)
+        for (const [key, value] of [[BGM_ON_KEY, on ? before.on : null], [BGM_OFF_KEY, on ? before.off : '1']] as const) {
+          if (value === null) window.localStorage.removeItem(key)
+          else window.localStorage.setItem(key, value)
+        }
       } catch {
         // 记不住就只管这一次
       }
@@ -349,6 +375,7 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     }
     if (el.paused) {
       trackSiteEvent('media.play', 'audio')
+      muteBattle(false)
       activatedRef.current = true
       wantsRef.current = true
       try {
@@ -390,7 +417,7 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
         }}
         onPause={() => {
           setLoading(false)
-          setPlaying(wantsRef.current && fightPlaying())
+          setPlaying(fightRef.current && !battleMuted())
         }}
       >
         <source src={track.webm} type="audio/webm; codecs=opus" />
