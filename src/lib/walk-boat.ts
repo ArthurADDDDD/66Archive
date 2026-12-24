@@ -12,6 +12,9 @@ import type { Rect, WalkArt } from './walk-art'
 /** 船有多宽；她站在中间那一格 */
 export const BOAT_W = 50
 
+/** 钓上来的搁在哪儿：Moga 横在船尾，只伸出去一点（再往外，手机上就切掉了）；小鱼按哪一种，从船舱里露出半截。都是从船尾数第几格 */
+export const HOLD = { moga: -7, small: [33, 1, 12, 6, 17] } as const
+
 /** 甲板朝上那条边离船底几格 */
 export const DECK = 8
 const HULL: readonly Rect[] = [
@@ -49,17 +52,6 @@ const moga = (up: boolean): WalkArt => ({
   ],
 })
 export const MOGA: readonly WalkArt[] = [moga(false), moga(true)]
-
-/** 水里别的鱼，只有个影子似的轮廓 */
-const minnow = (body: string, fin: string): WalkArt => ({ w: 9, h: 4, rects: [[0, 0, 2, 4, fin], [2, 1, 6, 2, body], [3, 0, 4, 4, body], [8, 1, 1, 2, body], [6, 1, 1, 1, '#241d33']] })
-/** `at` 是离岸多少格，`deep` 离水底几格，`way` 是来回游多远 */
-export const SHOAL: readonly { art: WalkArt; at: number; deep: number; way: number; slow: number }[] = [
-  { art: minnow('#ff9d4d', '#e0782c'), at: 14, deep: 5, way: 22, slow: 7 },
-  { art: minnow('#ffd66b', '#c98a1c'), at: 52, deep: 3, way: -26, slow: 9 },
-  { art: minnow('#7fd0b8', '#3f8a78'), at: 78, deep: 6, way: 20, slow: 6 },
-  { art: minnow('#ff8fb0', '#c9607f'), at: 108, deep: 3, way: 24, slow: 8 },
-  { art: minnow('#ff9d4d', '#e0782c'), at: 140, deep: 6, way: -24, slow: 7 },
-]
 
 /** 跟上来的人套在腰上的圈：小鸭子 */
 export const FLOAT: WalkArt = {

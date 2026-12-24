@@ -5,17 +5,21 @@ import { eraColors } from '@/config/site'
 import { APRICOT, BALLOON, FALLEN, FISHBALL, PETALS } from '@/lib/hill-art'
 import { CITY, CITY_LIGHTS, LANTERNS } from '@/lib/hill-city'
 import { CLOUDS, FULL_MOON, METEORS } from '@/lib/hill-sky'
-import { useHillPlay } from '@/lib/use-hill-play'
+import { DUCK_BOX } from '@/lib/hill-acts'
+import { HANDS, useHillPlay } from '@/lib/use-hill-play'
 import { drawSprite, spriteSize, type SpriteName } from '@/lib/pixel-art'
 import { slimeKing, slimeSmall, type SlimeColor } from '@/lib/walk-slimes'
 import { playWalkSound } from '@/lib/walk-sound'
+import type { Wearer } from '@/lib/zakum-field'
 import { useSiteTexts } from './LiveContentProvider'
 import { PixelArt } from './PixelArt'
 import { WalkPhotoWall } from './WalkPhotoWall'
+import { WalkPal } from './WalkPal'
+import { WalkAura, WalkGear } from './WalkZakum'
 
 const OUTLINE = '#fff6e6'
 /** 三口之家在中间，壮壮在旁边，小涡挨着姐姐；数字是离正中几格 */
-const FAMILY: readonly (readonly [who: SpriteName, at: number])[] = [['paopao', -50], ['duoduo', -35], ['nvliu', -25], ['xiaowo', -11], ['zhuang', 3]]
+const FAMILY: readonly (readonly [who: SpriteName, at: number])[] = [['paopao', -61], ['duoduo', -39], ['nvliu', -21], ['xiaowo', 1], ['zhuang', 25]]
 
 const quiet = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -31,7 +35,7 @@ const hop = (node: Element | null | undefined, delay = 0) => {
 const KING = { w: 36, h: 29, rects: slimeKing().map(([x, y, w, h, color]) => [x + 1, y + 1, w, h, color] as const) }
 
 /** 出口：夜里的山坡，一家人站着看天，照片在天上拼成她的名字。 */
-export function NightHill({ slimes, docked, onLeave, onDown }: { slimes: readonly SlimeColor[]; docked: boolean; onLeave: (again: boolean) => void; onDown: () => void }) {
+export function NightHill({ slimes, pal, helmets, docked, onLeave, onDown }: { slimes: readonly SlimeColor[]; /** 一路抱着艾瑞克来的 */ pal: boolean; helmets: readonly Wearer[]; docked: boolean; onLeave: (again: boolean) => void; onDown: () => void }) {
   const t = useSiteTexts()
   const groupRef = useRef<HTMLDivElement>(null)
   const cheer = useCallback(() => groupRef.current?.querySelectorAll('[data-hop]').forEach((node, i) => hop(node, i * 70)), [])
@@ -88,7 +92,8 @@ export function NightHill({ slimes, docked, onLeave, onDown }: { slimes: readonl
   }, [docked, hillRef, onDown])
   const poke = (event: { currentTarget: Element }, sound: 'jump' | 'slime') => { playWalkSound(sound); hop(event.currentTarget) }
   return (
-    <div ref={hillRef} className="hill">
+    // 山坡上这些东西点一下会动，但不接焦点：不然点过之后再按键盘，浏览器会给它圈一个大白框
+    <div ref={hillRef} className="hill" onMouseDown={(event) => { if (event.target instanceof Element && event.target.closest('button[tabindex="-1"]')) event.preventDefault() }}>
       <svg aria-hidden className="hill__stars" shapeRendering="crispEdges" viewBox="0 0 240 100" preserveAspectRatio="xMidYMin slice">
         {Array.from({ length: 46 }, (_, i) => <rect key={i} x={(i * 53) % 240} y={(i * 29 + (i % 5) * 7) % 96} width="1" height="1" fill={i % 4 ? '#8ea0e6' : '#ffe3a3'} className={i % 3 ? undefined : 'hill__twinkle'} style={i % 3 ? undefined : { animationDuration: `${2.3 + (i % 5) * 0.9}s`, animationDelay: `-${i % 7}s` }} />)}
       </svg>
@@ -108,6 +113,10 @@ export function NightHill({ slimes, docked, onLeave, onDown }: { slimes: readonl
         <PixelArt name="grass" className="hill__thing" style={at(-58)} />
         <PixelArt name="grass" className="hill__thing" style={at(56)} />
         <button type="button" tabIndex={-1} aria-hidden data-hop className="hill__thing" style={at(19)} onClick={(event) => poke(event, 'slime')}><PixelArt art={KING} /></button>
+        {FAMILY.filter(([who]) => helmets.some((one) => one === who)).map(([who, x]) => {
+          const { w, h } = spriteSize(who)
+          return <span key={who} aria-hidden data-aura={who} data-hop className="hill__thing hill__aura" style={{ ...at(x), width: `calc(var(--u) * ${w})`, height: `calc(var(--u) * ${h})` }}><WalkAura who={who} /></span>
+        })}
         {FAMILY.map(([who, x]) => (
           <button
             key={who}
@@ -116,20 +125,32 @@ export function NightHill({ slimes, docked, onLeave, onDown }: { slimes: readonl
             aria-hidden
             data-hop
             data-who={who}
+            data-loud={line?.who === who || heart.who === who || undefined}
+            data-top={helmets.some((one) => one === who) ? (pal && who === 'nvliu' ? 'both' : 'helmet') : pal && who === 'nvliu' ? 'pal' : undefined}
             className="hill__thing hill__person"
             style={at(x)}
             onClick={(event) => {
               // 点朵朵或者小涡：她指一下，它叫一声；正跑着去叼鱼丸就不打断它
               if ((who === 'duoduo' || who === 'xiaowo') && meow()) return
-              if (!event.currentTarget.dataset.front) poke(event, 'jump')
+              if (event.currentTarget.dataset.front) return
+              poke(event, 'jump')
+              hop(groupRef.current?.querySelector(`[data-aura="${who}"]`))
             }}
           >
-            <Walker who={who} />
+            <span className="walk__figure">
+              {pal && who === 'nvliu' && <WalkPal part="back" />}
+              <Walker who={who} />
+              {pal && who === 'nvliu' && <WalkPal part="arms" />}
+              {helmets.some((one) => one === who) && <WalkGear who={who} armed={false} helmet />}
+              {pal && who === 'nvliu' && <WalkPal part="face" helmet={helmets.includes('nvliu')} />}
+              <canvas data-hands width={HANDS.w} height={HANDS.h} className="hill__hands" style={{ left: `calc(var(--u) * ${-HANDS.left})`, top: `calc(var(--u) * ${-HANDS.top})`, width: `calc(var(--u) * ${HANDS.w})`, height: `calc(var(--u) * ${HANDS.h})` }} />
+            </span>
             {who === 'xiaowo' && <PixelArt art={FISHBALL} className="hill__mouthful" />}
-            {who === 'duoduo' && heart > 0 && <PixelArt key={heart} art={HEART} className="hill__heart" />}
+            {who === heart.who && heart.n > 0 && <PixelArt key={heart.n} art={HEART} className="hill__heart" />}
             {line?.who === who && <span className="walk__say">{[...t(line.id)].map((char, i) => <span key={i} style={{ animationDelay: `${i * 70}ms` }}>{char}</span>)}</span>}
           </button>
         ))}
+        <PixelArt art={DUCK_BOX} className="hill__thing hill__duck" style={at(-67)} />
         <i data-ball aria-hidden className="hill__ball"><PixelArt art={FISHBALL} /></i>
         {slimes.map((color, i) => (
           <button key={i} type="button" tabIndex={-1} aria-hidden data-hop className="hill__thing hill__thing--front" style={at(-58 + ((i * 29 + 6) % 112))} onClick={(event) => poke(event, 'slime')}>
@@ -267,5 +288,5 @@ function Walker({ who }: { who: SpriteName }) {
     const ctx = ref.current?.getContext('2d')
     if (ctx) drawSprite(ctx, who, 'stand', OUTLINE)
   }, [who])
-  return <canvas ref={ref} width={size.w} height={size.h} className="block [image-rendering:pixelated]" style={{ width: `calc(var(--u) * ${size.w})`, height: `calc(var(--u) * ${size.h})` }} />
+  return <canvas ref={ref} data-body width={size.w} height={size.h} className="block [image-rendering:pixelated]" style={{ width: `calc(var(--u) * ${size.w})`, height: `calc(var(--u) * ${size.h})` }} />
 }

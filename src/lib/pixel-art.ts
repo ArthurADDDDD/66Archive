@@ -363,7 +363,8 @@ export function spriteSize(who: SpriteName): { w: number; h: number } {
 /** 一帧里每一格的位置和颜色，已经带上外面那圈描边。 */
 export function spriteCells(who: SpriteName, frame: SpriteFrame, outline: string): [x: number, y: number, color: string][] {
   const sprite = SPRITES[who]
-  const rows = sprite.frames[frame] ?? sprite.frames.stand
+  // 没单独画闭眼的，就把眼睛那几格换成脸色（小猫是花纹的颜色）
+  const rows = sprite.frames[frame] ?? (frame === 'blink' ? sprite.frames.stand.map((row) => row.replaceAll('E', sprite.colors.S ? 'S' : 'D')) : sprite.frames.stand)
   const palette = sprite.colors
   const width = rows[0].length
   const filled = (x: number, y: number) => (rows[y]?.[x] ?? '.') !== '.'

@@ -2,11 +2,13 @@ import { APRICOT, PETALS } from './hill-art'
 import { spriteCells, type SpriteFrame } from './pixel-art'
 
 /**
- * 时光隧道最深处的三段小剧场，画在和录像画面同样大小的屏幕上（128×72）。
+ * 时光隧道最深处的几段小剧场，画在和录像画面同样大小的屏幕上（128×72）。
  * 都是她在直播里讲起的小时候的事，没有录像，所以用画的；画面全由播到第几秒算出来。
  *
  * - maplestory-memory：爸爸不让玩，姐弟俩轮流站岗。BV1zuZnY6E2E 3:50–4:17（她讲的），BV1TpLp6DE3y 0:41（壮壮讲的）。
  *   趴在阳台上看、听见动静就关屏幕，是维护者转述的，录音里没有——只画，不写进文字。
+ * - school-tan：稍微晒一下就黑，妈妈说她比军训的时候还黑。BV1wLKR6VEfk 0:59–1:25、1:59。哪年军训没查到，不写年份。
+ * - count-fingers：弟弟刚出生，她放学被领进产房，数他的手指头。BV1QX2XBSE5q 0:18–0:56。
  * - nes-night：爸妈为一台小霸王吵完架，又一起玩了个通宵。BV1npiqBfEtW 1:43 起。
  * - apricot-yard：奶奶家的平房小院和陪她长大的杏树。2018-06-21《我的童年》3:31 起。那场后半段念了家里人的名字，不放链接。
  */
@@ -148,11 +150,78 @@ const DAD_BACK = ['....KKKKKK....', '...KKKKKKKK...', '..KKKKKKKKKK..', '..KKKKK
 const DAD_FRONT = ['....KKKKKK....', '...KKKKKKKK...', '..KKKKKKKKKK..', '..KSSSSSSSSK..', '..SrrSSSSrrS..', '..SrrSSSSrrS..', '...SSSSSSSS...', '..DDDSSSSDDD..', '.DDDDDDDDDDDD.', '.DDDDDDDDDDDD.', '.DDDDDDDDDDDD.', '.dDDDDDDDDDDd.', '..DDDDDDDDDD..', '..DDDDDDDDDD..']
 const MUM_BACK = ['...HHHHHHHH...', '..HHHHHHHHHH..', '.HHHHHHHHHHHH.', '.HHHHHHHHHHHH.', '.HHHHHHHHHHHH.', '.HHHHHHHHHHHH.', '..HHHHHHHHHH..', '..OHHHHHHHHO..', '.OOOHHHHHHOOO.', '.OOOOOOOOOOOO.', '.OOOOOOOOOOOO.', '.oOOOOOOOOOOo.', '..OOOOOOOOOO..', '..OOOOOOOOOO..']
 const MUM_FRONT = ['...HHHHHHHH...', '..HHHHHHHHHH..', '.HHHHHHHHHHHH.', '.HHSSSSSSSSHH.', '.HHrrSSSSrrHH.', '.HHrrSSSSrrHH.', '.HHSSSSSSSSHH.', '..OHSSSSSSHO..', '.OOOOSSSSOOOO.', '.OOOOOOOOOOOO.', '.OOOOOOOOOOOO.', '.oOOOOOOOOOOo.', '..OOOOOOOOOO..', '..OOOOOOOOOO..']
+const MUM = MUM_FRONT.map((row, y) => (y === 4 ? '.HHSKSSSSKSHH.' : row.replaceAll('r', 'S')))
 const EARS = ['.WW....WW.', '.Wp....pW.', '.Wp....pW.', '.Wp....pW.', '.WW....WW.']
 /** 还很小的她：睡衣，乱头发 */
 const TINY = ['..KKKKK.', '.KKKKKKK', '.KSSSSSK', '.SESSESK', '.SSSSSS.', '..MMMM..', '.MMMMMM.', '.SMMMMS.', '..MMMM..', '..S..S..']
 
 /** 电视里：砖墙，一个小人从左跳到右 */
+/** 军训：太阳从左走到右，别人没怎么变，她一格一格黑下去；妈妈举着防晒来了 */
+const TANS = ['#ffdcc4', '#f1c6a2', '#e2ad84', '#d1966a', '#bd7f54'] as const
+const recruit = (ctx: CanvasRenderingContext2D, x: number, y: number, skin: string, frame: SpriteFrame, long: boolean) => {
+  const wear: Record<string, string> = { '#ffdcc4': skin, '#ffc22e': '#5f7a4a', '#fffdf5': '#7d9a5e', '#3a4a86': '#4a6238' }
+  for (const [dx, dy, color] of spriteCells(long ? 'nvliu' : 'zhuang', frame, '')) if (color) { ctx.fillStyle = wear[color] ?? (color === '#4fa3d8' ? '#7d9a5e' : color); ctx.fillRect(Math.round(x) + dx, Math.round(y) + dy, 1, 1) }
+  put(ctx, [[3, 0, 8, 3, '#5f7a4a'], [2, 3, 10, 1, '#3f5430'], [6, 1, 2, 1, '#f0504f']], x, y)
+}
+function tan(ctx: CanvasRenderingContext2D, t: number) {
+  const [noon, mum, cream] = [7.4, 7.8, 11.4]
+  const sun = Math.min(1, t / noon)
+  put(ctx, [
+    [0, 0, W, H, '#7cc4ee'], [0, 0, W, 10, '#5fb0e4'], [0, 28, W, 18, '#a8dcf5'],
+    // 教学楼、一排树、跑道
+    [8, 18, 46, 26, '#c9b99a'], [8, 18, 46, 2, '#a8907a'], ...[22, 30, 38].flatMap((y) => [12, 20, 28, 36, 44].map((x) => [x, y, 5, 4, '#5f87a8'] as Box)),
+    [62, 32, 14, 12, '#5fae7d'], [78, 28, 16, 16, '#4a9068'], [98, 31, 14, 13, '#5fae7d'], [114, 27, 14, 17, '#4a9068'],
+    [0, 44, W, 28, '#c2694a'], [0, 44, W, 1, '#fff6e6'], [0, 54, W, 1, '#d98a68'], [0, 65, W, 1, '#d98a68'],
+  ])
+  const [sx, sy] = [6 + sun * 100, 17 - Math.sin(sun * Math.PI) * 14]
+  put(ctx, [[2, 0, 9, 13, '#ffe39a'], [0, 2, 13, 9, '#ffe39a'], [2, 2, 9, 9, '#fff1c0']], sx, sy)
+  if (Math.floor(t * 3) % 2) put(ctx, [[6, -3, 1, 2, '#ffe39a'], [6, 14, 1, 2, '#ffe39a'], [-3, 6, 2, 1, '#ffe39a'], [14, 6, 2, 1, '#ffe39a']], sx, sy)
+  const deep = Math.min(TANS.length - 1, Math.floor(sun * TANS.length))
+  const march: SpriteFrame = t < noon ? (Math.floor(t * 3) % 2 ? 'right1' : 'right0') : 'stand'
+  for (const x of [8, 26, 62]) recruit(ctx, x, 46, TANS[Math.min(1, deep)], march, false)
+  recruit(ctx, 44, 46, TANS[deep], march, true)
+  if (t < mum) return
+  const x = slide(t, mum, 0.8, 130, 82)
+  rows(ctx, MUM, x, 48 - (t < mum + 0.8 && step(t) ? 1 : 0))
+  // 一管防晒，挤到她脸上
+  put(ctx, [[0, 0, 6, 9, '#fff6e6'], [0, 3, 6, 3, '#ff9d4d'], [1, -2, 4, 2, '#4fa3d8']], x - 7, 50)
+  if (t > cream) put(ctx, [[47, 53, 2, 2, '#fffdf5'], [53, 53, 2, 2, '#fffdf5'], [50, 50, 2, 1, '#fffdf5'], [50, 55, 2, 1, '#fffdf5']])
+}
+
+/** 一只张开的小手：亮到第几根手指 */
+const hand = (ctx: CanvasRenderingContext2D, x: number, y: number, lit: number, flip: boolean) => {
+  const fingers: readonly Box[] = [[0, 9, 4, 3, ''], [4, 1, 3, 9, ''], [8, 0, 3, 10, ''], [12, 1, 3, 9, ''], [16, 4, 3, 7, '']]
+  const place = ([fx, fy, w, h]: Box, color: string): Box => [flip ? 19 - fx - w : fx, fy, w, h, color]
+  put(ctx, [place([4, 9, 15, 9, ''], '#f0b896'), place([6, 18, 10, 2, ''], '#f0b896')], x, y)
+  // 从大拇指数起；第二只手反过来接着数
+  fingers.forEach((finger, i) => put(ctx, [place(finger, i < lit ? '#ffe3a3' : '#7d6a94')], x, y - (i === lit - 1 ? 1 : 0)))
+}
+/** 产房：她背着书包进来，趴在摇篮边一根一根地数 */
+function fingers(ctx: CanvasRenderingContext2D, t: number) {
+  const [came, first, each, extra] = [1.6, 3.2, 0.52, 9]
+  put(ctx, [
+    [0, 0, W, H, '#8fc3c9'], [0, 0, W, 3, '#6fa6ad'], [0, 40, W, 3, '#6fa6ad'], [0, FLOOR - 2, W, 14, '#c9b99a'], [0, FLOOR - 2, W, 1, '#e8d9b8'],
+    // 窗、病床、枕头
+    [96, 7, 24, 20, '#fff6e6'], [98, 9, 20, 16, '#ffd9a0'], [107, 9, 2, 16, '#fff6e6'],
+    [84, 44, 44, 14, '#fff6e6'], [84, 50, 44, 8, '#a8dcf5'], [82, 38, 3, 24, '#a9b1c9'], [110, 38, 18, 8, '#fffdf5'],
+  ])
+  rows(ctx, MUM.slice(0, 9), 112, 33)
+  // 摇篮：轻轻地晃
+  const rock = Math.floor(t * 1.4) % 2
+  put(ctx, [[0, 0, 24, 11, '#c98d55'], [0, 0, 24, 2, '#e8b27a'], [2, 11, 2, 4, '#7a5230'], [20, 11, 2, 4, '#7a5230'], [-1, 14, 26, 2, '#7a5230'], [3, -5, 9, 6, '#ffdcc4'], [3, -6, 8, 2, '#241d33'], [5, -2, 1, 1, '#241d33'], [9, -2, 1, 1, '#241d33'], [12, -3, 10, 4, '#a8dcf5']], 50 + rock, 46)
+  const scared = t > extra + 2.4
+  const x = scared ? slide(t, extra + 2.4, 0.4, 34, 26) : slide(t, 0.2, came, -14, 34)
+  sister(ctx, t < came + 0.2 ? (step(t) ? 'right1' : 'right2') : scared ? 'jump' : 'right0', x, 45 - (scared && t < extra + 2.8 ? 4 : 0))
+  put(ctx, [[0, 0, 4, 7, '#f0504f'], [0, 2, 4, 1, '#a8323c']], x, 54)
+  if (t < first - 0.6) return
+  const count = Math.max(0, Math.min(10, Math.floor((t - first) / each) + 1))
+  put(ctx, [[33, 5, 58, 28, '#33285a'], [35, 3, 54, 32, '#33285a'], [54, 35, 3, 3, '#33285a'], [57, 38, 2, 2, '#33285a']])
+  hand(ctx, 40, 10, Math.min(5, count), true)
+  hand(ctx, 65, 10, Math.max(0, count - 5), false)
+  // 十一指：只在他嘴里长出来过
+  if (t > extra && t < extra + 2.4 && Math.floor(t * 5) % 2) put(ctx, [[85, 13, 3, 8, '#f0504f']])
+}
+
 function brick(ctx: CanvasRenderingContext2D, x: number, y: number, t: number) {
   put(ctx, [[0, 0, 34, 22, '#26326a'], [0, 18, 34, 4, '#c98d55'], ...[0, 6, 12, 18, 24, 30].map((at) => [at - ((t * 9) % 6) + 3, 18, 1, 4, '#7a4a2a'] as Box)], x, y)
   const block = 34 - ((t * 9) % 44)
@@ -220,6 +289,8 @@ function yard(ctx: CanvasRenderingContext2D, t: number) {
 
 export const TRIP_SCENES: Record<string, TripScene> = {
   'maplestory-memory': { seconds: 18, ask: [3, 5.6], say: [[14.7, 18.3]], paint: maple },
+  'school-tan': { seconds: 14, say: [[7.9, 11.2], [11.4, 13.6]], paint: tan },
+  'count-fingers': { seconds: 14, say: [[1.8, 3.2], [3.2, 8.9], [9, 11.3], [11.4, 13.6]], paint: fingers },
   'nes-night': { seconds: 14, paint: nes },
   'apricot-yard': { seconds: 14, paint: yard },
 }

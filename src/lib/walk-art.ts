@@ -667,7 +667,10 @@ export const ERA_SCENES = {
 } as const satisfies Record<string, WalkArt>
 
 /** 同色的矩形并成一条 path，HTML 里少几百个节点。 */
-export function artPaths(rects: readonly Rect[]): { color: string; d: string }[] {
+const drawn = new WeakMap<readonly Rect[], { color: string; d: string }[]>()
+export function artPaths(rects: readonly Rect[]): readonly { color: string; d: string }[] {
+  const had = drawn.get(rects)
+  if (had) return had
   const out: { color: string; d: string }[] = []
   for (const [x, y, w, h, color] of rects) {
     const d = `M${x} ${y}h${w}v${h}h-${w}z`
@@ -675,6 +678,7 @@ export function artPaths(rects: readonly Rect[]): { color: string; d: string }[]
     if (last?.color === color) last.d += d
     else out.push({ color, d })
   }
+  drawn.set(rects, out)
   return out
 }
 

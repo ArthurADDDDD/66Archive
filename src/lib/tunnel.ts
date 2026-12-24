@@ -6,7 +6,11 @@ import { CLIP_COLS, CLIP_FPS, CLIP_H, CLIP_W, TRIP_CLIPS, clipSrc } from './trip
 import { TRIP_SCENES, type TripScene } from './trip-scenes'
 import type { Rect } from './walk-art'
 import { OUTFIT_H, OUTFIT_W, outfitRects, type Outfit } from './walk-outfits'
+import { PAL_OVER_HELMET, PAL_PARTS } from './walk-pal'
 import { slimeKing, slimeSmall, type SlimeColor } from './walk-slimes'
+import { HELMET, HELMET_FIT, HELMET_SMALL } from './zakum-art'
+import { AURA_TIME, auraSize, auraSpots, GLOW, RINGS, SEALS } from './zakum-aura'
+import type { Wearer } from './zakum-field'
 
 /**
  * 时光隧道：一圈一圈的平色块往外推，一家人坐在抽屉里往前飞。画面全由 `pos`（飞到哪了）算出来，
@@ -138,11 +142,25 @@ const screenFrame = (ring: string) => sprite(CLIP_W + EDGE * 2, CLIP_H + EDGE * 
   fill(ctx, [[2, 0, W - 4, H, ring], [0, 2, W, H - 4, ring], [3, 2, W - 6, H - 4, INK], [2, 3, W - 4, H - 6, INK]])
 })
 /** 没开播时、刚打开时的雪花 */
-const snow = (seed: number) => sprite(32, 18, (ctx) => {
-  const greys = ['#17131f', '#3b3550', '#6f7799', '#b9c3da']
-  for (let i = 0; i < 32 * 18; i++) { ctx.fillStyle = greys[Math.floor(noise(i + seed * 577) * greys.length)]; ctx.fillRect(i % 32, Math.floor(i / 32), 1, 1) }
+const snow = (seed: number, greys: readonly string[], cols = 32) => sprite(cols, (cols * 9) / 16, (ctx) => {
+  for (let i = 0; i < (cols * cols * 9) / 16; i++) { ctx.fillStyle = greys[Math.floor(noise(i + seed * 577) * greys.length)]; ctx.fillRect(i % cols, Math.floor(i / cols), 1, 1) }
 })
-const PLAY = sprite.bind(null, 9, 11, (ctx) => { for (let y = 0; y < 11; y++) { ctx.fillStyle = CREAM; ctx.fillRect(1, y, Math.min(y, 10 - y) + 2, 1) } })
+/** 刚打开时的雪花暗一点；放完了没信号的那片白花花的 */
+const FLAKES = ['#17131f', '#3b3550', '#6f7799', '#b9c3da']
+const BLANK = ['#4a4f6b', '#8b93b5', '#c3cce6', '#f2f4ff', '#ffffff']
+/** 转一圈的箭头 */
+const REWIND = ['..#####..', '.##...##.', '##.....##', '##.......', '##....#..', '##....##.', '.##..####', '..######.', '......##.', '......#..']
+/** 放完以后，雪花屏当中那个按钮；字多宽按钮就多宽 */
+const replayButton = (words: string) => {
+  const wide = [...words].length * 12 + 2
+  const [w, h] = [wide + 25, 24]
+  return sprite(w, h, (ctx) => {
+    fill(ctx, [[1, 0, w - 2, h, INK], [0, 1, w, h - 2, INK], [2, 2, w - 4, h - 4, '#ffc257'], [2, 2, w - 4, 1, '#ffe3a3'], [2, h - 5, w - 4, 3, '#b8742a']])
+    ctx.fillStyle = INK
+    REWIND.forEach((row, y) => [...row].forEach((dot, x) => { if (dot === '#') ctx.fillRect(7 + x, 5 + y, 1, 1) }))
+    ctx.drawImage(lettering(words, wide, INK), 19, 4)
+  })
+}
 
 export type Tunnel = {
   hold: (direction: -1 | 0 | 1) => void
@@ -154,12 +172,19 @@ export type Tunnel = {
   act: () => void
   /** 点了画面上的某处；没点中东西返回 false */
   press: (x: number, y: number) => boolean
+  /** 指针在不在放完了的屏幕上：那儿点一下就从头放 */
+  over: (x: number, y: number) => boolean
   destroy: () => void
 }
 
-export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, foot, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onEnd }: {
+export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, pal, helmets, still, foot, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onReplay, onEnd }: {
   stops: readonly TripStop[]
   signs: Record<keyof typeof GATE_ART, string>
+  /** 放完以后屏幕当中那个按钮上的字 */
+  replay: string
+  /** 她头顶举着艾瑞克；谁戴着扎昆头盔 */
+  pal: boolean
+  helmets: readonly Wearer[]
   still: boolean
   /** 画面底下留给按钮的高度 */
   foot: number
@@ -171,6 +196,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
   onCatch: (color: SlimeColor) => void
   onDress: (outfit: Outfit | null) => void
   onHop: () => void
+  onReplay: () => void
   onEnd: () => void
 }): Tunnel | null {
   const ctx = canvas.getContext('2d', { alpha: false })
@@ -231,13 +257,15 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
       dressing.push({ z: between, outfit })
     }
     const color = SLIMES[stop.id]
-    if (color) things.push({ kind: 'slime', z: zOf(i) + 2.4, x: -side * 0.42, y: 0.2, low: screened, scale: 1.3, color, art: sprite(12, 10, (pen) => fill(pen, slimeSmall(color))) })
+    // 站到那一段跟前，后面这只要从屏幕边上整只露出来，不然提示说「点一下史莱姆」却找不着
+    if (color) things.push({ kind: 'slime', z: zOf(i) + 2.4, x: -side * 0.74, y: 0.2, low: screened, scale: 1.3, color, art: sprite(12, 10, (pen) => fill(pen, slimeSmall(color))) })
     if (boss) things.push({ kind: 'cast', z: between, x: 0, y: -0.12, scale: boss === 'dragon' || boss === 'guardian' ? 1.3 : 2.4, art: draft(castArt(boss)) })
     if (stop.id === KING_BEFORE) things.push({ kind: 'cast', z: between, x: 0, y: -0.12, scale: 1.5, art: sprite(36, 29, (pen) => fill(pen, slimeKing(), 1, 1)) })
   })
   const screens = things.filter((thing) => thing.clip)
-  const flakes = [0, 1, 2, 3].map(snow)
-  const playMark = PLAY()
+  const flakes = [0, 1, 2, 3].map((seed) => snow(seed, FLAKES))
+  const blank = [4, 5, 6, 7, 8].map((seed) => snow(seed, BLANK, 64))
+  const again = replayButton(replay)
   const slimes = things.filter((thing) => thing.kind === 'slime')
   const clocks = Array.from({ length: 12 }, (_, i) => sprite(17, 17, (pen) => {
     fill(pen, CLOCK_FACE.rects)
@@ -282,6 +310,8 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
   let speed = 0
   let held: -1 | 0 | 1 = 0
   let goal: number | null = null
+  /** 刚进来还没站稳时，先记着他按了什么 */
+  let wish: { hold?: -1 | 1; tap?: -1 | 1 } = {}
   let entering = still ? 0 : performance.now()
   let hopped = -9999
   let clock = 0
@@ -296,6 +326,10 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
   const riding: { art: Sprite; from: { x: number; y: number; size: number }; at: number }[] = []
 
   const yearOf = (i: number) => Number(stops[i].date?.slice(0, 4) ?? 0)
+  /** 离得这么近，就算停在那一段跟前了 */
+  const BESIDE = 2.6
+  /** 减少动态效果时一按就换一段；松手那一下不再算一次 */
+  let stepped = false
   const nearest = (at: number) => Math.max(0, Math.min(last, Math.round((at - first) / GAP)))
   const eraAt = (z: number) => { let era = eraStarts[0].era; for (const one of eraStarts) if (z >= one.z) era = one.era; return era }
   const bendX = (z: number) => Math.sin(z * 0.13) * w * 0.2 + Math.sin(z * 0.051) * w * 0.3
@@ -314,7 +348,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
     const [bx, by] = thing.rest ? [bendX(thing.z) - bendX(from), bendY(thing.z) - bendY(from)] : [0, 0]
     // 竖着的手机上屏幕占满一排：站在旁边的那位挪到它的下角，后面的史莱姆挪到它底下另一头，不然看不见
     const tall = w < h
-    const [tx, ty] = tall && thing.clip ? [0, -0.045] : tall && thing.low ? (thing.kind === 'slime' ? [thing.x * -3.4, 0.36] : [thing.x * 1.3, 0.18]) : [thing.x, thing.y]
+    const [tx, ty] = tall && thing.clip ? [0, -0.045] : tall && thing.low ? (thing.kind === 'slime' ? [thing.x * -1.93, 0.36] : [thing.x * 1.3, 0.18]) : [thing.x, thing.y]
     const at = project(thing.z, tx * sideways() - bx, ty * h - by)
     const bob = still || thing.kind === 'memory' || thing.kind === 'gate' ? 0 : Math.sin(clock * 3 + thing.z) * 3 * at.near
     const width = thing.clip ? thing.art.width * cell * at.near : thing.art.width * unit * thing.scale * at.near * (thing.kind === 'slime' ? (tall ? 0.9 : 0.62) : 1)
@@ -411,7 +445,10 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
         if (thing.trick && thing.poke !== undefined && perform(thing, thing.poke, box)) return
         // 被点了一下：压扁再弹回来
         const squash = thing.poke === undefined ? 0 : Math.max(0, 1 - (clock - thing.poke) / 0.35) * 0.3
+        // 贴到眼前的先淡掉，松手停在这儿也不会糊住年份和画面
+        ctx.globalAlpha = thing.kind === 'memory' ? 1 : Math.max(0.12, Math.min(1, (d - 1) / 1.8))
         ctx.drawImage(thing.art, box.x - (box.width * squash) / 2, box.y + box.height * squash, box.width * (1 + squash), box.height * (1 - squash))
+        ctx.globalAlpha = 1
       } })
     }
     list.sort((a, b) => b.d - a.d).forEach((one) => one.paint())
@@ -459,6 +496,25 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
     return true
   }
   const lasting = (clip: Clip) => clip.frames / CLIP_FPS
+  /** 放完了：最后一格停一下，画面收成一条亮线，然后就是没信号的雪花屏，当中一个「重新播放」 */
+  const signOff = (over: number, inner: { x: number; y: number; w: number; h: number }, one: number) => {
+    if (over < 0.7) return
+    const shut = Math.min(1, Math.ceil(((over - 0.7) / 0.2) * 5) / 5)
+    if (shut < 1) {
+      const lid = Math.round((inner.h * shut) / 2)
+      ctx.fillStyle = NIGHT
+      ctx.fillRect(inner.x, inner.y, inner.w, lid)
+      ctx.fillRect(inner.x, inner.y + inner.h - lid, inner.w, lid)
+      ctx.fillStyle = CREAM
+      ctx.fillRect(inner.x, inner.y + lid, inner.w, one)
+      ctx.fillRect(inner.x, inner.y + inner.h - lid - one, inner.w, one)
+      return
+    }
+    ctx.drawImage(blank[Math.floor(clock * 14) % blank.length], inner.x, inner.y, inner.w, inner.h)
+    const drop = over < 1.05 ? 0 : clock % 1.4 < 0.7 ? 0 : 1
+    ctx.drawImage(again, inner.x + ((CLIP_W - again.width) / 2) * one, inner.y + (Math.round((CLIP_H - again.height) / 2) + drop) * one, again.width * one, again.height * one)
+  }
+  const rewind = (clip: Clip) => { clip.from = clock; clip.done = false; onReplay() }
   const drawScreen = (thing: Thing, clip: Clip, box: { x: number; y: number; width: number; height: number }) => {
     const snap = (value: number) => Math.round(value * ratio) / ratio
     const one = box.width / thing.art.width
@@ -484,9 +540,12 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
     if (line) ctx.drawImage(line.art, inner.x, inner.y + inner.h - (line.art.height + 2) * one, inner.w, line.art.height * one)
     // 她喊出第一句，站在旁边的那位就溜了；每放一遍溜一次
     if (clip.runner && line === clip.say[1] && line && clip.ran !== clip.from) { clip.ran = clip.from; clip.runner.poke = clock }
-    // 放完了，停在最后一格，角上一个小三角：点一下再看一遍
-    if (clip.done && clock % 1.2 < 0.8) ctx.drawImage(playMark, inner.x + 4 * one, inner.y + 4 * one, 9 * one, 11 * one)
+    if (clip.done) signOff(age - 0.3 - lasting(clip), inner, one)
   }
+  const [helmetArt, helmetSmall] = [draft(HELMET), draft(HELMET_SMALL)]
+  const rings = { big: RINGS.big.map(draft), small: RINGS.small.map(draft) }
+  const seals = SEALS.map(draft)
+  const [palBack, palArms, palFace] = [draft(PAL_PARTS.back.art), draft(PAL_PARTS.arms.art), draft(PAL_PARTS.face.art)]
   /** 屏幕自己走自己的：飞近了就开播，飞走了也接着放，放完为止；放完以后离开再回来，从头放 */
   const runScreens = (stop: number | null) => {
     for (const { clip, z } of screens) {
@@ -508,14 +567,32 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
     put(back, -6, -8)
     const fast = Math.abs(speed) > 7
     const blink = !still && clock % 3.4 < 0.14
+    // 头盔带的那几个圈，都在人后面
+    for (const one of RIDERS) {
+      if (!helmets.some((who) => who === one.who)) continue
+      const size = auraSize(one.who)
+      const spots = auraSpots(size)
+      const frame = still ? 0 : Math.floor((clock / AURA_TIME) * GLOW.length)
+      put(rings[size][frame % rings[size].length], one.x + spots.ring.x, one.y + spots.ring.y)
+      ctx.save()
+      ctx.globalAlpha *= GLOW[frame % GLOW.length]
+      seals.forEach((art, n) => put(art, one.x + spots.seals[n].x, one.y + spots.seals[n].y))
+      ctx.restore()
+    }
     RIDERS.forEach((one, i) => {
       const t = (clock * 1000 - hopped - i * 70) / 460
       const lift = t > 0 && t < 1 ? Math.sin(t * Math.PI) * 9 : 0
+      const wears = helmets.find((who) => who === one.who)
+      const carries = pal && one.who === 'nvliu'
+      if (carries) put(palBack, one.x + PAL_PARTS.back.x, one.y + PAL_PARTS.back.y - lift)
       if (one.who === 'nvliu' && dressed) {
         // 刚换上的那一下鼓一鼓
         const pop = Math.max(0, 1 - (clock - dressedAt) / 0.3) * 0.25
         put(outfitArt(dressed), one.x - 2, one.y - 2 - lift, 1 + pop)
       } else put(personArt(one.who, one.who !== 'xiaowo' && (lift || fast) ? 'jump' : blink && one.who === 'nvliu' ? 'blink' : 'stand'), one.x, one.y - lift)
+      if (carries) put(palArms, one.x + PAL_PARTS.arms.x, one.y + PAL_PARTS.arms.y - lift)
+      if (wears) put(wears === 'duoduo' ? helmetSmall : helmetArt, one.x + HELMET_FIT[wears].x, one.y + HELMET_FIT[wears].y - lift)
+      if (carries) put(palFace, one.x + PAL_PARTS.face.x, one.y + PAL_PARTS.face.y - (wears ? PAL_OVER_HELMET : 0) - lift)
     })
     const rider = (index: number) => {
       const one = riding[index]
@@ -541,7 +618,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
     const [from, to] = [yearOf(Math.floor(along)), yearOf(Math.ceil(along))]
     const year = from && to ? String(Math.round(from + (to - from) * (along % 1))) : ''
     if (year !== shownYear) { shownYear = year; onYear(year) }
-    const stop = !entering && Math.abs(pos - restOf(near)) < 2.6 ? near : null
+    const stop = !entering && Math.abs(pos - restOf(near)) < BESIDE ? near : null
     if (stop !== shownStop) { shownStop = stop; onStop(stop) }
     runScreens(stop)
     const ahead = entering ? undefined : slimes.find((one) => one.caught === undefined && one.z - pos > 1 && one.z - pos < 8)
@@ -563,7 +640,13 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
     if (entering) {
       const t = Math.min(1, (now - entering) / ENTER_MS)
       pos = first - 9 * (1 - t) ** 3
-      if (t === 1) { entering = 0; onReady() }
+      if (t === 1) {
+        entering = 0
+        onReady()
+        if (wish.hold) begin(wish.hold)
+        else if (wish.tap) step(wish.tap)
+        wish = {}
+      }
     } else if (held) {
       // 经过一段回忆时慢下来，看得清
       const beside = Math.abs(pos - restOf(nearest(pos)))
@@ -599,9 +682,18 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
     held = 0
     if (still) { pos = to; refresh() } else goal = to
   }
-  const settle = (extra = 0) => {
-    const at = pos + extra
-    go(at > restOf(last) + 3 ? length : restOf(nearest(at)))
+  /** 松手就停在原地，和外面那条路一样，不往哪一段上吸；手指甩出去的，再滑一截 */
+  const settle = (fling = 0) => {
+    const to = Math.max(first, pos + fling)
+    go(to > restOf(last) + 3 ? length : to)
+  }
+  const begin = (direction: -1 | 1) => { held = direction; goal = null }
+  const step = (direction: -1 | 1) => {
+    // 停在两段中间的时候，往前就是眼前那段，往后就是身后那段，不隔过去
+    const at = goal ?? pos
+    let next = direction > 0 ? 0 : last
+    while (next >= 0 && next <= last && (restOf(next) - at) * direction < BESIDE) next += direction
+    go(next > last ? length : restOf(Math.max(0, next)))
   }
   const take = (thing: Thing) => {
     const box = boxOf(thing)
@@ -630,15 +722,17 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
 
   return {
     hold: (direction) => {
-      if (entering || ended) return
-      if (still) { if (direction) go(direction > 0 && nearest(pos) === last ? length : restOf(Math.max(0, nearest(pos) + direction))); return }
-      if (direction) { held = direction; goal = null } else if (held) { const way = held; held = 0; settle(way * 2.2) }
+      if (ended) return
+      if (entering) { wish = direction ? { hold: direction } : {}; return }
+      if (still) { stepped = direction !== 0; if (direction) step(direction); return }
+      if (direction) begin(direction)
+      else if (held) { held = 0; speed = 0 }
     },
     tap: (direction) => {
-      if (entering || ended) return
-      const base = nearest(goal ?? pos)
-      const next = base + direction
-      go(next > last ? length : restOf(Math.max(0, next)))
+      if (ended) return
+      if (entering) wish = { tap: direction }
+      else if (stepped) stepped = false
+      else step(direction)
     },
     push: (by) => {
       if (entering || ended) return
@@ -652,7 +746,9 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
       if (entering) { entering = 1; return }
       if (screens.some((one) => one.clip && Math.abs(one.z - FOCUS - pos) < 2.6 && skip(one.clip))) return
       const ready = slimes.filter((one) => one.caught === undefined && one.z - pos > 0.9 && one.z - pos < 8).sort((a, b) => a.z - b.z)[0]
+      const over = screens.find((one) => one.clip?.done && Math.abs(one.z - FOCUS - pos) < 2.6)?.clip
       if (ready) take(ready)
+      else if (over) rewind(over)
       else hop()
     },
     press: (x, y) => {
@@ -662,8 +758,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
         if (still || !thing.clip || d < 1 || d > 6 || x < box.x || x > box.x + box.width || y < box.y || y > box.y + box.height) continue
         if (skip(thing.clip)) return true
         if (!thing.clip.done) continue
-        thing.clip.from = clock
-        thing.clip.done = false
+        rewind(thing.clip)
         return true
       }
       for (const thing of things) {
@@ -679,6 +774,10 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, still, fo
       if (x > at.x && x < at.x + DRAWER.w * seat && y > at.y - 12 * seat && y < at.y + 20 * seat) { hop(); return true }
       return false
     },
+    over: (x, y) => !still && screens.some((thing) => {
+      const [d, box] = [thing.z - pos, boxOf(thing)]
+      return Boolean(thing.clip?.done) && d >= 1 && d <= 6 && x >= box.x && x <= box.x + box.width && y >= box.y && y <= box.y + box.height
+    }),
     destroy: () => { ended = true; cancelAnimationFrame(frame); observer.disconnect() },
   }
 }

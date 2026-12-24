@@ -13,6 +13,10 @@ export interface WalkProgress {
   stone: 'in' | 'due' | 'out'
   /** 正穿着哪个皮套 */
   skin?: string
+  /** 艾瑞克：正抱着，或者放在了路上第几格 */
+  pal?: { held: boolean; x: number | null }
+  /** Moga 钓上来了，在船上搁着 */
+  moga?: boolean
   /** 扎昆打完了：谁已经戴上头盔 */
   zakum?: string[]
 }
@@ -20,6 +24,10 @@ export interface WalkProgress {
 /** 刷新这件事一次载入只算一回，之后在站内来回走照样接着上次 */
 let checked = false
 
+const palOf = (value: unknown): WalkProgress['pal'] => {
+  const { held, x } = (value ?? {}) as { held?: unknown; x?: unknown }
+  return typeof held === 'boolean' && (x === null || (typeof x === 'number' && Number.isFinite(x))) ? { held, x } : undefined
+}
 const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every((item) => typeof item === 'string')
 
 export function parseWalkProgress(raw: string | null): WalkProgress | null {
@@ -30,7 +38,8 @@ export function parseWalkProgress(raw: string | null): WalkProgress | null {
     if (!Array.isArray(value.read) || !value.read.every((item) => Number.isInteger(item))) return null
     if (!strings(value.heard) || !strings(value.found)) return null
     if (value.stone !== 'in' && value.stone !== 'due' && value.stone !== 'out') return null
-    return { x: value.x, read: value.read, heard: value.heard, found: value.found, trophy: value.trophy === true, stone: value.stone, ...(typeof value.skin === 'string' ? { skin: value.skin } : {}), ...(strings(value.zakum) ? { zakum: value.zakum } : {}) }
+    const pal = palOf(value.pal)
+    return { x: value.x, read: value.read, heard: value.heard, found: value.found, trophy: value.trophy === true, stone: value.stone, ...(typeof value.skin === 'string' ? { skin: value.skin } : {}), ...(value.moga === true ? { moga: true } : {}), ...(strings(value.zakum) ? { zakum: value.zakum } : {}), ...(pal ? { pal } : {}) }
   } catch {
     return null
   }

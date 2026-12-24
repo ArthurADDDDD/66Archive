@@ -1,4 +1,4 @@
-import { WALK_ART, type Rect, type WalkArt } from './walk-art'
+import type { Rect, WalkArt } from './walk-art'
 
 /**
  * 拿到驾照那天。她在 2022.04.01 那场直播的 29:46 起说：昨天好多人来恭喜，「我就统一回复：谢谢，回头带你兜风」；
@@ -23,9 +23,6 @@ export const LICENCE: WalkArt = {
   ],
 }
 
-/** 科目二那辆车，不带桩桶 */
-export const OWN_CAR: WalkArt = { w: 40, h: 20, rects: WALK_ART.car.rects.filter(([x, y, w]) => x + w <= 40 && y >= 4).map(([x, y, w, h, color]): Rect => [x, y - 4, w, h, color === '#fff6e6' && w > 20 ? '#ff6b6b' : color === '#d9cfbb' ? '#c94a4f' : color === '#ff6b6b' && w > 20 ? '#fff6e6' : color]) }
-
 /** 礼花筒：没点着、点着 */
 export const SALUTE: readonly WalkArt[] = [false, true].map((lit): WalkArt => ({
   w: 12,
@@ -36,5 +33,8 @@ export const SALUTE: readonly WalkArt[] = [false, true].map((lit): WalkArt => ({
   ],
 }))
 
-/** 站到车顶上往前走，车就跟着开，最多开出去这么多格 */
-export const RIDE = { id: 'own-car', far: 74 } as const
+/**
+ * 她自己那辆车（画在 walk-car）。「谢谢，回头带你兜风」：走到跟前按 E、或者跳进去就上车，后面跟着的人一个个跳上来，车跟着变长；
+ * 再按一下全下车，车就停在那儿。`pace`：开起来最快是走路的几倍；`from`：刚起步是几倍；`rev`：一秒加多少；`near`：离车多近够得着车门。
+ */
+export const RIDE = { id: 'own-car', pace: 3.4, from: 1.6, rev: 1.7, near: 8 } as const

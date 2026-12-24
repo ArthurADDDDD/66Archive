@@ -28,12 +28,14 @@ const shaft = (x0: number, y0: number, x1: number, y1: number): Rect[] => {
   const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))
   return Array.from({ length: steps + 1 }, (_, i): Rect => [Math.round(x0 + ((x1 - x0) * i) / steps), Math.round(y0 + ((y1 - y0) * i) / steps), 2, 1, SHAFT])
 }
-/** 锤子朝右抡的四拍：举过头顶、往前落、砸在地上、往后收 */
+/** 锤子朝右抡的四拍：举过头顶、往前落、砸在地上、往后收；最后一张是空中那一下 */
 export const HAMMERS: readonly WalkArt[] = [
   { w: 44, h: 34, rects: [...shaft(20, 24, 27, 6), ...head(26, 1)] },
   { w: 44, h: 34, rects: [...shaft(20, 24, 36, 14), ...head(36, 10)] },
   { w: 44, h: 34, rects: [...shaft(20, 24, 36, 29), ...head(36, 27)] },
   { w: 44, h: 34, rects: [...shaft(20, 24, 10, 10), ...head(6, 5)] },
+  // 在半空里又按了一下：锤子往罐子底下一杵，把自己顶上去
+  { w: 44, h: 46, rects: [...shaft(20, 24, 26, 40), ...head(24, 39), [20, 44, 2, 1, '#fff6e6'], [32, 44, 2, 1, '#fff6e6'], [18, 42, 1, 1, '#ffe39a'], [35, 42, 1, 1, '#ffe39a']] },
 ]
 /** 锤子那张画，她的脚在第几格 */
 export const GRIP = 21

@@ -10,7 +10,7 @@ import type { WalkArtName } from './walk-art'
  * 日期、标题、配图、链接取自大事件的同一张卡；正文这里另有一份短的（`home-stop-*`），大事件页上还是原来的长文。
  */
 /** `plot`、`kit` 是大周那几站，画在 walk-dazhou；`licence` 在 walk-licence；`pier` 在 walk-boat，`cairn` 在 walk-pot，`house` 在 walk-isle */
-export type StopArt = WalkArtName | 'plot' | 'kit' | 'licence' | 'pier' | 'cairn' | 'house'
+export type StopArt = WalkArtName | 'banner' | 'plot' | 'kit' | 'licence' | 'pier' | 'cairn' | 'house'
 
 export type WalkStop = {
   id: string
@@ -36,6 +36,8 @@ export const STOPS: readonly { id: string; art: StopArt; cover?: string; title?:
   { id: 'xinling-first', art: 'mailbox', body: 'home-stop-xinling' },
   { id: 'dazhou-formed', art: 'plot', cover: '/gallery/photos/g55-t2015_221.thumb.jpg', title: 'home-stop-plot-title', body: 'home-stop-plot', own: { date: '2015.07.28', href: '/e/2015-07-28-live-01/' } },
   { id: 'darksouls-3', art: 'bonfire' },
+  // 出处见 walk-builder
+  { id: 'dq-builders', art: 'banner', title: 'home-stop-builder-title', body: 'home-stop-builder', cover: 'https://i0.hdslb.com/bfs/archive/2ae0bc31298bb99c3b69f8e0f7be0a53ef3c1b50.jpg@480w_300h_1c.webp', own: { date: '2016.05.10', href: '/e/2016-05-10-live-01/' } },
   { id: 'dazhou-revival-2016', art: 'kit', cover: '/gallery/photos/g55-f20160629_live-01_01.thumb.jpg', body: 'home-stop-kit' },
   { id: 'brother-first', art: 'birthday', body: 'home-stop-brother' },
   // 水路那一段，日期和她说的话见 walk-boat；配图是 BV1Lx41127qP P1 49:55 把它钓上来的那一刻
@@ -105,7 +107,9 @@ const TRIP: readonly { id: string; date?: string; undated?: true; own?: true }[]
   { id: 'geometry-dash-2017' },
   { id: 'binge-game' },
   { id: 'tsinghua-arch' },
+  { id: 'school-tan', own: true },
   { id: 'maplestory-memory', undated: true },
+  { id: 'count-fingers', own: true },
   { id: 'nes-night', own: true },
   { id: 'apricot-yard', own: true },
 ]

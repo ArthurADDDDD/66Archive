@@ -1,10 +1,16 @@
 import { GROUP, ORE } from './dazhou-town'
 import type { Rect, WalkArt } from './walk-art'
-import { OWN_CAR, RIDE, SALUTE } from './walk-licence'
-import { BUILDER, CITIZENS, CITIZEN_TAGS, DORM, DORM_TAGS, NASDAQ, PILI_BOARD, PILI_TABLE, RIGHT, answerArt, type Answer } from './walk-friends'
+import { BELT, CARS, carWidth, RAMP, RAMP_ART } from './walk-car'
+import { RIDE, SALUTE } from './walk-licence'
+import { BEDROOM, BUILDER, FLOATING, HAT_STAND, HOUSE } from './walk-builder'
+import { CALL_VOICES, CITIZENS, CITIZEN_TAGS, DORM, DORM_TAGS, GRANNY_CALL, NASDAQ, PILI_BOARD, PILI_TABLE, RIGHT, TOFU, answerArt, type Answer } from './walk-friends'
+import { ATM, BOILER, ERRAND_VOICES, SHORT_OF, SIGNPOST, SIGNPOST_WAYS, VENDING } from './walk-errand'
 import { BALLOON, PEAR_TREE } from './walk-isle'
+import { CAB, JAM, JAM_AT, LIGHT, LIGHTS, PLATE, PLATES, TAXI } from './walk-taxi'
 import { LETTER_LEFT, LETTER_LOOKS } from './walk-letters'
+import type { SpriteName } from './pixel-art'
 import type { RainKind } from './walk-secrets'
+import type { WalkLine } from './walk-play'
 import type { WalkSound } from './walk-sound'
 import type { Top } from './walk-tops'
 
@@ -43,6 +49,8 @@ const dog = (tongue: boolean): WalkArt => ({
     ? ['.DLLLLNNLLLLD.', '..LLLRRRRLLL..', '...TTRRRRTT...', '..TTTRRRRTTT..', '..TLTTRRTTLT..', '..TLTTTTTTLT..', '...LLL..LLL...']
     : ['.DLLLLNNLLLLD.', '..LLLNNNNLLL..', '...TTTTTTTT...', '..TTTTTTTTTT..', '..TLTTTTTTLT..', '..TLTTTTTTLT..', '...LLL..LLL...'])]),
 })
+
+export const PAL_ART = dog(true)
 
 /** 屏风一扇：木框，纸格子 */
 const leaf = (x: number, w: number): Rect[] => [
@@ -110,6 +118,9 @@ const rack = (lit: number): WalkArt => ({
   ],
 })
 
+/** 指路牌上的字：箭头朝哪边就写哪边 */
+const SIGNPOST_WORDS = SIGNPOST_WAYS.flatMap((ways, look) => ways.map((way, i) => ({ text: way > 0 ? 'home-walk-turn-right' : 'home-walk-turn-left', x: way > 0 ? 15.5 : 14.5, y: 3 + i * 11, look, color: '#fff6e6' })))
+
 export type WalkProp = {
   id: string
   /** 摆在哪一站的第几格（左边），离地几格 */
@@ -123,16 +134,24 @@ export type WalkProp = {
   tops?: readonly Top[]
   /** 走过去它自己先动几下 */
   greets?: number
-  /** 一小段戏：她走近了（或者点一下）就从头演到尾。每一项是换到下一个样子之前等多久、换的时候响什么 */
-  plays?: readonly (readonly [ms: number, sound?: WalkSound])[]
+  /** 一小段戏：她走近了（或者点一下）就从头演到尾。每一项是换到下一个样子之前等多久、换的时候响什么、谁跟着蹦一下 */
+  plays?: readonly (readonly [ms: number, sound?: WalkSound, hops?: SpriteName, voice?: string])[]
+  /** 离它还有几格就开演；不写就看有没有话说，有话的走到跟前才演 */
+  near?: number
   /** 动到头以后停在最后一个样子，不再从头来 */
   stays?: true
   /** 换到第几个样子时，她头顶亮出什么称号 */
   ranks?: Readonly<Record<number, string>>
+  /** 换到第几个样子时，谁说什么 */
+  says?: Readonly<Record<number, readonly WalkLine[]>>
+  /** 一小段戏演完、她已经能走了，边走边说的一句 */
+  later?: readonly WalkLine[]
   /** 一站一站往前走的时候，在它跟前停一下；按着不放就直接走过去 */
   halts?: true
   /** 同一层书架：打开一本，别的就合上 */
   shelf?: string
+  /** 挡在路当中：没换到最后一个样子就过不去，往前顶一下算碰它一下 */
+  bars?: true
   /** 换到最后一个样子就是吃完了，不再理人 */
   eaten?: true
   /** 换到最后一个样子时放一阵烟花 */
@@ -190,19 +209,26 @@ const ANSWERS: Readonly<Record<Answer, string>> = { a: 'home-walk-answer-a', b: 
 /** 桌子后面那两位：答对了一起挥手 */
 export const PILI_CREW = 'pili-crew'
 
+/** 帽子上掖着的游戏名，戴在她头顶 */
+export const HAT_RANK = 'home-walk-rank-dqb'
+
+/** 能抱起来带走的那一只：艾瑞克 */
+export const PAL = 'eric'
+
 export const PROPS: readonly WalkProp[] = [
-  { id: 'gift', stop: 'double-mode', spot: 54, looks: [gift(false), gift(true)], stays: true, sound: 'coin' },
-  // 拿到驾照那一站：两只礼花筒，走过去就点着；那辆车站上去能开（见 walk-licence）
+  { id: 'gift', stop: 'double-mode', spot: 84, looks: [gift(false), gift(true)], stays: true, sound: 'coin' },
+  // 拿到驾照那一站：两只礼花筒，走过去就点着；那辆车能开（见 walk-licence、walk-car）
   { id: 'salute', stop: 'licence', spot: 64, looks: SALUTE, greets: 1, party: true, sound: 'clear' },
-  { id: RIDE.id, stop: 'licence', spot: 84, looks: [OWN_CAR], sound: 'dress', ranks: { 0: 'home-walk-rank-licence' } },
-  { id: 'salute-2', stop: 'licence', spot: 202, looks: SALUTE, greets: 1, party: true, sound: 'clear' },
+  { id: RIDE.id, stop: 'licence', spot: 84, looks: [CARS[0]], tops: [{ from: 1, to: carWidth(0) - 2, top: BELT }], sound: 'dress', ranks: { 0: 'home-walk-rank-licence' } },
+  { id: RAMP.id, stop: 'licence', spot: 262, looks: [RAMP_ART], tops: [{ from: RAMP.w - 6, to: RAMP.w, top: RAMP.h }], sound: 'land' },
+  { id: 'salute-2', stop: 'licence', spot: 548, looks: SALUTE, greets: 1, party: true, sound: 'clear' },
   // 2015.07.13 那场的标题。顶三下，矿石就碎了
   { id: 'ore', stop: 'dazhou-formed', spot: 68, lift: 29, looks: ORE, bonk: true, stays: true, eaten: true, sound: 'crumble', ranks: { 3: 'home-walk-rank-pick' } },
   // 2017.06.09 直播间的鱼丸攒到 200T（大事件 fishball-200t）
-  { id: 'fishballs', stop: 'cat-fishing', spot: 414, lift: 29, looks: [fishballs(false), fishballs(true)], bonk: true, stays: true, sound: 'coin', signs: [{ text: 'home-walk-fishballs', x: 7, y: -7, color: '#fff6e6', plate: true, look: 1 }] },
+  { id: 'fishballs', stop: 'cat-fishing', spot: 436, lift: 29, looks: [fishballs(false), fishballs(true)], bonk: true, stays: true, sound: 'coin', signs: [{ text: 'home-walk-fishballs', x: 7, y: -7, color: '#fff6e6', plate: true, look: 1 }] },
   // 《66小百科》BV1x54y1V7Qk 1:37 她自己讲的：注册的时候「女流」被人占了，才有了后面的 66
   {
-    id: 'plate', stop: 'door-156277', spot: -34, lift: 28, greets: 2, stays: true, sound: 'dress',
+    id: 'plate', stop: 'door-156277', spot: -46, lift: 28, greets: 2, stays: true, sound: 'dress',
     looks: [plate('#fff6e6', '#c9b99a'), plate('#ff6b6b', '#a8323c'), plate('#ffc22e', '#c98a1c')],
     signs: [
       { text: 'home-walk-plate-name', x: 19, y: 4, color: '#241d33', look: 0 },
@@ -211,15 +237,55 @@ export const PROPS: readonly WalkProp[] = [
     ],
   },
   // 不露脸的那段日子，镜头里只有手和它：画廊 2015.01.26、01.27 几张
-  { id: 'eric', stop: 'door-156277', spot: 41, looks: [dog(false), dog(true)], greets: 1, sound: 'slime', name: 'home-walk-name-eric' },
+  { id: PAL, stop: 'door-156277', spot: 86, looks: [dog(false), dog(true)], greets: 1, sound: 'slime', name: 'home-walk-name-eric' },
   // 开播前先聊一会儿天，大家管这叫「聊10块钱的」——按时长收费的年代，10 块钱能聊很久。2017 年的录像里这一段就叫这个名字
   { id: 'phone', stop: 'xinling-first', spot: -34, looks: [phone(false), phone(true)], greets: 1, sound: 'coin', signs: [{ text: 'home-walk-phone', x: 9, y: -11, color: '#fff6e6', plate: true }] },
   // BV1EfzQBGEP4 0:59：摄像头往显示器左上角一挂，身后一个屏风就开播
-  { id: 'screen', stop: 'xinling-first', spot: 66, looks: [screen(false), screen(true)], greets: 1, stays: true, sound: 'drawer' },
-  // 2016.05.10 第一天，她在起名字的框里自己打的「史學生肉」：BV14s411B7qn P1 7:50；05.26 的节目单、2019 年二代那场的标题都写着
+  { id: 'screen', stop: 'xinling-first', spot: 82, looks: [screen(false), screen(true)], greets: 1, stays: true, sound: 'drawer' },
+  // 《创世小玩家》那半个月：起名字、两张床、悬空的木块、把游戏名掖在帽子上、旅馆做成了道具店、拆迁办主任（出处见 walk-builder）
   {
-    id: 'builder', stop: 'darksouls-3', spot: 82, looks: BUILDER, greets: 1, stays: true, halts: true, sound: 'coin',
-    signs: [{ text: 'home-walk-builder', x: 19, y: 3.5, color: '#fff6e6', look: 1 }],
+    id: 'builder', stop: 'dq-builders', spot: 24, looks: BUILDER, stays: true, halts: true, sound: 'coin',
+    plays: [[500, 'hit'], [2300, 'coin']],
+    signs: [
+      { text: 'home-walk-builder-66', x: 19, y: 3.5, color: '#fff6e6', look: 0 },
+      { text: 'home-walk-builder-hash', x: 19, y: 3.5, color: '#ff9fb4', look: 1 },
+      { text: 'home-walk-builder', x: 19, y: 3.5, color: '#fff6e6', look: 2 },
+    ],
+    says: { 1: [{ who: 'nvliu', text: 'home-walk-say-digits', back: true }] },
+  },
+  {
+    id: 'bedroom', stop: 'dq-builders', spot: 124, looks: BEDROOM, stays: true, halts: true, sound: 'land',
+    plays: [[700, 'land'], [900, 'talk']],
+    signs: [{ text: 'home-walk-bedroom', x: 23, y: -7, color: '#fff6e6', plate: true }],
+    says: { 2: [{ who: 'nvliu', text: 'home-walk-say-know' }] },
+  },
+  {
+    id: 'floating', stop: 'dq-builders', spot: 192, lift: 29, looks: FLOATING, bonk: true, stays: true, sound: 'hit',
+    says: { 1: [{ who: 'nvliu', text: 'home-walk-say-newton' }], 2: [{ who: 'nvliu', text: 'home-walk-say-newton-2' }] },
+  },
+  {
+    id: 'hat', stop: 'dq-builders', spot: 314, looks: HAT_STAND, greets: 1, stays: true, halts: true, sound: 'dress', ranks: { 1: HAT_RANK },
+    says: { 1: [{ who: 'nvliu', text: 'home-walk-say-game' }, { who: 'nvliu', text: 'home-walk-say-hat' }] },
+  },
+  {
+    id: 'inn', stop: 'dq-builders', spot: 426, looks: HOUSE, greets: 1, stays: true, halts: true, sound: 'crumble', ranks: { 4: 'home-walk-rank-wreck' },
+    signs: [
+      { text: 'home-walk-inn', x: 24, y: 14.5, color: '#ffe39a', look: 0, small: true },
+      { text: 'home-walk-shop', x: 24, y: 14.5, color: '#ffe39a', look: 1, small: true },
+      { text: 'home-walk-shop', x: 24, y: 14.5, color: '#ffe39a', look: 2, small: true },
+      { text: 'home-walk-wreck', x: 30, y: -5, color: '#fff6e6', look: 4, tag: true },
+    ],
+    says: { 1: [{ who: 'nvliu', text: 'home-walk-say-shop', back: true }], 4: [{ who: 'nvliu', text: 'home-walk-say-wreck' }, { who: 'nvliu', text: 'home-walk-say-stop' }] },
+  },
+  {
+    id: 'tofu', stop: 'brother-first', spot: 114, looks: TOFU, stays: true, tops: [{ from: 0, to: 42, top: 39 }, { from: 0, to: 42, top: 13 }], sound: 'land',
+    plays: [[1000, 'land'], [170, 'land'], [170, 'land'], [170, 'crumble']],
+    signs: [{ text: 'home-walk-tofu-1', x: 21, y: 2, color: '#fff6e6', look: 0 }, ...[1, 2, 3].map((look) => ({ text: 'home-walk-tofu-1', x: 21, y: 2, color: '#fff6e6', look })), { text: 'home-walk-tofu-2', x: 21, y: 2, color: '#ffe39a', look: 4 }, { text: 'home-walk-name-zhuang', x: 21, y: 31.5, color: '#ffe3a3', small: true }],
+  },
+  {
+    id: 'granny-call', stop: 'duoduo-lail', spot: 98, looks: GRANNY_CALL, near: -13, sound: 'talk', names: [{ text: 'home-walk-name-granny', x: 29 }, { text: 'home-walk-name-mom', x: 88 }],
+    plays: [[400, 'talk'], [160], [160, 'talk'], [160], [420, 'dress', 'paopao', CALL_VOICES[0].src], [2800, undefined, 'paopao', CALL_VOICES[1].src], [2700, 'land']],
+    signs: [{ text: 'home-walk-call-1', x: 29, y: 2, color: '#fff6e6', tag: true, look: 5 }, { text: 'home-walk-call-2', x: 77, y: 4, color: '#ffe39a', tag: true, look: 6 }],
   },
   // 2017.04.22《寻找霹雳侠》：画架上一道题，头上四个答案，顶哪个算选哪个（出处见 walk-friends）
   {
@@ -237,7 +303,7 @@ export const PROPS: readonly WalkProp[] = [
   })),
   // 2016.06.29 大周的集体宿舍：一人挑一个床号，4 号留给她（出处见 walk-friends）
   {
-    id: 'dorm', stop: 'dazhou-revival-2016', spot: 66, looks: DORM, greets: 1, stays: true, halts: true, sound: 'dress',
+    id: 'dorm', stop: 'dazhou-revival-2016', spot: 84, looks: DORM, greets: 1, stays: true, halts: true, sound: 'dress',
     signs: [
       ...DORM_TAGS.map(([text, x]) => ({ text, x, y: 13.5, color: '#fff6e6', tag: true as const, small: true as const })),
       { text: 'home-walk-citizen-bai', x: 77, y: 13.5, color: '#fff6e6', look: 0, tag: true, small: true },
@@ -255,28 +321,59 @@ export const PROPS: readonly WalkProp[] = [
   { id: 'pear-tree', stop: 'animal-crossing', spot: 138, looks: PEAR_TREE, stays: true, sound: 'slime' },
   { id: 'balloon', stop: 'animal-crossing', spot: 124, lift: 23, looks: BALLOON, bonk: true, stays: true, eaten: true, rain: 'bell', sound: 'coin' },
   {
-    id: 'nasdaq', stop: 'shishizi', spot: 288, looks: NASDAQ, greets: 1, stays: true, halts: true, sound: 'clear',
+    id: 'nasdaq', stop: 'shishizi', spot: 306, looks: NASDAQ, greets: 1, stays: true, halts: true, sound: 'clear',
     signs: [{ text: 'home-walk-nasdaq', x: 29, y: -6, color: '#fff6e6', plate: true }, { text: 'home-walk-nasdaq-code', x: 29, y: 30.5, color: '#a9b9ee' }],
   },
   // 「我推荐你读……」：BV12Y411F7WZ，同一条推荐被水友刷了四千遍
-  { id: 'book-solitude', stop: 'dazhou-mc', spot: 316, looks: [book('#5fae7d', '#3a7a55', [[4, 4, 2, 2, '#ffc22e'], [7, 4, 2, 2, '#ffc22e'], [6, 5, 1, 3, '#241d33'], [4, 7, 1, 1, '#ffc22e'], [8, 7, 1, 1, '#ffc22e']]), lift(book('#5fae7d', '#3a7a55', [[4, 4, 2, 2, '#ffc22e'], [7, 4, 2, 2, '#ffc22e'], [6, 5, 1, 3, '#241d33'], [4, 7, 1, 1, '#ffc22e'], [8, 7, 1, 1, '#ffc22e']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-1', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
-  { id: 'book-city', stop: 'dazhou-mc', spot: 329, looks: [book('#3f8fc4', '#26648f', [[3, 7, 2, 4, '#fff6e6'], [5, 4, 2, 7, '#c9f0ff'], [7, 6, 2, 5, '#fff6e6']]), lift(book('#3f8fc4', '#26648f', [[3, 7, 2, 4, '#fff6e6'], [5, 4, 2, 7, '#c9f0ff'], [7, 6, 2, 5, '#fff6e6']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-2', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
-  { id: 'book-death-life', stop: 'dazhou-mc', spot: 342, looks: [book('#e0483e', '#a8323c', [[4, 3, 4, 1, '#fff6e6'], [4, 5, 4, 1, '#fff6e6'], [5, 7, 2, 4, '#241d33'], [4, 11, 4, 1, '#241d33']]), lift(book('#e0483e', '#a8323c', [[4, 3, 4, 1, '#fff6e6'], [4, 5, 4, 1, '#fff6e6'], [5, 7, 2, 4, '#241d33'], [4, 11, 4, 1, '#241d33']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-3', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
+  { id: 'book-solitude', stop: 'dazhou-mc', spot: 358, looks: [book('#5fae7d', '#3a7a55', [[4, 4, 2, 2, '#ffc22e'], [7, 4, 2, 2, '#ffc22e'], [6, 5, 1, 3, '#241d33'], [4, 7, 1, 1, '#ffc22e'], [8, 7, 1, 1, '#ffc22e']]), lift(book('#5fae7d', '#3a7a55', [[4, 4, 2, 2, '#ffc22e'], [7, 4, 2, 2, '#ffc22e'], [6, 5, 1, 3, '#241d33'], [4, 7, 1, 1, '#ffc22e'], [8, 7, 1, 1, '#ffc22e']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-1', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
+  { id: 'book-city', stop: 'dazhou-mc', spot: 371, looks: [book('#3f8fc4', '#26648f', [[3, 7, 2, 4, '#fff6e6'], [5, 4, 2, 7, '#c9f0ff'], [7, 6, 2, 5, '#fff6e6']]), lift(book('#3f8fc4', '#26648f', [[3, 7, 2, 4, '#fff6e6'], [5, 4, 2, 7, '#c9f0ff'], [7, 6, 2, 5, '#fff6e6']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-2', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
+  { id: 'book-death-life', stop: 'dazhou-mc', spot: 384, looks: [book('#e0483e', '#a8323c', [[4, 3, 4, 1, '#fff6e6'], [4, 5, 4, 1, '#fff6e6'], [5, 7, 2, 4, '#241d33'], [4, 11, 4, 1, '#241d33']]), lift(book('#e0483e', '#a8323c', [[4, 3, 4, 1, '#fff6e6'], [4, 5, 4, 1, '#fff6e6'], [5, 7, 2, 4, '#241d33'], [4, 11, 4, 1, '#241d33']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-3', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
   // 2018.08.25 大周最终回，大家坐成一排拍的合影：BV1hW411D7qV P1 1:02:58 起
   { id: 'group', stop: 'shishizi', spot: 182, looks: GROUP, greets: 1, sound: 'join' },
-  // 2018.02.22 那场直播 1:30:18 起，她啃了一根甘蔗。在它跟前跳一下啃一口，三口啃完；不给称号（维护者觉得「甘蔗精」不好听）
+  // 《结石记》里打车去医院那一段，怎么开、谁说什么见 walk-taxi
+  ...LIGHTS.map((one): WalkProp => ({ id: one.id, stop: TAXI.stop, spot: one.spot, looks: LIGHT, sound: 'dress' })),
+  ...PLATES.map((spot, i): WalkProp => ({ id: `plate-${i + 1}`, stop: TAXI.stop, spot, looks: [PLATE], sound: 'land' })),
+  // 两辆车排在红绿灯和牌子后面写：杆子要在车后头
+  { id: 'jam', stop: TAXI.stop, spot: JAM_AT, looks: [JAM], sound: 'honk' },
+  { id: TAXI.id, stop: TAXI.stop, spot: TAXI.spot, looks: [CAB], sound: 'honk' },
+  // 《结石记》里她一个人跑的那几趟：找水、碰上修售货机的、取钱（出处见 walk-errand）
   {
-    id: 'cane', stop: 'zhushi-ji', spot: 290, looks: [cane(0), cane(1), cane(2), cane(3)], sound: 'land', eaten: true,
+    id: 'signpost', stop: 'zhushi-ji', spot: 182 + TAXI.road, looks: SIGNPOST, stays: true, sound: 'land',
+    plays: [[1900, 'land'], [240, 'land'], [240, 'land'], [240, 'land']],
+    signs: SIGNPOST_WORDS,
+    says: { 0: [{ who: 'zhuangGrey', text: 'home-walk-say-thirsty' }] },
+  },
+  {
+    id: 'boiler', stop: 'zhushi-ji', spot: 240 + TAXI.road, looks: BOILER, stays: true, sound: 'drawer', greets: 1,
+    signs: [{ text: 'home-walk-sign-boiler', x: 22, y: 1.5, color: '#fff6e6' }],
+    says: { 1: [{ who: 'nvliu', text: 'home-walk-say-boiler', voice: ERRAND_VOICES.boiler }] },
+  },
+  {
+    id: 'vending', stop: 'zhushi-ji', spot: 322 + TAXI.road, looks: VENDING, stays: true, sound: 'land', greets: 1,
+    says: {
+      1: [{ who: 'nvliu', text: 'home-walk-say-buying', voice: ERRAND_VOICES.buying }, { who: 'nvliu', text: 'home-walk-say-fixer', voice: ERRAND_VOICES.fixer }],
+      2: [{ who: 'nvliu', text: 'home-walk-say-phone', voice: ERRAND_VOICES.phone }, { who: 'nvliu', text: 'home-walk-say-year', voice: ERRAND_VOICES.year }],
+    },
+  },
+  {
+    id: 'atm', stop: 'zhushi-ji', spot: 428 + TAXI.road, looks: ATM, stays: true, sound: 'land',
+    plays: [[400, 'talk', undefined, ERRAND_VOICES.atm.src], [1050, 'hit'], [780, 'talk'], [770, 'hit'], [1050, 'talk'], [750, 'hit'], [840, 'talk'], [360, 'hit'], [430, 'talk'], [420, 'hit'], [400, 'talk'], [550, 'coin']],
+    signs: [{ text: 'home-walk-sign-atm', x: 21, y: 1, color: '#fff6e6' }, ...SHORT_OF.map((look) => ({ text: 'home-walk-atm-short', x: 21, y: 26, look, color: '#ff9d8a' }))],
+    later: [{ who: 'nvliu', text: 'home-walk-say-hundred', voice: ERRAND_VOICES.hundred }],
+  },
+  // 2018.02.22 那场直播 1:30:18 起，她啃了一根甘蔗。挡在路当中，跳一下、顶一下都算啃一口，三口啃完才过得去；不给称号（维护者觉得「甘蔗精」不好听）
+  {
+    id: 'cane', stop: 'zhushi-ji', spot: 644 + TAXI.road, looks: [cane(0), cane(1), cane(2), cane(3)], sound: 'land', eaten: true, bars: true,
   },
   // 领证前一年半，两个人一起玩过《双人成行》（2021-03-29～30，条目 2021-03-29-live-01）：分屏两边各一个，最后走到一块儿。
   // 牌子上的字是本站第三幕的标题，拿游戏名开的玩笑；没查到她自己说过，别写成她的话
   {
-    id: 'two-player', stop: 'kemu-2', spot: 84, looks: [duo(0), duo(1), duo(2)], greets: 2, stays: true, sound: 'join',
+    id: 'two-player', stop: 'kemu-2', spot: 96, looks: [duo(0), duo(1), duo(2)], greets: 2, stays: true, sound: 'join',
     signs: [{ text: 'home-walk-two', x: 18, y: -5, color: '#fff6e6', plate: true, look: 2 }],
   },
   // 2021 年底到 2022 年的心灵砒霜：三封信念完，掐着人中倒下去，魂飘出来（出处见 walk-letters）
   {
-    id: 'letters', stop: 'kemu-2', spot: 138, looks: LETTER_LOOKS, sound: 'talk',
+    id: 'letters', stop: 'kemu-2', spot: 166, looks: LETTER_LOOKS, sound: 'talk',
     plays: [[250, 'talk'], [600, 'talk'], [600, 'talk'], [900, 'dress'], [750], [170, 'land'], [260, 'ending'], [170], [170]],
     signs: [
       { text: 'home-walk-letter-strong', x: LETTER_LEFT, y: 6.5, color: '#241d33', from: 1, left: true, small: true },
@@ -300,5 +397,8 @@ export const PROPS: readonly WalkProp[] = [
 export const BROTHER_RANK = 'home-walk-rank-brother'
 
 /** 下一个样子 */
+/** 有没有话要说：有的话她站住听完 */
+export const talks = (prop: WalkProp): boolean => prop.says !== undefined || (prop.plays ?? []).some((act) => act[3])
+
 export const nextLook = (prop: WalkProp, look: number): number => (look + 1 < prop.looks.length ? look + 1 : prop.stays ? look : 0)
 

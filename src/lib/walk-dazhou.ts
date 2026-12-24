@@ -1,3 +1,4 @@
+import { BANNER } from './walk-builder'
 import { DIVING, DIVING_LEDGES, DIVING_POOL, KIT, PLOT, TOWN, TOWN_BOARD, TOWN_FLAG, TOWN_LEDGES } from './dazhou-town'
 import type { WalkArt } from './walk-art'
 import { PIER } from './walk-boat'
@@ -14,7 +15,7 @@ import { LICENCE } from './walk-licence'
 export type StopSign = { text: string; x: number; y: number; on?: string }
 
 /** 这几站的主角不在 WALK_ART 里 */
-export const STOP_ART: Readonly<Record<string, WalkArt>> = { 'dazhou-formed': PLOT, 'dazhou-revival-2016': KIT, 'dazhou-mc': TOWN, licence: LICENCE, 'cat-fishing': PIER, 'getting-over-it': CAIRN, 'animal-crossing': HOUSE }
+export const STOP_ART: Readonly<Record<string, WalkArt>> = { 'dq-builders': BANNER, 'dazhou-formed': PLOT, 'dazhou-revival-2016': KIT, 'dazhou-mc': TOWN, licence: LICENCE, 'cat-fishing': PIER, 'getting-over-it': CAIRN, 'animal-crossing': HOUSE }
 
 const board = TOWN_BOARD.x + TOWN_BOARD.w / 2
 export const STOP_SIGNS: Readonly<Record<string, readonly StopSign[]>> = {

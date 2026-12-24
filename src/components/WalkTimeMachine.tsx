@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { startTunnel, type TripStop, type Tunnel } from '@/lib/tunnel'
+import type { Wearer } from '@/lib/zakum-field'
 import type { SlimeColor } from '@/lib/walk-slimes'
 import { hushWalkVoice, playWalkSound } from '@/lib/walk-sound'
 import { useSiteTexts } from './LiveContentProvider'
@@ -11,14 +12,21 @@ import { preloadMosaic } from './mosaic/data'
 /** 一个都没接到的时候，山坡上也有两只在等 */
 const WAITING: readonly SlimeColor[] = ['green', 'coral']
 
+/** 比这还短就算点一下 */
+const TAP_MS = 180
+
 const quiet = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
  * 路尽头那张书桌的抽屉里面：从现在出发，一路飞回小时候，出口是一片夜空，照片在天上拼出她的名字。
  * 隧道怎么画、怎么动见 lib/tunnel.ts。
  */
-export function WalkTimeMachine({ stops, onLeave }: {
+export function WalkTimeMachine({ stops, pal, helmets, onLeave }: {
   stops: readonly TripStop[]
+  /** 一路抱着艾瑞克来的 */
+  pal: boolean
+  /** 打完扎昆捡到的头盔，谁戴着 */
+  helmets: readonly Wearer[]
   /** `again`：从头再走一遍；否则回到书桌前 */
   onLeave: (again: boolean) => void
 }) {
@@ -39,7 +47,10 @@ export function WalkTimeMachine({ stops, onLeave }: {
     hushWalkVoice()
     // 出口要用的照片先取回来
     preloadMosaic()
-    return () => { document.body.style.overflow = overflow }
+    return () => {
+      document.body.style.overflow = overflow
+      delete document.getElementById('home-top')?.dataset.docked
+    }
   }, [])
   const arrive = useCallback(() => setArrived(true), [])
   /**
@@ -55,6 +66,7 @@ export function WalkTimeMachine({ stops, onLeave }: {
       window.scrollTo({ top: 0, behavior: 'instant' })
       dialog.style.setProperty('--dock', `${Math.round(stage.getBoundingClientRect().top + window.scrollY)}px`)
       dialog.dataset.docked = ''
+      stage.dataset.docked = ''
       dialog.close()
       dialog.show()
       dialog.focus({ preventScroll: true })
@@ -67,8 +79,8 @@ export function WalkTimeMachine({ stops, onLeave }: {
   return (
     <dialog ref={dialogRef} tabIndex={-1} className="trip" aria-label={t('home-trip-label')} onCancel={(event) => { event.preventDefault(); onLeave(false) }}>
       {arrived
-        ? <NightHill slimes={caught.length ? caught : WAITING} docked={docked} onLeave={onLeave} onDown={descend} />
-        : <Flight stops={stops} onCatch={take} onEnd={arrive} onLeave={() => onLeave(false)} />}
+        ? <NightHill slimes={caught.length ? caught : WAITING} pal={pal} helmets={helmets} docked={docked} onLeave={onLeave} onDown={descend} />
+        : <Flight stops={stops} pal={pal} helmets={helmets} onCatch={take} onEnd={arrive} onLeave={() => onLeave(false)} />}
     </dialog>
   )
 }
@@ -93,15 +105,19 @@ const ownWords = (t: (id: string) => string): Record<string, Partial<TripStop>> 
   'binge-game': { body: t('home-trip-binge-body'), say: [t('home-trip-say-binge-1'), t('home-trip-say-binge-2')] },
   'tsinghua-arch': { body: t('home-trip-school-body') },
   'maplestory-memory': { body: t('home-trip-maple-body'), say: [t('home-trip-maple-say')] },
+  'school-tan': { title: t('home-trip-tan'), body: t('home-trip-tan-body'), say: [t('home-trip-say-tan-1'), t('home-trip-say-tan-2')] },
+  'count-fingers': { title: t('home-trip-fingers'), body: t('home-trip-fingers-body'), say: [t('home-trip-say-fingers-1'), t('home-trip-say-fingers-2'), t('home-trip-say-fingers-3'), t('home-trip-say-fingers-4')] },
   'nes-night': { title: t('home-trip-nes'), body: t('home-trip-nes-body') },
 })
 
-function Flight({ stops: dated, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]; onCatch: (color: SlimeColor) => void; onEnd: () => void; onLeave: () => void }) {
+function Flight({ stops: dated, pal, helmets, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]; pal: boolean; helmets: readonly Wearer[]; onCatch: (color: SlimeColor) => void; onEnd: () => void; onLeave: () => void }) {
   const t = useSiteTexts()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const footRef = useRef<HTMLDivElement>(null)
   const yearRef = useRef<HTMLParagraphElement>(null)
   const tunnelRef = useRef<Tunnel | null>(null)
+  /** 隧道还在等字体，他已经按住了：开了就照办 */
+  const early = useRef<-1 | 0 | 1>(0)
   const [at, setAt] = useState<number | null>(null)
   const [ready, setReady] = useState(false)
   /** 还没动过之前，告诉人怎么开 */
@@ -114,6 +130,7 @@ function Flight({ stops: dated, onCatch, onEnd, onLeave }: { stops: readonly Tri
   const pants = t('home-trip-sign-pants')
   const fish = t('home-trip-sign-fish')
   const note = t('home-trip-sign-note')
+  const replay = t('home-trip-replay')
   /** 大事件里没有卡片的、在这里要换个说法的几段，和屏幕上的字幕。先拼成一个字符串：文案没变就不重开隧道 */
   const words = JSON.stringify(ownWords(t))
   const stops = useMemo(() => {
@@ -127,12 +144,15 @@ function Flight({ stops: dated, onCatch, onEnd, onLeave }: { stops: readonly Tri
     let live = true
     playWalkSound('warp')
     // 牌子上的字是写在画布上的，等字体到了再写；字体来得太慢就先开
-    const font = document.fonts.load('12px "Nvliu Pixel"', pants + fish + note + words).catch(() => [])
+    const font = document.fonts.load('12px "Nvliu Pixel"', pants + fish + note + replay + words).catch(() => [])
     void Promise.race([font, new Promise((resolve) => window.setTimeout(resolve, 600))]).then(() => {
       if (!live) return
       tunnelRef.current = startTunnel(canvas, {
         stops,
         signs: { pants, fish, note },
+        replay,
+        pal,
+        helmets,
         still: quiet(),
         foot: footRef.current?.offsetHeight ?? 90,
         onStop: setAt,
@@ -142,17 +162,19 @@ function Flight({ stops: dated, onCatch, onEnd, onLeave }: { stops: readonly Tri
         onCatch: (color) => { playWalkSound('slime'); setMet(true); onCatch(color) },
         onDress: () => playWalkSound('dress'),
         onHop: () => playWalkSound('jump'),
+        onReplay: () => playWalkSound('coin'),
         onEnd,
       })
+      if (early.current) tunnelRef.current?.hold(early.current)
     })
     return () => { live = false; tunnelRef.current?.destroy(); tunnelRef.current = null }
-  }, [fish, note, onCatch, onEnd, pants, stops, words])
+  }, [fish, helmets, note, onCatch, onEnd, pal, pants, replay, stops, words])
 
-  // 键盘：→ ↑ 往前，← ↓ 往回，空格接史莱姆。
+  // 键盘：→ ↑ 往前，← ↓ 往回，按着飞、松手停；点一下飞到下一段。空格接史莱姆。
   useEffect(() => {
     const ways: Record<string, -1 | 1> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }
     let since = 0
-    let pressed = 0
+    let pressing = 0
     const down = (event: KeyboardEvent) => {
       const way = ways[event.key]
       if (event.altKey || event.metaKey || event.ctrlKey || (!way && event.key !== ' ')) return
@@ -162,30 +184,31 @@ function Flight({ stops: dated, onCatch, onEnd, onLeave }: { stops: readonly Tri
       if (!way) { tunnelRef.current?.act(); return }
       setSteered(true)
       since = performance.now()
-      // 先等一小会儿，分清是点一下还是按住
-      window.clearTimeout(pressed)
-      pressed = window.setTimeout(() => tunnelRef.current?.hold(way), 170)
+      pressing = way
+      early.current = way
+      tunnelRef.current?.hold(way)
     }
     const up = (event: KeyboardEvent) => {
       const way = ways[event.key]
-      if (!way) return
-      window.clearTimeout(pressed)
-      if (performance.now() - since < 170) tunnelRef.current?.tap(way)
+      // 换了个方向按着，先松开的那个不算
+      if (!way || way !== pressing) return
+      pressing = 0
+      early.current = 0
+      if (performance.now() - since < TAP_MS) tunnelRef.current?.tap(way)
       else tunnelRef.current?.hold(0)
     }
-    const blur = () => { window.clearTimeout(pressed); tunnelRef.current?.hold(0) }
+    const blur = () => { pressing = 0; early.current = 0; tunnelRef.current?.hold(0) }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
     window.addEventListener('blur', blur)
     return () => {
-      window.clearTimeout(pressed)
       window.removeEventListener('keydown', down)
       window.removeEventListener('keyup', up)
       window.removeEventListener('blur', blur)
     }
   }, [])
 
-  // 滚轮：往下滚是往前飞，停手就停在最近的一段。
+  // 滚轮：往下滚是往前飞，停手就停在那儿。
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -214,7 +237,11 @@ function Flight({ stops: dated, onCatch, onEnd, onLeave }: { stops: readonly Tri
   }
   const onMove = (event: PointerEvent<HTMLCanvasElement>) => {
     const now = drag.current
-    if (!now) return
+    if (!now) {
+      const box = event.currentTarget.getBoundingClientRect()
+      event.currentTarget.style.cursor = tunnelRef.current?.over(event.clientX - box.left, event.clientY - box.top) ? 'pointer' : ''
+      return
+    }
     const [dx, dy] = [now.x - event.clientX, now.y - event.clientY]
     if (!now.moved && Math.hypot(dx, dy) < 8) return
     const by = (Math.abs(dx) > Math.abs(dy) ? dx : dy) * 0.045
@@ -262,14 +289,15 @@ function Flight({ stops: dated, onCatch, onEnd, onLeave }: { stops: readonly Tri
   )
 }
 
-/** 点一下飞一段，按住一直飞。 */
+/** 按着一直飞，松手就停；点一下飞到下一段。 */
 function Steer({ way, tunnel, disabled, onUse, className, children }: { way: -1 | 1; tunnel: { readonly current: Tunnel | null }; disabled: boolean; onUse: () => void; className: string; children: React.ReactNode }) {
-  const press = useRef({ timer: 0, holding: false })
-  useEffect(() => { const now = press.current; return () => window.clearTimeout(now.timer) }, [])
+  /** 哪一刻按下去的；没按着是 0 */
+  const since = useRef(0)
   const release = () => {
-    const now = press.current
-    window.clearTimeout(now.timer)
-    if (now.holding) tunnel.current?.hold(0)
+    if (!since.current) return
+    if (performance.now() - since.current < TAP_MS) tunnel.current?.tap(way)
+    else tunnel.current?.hold(0)
+    since.current = 0
   }
   return (
     <button
@@ -281,15 +309,15 @@ function Steer({ way, tunnel, disabled, onUse, className, children }: { way: -1 
         if (disabled || (event.pointerType === 'mouse' && event.button !== 0)) return
         event.currentTarget.setPointerCapture(event.pointerId)
         onUse()
-        press.current.holding = false
-        press.current.timer = window.setTimeout(() => { press.current.holding = true; tunnel.current?.hold(way) }, 200)
+        since.current = performance.now()
+        tunnel.current?.hold(way)
       }}
       onPointerUp={release}
       onPointerCancel={release}
       onClick={(event) => {
         if (event.detail > 0) event.currentTarget.blur()
-        if (press.current.holding) { press.current.holding = false; return }
-        if (!disabled) { onUse(); tunnel.current?.tap(way) }
+        // 手指和鼠标在松开的时候已经算过了，这里只管用键盘按的
+        if (!disabled && event.detail === 0) { onUse(); tunnel.current?.tap(way) }
       }}
     >
       {children}

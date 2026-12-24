@@ -4,7 +4,8 @@ import { PIECES, STOP_ART, STOP_SIGNS } from './walk-dazhou'
 import { HIDDEN, type HiddenBlock } from './walk-secrets'
 import type { Block, Bouncy, Ledge } from './walk-leap'
 import { EXTRA_ROAD, LEDGES, ROADSIDE, SIGNS, SKIN_BOX, SLIMES } from './walk-play'
-import { PROPS, type WalkProp } from './walk-props'
+import { PAL, PROPS, type WalkProp } from './walk-props'
+import { TAXI } from './walk-taxi'
 import { groundOf, slopesOf, type Ground } from './walk-terrain'
 import { topsOf } from './walk-tops'
 
@@ -17,9 +18,10 @@ export const FIRST = START + 66
 export const HERO = 10
 
 /** 最后一站往后几格是武器架、扎昆的场子；再走几格就是尽头。书桌在她前面几格，抽屉口离桌子左边几格 */
-export const RACK_AT = 98
-export const FIELD_AT = 140
-export const EXIT = 396
+/** 架子紧挨着扎昆：手机上拿起武器的时候，它也已经在画面里了 */
+export const RACK_AT = 226
+export const FIELD_AT = 180
+export const EXIT = 436
 export const DESK_AT = 12
 export const DRAWER_AT = 24
 
@@ -79,6 +81,18 @@ export function placedProps(stops: readonly Pick<WalkStop, 'id'>[], places: read
     return index < 0 ? [] : [{ ...prop, x, w, base: baseOf(ground, x, w) }]
   })
 }
+
+/** 艾瑞克被抱着，或者放在了路上第几格（`x` 是左边那一格；没动过是空的） */
+export type Pal = { readonly held: boolean; readonly x: number | null }
+export const PAL_HOME: Pal = { held: false, x: null }
+export function withPal(props: readonly PlacedProp[], pal: Pal, ground: Ground): readonly PlacedProp[] {
+  if (pal.held) return props.filter((prop) => prop.id !== PAL)
+  const { x } = pal
+  return x === null ? props : props.map((prop) => (prop.id === PAL ? { ...prop, x, base: baseOf(ground, x, prop.w) } : prop))
+}
+
+/** 那辆出租车开过去了：停在堵着的地方（见 walk-taxi） */
+export const withCab = (props: readonly PlacedProp[], hired: boolean): readonly PlacedProp[] => (hired ? props.map((prop) => (prop.id === TAXI.id ? { ...prop, x: prop.x + TAXI.far } : prop)) : props)
 
 /** 牌子有多宽：一个汉字 6 格，字母数字算半个 */
 const PLATE = 6

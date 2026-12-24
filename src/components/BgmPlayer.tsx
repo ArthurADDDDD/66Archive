@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent } from 'react'
 import { usePathname } from 'next/navigation'
-import { BGM_OFF_KEY, BGM_ON_KEY, BGM_VOLUME, BGM_YIELD_EVENT, nextTrack, pickTrack, type BgmTrack } from '@/lib/bgm'
+import { BGM_OFF_KEY, BGM_ON_KEY, BGM_VOLUME, BGM_YIELD_EVENT, bgmYielded, fightPlaying, nextTrack, pickTrack, type BgmTrack } from '@/lib/bgm'
 import { trackSiteEvent } from '@/lib/site-analytics'
-import { playWalkSound, setWalkSound, walkSoundOn, WALK_SOUND_EVENT } from '@/lib/walk-sound'
+import { playBattle, playWalkSound, setWalkSound, walkSoundOn, WALK_SOUND_EVENT } from '@/lib/walk-sound'
 import { Boombox } from './Boombox'
 import { SiteText } from './SiteText'
 
@@ -44,6 +44,8 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
   const activatedRef = useRef(false)
   /** 「换一首」会更换 <source>，等 DOM 更新后再起播新曲。 */
   const playAfterTrackChangeRef = useRef(false)
+  /** 页面里有别的声音在放：这会儿按什么键都不把音乐叫回来 */
+  const yieldedRef = useRef(false)
   const fadeRef = useRef<number | null>(null)
   /** 同一时刻只留一个 play() promise；慢网下连点不会叠出多轮起播请求。 */
   const playAttemptRef = useRef<Promise<boolean> | null>(null)
@@ -140,6 +142,8 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
       try {
         el.volume = 0
         await el.play()
+        // 等它响起来的这会儿，别的声音已经在放了
+        if (yieldedRef.current) { el.pause(); return true }
         fadeIn()
         return true
       } catch {
@@ -188,7 +192,7 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     const gestures = ['pointerdown', 'click', 'keydown', 'touchend'] as const
     const onGesture = (event: Event) => {
       const el = audioRef.current
-      if (!wantsRef.current || !el?.paused || document.hidden) return
+      if (!wantsRef.current || !el?.paused || document.hidden || yieldedRef.current) return
       const target = event.target
       if (target instanceof Element && target.closest('[data-bgm-control]')) return
       activatedRef.current = true
@@ -222,10 +226,24 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
       if (el.paused) return
       el.pause()
     }
-    let yielded = false
+    /** 让给页面里别的声音：慢慢小下去再停。中途又轮到它了，就从这会儿的音量接着响回来（见 back） */
+    const fadeAway = () => {
+      if (el.paused) return
+      if (fadeRef.current !== null) window.clearInterval(fadeRef.current)
+      const [start, from] = [Date.now(), el.volume]
+      fadeRef.current = window.setInterval(() => {
+        const t = Math.min(1, (Date.now() - start) / 1200)
+        el.volume = from * (1 - t)
+        if (t < 1) return
+        if (fadeRef.current !== null) window.clearInterval(fadeRef.current)
+        fadeRef.current = null
+        el.pause()
+      }, 40)
+    }
     const back = () => {
-      if (yielded || !activatedRef.current || !wantsRef.current || document.hidden || !el.paused) return
-      void tryPlay()
+      if (yieldedRef.current || !activatedRef.current || !wantsRef.current || document.hidden) return
+      if (el.paused) void tryPlay()
+      else fadeIn()
     }
 
     const onVisibility = () => (document.hidden ? leave() : back())
@@ -235,10 +253,11 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     window.addEventListener('pagehide', leave)
     window.addEventListener('pageshow', back)
     const onYield = (event: Event) => {
-      yielded = (event as CustomEvent<boolean>).detail
-      if (yielded) leave()
+      yieldedRef.current = (event as CustomEvent<boolean>).detail
+      if (yieldedRef.current) fadeAway()
       else back()
     }
+    yieldedRef.current = bgmYielded()
     window.addEventListener(BGM_YIELD_EVENT, onYield)
     return () => {
       document.removeEventListener('visibilitychange', onVisibility)
@@ -248,7 +267,7 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
       window.removeEventListener('pageshow', back)
       window.removeEventListener(BGM_YIELD_EVENT, onYield)
     }
-  }, [track, tryPlay])
+  }, [fadeIn, track, tryPlay])
 
   useEffect(
     () => {
@@ -286,6 +305,8 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
    * 看这一下是不是手指点的，而不是看设备：带触摸屏的笔记本主指针能 hover，手指照样不能。
    */
   function revealForTouch(event: ReactMouseEvent) {
+    // 鼠标、手指点完就松开焦点：不然首页的方向键、空格都还归这颗按钮。用键盘按的不动
+    if (event.detail > 0 && document.activeElement instanceof HTMLElement && event.currentTarget.contains(document.activeElement)) document.activeElement.blur()
     const byFinger = (event.nativeEvent as PointerEvent).pointerType === 'touch'
     if (!byFinger && window.matchMedia('(hover: hover)').matches) return
     setRevealed(true)
@@ -312,6 +333,20 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
   function toggle() {
     const el = audioRef.current
     if (!el) return
+    if (fightPlaying()) {
+      const on = !playing
+      activatedRef.current = true
+      wantsRef.current = on
+      setPlaying(on)
+      if (!on) playBattle(false)
+      try {
+        window.localStorage.setItem(on ? BGM_ON_KEY : BGM_OFF_KEY, '1')
+        window.localStorage.removeItem(on ? BGM_OFF_KEY : BGM_ON_KEY)
+      } catch {
+        // 记不住就只管这一次
+      }
+      return
+    }
     if (el.paused) {
       trackSiteEvent('media.play', 'audio')
       activatedRef.current = true
@@ -355,7 +390,7 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
         }}
         onPause={() => {
           setLoading(false)
-          setPlaying(false)
+          setPlaying(wantsRef.current && fightPlaying())
         }}
       >
         <source src={track.webm} type="audio/webm; codecs=opus" />

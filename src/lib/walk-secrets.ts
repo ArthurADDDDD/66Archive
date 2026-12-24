@@ -35,7 +35,7 @@ export const HIDDEN: readonly HiddenBlock[] = [
   // 大周那盏路灯的灯罩上再往上
   { id: 'hidden-star', stop: 'dazhou-mc', spot: 228, lift: 64, gives: 'star' },
   // 驾校那几面屏幕的顶上再往上
-  { id: 'hidden-big', stop: 'kemu-2', spot: 186, lift: 62, gives: 'big' },
+  { id: 'hidden-big', stop: 'kemu-2', spot: 214, lift: 62, gives: 'big' },
 ]
 export const BLOCK: WalkArt = small(14, 14, [[0, 0, 14, 14, '#241d33'], [1, 1, 12, 12, '#a9713f'], [1, 1, 12, 1, '#c98d55'], [1, 12, 12, 1, '#7a5230'], [2, 2, 1, 1, '#7a5230'], [11, 2, 1, 1, '#7a5230'], [2, 11, 1, 1, '#7a5230'], [11, 11, 1, 1, '#7a5230']])
 export const GIFTS: Readonly<Record<Power, WalkArt>> = {

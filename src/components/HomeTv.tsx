@@ -59,8 +59,8 @@ export function HomeTv() {
   // 电视开着的时候，站里的背景音乐让一让
   useEffect(() => {
     if (!on) return
-    yieldBgm(true)
-    return () => yieldBgm(false)
+    yieldBgm(true, 'tv')
+    return () => yieldBgm(false, 'tv')
   }, [on])
   useEffect(() => () => { window.clearTimeout(settle.current); window.clearTimeout(fade.current) }, [])
   // 页面还没接管时就已经裂掉的图，不会再触发 onError

@@ -190,14 +190,14 @@ body {
   transition: background-color 1400ms steps(8);
 }
 
-.home-sky:has(.home-stage[data-sky='douyu']) {
+.home-sky[data-sky='douyu'] {
   --moon: #eaf2ff;
   --moon-dim: #bfd0ec;
   --sky-wall: #1b4163;
   background-color: #12304b;
 }
 
-.home-sky:has(.home-stage[data-sky='home']) {
+.home-sky[data-sky='home'] {
   --moon: #ffe9b0;
   --moon-dim: #f2cc78;
   --sky-wall: #33408a;
@@ -487,7 +487,8 @@ body {
 }
 
 /* 每一站的招牌：字高 6 格，和像素画是同一把尺子。 */
-.walk__thing:has(> .walk__sign) {
+/* 首页这几段不用 :has()：元素多，人每走一步浏览器都要把整页的样式重算一遍 */
+.walk__thing {
   isolation: isolate;
 }
 
@@ -545,6 +546,13 @@ body {
   line-height: 1;
 }
 
+/* 手机上第二行名字正好落在年份那一行：有第二行的时候年份先让开 */
+@media (max-width: 639px) {
+  .home-play[data-rows] .walk__year {
+    visibility: hidden;
+  }
+}
+
 /* 走着的人画在滚动区外面这一层，路在脚下滚，人不跟着抖。往上不裁：跳得再高、头顶的话再长都完整露出来。 */
 .walk__cast,
 .walk__sky {
@@ -571,7 +579,7 @@ body {
 }
 
 /* 谁在说话、等着被点，谁就在最上面，不被她头顶的箭头挡住 */
-.walk__person:has(.walk__say, .walk__tap) {
+.walk__person[data-loud] {
   z-index: 3;
 }
 
@@ -647,7 +655,7 @@ body {
 }
 
 /* 牌子在的时候，头顶那个「这是你」的箭头先让开 */
-.walk__person--you:has(.walk__tap, .walk__rank) .walk__body::before {
+.walk__person--you[data-titled] .walk__body::before {
   display: none;
 }
 
@@ -674,6 +682,11 @@ body {
   line-height: 1;
   white-space: nowrap;
   color: rgb(var(--c-ink));
+}
+
+/* 几个人挨着站，名字上下错开（第几行由 HomeWalk 排） */
+.walk__name {
+  translate: 0 calc(var(--row, 0) * 1.35em);
 }
 
 .walk__name--ground {
@@ -706,6 +719,144 @@ body {
   animation: px-bob 0.8s steps(1) infinite;
 }
 
+/* 小人这一身：背上的、头上的都跟着他翻跟头、坐进罐子里 */
+.walk__figure {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.walk__figure > canvas {
+  position: relative;
+}
+
+/* 趴在她背上的艾瑞克：她往哪边走，他就往后靠一点 */
+.walk__pal {
+  position: absolute;
+}
+
+.walk__person[data-frame*=':right'] .walk__pal {
+  translate: calc(var(--u) * -2) 0;
+}
+
+.walk__person[data-frame*=':left'] .walk__pal {
+  translate: calc(var(--u) * 2) 0;
+}
+
+/* 头顶的字让到头盔、艾瑞克上面 */
+[data-top='helmet'] > :is(.walk__say, .walk__tap, .walk__rank) {
+  margin-bottom: calc(var(--u) * 6);
+}
+
+[data-top='pal'] > :is(.walk__say, .walk__tap, .walk__rank) {
+  margin-bottom: calc(var(--u) * 7);
+}
+
+[data-top='both'] > :is(.walk__say, .walk__tap, .walk__rank) {
+  margin-bottom: calc(var(--u) * 11);
+}
+
+/* 称号写在头上那个圆印的上面 */
+[data-top='helmet'] > .walk__rank {
+  margin-bottom: calc(var(--u) * 11);
+}
+
+/* 把游戏名掖在帽子上 */
+.walk__cap {
+  position: absolute;
+  top: calc(var(--u) * -4);
+  left: 0;
+}
+
+[data-top='cap'] > .walk__rank {
+  margin-bottom: calc(var(--u) * 5);
+}
+
+/* 戴上扎昆头盔，身后那几个圈：大圆环里的光一直转，头上、左右三个圆印一起暗下去再亮起来（照游戏里的九帧） */
+.walk__aura {
+  z-index: -1;
+}
+
+.walk__aura[data-diving] {
+  display: none;
+}
+
+.walk__aura-ring,
+.walk__aura-seal {
+  position: absolute;
+}
+
+.walk__aura-ring {
+  animation: aura-ring 0.3s steps(1) infinite;
+}
+
+.walk__aura-seal {
+  animation: aura-seal 0.9s steps(1) infinite;
+}
+
+@keyframes aura-ring {
+  0% { visibility: visible; }
+  33.33% { visibility: hidden; }
+}
+
+@keyframes aura-seal {
+  0% { opacity: 1; }
+  11.1% { opacity: 0.85; }
+  22.2% { opacity: 0.6; }
+  33.3% { opacity: 0.35; }
+  44.4% { opacity: 0.15; }
+  55.5% { opacity: 0.1; }
+  66.6% { opacity: 0.25; }
+  77.7% { opacity: 0.5; }
+  88.8% { opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* 上面那条把每样东西都变成「有过渡」：路一加宽，要等一拍才生效，接着设的滚动位置就被旧宽度截掉了 */
+  .walk,
+  .walk * {
+    transition-property: none !important;
+  }
+
+  .walk__aura-ring,
+  .walk__aura-seal {
+    animation: none;
+  }
+
+  .walk__aura-ring ~ .walk__aura-ring {
+    display: none;
+  }
+}
+
+/* 掉在地上的装备、架子上的武器，各写着名字 */
+.walk__loot {
+  position: absolute;
+  bottom: calc(var(--floor) + var(--u) * (var(--high) + 2));
+  transform: translateX(-50%);
+  font-family: theme('fontFamily.sign');
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: rgb(var(--c-ink));
+}
+
+@media (max-width: 639px) {
+  .walk__loot {
+    font-size: 0.75rem;
+  }
+}
+
+/* 朵朵和小涡的毛线球，平时收着 */
+.walk__yarn {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--floor) - var(--u));
+  z-index: 3;
+  visibility: hidden;
+}
+
 /* 头顶的称号 */
 .walk__rank {
   position: absolute;
@@ -718,15 +869,6 @@ body {
   white-space: nowrap;
   color: rgb(var(--facade-video));
   pointer-events: none;
-}
-
-/* 跟上来的家人：名字只在刚加入、被点到时亮一会儿，挤在一起时不会连成一串 */
-.walk__person--mate .walk__name {
-  opacity: 0;
-}
-
-.walk__person--mate[data-named] .walk__name {
-  opacity: 1;
 }
 
 /* 打扎昆：画布一格一像素放大；武器和头盔盖在小人身上，掉头时跟着翻过去 */
@@ -774,6 +916,7 @@ body {
 
 /* 小猫钓鱼那段水：路面换成水，水面上一道浪 */
 .walk__water {
+  overflow: hidden;
   position: absolute;
   bottom: 0;
   height: var(--floor);
@@ -846,23 +989,7 @@ body {
 
 .walk__water > span {
   position: absolute;
-  animation: walk-swim var(--slow) linear infinite;
-}
-
-/* 游过去，掉个头，再游回来 */
-@keyframes walk-swim {
-  0% {
-    transform: translateX(0) scaleX(var(--turn));
-  }
-  49.9% {
-    transform: translateX(calc(var(--u) * var(--way))) scaleX(var(--turn));
-  }
-  50% {
-    transform: translateX(calc(var(--u) * var(--way))) scaleX(calc(var(--turn) * -1));
-  }
-  100% {
-    transform: translateX(0) scaleX(calc(var(--turn) * -1));
-  }
+  will-change: transform;
 }
 
 /* 船跟着她走；船底泡在水里 */
@@ -874,20 +1001,16 @@ body {
   will-change: transform;
 }
 
-.walk__boat:not([data-tug]) > :last-child,
-.walk__boat[data-tug] > :first-child,
+.walk__boat:not([data-tug]) > svg:last-of-type,
+.walk__boat[data-tug] > svg:first-of-type,
 .walk__moga:not([data-up]) .walk__moga-body > :nth-child(2),
 .walk__moga[data-up] .walk__moga-body > :first-child {
   display: none;
 }
 
-/* 那条鱼慢半拍跟着，背鳍露在水面上 */
+/* Moga 自己来回逛，背鳍露在水面上 */
 .walk__moga {
   bottom: calc(var(--u) * -1);
-}
-
-.home-play[data-afloat] .walk__moga {
-  transition: transform 1.1s cubic-bezier(0.2, 0.6, 0.4, 1);
 }
 
 .walk__moga-body {
@@ -895,11 +1018,18 @@ body {
   display: block;
 }
 
+/* 蹿出水面那一下名字跟着它飞，水里的那个先收起来 */
+.walk__moga:not([data-up]) .walk__moga-body > svg ~ b,
+.walk__moga[data-up] ~ .walk__moga--tag {
+  display: none;
+}
+
 .walk__moga[data-way='left'] .walk__moga-body > svg {
   transform: scaleX(-1);
 }
 
-.walk__moga-body > b {
+.walk__moga-body > b,
+.walk__kept > b {
   position: absolute;
   bottom: calc(100% + var(--u) * 2);
   left: 50%;
@@ -909,11 +1039,23 @@ body {
   font-weight: 400;
   line-height: 1;
   color: rgb(var(--c-ink));
-  opacity: 0;
 }
 
-.walk__moga[data-up] .walk__moga-body > b {
-  opacity: 1;
+/* 水上的名字勾一圈边：底下是猫、是鱼、是船板都看得清 */
+.walk__moga b,
+.walk__kept b,
+.home-play[data-afloat] .walk__person--you .walk__name {
+  text-shadow: 2px 0 rgb(22 31 66), -2px 0 rgb(22 31 66), 0 2px rgb(22 31 66), 0 -2px rgb(22 31 66);
+}
+
+/* 钓上来的都留在船上 */
+.walk__kept {
+  position: absolute;
+  visibility: hidden;
+}
+
+.walk__kept[data-on] {
+  visibility: visible;
 }
 
 .walk__float {
@@ -937,7 +1079,7 @@ body {
   display: none;
 }
 
-.walk__person[data-potted] canvas {
+.walk__person[data-potted] .walk__figure {
   transform: translateY(calc(var(--u) * -7));
 }
 
@@ -962,14 +1104,270 @@ body {
 .walk__person[data-swing='0'] .walk__hammer > :nth-child(1),
 .walk__person[data-swing='1'] .walk__hammer > :nth-child(2),
 .walk__person[data-swing='2'] .walk__hammer > :nth-child(3),
-.walk__person[data-swing='3'] .walk__hammer > :nth-child(4) {
+.walk__person[data-swing='3'] .walk__hammer > :nth-child(4),
+.walk__person[data-swing='4'] .walk__hammer > :nth-child(5) {
   display: block;
+}
+
+/* 往下杵的那一张比别的高，多出来的在罐子底下 */
+.walk__hammer > :nth-child(5) {
+  margin-bottom: calc(var(--u) * -12);
 }
 
 [data-facing='left'] > .walk > .walk__cast .walk__hammer {
   left: auto;
   right: calc(50% - var(--u) * var(--grip));
   transform: scaleX(-1);
+}
+
+/* 她开着的车：盖住下半身，人从天窗里探出来 */
+.walk__car {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--floor) - var(--u));
+  z-index: 2;
+  visibility: hidden;
+  will-change: transform;
+}
+
+/* 坐在车里的人都在车身后面，露出上半身 */
+.home-play[data-driving] .walk__person--you {
+  z-index: 1;
+}
+
+/* 窄屏上车里坐得近，名字写小一点 */
+@media (max-width: 639px) {
+  .walk__person[data-riding] .walk__name {
+    font-size: 10px;
+  }
+}
+
+/* 《结石记》里那辆出租车：里外两层，人坐在中间。没开的时候是路上的一件东西 */
+.walk__cab {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--floor) - var(--u));
+  visibility: hidden;
+  will-change: transform;
+}
+
+.walk__cab--front {
+  z-index: 4;
+}
+
+.home-play[data-fare] .walk__cab {
+  visibility: visible;
+}
+
+.home-play[data-fare] [data-prop='taxi'] {
+  visibility: hidden;
+}
+
+.walk__cab[data-bump] {
+  translate: 0 calc(var(--u) * -1);
+}
+
+.walk__spokes {
+  position: absolute;
+  inset: 0;
+}
+
+.walk__cab:not([data-moving]) .walk__spokes .px-frame {
+  animation: none;
+}
+
+.walk__cab-pal {
+  position: absolute;
+  bottom: calc(var(--u) * 12);
+  left: calc(var(--u) * -4);
+}
+
+/* 坐在车里：头顶的话让到车顶上面去；抱着的艾瑞克挪到后备箱上 */
+.home-play[data-fare] .walk__cast .walk__say {
+  margin-bottom: calc(var(--u) * 10);
+}
+
+.home-play[data-fare] .walk__person--you .walk__pal,
+.home-play[data-fare] .walk__person--you .walk__rank,
+.home-play[data-fare] .walk__person--you .walk__tap {
+  display: none;
+}
+
+/* 疼得脸都白了；一听见「二百米」又有了血色，头顶冒两颗星（在车顶上面，不然让车身挡住） */
+.home-play[data-fare]:not([data-hope]) .walk__person[data-who='zhuangGrey'] canvas {
+  filter: saturate(0.4) brightness(0.94);
+}
+
+.home-play[data-hope] .walk__cast .walk__person[data-who='zhuangGrey'] .walk__figure::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--u) * -9);
+  left: calc(var(--u) * 1);
+  width: var(--u);
+  height: var(--u);
+  color: rgb(var(--facade-video));
+  background: currentColor;
+  box-shadow:
+    0 calc(var(--u) * -1) 0 currentColor,
+    0 var(--u) 0 currentColor,
+    calc(var(--u) * -1) 0 0 currentColor,
+    var(--u) 0 0 currentColor,
+    calc(var(--u) * 6) calc(var(--u) * 2) 0 currentColor;
+  animation: walk-hope 0.36s steps(1) infinite;
+}
+
+@keyframes walk-hope {
+  50% {
+    transform: translateY(calc(var(--u) * -1));
+  }
+}
+
+.home-play:is([data-fare], [data-listening]) .walk__person--you .walk__body::before {
+  display: none;
+}
+
+/* 车头上面弹出来的一格：后视镜里师傅的眉头、她手机上那段路。比车顶低，压不着说的话 */
+.walk__mirror,
+.walk__maps {
+  position: absolute;
+  bottom: calc(var(--u) * 20);
+  left: calc(var(--u) * 58);
+  display: none;
+}
+
+.home-play[data-inset='mirror'] .walk__mirror,
+.home-play[data-inset='phone'] .walk__maps {
+  display: block;
+  animation: walk-got 300ms steps(4);
+}
+
+.walk__mirror > svg + svg,
+.walk__maps > svg + svg {
+  position: absolute;
+  inset: 0;
+}
+
+.walk__mirror > svg {
+  visibility: hidden;
+}
+
+.home-play[data-knit='0'] .walk__mirror > [data-knit='0'],
+.home-play[data-knit='1'] .walk__mirror > [data-knit='1'],
+.home-play[data-knit='2'] .walk__mirror > [data-knit='2'],
+.home-play[data-knit='3'] .walk__mirror > [data-knit='3'] {
+  visibility: visible;
+}
+
+/* 他一转过来问，她就把手机背过去 */
+.walk__maps > svg:last-child {
+  animation: walk-turned 1500ms linear both;
+}
+
+@keyframes walk-turned {
+  0%,
+  96% {
+    opacity: 0;
+  }
+
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 车停在路上时占的地方；车身对着她那个位子摆，往后长 */
+.walk__bay {
+  display: block;
+}
+
+.walk__chassis {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: skewY(var(--tilt, 0deg)) scaleX(var(--turn, 1));
+}
+
+.walk__bay + .walk__chassis {
+  left: calc(var(--u) * 16);
+}
+
+.walk__chassis > svg {
+  position: absolute;
+  bottom: 0;
+  display: none;
+  transform-origin: 100% 100%;
+}
+
+:is([data-prop]:not([data-seats]), [data-seats='0']) > .walk__chassis > [data-size='0'],
+[data-seats='1'] > .walk__chassis > [data-size='1'],
+[data-seats='2'] > .walk__chassis > [data-size='2'],
+[data-seats='3'] > .walk__chassis > [data-size='3'],
+[data-seats='4'] > .walk__chassis > [data-size='4'] {
+  display: block;
+}
+
+.walk__car[data-bump] > .walk__chassis {
+  translate: 0 calc(var(--u) * -1);
+}
+
+/* 开快了，车尾拖几道风 */
+.walk__rush {
+  position: absolute;
+  bottom: calc(var(--u) * 6);
+  left: calc(var(--u) * (var(--tail, 16) * -1 - 16));
+  display: none;
+  width: calc(var(--u) * 12);
+  height: calc(var(--u) * 9);
+  background: linear-gradient(rgb(var(--c-ink)) 0 0) 100% 0 / 60% var(--u) no-repeat, linear-gradient(rgb(var(--c-ink)) 0 0) 0 50% / 80% var(--u) no-repeat, linear-gradient(rgb(var(--c-ink)) 0 0) 100% 100% / 45% var(--u) no-repeat;
+  animation: walk-rush 0.24s steps(1) infinite;
+}
+
+.walk__car[data-fast] .walk__rush {
+  display: block;
+}
+
+@keyframes walk-rush {
+  50% {
+    background-position: 0 0, 100% 50%, 30% 100%;
+  }
+}
+
+/* 她过来才亮的路灯 */
+.walk__wakes > svg + svg {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.walk__wakes[data-lit] > svg + svg {
+  visibility: visible;
+}
+
+/* 飘着的鱼丸，吃掉了往上一蹦就没了 */
+.walk__treat > svg {
+  animation: walk-treat 0.8s steps(1) infinite;
+  animation-delay: inherit;
+}
+
+.walk__treat[data-eaten] > svg {
+  animation: walk-eaten 0.28s steps(4) both;
+}
+
+@keyframes walk-treat {
+  50% {
+    transform: translateY(calc(var(--u) * -1));
+  }
+}
+
+@keyframes walk-eaten {
+  to {
+    transform: translateY(calc(var(--u) * -10));
+    visibility: hidden;
+  }
+}
+
+.walk__prop > svg {
+  transform-origin: 50% 100%;
 }
 
 /* 塔顶那面旗，有人爬上去才升 */
@@ -1084,15 +1482,15 @@ body {
   }
 }
 
-/* 路边碰得动的小东西 */
-.walk__prop > svg {
-  transform-origin: 50% 100%;
+/* 路边碰得动的小东西；她的车朝哪边停下就朝哪边 */
+.walk__prop[data-way='left'] > svg {
+  scale: -1 1;
 }
 
 /* 甘蔗啃完了才出现，让开她头顶的称号；再高手机上就出了那条路 */
 /* 救护车：她走过来就往前开，去下一家等着 */
 .walk__thing[data-drives] {
-  transition: transform 3.6s steps(90);
+  transition: transform 3.6s cubic-bezier(0.45, 0, 0.4, 1);
 }
 
 .walk__thing[data-drives][data-gone] {
@@ -1155,13 +1553,38 @@ body {
   clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 50%, 50% 100%, 0 100%);
 }
 
+/* 前面的牌子上有字要看：话往身后铺，尖还是对着她 */
+.walk__say[data-back] {
+  right: 0;
+  left: auto;
+}
+
+.walk__say[data-back]::after {
+  right: calc(var(--u) * 4);
+  left: auto;
+  scale: -1 1;
+}
+
+/* 手机上她身后只有一点地方：一行四个字 */
+@media (max-width: 639px) {
+  .walk__say[data-back] {
+    max-width: 5.6em;
+  }
+}
+
+/* 一个字一个字往外蹦。这里不能用 steps(1)：带延迟的动画放完时，浏览器算出来的进度常常是 0.9999…，
+   steps(1) 就停在第一帧上，第十六个字往后全都看不见。放到一半就已经是实的，差那一丁点也不要紧。 */
 .walk__say span {
-  animation: walk-type 1ms steps(1) both;
+  animation: walk-type 1ms linear both;
 }
 
 @keyframes walk-type {
-  from {
+  0% {
     opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
   }
 }
 
@@ -1426,9 +1849,11 @@ body {
     shape-outside: inset(calc(100% - var(--keys)) 0 0 0);
   }
 
+  /* 头像正好三行字高：第四行从头像底下起头，不会被头像和按键夹得只剩一两个字 */
   .walk-card[data-intro] > div:first-child {
     float: left;
-    margin: 0 1rem 0.5rem 0;
+    width: 4.75rem;
+    margin: 0 1rem 0 0;
   }
 
   .walk-card[data-intro] > [aria-live] {
@@ -1672,7 +2097,7 @@ body {
   line-height: 1;
   color: rgb(var(--c-ink));
   background: #17131f;
-  animation: walk-type 1ms steps(1) 200ms both;
+  animation: walk-type 1ms linear 200ms both;
 }
 
 .tv__plate b {
@@ -1934,7 +2359,14 @@ body {
 
 .walk-help__go {
   color: rgb(var(--facade-video));
-  animation: px-blink 1.1s steps(1) infinite;
+  animation: walk-help-blink 1.1s steps(1) infinite;
+}
+
+/* 暗一拍，不整个消失：不然那半拍只剩一个空框 */
+@keyframes walk-help-blink {
+  50% {
+    opacity: 0.45;
+  }
 }
 
 .walk-help__touch {
@@ -1960,9 +2392,33 @@ body {
   .walk-help {
     bottom: auto;
     top: 0.25rem;
+    left: 54%;
     gap: 0.625rem;
     padding: 0.625rem 1rem 0.75rem;
     font-size: 1.25rem;
+  }
+}
+
+/* 笔记本：名字和订阅之间只有三百多像素，键帽折成两行才放得下，两边都不压 */
+@media (min-width: 1280px) and (max-width: 1727px) {
+  .walk-help {
+    left: 49.5%;
+    gap: 0.75rem;
+    width: 19rem;
+    padding: 0.75rem 1rem 0.875rem;
+    font-size: 1.25rem;
+  }
+
+  .walk-help__keys {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
+  }
+
+  .walk-help__keys i:last-of-type {
+    flex-basis: 100%;
+    height: 0;
+    margin-top: -0.75rem;
   }
 }
 
@@ -1970,6 +2426,11 @@ body {
 @media (min-width: 1280px) and (max-height: 819px) {
   .walk-help {
     left: 43.5%;
+  }
+}
+
+@media (min-width: 1728px) and (max-height: 819px) {
+  .walk-help {
     padding: 0.75rem 1.125rem 0.875rem;
     font-size: 1.5rem;
   }
@@ -2077,12 +2538,12 @@ body {
   animation: none;
 }
 
-.home-stage:has(.trip[data-docked]) {
+.home-stage[data-docked] {
   overflow: visible;
 }
 
-.home-stage:has(.trip[data-docked]) .home-logo,
-.home-play:has(.trip[data-docked]) > :not(.trip) {
+.home-stage[data-docked] .home-logo,
+.home-stage[data-docked] .home-play > :not(.trip) {
   visibility: hidden;
 }
 
@@ -2098,7 +2559,7 @@ body {
 }
 
 @media (min-width: 1024px) {
-  .home-stage:has(.trip[data-docked]) > .home-content-container {
+  .home-stage[data-docked] > .home-content-container {
     visibility: hidden;
   }
 }
@@ -2168,7 +2629,7 @@ body {
   padding: 0.875rem 1.125rem;
   font-size: 1.125rem;
   line-height: 1.35;
-  animation: walk-type 1ms steps(1) 90ms both;
+  animation: walk-type 1ms linear 90ms both;
 }
 
 /* 老游戏的对话框：右下角一闪一闪的小三角，点一下就收 */
@@ -2510,6 +2971,7 @@ body {
     background: transparent;
     box-shadow: calc(var(--u) * 5) var(--u), calc(var(--u) * -5) var(--u), 0 calc(var(--u) * 6), calc(var(--u) * 4) calc(var(--u) * 5), calc(var(--u) * -4) calc(var(--u) * 5);
   }
+  99%,
   100% {
     visibility: hidden;
   }
@@ -2611,8 +3073,27 @@ body {
   z-index: 3;
 }
 
-.hill__person:has(.walk__say, .hill__heart) {
+.hill__person[data-loud] {
   z-index: 4;
+}
+
+/* 手上拿的东西：比人大一圈，不挡点人。写全两级，才压得过 .walk__figure > canvas 的 relative（压不过就会把人顶到天上去） */
+.walk__figure > .hill__hands {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.hill__duck {
+  bottom: calc(var(--u) * -5);
+}
+
+/* 点得动的摆设不接焦点，也就不圈框；用 Tab 能走到的两个按钮照常圈 */
+.trip:focus-visible,
+.hill button[tabindex='-1']:focus-visible {
+  outline: none;
+  box-shadow: none;
 }
 
 .hill__mouthful,
@@ -2714,7 +3195,7 @@ body {
 
 .hill__led {
   fill: var(--led);
-  animation: hill-led 1ms steps(1) both;
+  animation: hill-led 1ms linear both;
 }
 
 .hill__led--b {
@@ -2722,8 +3203,12 @@ body {
 }
 
 @keyframes hill-led {
-  from {
+  0% {
     opacity: 0.12;
+  }
+  50%,
+  100% {
+    opacity: 1;
   }
 }
 
@@ -2838,7 +3323,7 @@ body {
   }
 }
 
-@media (min-width: 1800px) and (min-height: 960px) {
+@media (min-width: 1800px) and (min-height: 1000px) {
   .home-stage {
     --u: 6px;
   }
@@ -2891,6 +3376,15 @@ body {
 
 /* 手机横过来：导航上已经有名字了，这里只留路和一条窄窄的对话框 */
 @media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  /* 横屏没有多余的高度给它占：浮在天上，下面的按键才露得全 */
+  .walk-help {
+    position: absolute;
+    top: 0.25rem;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
   .home-stage {
     --u: 2.5px;
   }

@@ -89,8 +89,15 @@ export function nextTrack(currentId: string): BgmTrack {
   return track
 }
 
-/** 页面里有别的声音要放（首页那台电视）：背景音乐先停着，等它说放完了再接上 */
+/** 页面里有别的声音要放（首页那台电视、扎昆的音乐）：背景音乐先停着，等都放完了再接上 */
 export const BGM_YIELD_EVENT = 'chronicle-66-bgm-yield'
-export function yieldBgm(on: boolean) {
-  window.dispatchEvent(new CustomEvent<boolean>(BGM_YIELD_EVENT, { detail: on }))
+const louder = new Set<string>()
+export function yieldBgm(on: boolean, who: string) {
+  if (on) louder.add(who)
+  else louder.delete(who)
+  window.dispatchEvent(new CustomEvent<boolean>(BGM_YIELD_EVENT, { detail: louder.size > 0 }))
 }
+/** 播放器比那边晚装好的话，听不见上面那一声，自己来看一眼 */
+export const bgmYielded = () => louder.size > 0
+/** 这会儿响的是打扎昆那段：录音机看着还是开着的，按它就是关它 */
+export const fightPlaying = () => louder.has('zakum')

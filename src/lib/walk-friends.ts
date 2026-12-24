@@ -8,32 +8,16 @@ const OUTLINE = '#fff6e6'
 const SKIN = '#ffdcc4'
 
 /** 照着一家人的小人换身衣服 */
-function person(who: SpriteName, x: number, y: number, colors: Readonly<Record<string, string>>): Rect[] {
+export function person(who: SpriteName, x: number, y: number, colors: Readonly<Record<string, string>>): Rect[] {
   return spriteCells(who, 'stand', OUTLINE).map(([cx, cy, color]) => [cx + x, cy + y, 1, 1, colors[color] ?? color])
 }
 const [RED, BLUE] = ['#d9403c', '#3a4a86']
 /** 右手举起来晃 */
-const wave = (x: number, y: number, sleeve: string): WalkArt['flicker'] => [
+export const wave = (x: number, y: number, sleeve: string): WalkArt['flicker'] => [
   [[x + 11, y + 6, 2, 5, sleeve], [x + 11, y + 4, 2, 2, SKIN]],
   [[x + 11, y + 7, 2, 4, sleeve], [x + 12, y + 5, 2, 2, SKIN], [x + 12, y + 7, 1, 1, sleeve]],
 ]
 const both = (...all: readonly WalkArt['flicker'][]): WalkArt['flicker'] => [all.flatMap((one) => one?.[0] ?? []), all.flatMap((one) => one?.[1] ?? [])]
-
-/** 《勇者斗恶龙：建造者》：先跳出起名字的框，再打上字；底下是抡着大木槌的她 */
-export const BUILDER: readonly WalkArt[] = [false, true].map((named) => ({
-  w: 38,
-  h: 36,
-  rects: [
-    [0, 0, 38, 13, OUTLINE], [1, 1, 36, 11, '#17142e'], [2, 2, 34, 9, '#17142e'],
-    // 土块、草块
-    [24, 30, 12, 6, '#8a5a33'], [24, 30, 12, 2, '#5fae7d'], [27, 33, 2, 1, '#6d4426'], [32, 34, 2, 1, '#6d4426'],
-    ...(named ? [[26, 24, 8, 6, '#a9713f'], [26, 24, 8, 1, '#c98d55'], [26, 27, 8, 1, '#7a5230']] as Rect[] : []),
-    ...person('nvliu', 4, 19, { '#ffc22e': '#5fae7d', '#fffdf5': '#8a5a33' }),
-  ],
-  flicker: named
-    ? [[[16, 22, 1, 10, '#a9713f'], [13, 18, 8, 5, '#c98d55'], [13, 18, 1, 5, '#7a5230'], [20, 18, 1, 5, '#7a5230']], [[17, 28, 7, 1, '#a9713f'], [23, 23, 5, 8, '#c98d55'], [23, 23, 5, 1, '#7a5230'], [23, 30, 5, 1, '#7a5230']]]
-    : [[[7, 9, 5, 1, OUTLINE]], []],
-}))
 
 /**
  * 2017.04.22《寻找霹雳侠》收官那期（BV1S5CYY9EMS）。口号是「女流负责答题，壮壮负责惩罚」（24:33），答对了给鱼丸，答错了给黑鱼丸，一颗弹一下皮筋：桌上摆着一盘黄皮筋，壮壮戴上护目镜挨弹，她自己也动手（1:40:20）。鱼丸是橙色的小球。
@@ -190,3 +174,67 @@ export const NASDAQ: readonly WalkArt[] = [
   { w: 58, h: 38, rects: [...TICKER, ...PODIUM] },
   { w: 58, h: 38, rects: [...TICKER, ...PODIUM], flicker: [CONFETTI(0), CONFETTI(1)] },
 ]
+
+/**
+ * 壮壮的外号：她起的叫「安神豆腐脑」，他自己改成了「渣」（BV1LPgy6yEMZ 1:07），一叫叫了十年。
+ * 一碗豆腐脑晃着晃着就散了，招牌跟着变，散了就不再复原。
+ */
+const STALL = (bowl: number, crumbs: boolean): Rect[] => [
+  [3, 9, 2, 20, '#7a5230'], [37, 9, 2, 20, '#7a5230'],
+  [1, 0, 40, 10, '#7a5230'], [2, 1, 38, 8, '#241d33'],
+  ...Array.from({ length: 7 }, (_, i): Rect => [i * 6, 10, 6, 3, i % 2 ? '#fff6e6' : '#5fae7d']),
+  [0, 26, 42, 2, '#c98d55'], [1, 28, 40, 11, '#7a5230'], [3, 30, 17, 7, '#6b4526'], [22, 30, 17, 7, '#6b4526'],
+  [14 + bowl, 21, 13, 2, '#8fb4ff'], [15 + bowl, 23, 11, 2, '#6f8fd8'], [17 + bowl, 25, 7, 1, '#6f8fd8'],
+  ...(crumbs
+    ? [[15, 20, 2, 1, OUTLINE], [18, 19, 2, 2, OUTLINE], [21, 20, 1, 1, OUTLINE], [23, 19, 2, 2, OUTLINE], [11, 25, 2, 1, OUTLINE], [27, 24, 1, 1, OUTLINE], [29, 25, 2, 1, OUTLINE], [25, 17, 1, 1, OUTLINE], [19, 16, 1, 1, OUTLINE]] as Rect[]
+    : [[16 + bowl, 18, 9, 3, OUTLINE], [17 + bowl, 17, 7, 1, '#ffffff'], [19 + bowl, 18, 3, 1, '#e0a92e']] as Rect[]),
+]
+export const TOFU: readonly WalkArt[] = [0, 1, -1, 1, 0].map((bowl, i, all) => ({ w: 42, h: 39, rects: STALL(bowl, i === all.length - 1) }))
+
+/**
+ * 2025.12 奶奶难得看一眼炮炮的直播，见他掐脸薅头发，急得给妈妈打电话（BV1LiBQBPEmY 0:35、1:15）。
+ * 左边奶奶守着电视，座机抓在手里；右边妈妈举着手机。`ring`：妈妈的手机在响；`talk`：谁在说。两个人长什么样没有照片能对，只画个普通的小人。
+ */
+const [GREY, GREY_DARK] = ['#cfd3de', '#a3a9bb']
+const EYES = (x: number, y: number, left: number, right: number): Rect[] => [[x + left, y + 5, 1, 1, '#241d33'], [x + right, y + 5, 1, 1, '#241d33']]
+const GRANNY = (x: number, y: number): Rect[] => [
+  // 盘起来的发髻
+  [x + 3, y - 3, 6, 1, OUTLINE], [x + 3, y - 2, 6, 3, OUTLINE], [x + 4, y - 2, 4, 3, GREY_DARK],
+  ...person('zhuang', x, y, { '#241d33': GREY, '#4fa3d8': '#8d6fb0', [BLUE]: '#5b4a78' }),
+  [x + 4, y, 4, 1, GREY_DARK], ...EYES(x, y, 3, 8),
+  // 老花镜、开衫的扣子
+  [x + 2, y + 6, 3, 1, '#6f7799'], [x + 7, y + 6, 3, 1, '#6f7799'], [x + 5, y + 5, 2, 1, '#6f7799'], [x + 6, y + 9, 1, 1, '#ffe3a3'], [x + 6, y + 11, 1, 1, '#ffe3a3'],
+]
+const MOM = (x: number, y: number): Rect[] => [...person('nvliu', x, y, { '#241d33': '#6b4330', '#ffc22e': '#3f8f78', '#fffdf5': '#57b894', [BLUE]: '#5a4a6e' }), ...EYES(x, y, 4, 7)]
+/** 电视里的炮炮：两只手抓着头发 */
+const SCREEN = (shake: number): Rect[] => [
+  [5 + shake, 13, 8, 3, '#241d33'], [6 + shake, 16, 6, 4, '#ffdcc4'], [7 + shake, 17, 1, 1, '#241d33'], [10 + shake, 17, 1, 1, '#241d33'], [8 + shake, 18, 2, 2, '#a8323c'],
+  [4 + shake, 12, 2, 3, '#ffdcc4'], [12 + shake, 12, 2, 3, '#ffdcc4'], [3 + shake, 15, 2, 6, '#d9403c'], [13 + shake, 15, 2, 6, '#d9403c'], [5 + shake, 20, 8, 3, '#d9403c'],
+]
+const CALL = ({ phone, ring = 0, talk }: { phone: boolean; ring?: -1 | 0 | 1; talk?: 'granny' | 'mom' }): WalkArt => {
+  const [g, m] = [23, 82]
+  return {
+    w: 98,
+    h: 34,
+    rects: [
+      // 电视柜和电视
+      [0, 27, 18, 7, '#7a5230'], [0, 27, 18, 1, '#a9713f'], [0, 9, 18, 17, '#241d33'], [1, 10, 16, 14, '#26326a'], [6, 26, 6, 1, '#241d33'],
+      ...GRANNY(g, 17), ...MOM(m, 17),
+      // 小桌、座机
+      [40, 20, 20, 2, '#c98d55'], [42, 22, 2, 12, '#7a5230'], [56, 22, 2, 12, '#7a5230'], [43, 14, 14, 6, '#d9403c'], [43, 18, 14, 2, '#a8323c'], [47, 15, 6, 4, '#fff6e6'], [49, 16, 2, 2, '#a8323c'],
+      ...(phone
+        ? [[g + 11, 19, 2, 6, '#f0504f'], [g + 10, 19, 1, 2, '#f0504f'], [g + 10, 23, 1, 2, '#f0504f'], [g + 11, 25, 1, 2, '#ffdcc4'], [36, 25, 1, 1, '#a8323c'], [38, 24, 1, 1, '#a8323c'], [40, 23, 1, 1, '#a8323c'], [42, 22, 1, 1, '#a8323c']] as Rect[]
+        : [[43, 12, 14, 2, '#f0504f'], [42, 12, 3, 3, '#f0504f'], [55, 12, 3, 3, '#f0504f']] as Rect[]),
+      // 妈妈的手机：响着举在面前，接起来贴着耳朵
+      ...(phone ? talk || !ring ? [[m - 1, 19, 2, 5, '#8fe3ff'], [m, 24, 1, 2, '#ffdcc4']] as Rect[] : [[m - 5 + ring, 22, 3, 5, '#8fe3ff'], [m - 2, 25, 3, 1, '#ffdcc4'], [m - 8, 20, 1, 3, '#ffe39a'], [m - 7, 18, 2, 1, '#ffe39a'], [m - 2, 18, 2, 1, '#ffe39a']] as Rect[] : []),
+      ...(talk === 'granny' ? [[g + 5, 24, 2, 1, '#a8323c']] as Rect[] : talk === 'mom' ? [[m + 5, 24, 2, 1, '#a8323c']] as Rect[] : []),
+    ],
+    flicker: [SCREEN(0), SCREEN(1)],
+  }
+}
+/** 她学奶奶、学妈妈打电话那两句，都是她自己的声音，BV1LiBQBPEmY 0:41、1:15 */
+export const CALL_VOICES = [{ src: '/audio/voice-granny.mp3', ms: 2540 }, { src: '/audio/voice-granny-mom.mp3', ms: 2560 }] as const
+export const GRANNY_CALL: readonly WalkArt[] = [CALL({ phone: false }), CALL({ phone: true, ring: -1 }), CALL({ phone: true, ring: 1 }), CALL({ phone: true, ring: -1 }), CALL({ phone: true, ring: 1 }), CALL({ phone: true, talk: 'granny' }), CALL({ phone: true, talk: 'mom' }), CALL({ phone: false })]
+
+/** 朵朵和小涡扔来扔去的毛线球 */
+export const YARN: WalkArt = { w: 6, h: 6, rects: [[1, 0, 4, 6, '#ff8fb0'], [0, 1, 6, 4, '#ff8fb0'], [1, 1, 2, 1, '#ffd0de'], [3, 2, 2, 1, '#d9607f'], [1, 3, 3, 1, '#d9607f'], [3, 4, 2, 1, '#ffd0de']] }

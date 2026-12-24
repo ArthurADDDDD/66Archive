@@ -248,34 +248,53 @@ export const ALTAR: WalkArt = {
 
 // ── 爆出来的头盔 ──────────────────────────────────────────
 
-/** 扎昆的头缩成一顶帽子：几根尖角、额头一块红、两只红眼睛 */
-export const HELMET: WalkArt = art([
-  '...W..WW..W...',
-  '..WLWWLMWWDW..',
-  '..WLMWLMWMDW..',
-  '.WLMMMRRMMMDW.',
-  'WLMMMMRRMMMMDW',
-  'WLLLLLMMMMMMDW',
-  'WLKTTKMMKTTKDW',
-  'WLMKKMMMMKKMDW',
-  '.WWDDDDDDDDWW.',
+/**
+ * 扎昆头盔（1002357），照着游戏里戴在头上的样子画：石头眉骨扣在额头上，中间一枚金纹，两只圆石眼，一排石牙底下露出戴的人的脸，
+ * 脑后立着一圈金环，两边是石手，手腕套着金箍。掉在地上的是装备图标的样子：嘴里黑洞洞的，合着下巴。
+ * 戴上以后身后那几个圈见 zakum-aura。
+ */
+const carved = (rows: readonly string[]): WalkArt => ({ w: rows[0].length, h: rows.length, rects: rows.flatMap((row, y) => [...row].flatMap((key, x) => (key === '.' ? [] : [[x, y, 1, 1, STONE[key]] as Rect]))) })
+const STONE: Record<string, string> = { g: '#ffe04a', G: '#f59c14', r: '#b8480c', W: '#dcc7a4', M: '#b48e6c', D: '#76502f', e: '#a98c80', E: '#2a1d1a', K: '#17110f' }
+export const HELMET: WalkArt = carved([
+  '.......gggggg.......',
+  '.....gggGGGGgg......',
+  '....ggGrrrrrGGg.....',
+  '....gGKWWWWWDrGg....',
+  '..K.KKWWWWMMMDKG.KK.',
+  '.KWKKWWWMggMMMMDKWMK',
+  'KWMKWWWMgGGgMMMMDKMK',
+  'KWKKWWMMMggMMMMMDWMK',
+  '.KWKWeeWMMMMWeeDDKMK',
+  '.KGKeEEeMMMMeEEeDGK.',
+  '..KKDeeDMMMMDeeDDGK.',
+  '...KKKWKWKKWKWKKKK..',
+  '...KWK........KMK...',
+  '...KWK........KMK...',
+  '....KWK......KMK....',
+  '.....KK......KK.....',
 ])
-export const HELMET_SMALL: WalkArt = art([
-  '..W.WW.W..',
-  '.WLWLMWDW.',
-  '.WLMRRMDW.',
-  'WLTKMMKTDW',
-  'WLMMMMMMDW',
-  '.WWDDDDWW.',
+export const HELMET_SMALL: WalkArt = carved([
+  '....gggggg....',
+  '...gGrrrrGg...',
+  '.KKWWWMMMDKK..',
+  'KWKWWgGMMMDKMK',
+  'KWKWWGgMMMDKMK',
+  '.KKeEWMMeEDKK.',
+  '..KKWKWWKWKGK.',
+  '..KW......MK..',
+  '...K......K...',
 ])
+/** 掉在地上、没人戴的时候 */
+const empty = (art: WalkArt, hole: readonly [x: number, y: number, w: number, h: number], jaw: readonly Rect[]): WalkArt => ({ ...art, rects: [[hole[0], hole[1], hole[2], hole[3], '#3b2415'], [hole[0], hole[1] + hole[3] - 2, hole[2], 2, '#5b3a20'], ...art.rects, ...jaw] })
+export const HELMET_DROP = empty(HELMET, [6, 11, 8, 4], [[5, 14, 4, 2, STONE.K], [11, 14, 4, 2, STONE.K], [6, 14, 2, 1, STONE.W], [12, 14, 2, 1, STONE.M]])
+export const HELMET_SMALL_DROP = empty(HELMET_SMALL, [4, 6, 6, 3], [[4, 8, 2, 1, STONE.W], [8, 8, 2, 1, STONE.M]])
 /** 扣上去时，帽子左上角相对小人（带描边的那张）左上角的位置 */
 export const HELMET_FIT: Record<'nvliu' | 'paopao' | 'zhuang' | 'duoduo', { x: number; y: number }> = {
-  nvliu: { x: 0, y: -4 },
-  paopao: { x: 0, y: -4 },
-  zhuang: { x: 0, y: -4 },
-  duoduo: { x: 0, y: -3 },
+  nvliu: { x: -3, y: -6 },
+  paopao: { x: -3, y: -6 },
+  zhuang: { x: -3, y: -6 },
+  duoduo: { x: -2, y: -4 },
 }
-
 // ── 武器 ──────────────────────────────────────────────────
 
 const BOW_ROWS: Grid = ['YYB...', 's.BB..', 's..BB.', 's...B.', 's...bB', 's....B', 's....R', 's....R', 's....B', 's...bB', 's...B.', 's..BB.', 's.BB..', 'YYB...']

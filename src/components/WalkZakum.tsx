@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
+import { useEffect, useImperativeHandle, useRef, type Ref, type CSSProperties } from 'react'
 import type { SpriteName } from '@/lib/pixel-art'
 import type { Rect, WalkArt } from '@/lib/walk-art'
 import { playWalkSound } from '@/lib/walk-sound'
-import { ALTAR, ARROW, BAG, BOOM, BOW, CLAW, COINS, flash, HEAL, HELMET, HELMET_FIT, HELMET_SMALL, PARTY, RACK, RACK_EMPTY, RUBBLE, STAR, ZAKUM_ARMS, ZAKUM_BODY } from '@/lib/zakum-art'
+import { ALTAR, ARROW, BAG, BOOM, BOW, CLAW, COINS, flash, HEAL, HELMET, HELMET_DROP, HELMET_FIT, HELMET_SMALL, HELMET_SMALL_DROP, PARTY, RACK, RACK_EMPTY, RUBBLE, STAR, ZAKUM_ARMS, ZAKUM_BODY } from '@/lib/zakum-art'
 import { DROPS, FIELD, type Wearer } from '@/lib/zakum-field'
 import { ARM_HP, BAR_HP, BARS, DROP_TIME, dropAt, fighting, newFight, stageOf, strike, tick, type Fight } from '@/lib/zakum-fight'
+import { auraSize, auraSpots, RINGS, SEALS } from '@/lib/zakum-aura'
 import { PixelArt } from './PixelArt'
 
 /**
@@ -110,7 +111,7 @@ function paint(ctx: CanvasRenderingContext2D, fight: Fight, worn: ReadonlySet<We
     DROPS.forEach(({ who }, i) => {
       if (worn.has(who)) return
       const { x, lift } = dropAt(fight, i)
-      const art = who === 'duoduo' ? HELMET_SMALL : HELMET
+      const art = who === 'duoduo' ? HELMET_SMALL_DROP : HELMET_DROP
       put(art, x, FIELD.ground - lift - art.h - (now - fight.since > DROP_TIME && !still && beat ? 1 : 0))
     })
     return
@@ -134,7 +135,7 @@ function paint(ctx: CanvasRenderingContext2D, fight: Fight, worn: ReadonlySet<We
 /** 这几样音效一串串来，隔太近的只响一次 */
 const QUIET_MS = 70
 
-export function WalkZakum({ ref, left, rack, armed, worn, name, onStrike, onDown, hands }: {
+export function WalkZakum({ ref, left, rack, armed, worn, name, loot, arms, onStrike, onDown, hands }: {
   ref: Ref<Zakum>
   /** 场子、武器架在路上第几格 */
   left: number
@@ -143,6 +144,9 @@ export function WalkZakum({ ref, left, rack, armed, worn, name, onStrike, onDown
   /** 戴上了的头盔；`null` 是还没打完 */
   worn: readonly Wearer[] | null
   name: string
+  /** 掉在地上的大头盔、小头盔叫什么；架子上挂着的叫什么 */
+  loot: readonly [string, string]
+  arms: readonly [string, string]
   /** 三个人的手这会儿在场子里的哪儿 */
   hands: () => readonly Hand[]
   onStrike: () => void
@@ -153,7 +157,9 @@ export function WalkZakum({ ref, left, rack, armed, worn, name, onStrike, onDown
   const live = useRef({ worn: new Set<Wearer>(), hands, onStrike, onDown })
   useEffect(() => { live.current = { worn: new Set(worn ?? []), hands, onStrike, onDown } }, [hands, onDown, onStrike, worn])
   const game = useRef<{ fight: Fight; engaged: boolean; holding: boolean; tapped: boolean; told: boolean } | null>(null)
-  const start = () => (game.current ??= { fight: newFight(), engaged: false, holding: false, tapped: false, told: false })
+  // 打完了再回到这一页：它是后来才取来的，听不到当时那声 reset，自己看头盔掉了没有
+  const beaten = useRef(worn !== null)
+  const start = () => (game.current ??= { fight: newFight(beaten.current), engaged: false, holding: false, tapped: false, told: beaten.current })
 
   useImperativeHandle(ref, () => ({
     engage: (on) => { start().engaged = on },
@@ -203,6 +209,8 @@ export function WalkZakum({ ref, left, rack, armed, worn, name, onStrike, onDown
     <>
       <PixelArt art={armed || worn ? RACK_EMPTY : RACK} className="walk__thing" style={{ left: `calc(var(--u) * ${rack})` }} />
       <canvas ref={canvasRef} aria-hidden width={FIELD.w} height={TALL} className="walk__arena" style={{ left: `calc(var(--u) * ${left})`, width: `calc(var(--u) * ${FIELD.w})`, height: `calc(var(--u) * ${TALL})` }} />
+      {!armed && !worn && arms.map((one, i) => <span key={one} aria-hidden className="walk__loot" style={{ left: `calc(var(--u) * ${rack + [9, 21][i]})`, '--high': RACK.h } as CSSProperties}>{one}</span>)}
+      {worn?.length === 0 && DROPS.map(({ who, x }) => { const [{ w, h }, words] = who === 'duoduo' ? [HELMET_SMALL, loot[1]] : [HELMET, loot[0]]; return <span key={who} aria-hidden className="walk__loot" style={{ left: `calc(var(--u) * ${left + x + w / 2})`, '--high': h } as CSSProperties}>{words}</span> })}
       {!worn && <span aria-hidden className="walk__name walk__name--boss" style={{ left: `calc(var(--u) * ${left + BAR.x - 2})` }}>{name}</span>}
     </>
   )
@@ -217,5 +225,18 @@ export function WalkGear({ who, armed, helmet }: { who: SpriteName; armed: boole
       {armed && weapon && <PixelArt art={weapon.art} className="walk__weapon" style={at(weapon)} />}
       {helmet && who in HELMET_FIT && <PixelArt art={who === 'duoduo' ? HELMET_SMALL : HELMET} className="walk__helmet" style={at(HELMET_FIT[who as Wearer])} />}
     </span>
+  )
+}
+
+/** 戴上扎昆头盔以后身后的圈：一个大圆环，头上、左右各一个圆印。放在所有人后面那一层，才不会盖住旁边的人 */
+export function WalkAura({ who }: { who: SpriteName }) {
+  const size = auraSize(who)
+  const spots = auraSpots(size)
+  const at = ({ x, y }: { x: number; y: number }) => ({ left: `calc(var(--u) * ${x})`, top: `calc(var(--u) * ${y})` })
+  return (
+    <>
+      {RINGS[size].map((art, i) => <PixelArt key={i} art={art} className="walk__aura-ring" style={{ ...at(spots.ring), animationDelay: `${-i * 0.1}s` }} />)}
+      {SEALS.map((art, i) => <PixelArt key={i} art={art} className="walk__aura-seal" style={at(spots.seals[i])} />)}
+    </>
   )
 }

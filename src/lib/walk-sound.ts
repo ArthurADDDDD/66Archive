@@ -6,7 +6,7 @@
 const OFF_KEY = '66archive:walk-sound-off:v1'
 export const WALK_SOUND_EVENT = '66archive:walk-sound'
 
-export type WalkSound = 'jump' | 'again' | 'land' | 'talk' | 'join' | 'clear' | 'coin' | 'ending' | 'drawer' | 'warp' | 'slime' | 'dress' | 'meow' | 'meowBack' | 'splash' | 'shoot' | 'hit' | 'meso' | 'crumble' | 'roar' | 'fall' | 'win'
+export type WalkSound = 'jump' | 'again' | 'land' | 'talk' | 'join' | 'clear' | 'coin' | 'ending' | 'drawer' | 'warp' | 'slime' | 'dress' | 'meow' | 'meowBack' | 'splash' | 'shoot' | 'hit' | 'meso' | 'crumble' | 'roar' | 'fall' | 'win' | 'honk'
 
 /** 每段是一串 [起始毫秒, 频率, 时长毫秒, 滑到的频率?] */
 type Note = readonly [at: number, hz: number, ms: number, to?: number]
@@ -15,6 +15,8 @@ const TUNES: Record<WalkSound, readonly Note[]> = {
   // 空中再跳一次，高一点、短一点
   again: [[0, 420, 120, 940]],
   land: [[0, 130, 50, 90]],
+  // 嘀嘀
+  honk: [[0, 440, 90], [0, 554, 90], [150, 440, 170], [150, 554, 170]],
   talk: [[0, 520, 34], [62, 470, 34], [124, 560, 34], [186, 500, 34]],
   join: [[0, 523, 80], [90, 659, 80], [180, 784, 80], [270, 1047, 170]],
   clear: [[0, 523, 90], [100, 523, 90], [200, 523, 90], [300, 698, 210], [520, 659, 90], [620, 698, 90], [720, 880, 300]],
@@ -62,7 +64,7 @@ export function setWalkSound(on: boolean) {
   } catch {
     // 记不住只影响这一次浏览
   }
-  if (!on) hushWalkVoice()
+  if (!on) { hushWalkVoice(); playBattle(false) }
   window.dispatchEvent(new Event(WALK_SOUND_EVENT))
 }
 
@@ -127,8 +129,9 @@ export async function playWalkVoice(file: string): Promise<void> {
       volume.gain.value = VOICE_VOLUME
       source.connect(volume).connect(audio.destination)
       speaking = source
+      swell()
       await new Promise<void>((resolve) => {
-        source.onended = () => { if (speaking === source) speaking = null; resolve() }
+        source.onended = () => { if (speaking === source) { speaking = null; swell() } resolve() }
         source.start()
       })
     } catch {
@@ -143,6 +146,59 @@ export function hushWalkVoice() {
   turn += 1
   speaking?.stop()
   speaking = null
+  swell()
+}
+
+/**
+ * 打扎昆的音乐。2026.12.20 那场（BV1QxUxzcEiy P1）人太多，游戏把音乐卡没了：35:04 她问「为什么我没有扎昆的音乐啊」，
+ * 35:28 炮炮「我给你唱吧，登登登登……」（是他，维护者认出来的），35:38 她说「我自己给自己放一个吧」。
+ * 这一段就是她放起来以后的直播原声，36:26～36:40，中间她还问了大家「能听到吗，声音小不小」。
+ * 先从头放一遍，没打完就在 `again` 那两小节里接着转；接缝都在拍子上。
+ */
+const BATTLE = { src: '/audio/voice-zakum-tune.mp3', again: [12.4049, 18.1635] } as const
+const [LOUD, BENEATH] = [0.55, 0.14]
+/** 站里的音乐淡出、这一段淡入，打完再换回来：两边差不多同时，听着是接过去的 */
+const CROSS = 1.2
+let wanted = false
+let band: { source: AudioBufferSourceNode; volume: GainNode } | null = null
+
+/** 有人说话的时候让一让 */
+function swell() {
+  if (band && context) band.volume.gain.setTargetAtTime(speaking ? BENEATH : LOUD, context.currentTime, 0.1)
+}
+
+export function warmBattle() {
+  loadWalkVoices([BATTLE.src])
+}
+
+export function playBattle(on: boolean) {
+  if (wanted === on) return
+  wanted = on
+  if (!on) {
+    if (band && context) {
+      band.volume.gain.cancelScheduledValues(context.currentTime)
+      band.volume.gain.setTargetAtTime(0, context.currentTime, CROSS / 4)
+      band.source.stop(context.currentTime + CROSS + 0.2)
+    }
+    band = null
+    return
+  }
+  warmBattle()
+  const audio = ready()
+  void voices.get(BATTLE.src)?.then((clip) => audio?.decodeAudioData(clip.slice(0))).then((buffer) => {
+    if (!wanted || band || !audio || !buffer) return
+    const source = audio.createBufferSource()
+    const volume = audio.createGain()
+    source.buffer = buffer
+    source.loop = true
+    source.loopStart = BATTLE.again[0]
+    source.loopEnd = BATTLE.again[1]
+    volume.gain.value = 0
+    source.connect(volume).connect(audio.destination)
+    source.start()
+    band = { source, volume }
+    volume.gain.setTargetAtTime(speaking ? BENEATH : LOUD, audio.currentTime, CROSS / 4)
+  }).catch(() => {})
 }
 
 export function playWalkSound(name: WalkSound) {

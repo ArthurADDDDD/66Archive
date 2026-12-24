@@ -46,6 +46,13 @@ export function release(leap: Leap): void {
   leap.pressed = false
 }
 
+/** 从站着的台子上往下跳一层；站在地上就没有下一层。返回下没下 */
+export function sink(leap: Leap): boolean {
+  if (leap.airborne || !leap.perch) return false
+  Object.assign(leap, { perch: null, airborne: true, vy: 0, jumps: 1, y: leap.perch.top - 0.01 })
+  return true
+}
+
 /** 走出了台子的边：开始往下掉，空中还能跳一次 */
 export function stepOff(leap: Leap, x: number): boolean {
   const { perch } = leap

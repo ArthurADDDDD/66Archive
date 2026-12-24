@@ -44,6 +44,8 @@ const flat = (name: string, x: number, w: number, high?: number) => {
 stops.forEach((stop, i) => flat(`站 ${stop.id}`, places[i] + road.HERO, road.artOf(stop).w))
 things.forEach((thing) => flat(`路边 ${thing.art} ${thing.x}`, thing.x, WALK_ART[thing.art].w))
 props.filter((prop) => !prop.lift).forEach((prop) => flat(`东西 ${prop.id}`, prop.x, prop.w))
+// 出租车开过去停下的地方
+road.withCab(props, true).filter((prop) => prop.id === 'taxi').forEach((prop) => flat('开过去的出租车', prop.x, prop.w, 0))
 PIECES.filter((piece) => !piece.lift).forEach((piece) => flat(`大件 ${piece.stop}`, at(piece.stop) + piece.spot, piece.art.w))
 ;[...FAMILY, ...ESCORTS, ...MEETS].forEach((one) => flat(`人 ${one.who}`, at(one.stop) + one.spot - 6, 12))
 // 这几样没算脚下的地有多高，只能放在路面上
@@ -59,7 +61,7 @@ assert.ok(lake && lake.to - lake.from > 100, '水面太短')
 for (const thing of [...things.map((one) => ({ x: one.x, w: WALK_ART[one.art].w })), ...props]) assert.ok(thing.x + thing.w <= lake.from || thing.x >= lake.to, `水里有东西：${thing.x}`)
 
 /* 从头走到尾，再走回来：一格一格地走，永远走得过去 */
-const ledges: Ledge[] = [...road.steadyLedges(stops, places, things, words), ...road.propLedges(props, {}, words), ...road.boxLedge(box)]
+const ledges: Ledge[] = [...road.steadyLedges(stops, places, things, words), ...road.propLedges(props, {}, words), ...road.propLedges(road.withCab(props, true).filter((prop) => prop.id === 'taxi'), {}, words), ...road.boxLedge(box)]
 const world: LeapWorld = { ground, ledges, blocks: [], bouncy: road.roadBouncy(stops, places) }
 const PACE = 42
 let falls = 0
