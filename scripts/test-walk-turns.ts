@@ -77,11 +77,33 @@ pass(BREATH)
 turns.take(line('按时', 300, { most: 500, late: () => { landed += 1 } }))
 pass(900 + BREATH)
 assert.equal(landed, 1)
+// 最要紧的插到最前面：正说着的掐掉，排着的收掉，都不算漏听；接着就站住说它，前一段晚到的收尾不会把她放开
+const dropped: string[] = []
+let tail = () => {}
+turns.take({ run: (done) => { said.push('电话'); tail = done }, drop: () => dropped.push('电话'), miss: () => dropped.push('漏了电话') })
+turns.take(line('排着', 300, { drop: () => dropped.push('排着'), miss: () => dropped.push('漏了排着') }))
+turns.first(line('要紧', 1000))
+assert.deepEqual([dropped.join(), said.at(-1), held], ['电话,排着', '要紧', true])
+tail()
+pass(500)
+assert.deepEqual([said.at(-1), held, turns.busy()], ['要紧', true, true])
+pass(500)
+assert.deepEqual([held, turns.busy()], [false, false])
+pass(BREATH)
+// 没人在说的时候，和普通排队一样；在半空就等落地
+air = true
+turns.first(line('空中', 300))
+assert.equal(said.at(-1), '要紧')
+air = false
+pass(60)
+assert.deepEqual([said.at(-1), held], ['空中', true])
+pass(300 + BREATH)
 // 离开这一页：再来的不接；回来又能说
 turns.close()
 turns.take(line('走了以后', 300, { miss: () => { missed += 1 } }))
+turns.first(line('走了以后', 300, { miss: () => { missed += 1 } }))
 turns.cut(() => { said.push('走了以后') })
-assert.deepEqual([said.at(-1), missed, held], ['按时', 3, false])
+assert.deepEqual([said.at(-1), missed, held], ['空中', 4, false])
 turns.open()
 turns.take(line('回来', 300))
 assert.equal(said.at(-1), '回来')

@@ -244,7 +244,7 @@ export const PROPS: readonly WalkProp[] = [
   { id: 'screen', stop: 'xinling-first', spot: 82, looks: [screen(false), screen(true)], greets: 1, stays: true, sound: 'drawer' },
   // 《创世小玩家》那半个月：起名字、两张床、悬空的木块、把游戏名掖在帽子上、旅馆做成了道具店、拆迁办主任（出处见 walk-builder）
   {
-    id: 'builder', stop: 'dq-builders', spot: 24, looks: BUILDER, stays: true, halts: true, sound: 'coin',
+    id: 'builder', stop: 'dq-builders', spot: 39, looks: BUILDER, stays: true, halts: true, sound: 'coin',
     plays: [[500, 'hit'], [2300, 'coin']],
     signs: [
       { text: 'home-walk-builder-66', x: 19, y: 3.5, color: '#fff6e6', look: 0 },

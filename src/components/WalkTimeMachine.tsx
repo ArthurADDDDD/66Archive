@@ -187,6 +187,10 @@ function Flight({ stops: dated, pal, helmets, swap, onCatch, onEnd, onLeave }: {
         onStop: setAt,
         onYear: (year) => { if (yearRef.current) yearRef.current.textContent = year },
         onReady: () => setReady(true),
+        card: () => {
+          const [box, view] = [cardRef.current?.getBoundingClientRect(), canvas.getBoundingClientRect()]
+          return box ? { x: box.left - view.left, y: box.top - view.top, width: box.width, height: box.height } : null
+        },
         onNear: (side) => { setNear(side); if (side) hinted.current = true; else if (hinted.current) setMet(true) },
         onCatch: (color) => { playWalkSound('slime'); setMet(true); onCatch(color) },
         onDress: () => playWalkSound('dress'),

@@ -305,6 +305,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const barredRef = useRef<(key: string) => void>(() => {})
   const joltRef = useRef<() => boolean>(() => false)
   const listenRef = useRef<(key: string) => void>(() => {})
+  const dropRef = useRef<(id: string) => void>(() => {})
   const dragRef = useRef<{ x: number; left: number; moved: boolean } | null>(null)
   const toldRef = useRef<Partial<Record<SpriteName, number>>>({})
   const sayingId = useRef(0)
@@ -477,23 +478,30 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   useEffect(() => { speakRef.current = speak }, [speak])
 
   /** 演一小段：从头开始，一幕一幕换到底；正演着就不重来 */
-  const playing = useRef(new Map<string, number>())
+  const playing = useRef(new Map<string, { timer: number; stop: () => void }>())
   /** 等着轮到它演的 */
   const waitingRef = useRef(new Set<string>())
-  const play = useCallback(({ id, plays = [], says, later }: (typeof PROPS)[number], done?: () => void) => {
+  const play = useCallback(({ id, plays = [], says, later, stays }: (typeof PROPS)[number], done?: () => void) => {
     if (playing.current.has(id)) { done?.(); return }
-    let [acted, speaking] = [false, 0]
+    let [acted, speaking, dropped] = [false, 0, false]
     const over = () => {
-      if (!acted || speaking) return
+      if (!acted || speaking || dropped) return
       if (later) turns.take({ free: true, run: (end) => speak(later, end) })
       done?.()
     }
     const say = (look: number) => { const lines = says?.[look]; if (lines) { speaking += 1; speak(lines, () => { speaking -= 1; over() }) } }
     const show = (look: number) => { looksRef.current = { ...looksRef.current, [id]: look }; setLooks(looksRef.current) }
+    /** 演到一半不演了：停在演完的样子 */
+    const stop = () => {
+      dropped = true
+      window.clearTimeout(playing.current.get(id)?.timer)
+      playing.current.delete(id)
+      if (stays) show(plays.length)
+    }
     const next = (i: number) => {
       const act = plays[i]
       if (!act) { playing.current.delete(id); acted = true; over(); return }
-      playing.current.set(id, window.setTimeout(() => {
+      playing.current.set(id, { stop, timer: window.setTimeout(() => {
         show(i + 1)
         if (act[1]) playWalkSound(act[1])
         if (act[2]) walkRef.current.hopOne(act[2])
@@ -503,13 +511,19 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         }
         say(i + 1)
         next(i + 1)
-      }, act[0]))
+      }, act[0]) })
     }
     show(0)
     say(0)
     next(0)
   }, [speak, turns])
-  useEffect(() => { const timers = playing.current; return () => { timers.forEach((timer) => window.clearTimeout(timer)); timers.clear() } }, [])
+  useEffect(() => { const timers = playing.current; return () => { timers.forEach(({ timer }) => window.clearTimeout(timer)); timers.clear() } }, [])
+  /** 这一段给更要紧的话让路：排着的、演到一半的都按看过算 */
+  const drop = useCallback((id: string) => {
+    waitingRef.current.delete(id)
+    heardRef.current.add(seenKey(id))
+    playing.current.get(id)?.stop()
+  }, [])
 
   /** 《寻找霹雳侠》那道题：答错了壮壮挨一下皮筋，姐弟俩拌两句嘴；答对了桌子后面的人一起挥手 */
   const answered = useCallback((letter: Answer) => {
@@ -539,7 +553,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       // 正演着、或者已经在排队了，再碰一下不多排一遍；轮到的时候重新看一眼，演完了的就不再说第二遍
       else if (!playing.current.has(id)) {
         waitingRef.current.add(id)
-        turns.take({ run: (end) => { waitingRef.current.delete(id); touchRef.current(id, end) }, miss: () => waitingRef.current.delete(id) })
+        turns.take({ run: (end) => { waitingRef.current.delete(id); touchRef.current(id, end) }, miss: () => waitingRef.current.delete(id), drop: () => drop(id) })
       }
       return
     }
@@ -564,7 +578,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     if (prop.party) setParty(true)
     const { rain: falls } = prop
     if (falls) setRain((now) => now ?? { kind: falls, id: performance.now() })
-  }, [answered, play, speak, turns])
+  }, [answered, drop, play, speak, turns])
   /** 跳着碰到的：说过的那一段不再从头演，想再看就点它 */
   const brush = useCallback((id: string) => {
     const prop = PROPS.find((one) => one.id === id)
@@ -626,7 +640,15 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       if (stops.find((stop) => stop.id === key)?.art === 'car') playWalkSound('clear')
     })
   }, [speak, stops])
-  useEffect(() => { listenRef.current = (key) => turns.take({ run: (done) => listen(key, undefined, done), miss: () => heardRef.current.delete(key) }) }, [listen, turns])
+  useEffect(() => {
+    dropRef.current = drop
+    listenRef.current = (key) => {
+      const turn = { run: (done: () => void) => listen(key, undefined, done), miss: () => heardRef.current.delete(key) }
+      // 开车一路冲到扎昆跟前，前面的话可能还没说完：都收掉，先把开打前这三句听完
+      if (key === ZAKUM_TUNE) turns.first(turn)
+      else turns.take(turn)
+    }
+  }, [drop, listen, turns])
   useEffect(() => () => { hushRef.current(); hushWalkVoice() }, [])
 
   /** 拉开抽屉，一家人跳进去 */
@@ -1125,20 +1147,20 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       }
     }
     /** 从原来站的地方跳进车里：落点是动的，所以只给「还差多远」 */
-    const vault = (node: HTMLElement | undefined, dx: number, dy: number) => {
+    const vault = (node: HTMLElement | undefined, dx: number, dy: number, up = 9) => {
       const body = node?.querySelector('.walk__body')
       if (still || !body) return
       animateOver(body, [
         { transform: `translate(${dx * unit}px, ${dy * unit}px)`, easing: 'cubic-bezier(0.2, 0.7, 0.5, 1)' },
-        { transform: `translate(${dx * 0.45 * unit}px, ${(Math.min(dy, 0) - 9) * unit}px)`, offset: 0.55, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
+        { transform: `translate(${dx * 0.45 * unit}px, ${(Math.min(dy, 0) - up) * unit}px)`, offset: 0.55, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
         { transform: 'translate(0, 0)' },
       ], { duration: 320 })
     }
-    /** 坐进有车顶的车：从车门那儿挪到座位上，不往上蹦，头不能从车顶穿出去 */
+    /** 坐进有车顶的车：从车门那儿挪到座位上，不往上蹦，头不能从车顶穿出去；往下也只沉一格，不然车一颠脚就从车底露出来 */
     const settleIn = (node: HTMLElement | undefined, dx: number, dy: number) => {
       const body = node?.querySelector('.walk__body')
       if (still || !body) return
-      animateOver(body, [{ transform: `translate(${dx * unit}px, ${dy * unit * 0.5}px)` }, { transform: 'translate(0, 0)' }], { duration: 260, easing: 'steps(4)' })
+      animateOver(body, [{ transform: `translate(${dx * unit}px, ${dy * unit * 0.2}px)` }, { transform: 'translate(0, 0)' }], { duration: 260, easing: 'steps(4)' })
     }
     /** 一个人上车：车往后长出一个位子，他跳进去 */
     const climb = (who: SpriteName) => {
@@ -1274,8 +1296,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         glide()
         place()
         pose()
-        vault(cast.get('nvliu'), 0, -TAXI.sit)
-        vault(rider, 0, -TAXI.sit)
+        // 车顶不高：蹦大了脑袋会从顶上穿出来
+        vault(cast.get('nvliu'), 0, -TAXI.sit, 1)
+        vault(rider, 0, -TAXI.sit, 1)
         playWalkSound('land')
       }
       const over = () => {
@@ -1610,9 +1633,10 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       }
       rides.place(x, (cells) => snap(screen(cells)), facing, unit)
       garageCar()
-      arm(!keepRef.current.helmets && x >= rackAt + 8 && x <= fieldAt + FIELD.to)
+      // 开打前那三句听完、音乐响了，才拿得到武器
+      arm(tuned && !keepRef.current.helmets && x >= rackAt + 8 && x <= fieldAt + FIELD.to)
       zakumRef.current?.engage(ready && x >= fieldAt + FIELD.from)
-      band(!keepRef.current.helmets && x <= fieldAt + FIELD.to + 12 && (tuned ? ready || x >= rackAt - 40 : ready && !(heard.has(ZAKUM_TUNE) && turnsRef.current?.busy())))
+      band(tuned && !keepRef.current.helmets && x <= fieldAt + FIELD.to + 12 && (ready || x >= rackAt - 40))
       replate(walking ? 260 : 60)
       pick(was, x)
       if (x > (places[last - 1] ?? 0)) tell.close(true)
@@ -1712,6 +1736,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           turnsRef.current?.take({
             run: (done) => { waitingRef.current.delete(prop.id); touchRef.current(prop.id, done) },
             miss: () => { waitingRef.current.delete(prop.id); greeted.delete(prop.id) },
+            drop: () => dropRef.current(prop.id),
           })
           continue
         }
@@ -1748,7 +1773,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       // 走到有原声的人跟前，他自己开口；说过的不再说，想听就点他
       for (const gate of gates) {
         // 大夫不管她怎么过来的都得开口：他不说，石头就抖不出来
-        const late = x > gate.x + 40 && !(gate.key === STONE_DOCTOR && keepRef.current.stone === 'in')
+        // 扎昆那三句也是：不听完拿不到武器（减少动态效果时一步就跨到它跟前，会越过说话的地方）
+        const late = x > gate.x + 40 && !(gate.key === STONE_DOCTOR && keepRef.current.stone === 'in') && !(gate.key === ZAKUM_TUNE && x <= fieldAt + FIELD.to)
         if (heard.has(gate.key) || x < gate.x - 4 || late || (gate.key === ZAKUM_TUNE && keepRef.current.helmets)) continue
         heard.add(gate.key)
         listenRef.current(gate.key)
@@ -2266,7 +2292,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       const name = stop.art
       const thing = scrollerRef.current?.querySelector<HTMLElement>(`[data-stop="${at}"] svg`)
       if (!STOP_ART[stop.id]) thing?.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06, 0.92)' }, { transform: 'scale(0.98, 1.04)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'steps(6)' })
-      if (stop.id === STONE_STOP && stone === 'in') { playWalkSound('land'); return }
+      // 石头掉出来过了，再跳就没有了
+      if (stop.id === STONE_STOP && (stone === 'in' || found.includes(name))) { playWalkSound('land'); return }
       pop(name)
     }
     const root = scrollerRef.current
@@ -2308,7 +2335,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       if (beside) { brush(beside.id); return }
       collect(x)
     }
-  }, [at, brush, flag, placed, places, pool, props, shaken, stone, stops, things, touch])
+  }, [at, brush, flag, found, placed, places, pool, props, shaken, stone, stops, things, touch])
 
   // 下一站的图先取回来，走到跟前就不会先黑一下
   useEffect(() => {

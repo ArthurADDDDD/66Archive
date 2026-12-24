@@ -1136,6 +1136,15 @@ body {
 }
 
 /* 钓上来的都留在船上 */
+/* 它在水里的名字：在人和船前面，压低到船板那一道，看得出说的是水里那条，不是船上那只猫 */
+.walk__moga--tag {
+  z-index: 4;
+}
+
+.walk__moga--tag > .walk__moga-body > b {
+  bottom: calc(100% - var(--u) * 3);
+}
+
 .walk__kept {
   position: absolute;
   visibility: hidden;
@@ -1533,6 +1542,11 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .walk__rain {
+    display: none;
+  }
+
+  /* 手机不翻过去：一直给他看红的那一面 */
+  .walk__maps > svg:last-child {
     display: none;
   }
 }
@@ -2755,8 +2769,8 @@ body {
 .trip__hint {
   position: absolute;
   bottom: 29%;
-  /* 靠史莱姆那一边，不压着屏幕里的画面 */
-  left: calc(50% + var(--side, 0) * 14%);
+  /* 靠史莱姆那一边，不压着屏幕里的画面，也让开中间抽屉里的人 */
+  left: calc(50% + var(--side, 0) * max(24%, 19rem));
   padding: 0.375rem 0.625rem;
   font-size: 1.125rem;
   line-height: 1;
@@ -2771,6 +2785,21 @@ body {
   .trip__hint {
     bottom: 67.6%;
     left: 50%;
+  }
+}
+
+/* 横过来的手机：中间是抽屉和人，右边是「摘掉头盔」，提示放在空着的左下角；年份也靠左上角，不和飞过来的牌子叠在一起 */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .trip__hint {
+    bottom: 5.75rem;
+    left: 7.75rem;
+    font-size: 1rem;
+  }
+
+  .trip__year {
+    right: auto;
+    left: 1.25rem;
+    font-size: 3rem;
   }
 }
 

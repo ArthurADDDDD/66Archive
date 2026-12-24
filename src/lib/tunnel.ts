@@ -179,7 +179,7 @@ export type Tunnel = {
   destroy: () => void
 }
 
-export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, pal, helmets: given, still, foot, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onReplay, onEnd }: {
+export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, pal, helmets: given, still, foot, card, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onReplay, onEnd }: {
   stops: readonly TripStop[]
   signs: Record<keyof typeof GATE_ART, string>
   /** 放完以后屏幕当中那个按钮上的字 */
@@ -193,8 +193,10 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, p
   onStop: (index: number | null) => void
   onYear: (year: string) => void
   onReady: () => void
-  /** 前面有没有史莱姆，在哪一边 */
+  /** 前面有没有点得到的小史莱姆（整只看得见、没被挡住），在哪一边 */
   onNear: (side: -1 | 0 | 1) => void
+  /** 画布上面盖着的那张对话框，这会儿在画布的哪儿；没有就是空的 */
+  card: () => { x: number; y: number; width: number; height: number } | null
   onCatch: (color: SlimeColor) => void
   onDress: (outfit: Outfit | null) => void
   onHop: () => void
@@ -449,13 +451,26 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, p
         // 被点了一下：压扁再弹回来
         const squash = thing.poke === undefined ? 0 : Math.max(0, 1 - (clock - thing.poke) / 0.35) * 0.3
         // 贴到眼前的先淡掉，松手停在这儿也不会糊住年份和画面
-        ctx.globalAlpha = thing.kind === 'memory' ? 1 : Math.max(0.12, Math.min(1, (d - 1) / 1.8))
+        ctx.globalAlpha = thing.kind === 'memory' ? 1 : Math.max(0.12, Math.min(1, (d - 1) / 1.8)) * veil(thing, box)
         ctx.drawImage(thing.art, box.x - (box.width * squash) / 2, box.y + box.height * squash, box.width * (1 + squash), box.height * (1 - squash))
         ctx.globalAlpha = 1
       } })
     }
     list.sort((a, b) => b.d - a.d).forEach((one) => one.paint())
     if (exitZ - pos > 1.1) drawRiders()
+  }
+  /** 竖着的手机上屏幕占满一排：站在它前面的大人物挡住多少，就淡多少 */
+  const veil = (thing: Thing, box: { x: number; y: number; width: number; height: number }) => {
+    if (w >= h || thing.kind !== 'cast') return 1
+    let most = 0
+    for (const one of screens) {
+      if (one.z <= thing.z || one.z - pos > 20) continue
+      const back = boxOf(one)
+      const across = Math.min(box.x + box.width, back.x + back.width) - Math.max(box.x, back.x)
+      const down = Math.min(box.y + box.height, back.y + back.height) - Math.max(box.y, back.y)
+      if (across > 0 && down > 0) most = Math.max(most, (across * down) / Math.min(box.width * box.height, back.width * back.height))
+    }
+    return 1 - 0.6 * Math.min(1, most * 1.5)
   }
   /** 被点到时的小把戏；返回 true 就是已经自己画完了 */
   const perform = (thing: Thing, since: number, box: { x: number; y: number; width: number; height: number }) => {
@@ -613,6 +628,22 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, p
     riding.forEach((_, i) => { if (SEATS[i % SEATS.length].front) rider(i) })
   }
 
+  type Box = { x: number; y: number; width: number; height: number }
+  const touches = (a: Box, b: Box) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y
+  /** 它整只都看得见：没飞出画面，前面没有别的东西、对话框、抽屉里的人挡着。`spare`：离边上还要宽裕几个像素 */
+  const visible = (thing: Thing, spare: number) => {
+    const { x, y, width, height } = boxOf(thing)
+    if (x < spare || y < spare || x + width > w - spare || y + height > h - foot - spare) return false
+    const own = { x: x - spare, y: y - spare, width: width + spare * 2, height: height + spare * 2 }
+    const at = drawer()
+    if (touches(own, { x: at.x - 6 * seat, y: at.y - 14 * seat, width: (DRAWER.w + 12) * seat, height: 44 * seat })) return false
+    const over = card()
+    if (over && touches(own, over)) return false
+    return !things.some((one) => one !== thing && one.caught === undefined && one.z - pos > (one.kind === 'outfit' ? TOUCH : 0.6) && one.z < thing.z && touches(own, boxOf(one)))
+  }
+  /** 隔几帧才看一次有没有史莱姆好点 */
+  let looked = 0
+
   /* ── 往外报告 ── */
   const report = () => {
     const near = nearest(pos)
@@ -624,9 +655,11 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, p
     const stop = !entering && Math.abs(pos - restOf(near)) < BESIDE ? near : null
     if (stop !== shownStop) { shownStop = stop; onStop(stop) }
     runScreens(stop)
-    const ahead = entering ? undefined : slimes.find((one) => one.caught === undefined && one.z - pos > 1 && one.z - pos < 8)
-    const slime = !ahead ? 0 : ahead.x < 0 ? -1 : 1
-    if (slime !== shownNear) { shownNear = slime; onNear(slime) }
+    if (still || (looked = (looked + 1) % 6) === 0) {
+      const ahead = entering ? undefined : slimes.find((one) => one.caught === undefined && one.z - pos > 1 && one.z - pos < 8 && visible(one, shownNear ? 0 : 6))
+      const slime = !ahead ? 0 : ahead.x < 0 ? -1 : 1
+      if (slime !== shownNear) { shownNear = slime; onNear(slime) }
+    }
     let outfit: Outfit | null = null
     for (const one of dressing) if (pos > one.z - TOUCH) outfit = one.outfit
     if (outfit !== dressed) { dressed = outfit; dressedAt = clock; if (!entering) onDress(outfit) }

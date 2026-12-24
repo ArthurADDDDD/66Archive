@@ -13,6 +13,8 @@ export type Turn = {
   most?: number
   /** 等过了头，不等了：把这一段收掉 */
   late?: () => void
+  /** 更要紧的话来了（见 `first`），这一段不说了：正说着的收住，还排着的就当说过了 */
+  drop?: () => void
 }
 type Stage = {
   /** 她在第几格 */
@@ -33,6 +35,8 @@ export const LONGEST = 16000
 
 export function createTurns(stage: Stage, clock: Clock = { set: (run, ms) => window.setTimeout(run, ms), clear: (id) => window.clearTimeout(id) }) {
   let queue: (Turn & { x: number })[] = []
+  /** 正在说的那一段 */
+  let on: Turn | null = null
   let busy = false
   let token = 0
   let timer = 0
@@ -42,12 +46,14 @@ export function createTurns(stage: Stage, clock: Clock = { set: (run, ms) => win
   const begin = (turn: Turn, held: boolean) => {
     const mine = ++token
     busy = true
+    on = turn
     clock.clear(timer)
     clock.clear(guard)
     stage.hold(held)
     const done = () => {
       if (mine !== token || !busy) return
       busy = false
+      on = null
       clock.clear(guard)
       stage.hold(false)
       timer = clock.set(next, BREATH)
@@ -64,12 +70,18 @@ export function createTurns(stage: Stage, clock: Clock = { set: (run, ms) => win
     if (Math.abs(stage.where() - turn.x) > TOO_FAR) { turn.miss?.(); next(); return }
     begin(turn, !turn.free)
   }
-  /** 都不说了 */
-  const clear = () => {
-    for (const turn of queue) turn.miss?.()
+  /** 手上的先放下：正说着的晚一步收尾也不算数了 */
+  const drain = () => {
+    const left = queue
     queue = []
     token += 1
     busy = false
+    on = null
+    return left
+  }
+  /** 都不说了 */
+  const clear = () => {
+    for (const turn of drain()) turn.miss?.()
     clock.clear(timer)
     clock.clear(guard)
     stage.hold(false)
@@ -77,6 +89,17 @@ export function createTurns(stage: Stage, clock: Clock = { set: (run, ms) => win
   return {
     /** 排队说 */
     take: (turn: Turn) => { if (shut) { turn.miss?.(); return } queue.push({ ...turn, x: stage.where() }); if (!busy) next() },
+    /** 这一段最要紧：正说着的掐掉，排着的全收掉，都按听过算；脚一落地就站住听它 */
+    first: (turn: Turn) => {
+      if (shut) { turn.miss?.(); return }
+      const now = on
+      const left = drain()
+      clock.clear(guard)
+      now?.drop?.()
+      for (const one of left) one.drop?.()
+      queue.push({ ...turn, x: stage.where() })
+      next()
+    },
     /** 马上说，盖掉正在说的（点人的时候） */
     cut: (run: Turn['run']) => { if (!shut) begin({ run }, false) },
     clear,
