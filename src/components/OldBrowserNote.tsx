@@ -1,4 +1,7 @@
+'use client'
+
 import { douyuRoomId, eraColors, palette, streamerName, themeColor } from '@/config/site'
+import { OLD_BROWSER_SCRIPT } from '@/lib/old-browser'
 import { SiteText } from './SiteText'
 
 /**
@@ -14,9 +17,12 @@ const IE_10_11 = `@media all and (-ms-high-contrast:none),(-ms-high-contrast:act
 /** IE 9 和更早连上面那种媒体查询都不认，只认条件注释；别的浏览器当它是普通注释 */
 const IE_9 = `<!--[if lte IE 9]><style>html,body{background:${themeColor}}${SHOW}${LOOK}</style><![endif]-->`
 
-export function OldBrowserMeta() {
+/** 放在 head 最前面。这个文件是客户端组件，只为一件事：不然这一大段会在每一页的载荷里再抄一遍 */
+export function OldBrowserHead() {
   return (
     <>
+      {/* 旧内核缺的东西在这里补上，要赶在框架代码跑起来之前；内容见 lib/old-browser.ts */}
+      <script dangerouslySetInnerHTML={{ __html: OLD_BROWSER_SCRIPT }} />
       <meta name="renderer" content="webkit" />
       <meta name="force-rendering" content="webkit" />
       <meta httpEquiv="X-UA-Compatible" content="IE=edge,chrome=1" />

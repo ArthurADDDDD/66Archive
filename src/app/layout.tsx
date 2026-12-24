@@ -10,13 +10,12 @@ import { BgmPlayer } from '@/components/BgmPlayer'
 import { LiveStatusIndicator } from '@/components/LiveStatusIndicator'
 import { LiveAlertHost } from '@/components/LiveAlertHost'
 import { UpdateNotice } from '@/components/UpdateNotice'
-import { OldBrowserMeta, OldBrowserNote } from '@/components/OldBrowserNote'
+import { OldBrowserHead, OldBrowserNote } from '@/components/OldBrowserNote'
 import { Sturdy } from '@/components/Sturdy'
 import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { RouteIntentPrefetch } from '@/components/RouteIntentPrefetch'
 import { fetchBakedNavShell } from '@/lib/baked-content'
 import { CONTENT_PATHS, EDITORIAL_ROUTES, NARRATIVE_ROUTES } from '@/lib/live-content'
-import { OLD_BROWSER_SCRIPT } from '@/lib/old-browser'
 import { siteOrigin, siteUrl } from '@/lib/site-url'
 import { CURRENT_HOME_OG_IMAGE, CURRENT_SITE_DESCRIPTION, SITE_DESCRIPTION, SITE_NAME } from '@/lib/page-metadata'
 import { IMAGE_PROXY_ORIGIN } from '@/lib/platforms'
@@ -159,9 +158,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="zh-CN" className={archivo.variable} suppressHydrationWarning>
       <head>
-        <OldBrowserMeta />
-        {/* 旧内核缺的东西在这里补上，要赶在框架代码跑起来之前；内容见 lib/old-browser.ts */}
-        <script dangerouslySetInnerHTML={{ __html: OLD_BROWSER_SCRIPT }} />
+        <OldBrowserHead />
         {/*
           全站的远程封面现在只有一个来源（见 lib/image-proxy-policy.ts），
           3,488 个导出页里有 3,158 个至少加载一张。但第一张图要等 DNS + TCP + TLS
