@@ -6,6 +6,7 @@ import { BOAT_W, BOATS, DECK, FLOAT, HOLD, MOGA } from '@/lib/walk-boat'
 import { CARS, seatOf } from '@/lib/walk-car'
 import { GRIP, HAMMERS, POT, POT_REST, POT_ROAD } from '@/lib/walk-pot'
 import { BROOK, groundOf, slopeArt, slopesOf, SOAKED, waterOf, WATER } from '@/lib/walk-terrain'
+import { animateOver } from '@/lib/old-browser'
 import { PixelArt } from './PixelArt'
 
 type Stops = readonly { id: string }[]
@@ -138,7 +139,7 @@ export function ridesOf(root: HTMLElement, stops: Stops, places: readonly number
   let running = 0
   let ticked = 0
   let high = 0
-  const dip = () => { if (!still) boat?.animate([{ translate: '0 0' }, { translate: `0 ${2 * size}px` }, { translate: '0 0' }], { duration: 380, easing: 'steps(4)' }) }
+  const dip = () => { if (!still && boat) animateOver(boat, [{ transform: 'none' }, { transform: `translateY(${2 * size}px)` }, { transform: 'none' }], { duration: 380, easing: 'steps(4)' }) }
   /** 鱼竿朝哪边：平时朝她脸对着的那边，前面快到岸了就换一边 */
   const facingWater = (x: number, way: number) => (water && way > 0 && x + REACH + 3 > water.to ? -1 : water && way < 0 && x - REACH - 3 < water.from ? 1 : way)
   /** 鱼各游各的，画到它们这会儿该在的地方 */
@@ -176,9 +177,9 @@ export function ridesOf(root: HTMLElement, stops: Stops, places: readonly number
     moga.dataset.up = ''
     moga.dataset.way = side < 0 ? 'left' : 'right'
     leaping = body.animate([
-      { translate: '0 0', rotate: `${-50 * side}deg`, easing: 'cubic-bezier(0.2, 0.7, 0.5, 1)' },
-      { translate: `${far * size * 0.5}px ${-54 * size}px`, rotate: '0deg', easing: 'cubic-bezier(0.5, 0, 0.8, 0.4)' },
-      { translate: `${far * size}px ${-15 * size}px`, rotate: '0deg' },
+      { transform: `translate(0, 0) rotate(${-50 * side}deg)`, easing: 'cubic-bezier(0.2, 0.7, 0.5, 1)' },
+      { transform: `translate(${far * size * 0.5}px, ${-54 * size}px) rotate(0deg)`, easing: 'cubic-bezier(0.5, 0, 0.8, 0.4)' },
+      { transform: `translate(${far * size}px, ${-15 * size}px) rotate(0deg)` },
     ], { duration: 1500, fill: 'forwards' })
   }
   /** 落到船上：水里那条不见了，船上多了一条 */

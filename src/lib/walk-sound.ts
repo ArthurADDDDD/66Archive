@@ -81,9 +81,20 @@ export function wakeWalkSound() {
   if (context && context.state !== 'running') ready()
 }
 
+/** 读者动过手没有。iOS 16.4 以前没有 `userActivation`，自己记：不然整个游戏在那些 iPhone 上一声不响 */
+let handled = false
+if (typeof window !== 'undefined' && !navigator.userActivation) {
+  const kinds = ['touchend', 'mousedown', 'keydown'] as const
+  const mark = () => { handled = true; for (const kind of kinds) window.removeEventListener(kind, mark, true) }
+  for (const kind of kinds) window.addEventListener(kind, mark, true)
+}
+
+/** 旧 iOS 的 `decodeAudioData` 只认回调，不给 Promise */
+const decode = (audio: AudioContext, clip: ArrayBuffer) => new Promise<AudioBuffer>((resolve, reject) => { audio.decodeAudioData(clip, resolve, reject)?.catch(reject) })
+
 /** 声音开着、读者也动过手，才给一个能用的上下文 */
 function ready(): AudioContext | null {
-  if (!walkSoundOn() || !navigator.userActivation?.hasBeenActive) return null
+  if (!walkSoundOn() || !(navigator.userActivation?.hasBeenActive ?? handled)) return null
   context ??= new AudioContext()
   if (context.state !== 'running') void context.resume()
   return context
@@ -121,7 +132,7 @@ export async function playWalkVoice(file: string): Promise<void> {
     hushWalkVoice()
     const mine = turn
     try {
-      const buffer = await audio.decodeAudioData((await clip).slice(0))
+      const buffer = await decode(audio, (await clip).slice(0))
       if (mine !== turn) return
       const source = audio.createBufferSource()
       source.buffer = buffer
@@ -185,7 +196,7 @@ export function playBattle(on: boolean) {
   }
   warmBattle()
   const audio = ready()
-  void voices.get(BATTLE.src)?.then((clip) => audio?.decodeAudioData(clip.slice(0))).then((buffer) => {
+  void voices.get(BATTLE.src)?.then((clip) => (audio ? decode(audio, clip.slice(0)) : null)).then((buffer) => {
     if (!wanted || band || !audio || !buffer) return
     const source = audio.createBufferSource()
     const volume = audio.createGain()

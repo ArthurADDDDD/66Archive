@@ -43,21 +43,21 @@
   --facade-turf: 74 91 150;
   --logo-shade: 45 59 110;
 
-  --game-1: #7fb2e5;
-  --game-2: #c6a0e8;
-  --game-3: #7fd6b8;
-  --game-4: #e8b96b;
-  --game-5: #e58f8f;
-  --game-6: #8fcbe8;
-  --game-7: #b9ce7f;
-  --game-8: #d89bc4;
+  --c-game-1: 127 178 229;
+  --c-game-2: 198 160 232;
+  --c-game-3: 127 214 184;
+  --c-game-4: 232 185 107;
+  --c-game-5: 229 143 143;
+  --c-game-6: 143 203 232;
+  --c-game-7: 185 206 127;
+  --c-game-8: 216 155 196;
 
-  --pf-youku: #6dbbff;
-  --pf-bilibili: #ff9dbb;
-  --pf-youtube: #ff8a82;
-  --pf-douyu: #ffac5e;
-  --pf-douyin: #5ff0ea;
-  --pf-acfun: #ff8b96;
+  --c-pf-youku: 109 187 255;
+  --c-pf-bilibili: 255 157 187;
+  --c-pf-youtube: 255 138 130;
+  --c-pf-douyu: 255 172 94;
+  --c-pf-douyin: 95 240 234;
+  --c-pf-acfun: 255 139 150;
 }
 
 /* 语义色的成品形式，给内联样式与 SVG 用（见 config/site.ts 的 eraTone）。 */
@@ -71,6 +71,20 @@
   --tone-idle: rgb(var(--c-idle));
   /* 年份未定：中性灰。给它一个时期色等于替它认领了一个时期。 */
   --era-unknown: rgb(var(--c-faint));
+  --game-1: rgb(var(--c-game-1));
+  --game-2: rgb(var(--c-game-2));
+  --game-3: rgb(var(--c-game-3));
+  --game-4: rgb(var(--c-game-4));
+  --game-5: rgb(var(--c-game-5));
+  --game-6: rgb(var(--c-game-6));
+  --game-7: rgb(var(--c-game-7));
+  --game-8: rgb(var(--c-game-8));
+  --pf-youku: rgb(var(--c-pf-youku));
+  --pf-bilibili: rgb(var(--c-pf-bilibili));
+  --pf-youtube: rgb(var(--c-pf-youtube));
+  --pf-douyu: rgb(var(--c-pf-douyu));
+  --pf-douyin: rgb(var(--c-pf-douyin));
+  --pf-acfun: rgb(var(--c-pf-acfun));
 }
 
 /* PC 端由站内彩色章节轴承担位置反馈；隐藏原生滚动条但保留全部滚动能力。 */
@@ -322,6 +336,12 @@ body {
   animation: px-blink 3.6s steps(1) infinite;
 }
 
+/* iPhone 微信把字调大时改的是 body 上的这一项：读的字照他的来，这个游戏里的字和像素画是同一把尺子，不跟着变 */
+.home-play {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 /* --floor：路面有多厚，名字和年份写在上面，离下面的对话框要留出空（HomeWalk 里的 FLOOR 是同一个数） */
 .walk {
   --floor: calc(var(--u) * 13);
@@ -381,11 +401,22 @@ body {
   }
 }
 
+/* 远景和路后面那片大周都比屏幕宽得多：收在一个会裁的盒子里，和能滚的那一层一样高 */
+.walk__back {
+  position: absolute;
+  top: calc(var(--u) * -60);
+  right: 0;
+  bottom: var(--floor);
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 /* 远处的房子和树，走得比路慢。 */
 .walk__far {
   position: absolute;
   left: 0;
-  bottom: var(--floor);
+  bottom: 0;
   color: rgb(var(--facade-wall));
   will-change: transform;
 }
@@ -394,7 +425,7 @@ body {
 .walk__lands {
   position: absolute;
   left: 0;
-  bottom: var(--floor);
+  bottom: 0;
   width: 0;
   height: 0;
   opacity: 0.62;
@@ -434,6 +465,7 @@ body {
   display: none;
 }
 
+.walk__scroller,
 .walk__scroller:focus-visible {
   outline: none;
   box-shadow: none;
@@ -676,7 +708,8 @@ body {
   position: absolute;
   top: calc(100% + var(--u) * (1 + var(--rise, 0)));
   left: 50%;
-  transform: translateX(-50%);
+  /* 几个人挨着站，名字上下错开（第几行由 HomeWalk 排） */
+  transform: translate(-50%, calc(var(--row, 0) * 1.35em));
   font-family: theme('fontFamily.sign');
   font-size: 12px;
   line-height: 1;
@@ -684,10 +717,6 @@ body {
   color: rgb(var(--c-ink));
 }
 
-/* 几个人挨着站，名字上下错开（第几行由 HomeWalk 排） */
-.walk__name {
-  translate: 0 calc(var(--row, 0) * 1.35em);
-}
 
 .walk__name--ground {
   top: auto;
@@ -738,11 +767,11 @@ body {
 }
 
 .walk__person[data-frame*=':right'] .walk__pal {
-  translate: calc(var(--u) * -2) 0;
+  transform: translateX(calc(var(--u) * -2));
 }
 
 .walk__person[data-frame*=':left'] .walk__pal {
-  translate: calc(var(--u) * 2) 0;
+  transform: translateX(calc(var(--u) * 2));
 }
 
 /* 头顶的字让到头盔、艾瑞克上面 */
@@ -882,7 +911,7 @@ body {
 .walk__name--boss {
   top: auto;
   bottom: calc(var(--u) * 1.5);
-  transform: translateX(-100%);
+  transform: translate(-100%, calc(var(--row, 0) * 1.35em));
 }
 
 .walk__gear {
@@ -897,8 +926,7 @@ body {
 }
 
 [data-facing='left'] > .walk > .walk__cast .walk__gear > .walk__weapon {
-  transform: scaleX(-1);
-  translate: calc(var(--u) * -14) 0;
+  transform: translateX(calc(var(--u) * -14)) scaleX(-1);
 }
 
 .walk__person[data-held] {
@@ -984,7 +1012,7 @@ body {
 
 /* 坐船的时候，名字让到船底下面 */
 .home-play[data-afloat] .walk__person--you .walk__name {
-  translate: 0 calc(var(--u) * 5);
+  transform: translate(-50%, calc(var(--u) * 5));
 }
 
 .walk__water > span {
@@ -1167,6 +1195,13 @@ body {
   translate: 0 calc(var(--u) * -1);
 }
 
+/* 旧内核没有单独的 translate，它的 transform 又被 HomeWalk 占着：颠一下就挪 bottom */
+@supports not (translate: 0) {
+  .walk__cab[data-bump] {
+    bottom: var(--floor);
+  }
+}
+
 .walk__spokes {
   position: absolute;
   inset: 0;
@@ -1307,7 +1342,7 @@ body {
 }
 
 .walk__car[data-bump] > .walk__chassis {
-  translate: 0 calc(var(--u) * -1);
+  transform: translateY(calc(var(--u) * -1)) skewY(var(--tilt, 0deg)) scaleX(var(--turn, 1));
 }
 
 /* 开快了，车尾拖几道风 */
@@ -1458,9 +1493,9 @@ body {
 }
 
 .walk__cast[data-power='big'] > .walk__person--you canvas {
-  scale: 1.6;
+  transform: scale(1.6);
   transform-origin: 50% 100%;
-  transition: scale 420ms steps(4);
+  transition: transform 420ms steps(4);
 }
 
 .walk__cast[data-power='big'] > .walk__person--you :is(.walk__say, .walk__tap, .walk__rank) {
@@ -1484,7 +1519,7 @@ body {
 
 /* 路边碰得动的小东西；她的车朝哪边停下就朝哪边 */
 .walk__prop[data-way='left'] > svg {
-  scale: -1 1;
+  transform: scaleX(-1);
 }
 
 /* 甘蔗啃完了才出现，让开她头顶的称号；再高手机上就出了那条路 */
@@ -1562,7 +1597,7 @@ body {
 .walk__say[data-back]::after {
   right: calc(var(--u) * 4);
   left: auto;
-  scale: -1 1;
+  transform: scaleX(-1);
 }
 
 /* 手机上她身后只有一点地方：一行四个字 */
@@ -1595,7 +1630,7 @@ body {
 
 @keyframes walk-box {
   50% {
-    translate: 0 var(--u);
+    transform: translateY(var(--u));
   }
 }
 
@@ -2736,6 +2771,19 @@ body {
     padding-inline: 0.5rem;
     font-size: 0.75rem;
     translate: none;
+  }
+}
+
+@supports not (translate: 0) {
+  @media (min-width: 640px) {
+    .trip > .trip__helmet {
+      transform: translateX(-50%);
+    }
+
+    .trip > .trip__helmet:active,
+    .trip > .trip__helmet[aria-pressed='true'] {
+      transform: translate(-50%, 4px);
+    }
   }
 }
 
@@ -4738,7 +4786,7 @@ button:not(:disabled):active,
    减弱动态：不动，只留静态的描边与方块。 */
 .mosaic-entry-ring {
   border-radius: inherit;
-  box-shadow: 0 0 0 1px color-mix(in srgb, theme('colors.live') 45%, transparent);
+  box-shadow: 0 0 0 1px rgb(var(--c-live) / 45%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -4765,13 +4813,13 @@ button:not(:disabled):active,
   0%,
   100% {
     box-shadow:
-      0 0 0 1px color-mix(in srgb, theme('colors.live') 22%, transparent),
-      0 0 0 0 color-mix(in srgb, theme('colors.live') 20%, transparent);
+      0 0 0 1px rgb(var(--c-live) / 22%),
+      0 0 0 0 rgb(var(--c-live) / 20%);
   }
   50% {
     box-shadow:
-      0 0 0 1px color-mix(in srgb, theme('colors.live') 55%, transparent),
-      0 0 0 5px color-mix(in srgb, theme('colors.live') 0%, transparent);
+      0 0 0 1px rgb(var(--c-live) / 55%),
+      0 0 0 5px rgb(var(--c-live) / 0%);
   }
 }
 
@@ -4786,4 +4834,85 @@ button:not(:disabled):active,
     opacity: 1;
     transform: scale(1);
   }
+}
+
+/* ── 旧内核兜底 ───────────────────────────────────────────
+   能照规则统一换的在 scripts/postcss-older-browsers.cjs，这里是要看着写的几处。 */
+
+/* 不认 `overflow: clip`（Chromium 90 / iOS 16 以前）：`overflow-x: clip` 整条作废，走着的人和远处的东西会把页面撑到几千像素宽，手机一打开就缩成一条。
+   页面本身不许横着滚；画人的那一层往上加高再裁，跳得再高、头顶的话再长也露得出来（里面的东西都是按底边摆的）。 */
+@supports not (overflow: clip) {
+  html {
+    overflow-x: hidden;
+  }
+
+  .walk__cast {
+    top: calc(var(--u) * -120);
+    overflow: hidden;
+  }
+}
+
+/* 不认 `:where()`（Chromium 88 以前）：窗框的那 4px 是画在外面的影子，要留出来 */
+@layer components {
+  @supports not (aspect-ratio: 1) {
+    .px-window,
+    .px-panel {
+      margin: 4px;
+    }
+  }
+}
+
+/* 不认 `aspect-ratio`（Chromium 88 / iOS 15 以前）：对话框里那张图写死高度，不然它按原图撑高，把字和按键往下挤 */
+@supports not (aspect-ratio: 1) {
+  .walk-card > div:first-child {
+    height: 5.25rem;
+  }
+
+  .walk-card[data-intro] > div:first-child {
+    height: 4.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .walk-card.walk-card > div:first-child {
+      height: 8.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .walk-card.walk-card > div:first-child {
+      height: 9.25rem;
+    }
+  }
+}
+
+/* 没有原生 <dialog>（iOS 15.4 以前），由 lib/old-browser.ts 补上：没打开的要藏好，打开的浮在最上面，后面压暗。
+   时光隧道自己就占满整个屏幕，只要浮上来。 */
+dialog:not([open]) {
+  display: none;
+}
+
+dialog[data-modal] {
+  display: block;
+  position: fixed;
+  z-index: 1000;
+}
+
+dialog.trophy[data-modal] {
+  display: grid;
+}
+
+dialog[data-modal]:not(.trip) {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  margin: 0;
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  animation: none;
+  box-shadow: 0 0 0 4px rgb(var(--c-ink)), 0 0 0 200vmax rgb(0 0 0 / 0.65);
+}
+
+[data-under-modal] {
+  z-index: 1000 !important;
 }

@@ -27,6 +27,7 @@ import { loadWalkProgress, saveWalkProgress, type WalkProgress } from '@/lib/wal
 import { yieldBgm } from '@/lib/bgm'
 import { type WalkSound, WALK_SOUND_EVENT, hushWalkVoice, loadWalkVoices, playBattle, playWalkSound, playWalkVoice, wakeWalkSound, walkSoundOn, warmBattle, warmWalkSound } from '@/lib/walk-sound'
 import { DROPS, FIELD, type Wearer } from '@/lib/zakum-field'
+import { animateOver } from '@/lib/old-browser'
 import { useSiteTexts } from './LiveContentProvider'
 import { WalkKey, WalkPad } from './WalkPad'
 import { PixelArt } from './PixelArt'
@@ -167,7 +168,7 @@ const keepIn = (node: HTMLElement | null) => {
     if (Math.abs(next - off) < 1 && !more) return
     off = next
     lift += more
-    node.style.translate = `${off}px ${-lift}px`
+    node.style.transform = `translate(${off}px, ${-lift}px)`
   }
   fit()
   const timer = window.setInterval(fit, 120)
@@ -539,7 +540,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     // 过了这一关就记着，下次回来不用再过
     if (prop.bars && gone(prop, looksRef.current)) heardRef.current.add(id)
     playWalkSound(prop.sound)
-    scrollerRef.current?.querySelector(`[data-prop="${id}"]`)?.animate([{ transform: 'none' }, { transform: 'scale(1.08, 0.9)' }, { transform: 'translateY(calc(var(--u) * -3)) scale(0.97, 1.04)' }, { transform: 'none' }], { duration: 300, easing: 'steps(5)', composite: 'add' })
+    const node = scrollerRef.current?.querySelector(`[data-prop="${id}"]`)
+    if (node) animateOver(node, [{ transform: 'none' }, { transform: 'scale(1.08, 0.9)' }, { transform: 'translateY(calc(var(--u) * -3)) scale(0.97, 1.04)' }, { transform: 'none' }], { duration: 300, easing: 'steps(5)' })
     const title = prop.ranks?.[look]
     if (title) setRank(title)
     const lines = look === before ? undefined : prop.says?.[look]
@@ -1096,17 +1098,19 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     }
     /** 从原来站的地方跳进车里：落点是动的，所以只给「还差多远」 */
     const vault = (node: HTMLElement | undefined, dx: number, dy: number) => {
-      if (still) return
-      node?.querySelector('.walk__body')?.animate([
+      const body = node?.querySelector('.walk__body')
+      if (still || !body) return
+      animateOver(body, [
         { transform: `translate(${dx * unit}px, ${dy * unit}px)`, easing: 'cubic-bezier(0.2, 0.7, 0.5, 1)' },
         { transform: `translate(${dx * 0.45 * unit}px, ${(Math.min(dy, 0) - 9) * unit}px)`, offset: 0.55, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
         { transform: 'translate(0, 0)' },
-      ], { duration: 320, composite: 'add' })
+      ], { duration: 320 })
     }
     /** 坐进有车顶的车：从车门那儿挪到座位上，不往上蹦，头不能从车顶穿出去 */
     const settleIn = (node: HTMLElement | undefined, dx: number, dy: number) => {
-      if (still) return
-      node?.querySelector('.walk__body')?.animate([{ transform: `translate(${dx * unit}px, ${dy * unit * 0.5}px)` }, { transform: 'translate(0, 0)' }], { duration: 260, easing: 'steps(4)', composite: 'add' })
+      const body = node?.querySelector('.walk__body')
+      if (still || !body) return
+      animateOver(body, [{ transform: `translate(${dx * unit}px, ${dy * unit * 0.5}px)` }, { transform: 'translate(0, 0)' }], { duration: 260, easing: 'steps(4)' })
     }
     /** 一个人上车：车往后长出一个位子，他跳进去 */
     const climb = (who: SpriteName) => {
@@ -1122,14 +1126,14 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       if (crew.length > seats) {
         const was = carWidth(seats)
         seats = crew.length
-        for (const car of [rolling, parked]) if (!still) car?.querySelector(`[data-size="${seats}"]`)?.animate([{ scale: `${was / carWidth(seats)} 1` }, { scale: '1.04 0.94', offset: 0.7 }, { scale: '1 1' }], { duration: 260, easing: 'steps(6)' })
+        for (const car of [rolling, parked]) if (!still) car?.querySelector(`[data-size="${seats}"]`)?.animate([{ transform: `scale(${was / carWidth(seats)}, 1)` }, { transform: 'scale(1.04, 0.94)', offset: 0.7 }, { transform: 'scale(1, 1)' }], { duration: 260, easing: 'steps(6)' })
         glide()
       }
       garageCar()
       vault(node, m - mate.m, mate.high - high)
       paint(who, who, `${facing}0`)
       playWalkSound('join')
-      window.setTimeout(() => { if (seated && !still) rolling?.animate([{ transform: 'none' }, { transform: `translateY(${unit}px)` }, { transform: 'none' }], { duration: 160, easing: 'steps(2)', composite: 'add' }) }, 300)
+      window.setTimeout(() => { if (seated && !still && rolling) animateOver(rolling, [{ transform: 'none' }, { transform: `translateY(${unit}px)` }, { transform: 'none' }], { duration: 160, easing: 'steps(2)' }) }, 300)
     }
     const call = (who: SpriteName) => { if (!crew.includes(who) && !called.has(who)) called.set(who, window.setTimeout(() => climb(who), still || walking ? 0 : 180 + called.size * 260)) }
     /** 都下来，走路的归走路 */
@@ -1446,10 +1450,12 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       if (events.some((event) => event.kind === 'land') && roof !== leap.perch) place()
       flying = leap.airborne ? requestAnimationFrame(fly) : 0
     }
+    /** 坐在车上的几个人 */
+    const bodies = () => ['nvliu' as SpriteName, ...crew].flatMap((who) => cast.get(who)?.querySelector('.walk__body') ?? [])
     /** 车落地：一车人都颠一下 */
     const thud = () => {
       playWalkSound('land')
-      if (!still) for (const who of ['nvliu' as SpriteName, ...crew]) cast.get(who)?.querySelector('.walk__body')?.animate([{ transform: 'none' }, { transform: `translateY(${-4 * unit}px)` }, { transform: 'none' }], { duration: 220, easing: 'steps(4)', composite: 'add' })
+      if (!still) for (const body of bodies()) animateOver(body, [{ transform: 'none' }, { transform: `translateY(${-4 * unit}px)` }, { transform: 'none' }], { duration: 220, easing: 'steps(4)' })
       garageCar()
     }
     const soar = () => {
@@ -1938,7 +1944,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         if (seated) {
           playWalkSound('honk')
           joltRef.current()
-          if (!still && !leap.airborne) for (const one of [rolling, ...['nvliu' as SpriteName, ...crew].map((who) => cast.get(who)?.querySelector('.walk__body'))]) one?.animate([{ transform: 'none' }, { transform: `translateY(${-3 * unit}px)` }, { transform: 'none' }], { duration: 200, easing: 'steps(4)', composite: 'add' })
+          if (!still && !leap.airborne) for (const one of [...(rolling ? [rolling] : []), ...bodies()]) animateOver(one, [{ transform: 'none' }, { transform: `translateY(${-3 * unit}px)` }, { transform: 'none' }], { duration: 200, easing: 'steps(4)' })
           return
         }
         setStarted(true)
@@ -1962,7 +1968,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       hopOne: hopWho,
       jolt: (who) => {
         if (still) return
-        for (const node of [cast.get(who), cast.get(`with:${who}`)]) node?.querySelector('canvas')?.animate([{ translate: '0 0' }, { translate: `${unit}px 0` }, { translate: `${-unit}px 0` }, { translate: '0 0' }], { duration: 200, iterations: 2, easing: 'steps(1)' })
+        for (const node of [cast.get(who), cast.get(`with:${who}`)]) node?.querySelector('canvas')?.animate([{ transform: 'none' }, { transform: `translateX(${unit}px)` }, { transform: `translateX(${-unit}px)` }, { transform: 'none' }], { duration: 200, iterations: 2, easing: 'steps(1)' })
       },
       dive: (done) => {
         stop()
@@ -1988,12 +1994,12 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           dives.push(flight)
           // 头盔带的那几个圈跟着人一起跳进去
           const aura = cast.get(`aura:${one.who}`)
-          if (aura) dives.push(aura.animate([
+          if (aura) dives.push(animateOver(aura, [
             { transform: 'translate(0, 0)', easing: 'cubic-bezier(0.2, 0.7, 0.5, 1)' },
             { transform: `translate(${dx * 0.6}px, ${-38 * unit}px)`, offset: 0.5, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
             { transform: `translate(${dx}px, ${-17 * unit}px) scale(0.6)`, offset: 0.85 },
             { transform: `translate(${dx}px, ${-9 * unit}px) scale(0)` },
-          ], { duration: 640, delay: 460 + i * 300, fill: 'forwards', composite: 'add' }))
+          ], { duration: 640, delay: 460 + i * 300, fill: 'forwards' }))
           window.setTimeout(() => {
             if (!dives.includes(flight)) return
             node.dataset.diving = ''
@@ -2200,7 +2206,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     }
     const root = scrollerRef.current
     // 叠在它自己的位置上晃：救护车是用 transform 开过来的，盖掉就会闪回原地
-    const wobble = (node: Element | null | undefined) => node?.animate([{ transform: 'none' }, { transform: 'scale(1.05, 0.93)' }, { transform: 'scale(0.98, 1.03)' }, { transform: 'none' }], { duration: 280, easing: 'steps(5)', composite: 'add' })
+    const wobble = (node: Element | null | undefined) => { if (node) animateOver(node, [{ transform: 'none' }, { transform: 'scale(1.05, 0.93)' }, { transform: 'scale(0.98, 1.03)' }, { transform: 'none' }], { duration: 280, easing: 'steps(5)' }) }
     // 跳得上去的每个顶都有点反应；再高处的，见 walk-secrets
     perchedRef.current = ({ id, top }) => {
       const x = walkRef.current.where()
@@ -2498,10 +2504,12 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         </div>
       )}
       <div className="walk">
-        <svg ref={farRef} aria-hidden shapeRendering="crispEdges" className="walk__far" viewBox={`0 0 ${farWidth} 60`} style={{ width: `calc(var(--u) * ${farWidth})`, height: 'calc(var(--u) * 60)' }}>
-          <path d={far} fill="currentColor" />
-        </svg>
-        <div ref={landRef} aria-hidden className="walk__lands">{started && <WalkLand />}</div>
+        <div aria-hidden className="walk__back">
+          <svg ref={farRef} shapeRendering="crispEdges" className="walk__far" viewBox={`0 0 ${farWidth} 60`} style={{ width: `calc(var(--u) * ${farWidth})`, height: 'calc(var(--u) * 60)' }}>
+            <path d={far} fill="currentColor" />
+          </svg>
+          <div ref={landRef} className="walk__lands">{started && <WalkLand />}</div>
+        </div>
         <div aria-hidden className="walk__sky">
           {(complete || party) && Array.from({ length: 9 }, (_, i) => <i key={i} className="walk__firework" style={{ left: `${8 + ((i * 37) % 86)}%`, top: `${6 + ((i * 23) % 40)}%`, animationDelay: `${(i * 0.37) % 1.8}s`, color: findColor('yrpbgo'[i % 6]) }} />)}
         </div>

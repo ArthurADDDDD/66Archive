@@ -9,6 +9,7 @@ import { useSiteCopy, useSiteText } from './LiveContentProvider'
 import { PixelArt } from './PixelArt'
 import { PresenceIndicator } from './PresenceIndicator'
 import { RotatingAvatar } from './RotatingAvatar'
+import { Sturdy } from './Sturdy'
 
 /**
  * 就地订阅表单照常服务端渲染（首屏 HTML 里就有，不跳），但 JS 单独成块：
@@ -35,6 +36,20 @@ export function HomeHero({ historyYears, stops, trip }: { historyYears: number; 
     line.replace('{archiveYears}', historyYears.toString()).replace(/^十六年/, `${historyYears}年`),
   )
 
+  const intro = (
+    <>
+      {copy.hero.eyebrow && <p className="text-control text-muted">{copy.hero.eyebrow}</p>}
+      <p className="text-body text-ink max-sm:text-[1rem] max-sm:leading-[1.65] sm:[text-wrap:wrap]">
+        {heroBody.map((line, index) => (
+          <span key={index}>
+            {line}
+            {index < copy.hero.body.length - 1 && <br className="hidden sm:block" />}
+          </span>
+        ))}
+      </p>
+    </>
+  )
+
   return (
     <section id="home-top" className="home-stage w-full scroll-mt-4">
       <div aria-hidden className="home-stars">
@@ -55,25 +70,10 @@ export function HomeHero({ historyYears, stops, trip }: { historyYears: number; 
         </div>
       </div>
 
-      <HomeWalk
-        stops={stops}
-        trip={trip}
-        endLabel={copy.hero.status}
-        portrait={<RotatingAvatar />}
-        intro={
-          <>
-            {copy.hero.eyebrow && <p className="text-control text-muted">{copy.hero.eyebrow}</p>}
-            <p className="text-body text-ink max-sm:text-[1rem] max-sm:leading-[1.65] sm:[text-wrap:wrap]">
-              {heroBody.map((line, index) => (
-                <span key={index}>
-                  {line}
-                  {index < copy.hero.body.length - 1 && <br className="hidden sm:block" />}
-                </span>
-              ))}
-            </p>
-          </>
-        }
-      />
+      {/* 小游戏在哪个内核上跑不起来，就只留这段介绍，下面的页面照常 */}
+      <Sturdy fallback={<div className="home-content-container px-page pb-10 pt-6">{intro}</div>}>
+        <HomeWalk stops={stops} trip={trip} endLabel={copy.hero.status} portrait={<RotatingAvatar />} intro={intro} />
+      </Sturdy>
     </section>
   )
 }

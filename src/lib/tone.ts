@@ -30,7 +30,20 @@ export function tone(color: string): string {
   return KNOWN[color.toUpperCase()] ?? color
 }
 
-/** 半透明的同色：`tint(color, 12)` = 12% 不透明度。hex 与 CSS 变量都能用。 */
+/** 成品色变量背后那个三元组变量叫什么（globals.css 里 `--era-video: rgb(var(--c-video))` 这样一对一对的） */
+const TRIPLET: Record<string, string> = { 'era-unknown': 'faint' }
+const triplet = (name: string) => `--c-${TRIPLET[name] ?? name.replace(/^(era|tone)-/, '')}`
+
+/**
+ * 半透明的同色：`tint(color, 12)` = 12% 不透明度。hex 与 CSS 变量都能用。
+ * 不用 `color-mix()`：Chromium 111、iOS 16.2 才认得，微信和 360 里还有不少更旧的，整条颜色会没掉。
+ */
 export function tint(color: string, percent: number): string {
+  const hex = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(color)
+  if (hex) return `rgb(${hex.slice(1).map((part) => parseInt(part, 16)).join(' ')} / ${percent}%)`
+  const named = /^var\(--((?:era|tone|game|pf)-[\w-]+)\)$/.exec(color)
+  if (named) return `rgb(var(${triplet(named[1])}) / ${percent}%)`
+  const spaced = /^rgb\(([^/]+)\)$/.exec(color)
+  if (spaced) return `rgb(${spaced[1]} / ${percent}%)`
   return `color-mix(in srgb, ${color} ${percent}%, transparent)`
 }

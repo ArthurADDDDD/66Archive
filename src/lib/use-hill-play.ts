@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { MUNCH, OFFER, PAT, SOLO, WAND, type Beat } from './hill-acts'
+import { hasTranslate } from './old-browser'
 import { drawSprite, type SpriteFrame, type SpriteName } from './pixel-art'
 import type { Rect } from './walk-art'
 import { playWalkSound } from './walk-sound'
@@ -35,7 +36,8 @@ const PACE: Partial<Record<SpriteName, number>> = { xiaowo: 46, duoduo: 20 }
 export const HANDS = { left: 20, top: 14, w: 54, h: 34 } as const
 
 const quiet = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-const shift = (x: number, y: number) => `calc(var(--u) * ${x}) calc(var(--u) * ${y})`
+/** 走开几格。人还会自己蹦，那是 transform，所以走用单独的 translate；旧内核没有，换成外边距（这些东西都按左边、底边摆） */
+const shift = (x: number, y: number) => (hasTranslate() ? { translate: `calc(var(--u) * ${x}) calc(var(--u) * ${y})` } : { marginLeft: `calc(var(--u) * ${x})`, marginBottom: `calc(var(--u) * ${-y})` })
 
 export function useHillPlay(outline: string) {
   const root = useRef<HTMLDivElement>(null)
@@ -83,8 +85,8 @@ export function useHillPlay(outline: string) {
       const far = Math.abs(x - fromX)
       const ms = quiet() ? 0 : Math.round((far / (PACE[who] ?? 26)) * 1000)
       for (const node of nodes(who)) {
-        node.style.translate = shift(x, y)
-        if (ms) node.animate([{ translate: shift(fromX, fromY), easing: `steps(${Math.max(1, far)})` }, { translate: shift(x, y) }], { duration: ms })
+        Object.assign(node.style, shift(x, y))
+        if (ms) node.animate([{ ...shift(fromX, fromY), easing: `steps(${Math.max(1, far)})` }, shift(x, y)], { duration: ms })
       }
       const way = x > fromX ? 'right' : 'left'
       for (let at = 0; at < ms; at += 110) after(at, () => pose(who, `${way}${(at / 110) % 2 ? 1 : 2}` as SpriteFrame))

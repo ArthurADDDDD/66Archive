@@ -10,10 +10,13 @@ import { BgmPlayer } from '@/components/BgmPlayer'
 import { LiveStatusIndicator } from '@/components/LiveStatusIndicator'
 import { LiveAlertHost } from '@/components/LiveAlertHost'
 import { UpdateNotice } from '@/components/UpdateNotice'
+import { OldBrowserMeta, OldBrowserNote } from '@/components/OldBrowserNote'
+import { Sturdy } from '@/components/Sturdy'
 import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { RouteIntentPrefetch } from '@/components/RouteIntentPrefetch'
 import { fetchBakedNavShell } from '@/lib/baked-content'
 import { CONTENT_PATHS, EDITORIAL_ROUTES, NARRATIVE_ROUTES } from '@/lib/live-content'
+import { OLD_BROWSER_SCRIPT } from '@/lib/old-browser'
 import { siteOrigin, siteUrl } from '@/lib/site-url'
 import { CURRENT_HOME_OG_IMAGE, CURRENT_SITE_DESCRIPTION, SITE_DESCRIPTION, SITE_NAME } from '@/lib/page-metadata'
 import { IMAGE_PROXY_ORIGIN } from '@/lib/platforms'
@@ -156,6 +159,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="zh-CN" className={archivo.variable} suppressHydrationWarning>
       <head>
+        <OldBrowserMeta />
+        {/* 旧内核缺的东西在这里补上，要赶在框架代码跑起来之前；内容见 lib/old-browser.ts */}
+        <script dangerouslySetInnerHTML={{ __html: OLD_BROWSER_SCRIPT }} />
         {/*
           全站的远程封面现在只有一个来源（见 lib/image-proxy-policy.ts），
           3,488 个导出页里有 3,158 个至少加载一张。但第一张图要等 DNS + TCP + TLS
@@ -181,19 +187,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* 有了 manifest，Android Chrome 可能自动弹出「安装应用」横幅。本站不推销安装：拦下自动提示，浏览器菜单里的手动安装不受影响。 */}
         <script dangerouslySetInnerHTML={{ __html: "addEventListener('beforeinstallprompt',function(e){e.preventDefault()})" }} />
         <LiveContentProvider initial={baked}>
+          <OldBrowserNote />
           <LiveDocumentMeta bakedSiteName={SITE_NAME} />
-          <SiteAnalytics />
+          <Sturdy><SiteAnalytics /></Sturdy>
           {/* 站内链接一律 prefetch={false}，由它按鼠标 / 焦点 / 触摸的指向补回预热。 */}
           <RouteIntentPrefetch />
           {children}
           {/* 直播状态属于全站浮层；挂在 layout 上，站内换页时保持显示与轮询。 */}
-          <LiveStatusIndicator />
+          <Sturdy><LiveStatusIndicator /></Sturdy>
           {/* 开播提醒订阅弹窗的唯一挂载点：平时只是个事件监听，被页脚 / 直播面板唤起时才加载弹窗（首页与录播室是就地表单，不经弹窗）。 */}
-          <LiveAlertHost />
+          <Sturdy><LiveAlertHost /></Sturdy>
           {/* 访客功能更新：本机每个公告版本只显示一次；与直播浮层、订阅逻辑隔离。 */}
-          <UpdateNotice />
+          <Sturdy><UpdateNotice /></Sturdy>
           {/* 背景音乐：挂在 layout 上，站内跳页时不会断掉重来 */}
-          <BgmPlayer />
+          <Sturdy><BgmPlayer /></Sturdy>
         </LiveContentProvider>
       </body>
     </html>
