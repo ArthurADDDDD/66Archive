@@ -3026,6 +3026,17 @@ body {
   }
 }
 
+/* 留在页面里以后，右上角是导航里那个链接：月亮往下让一点 */
+@media (min-width: 1024px) {
+  .hill__moon {
+    transition: top 300ms steps(4);
+  }
+
+  .trip[data-docked] .hill__moon {
+    top: 5.5rem;
+  }
+}
+
 .hill__sleeper {
   position: absolute;
   bottom: calc(100% - var(--u) * 2);

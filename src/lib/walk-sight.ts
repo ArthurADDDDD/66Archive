@@ -16,7 +16,8 @@ type Item = { node: Element; from: number; to: number; shown: boolean }
 
 export function createSight(world: Element) {
   let list: Item[] = []
-  let last = NaN
+  /** 上一次看的时候，眼前是第几格到第几格 */
+  let last = [NaN, NaN]
   /** 路上多了、少了东西：重新认一遍 */
   const gather = () => {
     list = [...world.children].flatMap((node) => {
@@ -28,12 +29,12 @@ export function createSight(world: Element) {
       // 救护车会往前开一段
       return [{ node, from, to: from + wide + Number(style.getPropertyValue('--drives') || 0), shown: !node.hasAttribute('data-far') }]
     })
-    last = NaN
+    last = [NaN, NaN]
   }
   /** 眼前是第几格到第几格 */
   const look = (from: number, to: number) => {
-    if (Math.abs(from - last) < EVERY) return
-    last = from
+    if (Math.abs(from - last[0]) < EVERY && Math.abs(to - last[1]) < EVERY) return
+    last = [from, to]
     const [low, high] = [from - MARGIN, to + MARGIN]
     for (const item of list) {
       const show = item.to >= low && item.from <= high

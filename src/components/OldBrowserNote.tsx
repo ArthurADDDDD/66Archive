@@ -1,4 +1,4 @@
-import { douyuRoomId, streamerName } from '@/config/site'
+import { douyuRoomId, eraColors, palette, streamerName, themeColor } from '@/config/site'
 import { SiteText } from './SiteText'
 
 /**
@@ -9,10 +9,10 @@ import { SiteText } from './SiteText'
  * `renderer` / `force-rendering` 是 360 一类双核浏览器认的声明：直接用极速内核打开，根本走不到这一页。
  */
 const SHOW = '.old-ie{display:block!important}.old-ie~*{display:none!important}'
-const LOOK = `.old-ie{max-width:560px;margin:0 auto;padding:80px 24px;font:16px/1.8 "Microsoft YaHei",sans-serif;color:#f4efe2}.old-ie h1{margin:0 0 16px;font-size:26px;line-height:1.4}.old-ie p{margin:0 0 24px}.old-ie a{display:inline-block;margin:0 20px 12px 0;color:#74d0f1}`
-const IE_10_11 = `@media all and (-ms-high-contrast:none),(-ms-high-contrast:active){html,body{background:#161f42}${SHOW}${LOOK}}`
+const LOOK = `.old-ie{max-width:560px;margin:0 auto;padding:80px 24px;font:16px/1.8 "Microsoft YaHei",sans-serif;color:${palette.ink}}.old-ie h1{margin:0 0 16px;font-size:26px;line-height:1.4}.old-ie p{margin:0 0 24px}.old-ie a{display:inline-block;margin:0 20px 12px 0;color:${eraColors.live}}`
+const IE_10_11 = `@media all and (-ms-high-contrast:none),(-ms-high-contrast:active){html,body{background:${themeColor}}${SHOW}${LOOK}}`
 /** IE 9 和更早连上面那种媒体查询都不认，只认条件注释；别的浏览器当它是普通注释 */
-const IE_9 = `<!--[if lte IE 9]><style>html,body{background:#161f42}${SHOW}${LOOK}</style><![endif]-->`
+const IE_9 = `<!--[if lte IE 9]><style>html,body{background:${themeColor}}${SHOW}${LOOK}</style><![endif]-->`
 
 export function OldBrowserMeta() {
   return (

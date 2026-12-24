@@ -22,6 +22,9 @@
         // `ml-auto` 靠右站的不动
         else if (!first && !child.style.marginLeft && !/(^|\s)m[lx]-auto/.test(child.className)) child.style.marginLeft = (parseFloat(own.marginLeft) || 0) + across + 'px'
       }
+      // 后面直接跟着字的（小色块 + 文字）
+      var after = child.nextSibling
+      if (!column && !wraps && after && after.nodeType === 3 && after.data.trim() && !child.style.marginRight) child.style.marginRight = (parseFloat(own.marginRight) || 0) + across + 'px'
       first = false
     }
   }
