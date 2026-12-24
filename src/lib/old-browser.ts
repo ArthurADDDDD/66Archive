@@ -8,6 +8,7 @@
 /**
  * 跑在所有框架代码前面的一小段，内联在 layout 里：
  * - `replaceAll`（Chromium 85 以前没有）：几个模块一加载就用到，缺了整站都打不开
+ * - `findLast`（Chromium 97 / iOS 15.4 以前没有）：测速的第三方库用到；`randomUUID`（92 / 15.4）：在线人数用到
  * - `ResizeObserver`（iOS 13.4 以前没有）：给个空的，免得一用就抛错
  * - `AudioContext`：iOS 14.5 以前只有带前缀的那个；媒体查询的 `addEventListener`：iOS 14 以前没有
  * - `<dialog>` 的 `showModal` / `show` / `close`（iOS 15.4 以前没有）：够本站用的一个简单版，样子见 globals.css 末尾
@@ -20,6 +21,8 @@
 export const OLD_BROWSER_SCRIPT = `(function(w,d){try{
 var S=String.prototype,R=d.documentElement,C=w.CSS&&CSS.supports?function(p,v){return CSS.supports(p,v)}:function(){return false};
 if(!S.replaceAll)S.replaceAll=function(a,b){return a instanceof RegExp?this.replace(a,b):this.split(a).join(b)};
+if(!Array.prototype.findLast)Object.defineProperty(Array.prototype,'findLast',{configurable:true,writable:true,value:function(f,t){for(var i=this.length-1;i>=0;i--)if(f.call(t,this[i],i,this))return this[i]}});
+if(w.crypto&&crypto.getRandomValues&&!crypto.randomUUID)crypto.randomUUID=function(){return'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,function(c){return(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)})};
 if(!w.ResizeObserver)w.ResizeObserver=function(){this.observe=this.unobserve=this.disconnect=function(){}};
 if(!w.AudioContext&&w.webkitAudioContext)w.AudioContext=w.webkitAudioContext;
 if(w.MediaQueryList&&!MediaQueryList.prototype.addEventListener){MediaQueryList.prototype.addEventListener=function(t,f){this.addListener(f)};MediaQueryList.prototype.removeEventListener=function(t,f){this.removeListener(f)}}
