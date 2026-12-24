@@ -244,3 +244,15 @@ export const FEATURE_VIDEO_CREDITS: Record<1 | 2 | 3 | 4 | 5 | 6, FeatureCredit[
     {"kind": "video", "date": "2022-01-21", "title": "【女流】填词演唱《暖风》直播七年纪念", "who": "女流66（B站）", "url": "https://www.bilibili.com/video/BV1tu411m7im"},
   ],
 }
+
+const STAGES = [
+  { key: 1, label: 'STAGE 1 · 视频时代', span: '2010 — 2014' },
+  { key: 2, label: 'STAGE 2 · 大周的那些年', span: '2015 — 2023' },
+  { key: 3, label: 'STAGE 3 · 人生新阶段', span: '2022 — 现在' },
+  { key: 4, label: 'BONUS · 水友的心意', span: '' },
+  { key: 5, label: '尾声 · 年份肖像与闪回', span: '' },
+  { key: 6, label: '音乐', span: '' },
+] as const
+
+/** 片子里的几段，连同每一段用到的素材 */
+export const FEATURE_VIDEO_STAGES = STAGES.map((stage) => ({ ...stage, credits: FEATURE_VIDEO_CREDITS[stage.key] }))

@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // 全站静态导出：无服务端，部署到 Cloudflare Pages / Vercel 成本近零。
@@ -18,6 +20,10 @@ const nextConfig = {
    */
   env: {
     NEXT_PUBLIC_SITE_ORIGIN: (process.env.SITE_ORIGIN ?? '').replace(/\/$/, ''),
+  },
+  webpack: (config, { isServer, dev }) => {
+    if (!isServer && !dev) config.module.rules.push({ test: /src\/lib\/site-copy\.ts$/, enforce: 'pre', use: fileURLToPath(new URL('./scripts/slim-site-copy-loader.cjs', import.meta.url)) })
+    return config
   },
 }
 

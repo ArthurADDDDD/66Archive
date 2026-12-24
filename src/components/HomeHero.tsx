@@ -4,7 +4,6 @@ import dynamic from 'next/dynamic'
 import type { WalkStop } from '@/lib/home-walk'
 import type { TripStop } from '@/lib/tunnel'
 import { MOON, WALK_ART, type WalkArt } from '@/lib/walk-art'
-import { HomeWalk } from './HomeWalk'
 import { useSiteCopy, useSiteText } from './LiveContentProvider'
 import { PixelArt } from './PixelArt'
 import { PresenceIndicator } from './PresenceIndicator'
@@ -17,6 +16,11 @@ import { Sturdy } from './Sturdy'
  * 表单写进 page chunk 等于让那两页白背一份。
  */
 const LiveAlertInlineForm = dynamic(() => import('./LiveAlertInlineForm').then((mod) => mod.LiveAlertInlineForm))
+
+/**
+ * 那条路也单独成块，照样服务端渲染。原因同上，只是它更大：录播室、大事件本来各要白白多下八十多 KB。
+ */
+const HomeWalk = dynamic(() => import('./HomeWalk').then((mod) => mod.HomeWalk))
 
 /** 路上那只信箱，不带旁边的砒霜瓶 */
 const MAILBOX: WalkArt = { w: 24, h: 30, rects: WALK_ART.mailbox.rects.slice(0, 14) }

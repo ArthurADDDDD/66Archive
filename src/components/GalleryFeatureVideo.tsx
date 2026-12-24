@@ -2,12 +2,13 @@ import { MediaFrame } from '@/components/MediaFrame'
 import { GalleryFeatureCredits } from '@/components/GalleryFeatureCredits'
 import { proxyImage } from '@/lib/platforms'
 import { GALLERY_FEATURE_VIDEO as V } from '@/lib/gallery-feature-video'
+import { FEATURE_VIDEO_STAGES } from '@/lib/gallery-feature-video-credits'
 
 /** 封面在桌面占左半栏，手机接近整宽。 */
 const COVER_WIDTHS = [720, 1280] as const
 const COVER_SIZES = '(min-width: 1024px) 50vw, 92vw'
 
-const total = V.stages.reduce((n, s) => n + s.credits.length, 0)
+const total = FEATURE_VIDEO_STAGES.reduce((n, s) => n + s.credits.length, 0)
 
 /**
  * 画廊底部的一期纪念视频：左封面、右标题与简介，点进去去 B 站看（本站只索引，不放播放器）。
@@ -78,7 +79,7 @@ export function GalleryFeatureVideo() {
             <span aria-hidden className="font-mono text-faint transition-transform group-open:rotate-90">›</span>
           </summary>
           <div className="border-t border-line/60 px-4 pb-5 pt-5 sm:px-5">
-            <GalleryFeatureCredits stages={V.stages} />
+            <GalleryFeatureCredits stages={FEATURE_VIDEO_STAGES} />
             <p className="mt-4 text-meta leading-relaxed text-faint">{V.thanks}</p>
           </div>
         </details>
