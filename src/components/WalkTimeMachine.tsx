@@ -18,6 +18,9 @@ const NONE: readonly Wearer[] = []
 
 const quiet = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/** 最后一幕留在页面里的时候摆在那条路（.home-play）里，往上补到页面顶端：导航、名字那一截也归这片夜空 */
+const dock = (dialog: HTMLElement) => dialog.style.setProperty('--dock', `${Math.round((dialog.parentElement ?? dialog).getBoundingClientRect().top + window.scrollY)}px`)
+
 /**
  * 路尽头那张书桌的抽屉里面：从现在出发，一路飞回小时候，出口是一片夜空，照片在天上拼出她的名字。
  * 隧道怎么画、怎么动见 lib/tunnel.ts。
@@ -75,7 +78,7 @@ export function WalkTimeMachine({ stops, pal, helmets, bare, onBare, onArrive, o
     if (dialog.dataset.docked === undefined) {
       document.body.style.overflow = ''
       window.scrollTo({ top: 0, behavior: 'instant' })
-      dialog.style.setProperty('--dock', `${Math.round(stage.getBoundingClientRect().top + window.scrollY)}px`)
+      dock(dialog)
       dialog.dataset.docked = ''
       stage.dataset.docked = ''
       dialog.close()
@@ -86,6 +89,14 @@ export function WalkTimeMachine({ stops, pal, helmets, bare, onBare, onArrive, o
     }
     window.scrollTo({ top: window.scrollY + stage.getBoundingClientRect().bottom, behavior: quiet() ? 'instant' : 'smooth' })
   }, [onLeave])
+  // 转屏、改窗口大小以后重新对齐
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!docked || !dialog) return
+    const fit = () => dock(dialog)
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [docked])
   const take = useCallback((color: SlimeColor) => setCaught((list) => [...list, color]), [])
   return (
     <dialog ref={dialogRef} tabIndex={-1} className="trip" aria-label={t('home-trip-label')} onCancel={(event) => { event.preventDefault(); onLeave(false) }}>
