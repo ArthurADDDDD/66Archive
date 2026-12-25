@@ -7,7 +7,7 @@ import type { Rect } from './walk-art'
  * 怎么走都不拦人：一级一级的坎自己就迈上去了；往下走，坎小就跟着下去，太陡就掉下去（抡大锤那座山的背面就是这样）。
  * 单位是格。一段地写成几个点：[从那一站数第几格, 多高]，两点之间按这种地的一级有多高分成台阶；平的那几截才放东西。
  */
-export type Soil = 'sand' | 'block' | 'stone' | 'dock' | 'rock' | 'isle' | 'asphalt' | 'lawn' | 'terrace'
+export type Soil = 'sand' | 'block' | 'stone' | 'dock' | 'rock' | 'isle' | 'asphalt' | 'lawn' | 'terrace' | 'snow' | 'mine'
 export type Rise = { stop: string; soil: Soil; points: readonly (readonly [spot: number, high: number])[] }
 
 export const RISES: readonly Rise[] = [
@@ -22,10 +22,14 @@ export const RISES: readonly Rise[] = [
   { stop: 'kemu-2', soil: 'asphalt', points: [[272, 0], [290, 11], [306, 11], [324, 0]] },
   { stop: 'duoduo-lail', soil: 'lawn', points: [[-10, 0], [2, 4], [51, 4], [57, 0]] },
   { stop: 'back-maple', soil: 'terrace', points: [[-8, 0], [-8, 4], [0, 4], [0, 8], [88, 8], [88, 4], [94, 4], [94, 0]] },
+  // 冰封雪域
+  { stop: 'maple-orbis', soil: 'snow', points: [[158, 0], [162, 3], [240, 3], [252, 9], [334, 9], [344, 3], [348, 3], [348, 0]] },
+  // 废矿区，铺着旧铁轨，一路通到扎昆门口
+  { stop: 'maple-orbis', soil: 'mine', points: [[352, 0], [358, 6], [410, 6], [422, 12], [444, 12], [456, 6], [620, 6], [632, 0]] },
 ]
 
 /** 一级有多高 */
-const TREAD: Readonly<Record<Soil, number>> = { sand: 1, block: 4, stone: 2, dock: 1, rock: 3, isle: 1, asphalt: 1, lawn: 1, terrace: 4 }
+const TREAD: Readonly<Record<Soil, number>> = { sand: 1, block: 4, stone: 2, dock: 1, rock: 3, isle: 1, asphalt: 1, lawn: 1, terrace: 4, snow: 2, mine: 2 }
 /** 往下走的时候，坎不超过这么高就跟着下去，再陡就掉下去 */
 export const EASY = 2.5
 
@@ -90,6 +94,8 @@ const PAINT: Readonly<Record<Soil, Paint>> = {
   asphalt: { body: '#39405f', deep: '#2d3350', top: '#5a638c', edge: '#454d72' },
   lawn: { body: '#2f6a55', deep: '#27594a', top: '#69b382', edge: '#458a68' },
   terrace: { body: '#8a5a34', deep: '#6f4728', top: '#86c04a', edge: '#5f9a3a' },
+  mine: { body: '#4a3a3a', deep: '#382b2d', top: '#75615c', edge: '#5a4a4a' },
+  snow: { body: '#8fa6cc', deep: '#7a90b8', top: '#ffffff', edge: '#d5e2f7' },
 }
 const SAND = { top: '#f0d9a0', edge: '#d9b878' }
 const PLANK = { top: '#c98d55', edge: '#8a5c36' }
@@ -126,6 +132,7 @@ export function slopeArt({ soil, heights }: Slope): { w: number; h: number; rect
         if (heights[to] !== undefined && heights[to] < high - 1) out.push([to - 1, y + 1, 1, high - heights[to] - 1, soil === 'block' || soil === 'terrace' ? deep : lip])
         if (from > 0 && heights[from - 1] < high - 1) out.push([from, y + 1, 1, high - heights[from - 1] - 1, lip])
         if (soil === 'dock') for (let x = from + 3; x < to; x += 9) out.push([x, y + 2, 2, high - 2, deep])
+        if (soil === 'mine') { out.push([from, y, w, 1, '#8d95a8']); for (let x = from + ((5 - (from % 5)) % 5); x < to; x += 5) out.push([x, y + 1, 2, 1, '#8a5a34']) }
         if (soil === 'asphalt' && w > 6) out.push([from + 2, y, w - 4, 1, '#ffc22e'])
       }
     }

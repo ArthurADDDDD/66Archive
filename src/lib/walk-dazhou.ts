@@ -2,6 +2,7 @@ import { BANNER } from './walk-builder'
 import { DIVING, DIVING_LEDGES, DIVING_POOL, KIT, PLOT, TOWN, TOWN_BOARD, TOWN_FLAG, TOWN_LEDGES } from './dazhou-town'
 import type { WalkArt } from './walk-art'
 import { PIER } from './walk-boat'
+import { CART, CLAN_BOARD, CLOUDS, MINE_GATE, MINE_LAMP, ORBIS, PINE, ZAKUM_GATE } from './maple-art'
 import { BLOOMS, FLAMINGO, HOUSE, LETTERBOX, SWING, SWING_AT } from './walk-isle'
 import { CAIRN, GIRDER, GIRDER_AT } from './walk-pot'
 import { CLOTHS } from './walk-dunes'
@@ -15,7 +16,7 @@ import { LICENCE } from './walk-licence'
 export type StopSign = { text: string; x: number; y: number; on?: string }
 
 /** 这几站的主角不在 WALK_ART 里 */
-export const STOP_ART: Readonly<Record<string, WalkArt>> = { 'dq-builders': BANNER, 'dazhou-formed': PLOT, 'dazhou-revival-2016': KIT, 'dazhou-mc': TOWN, licence: LICENCE, 'cat-fishing': PIER, 'getting-over-it': CAIRN, 'animal-crossing': HOUSE }
+export const STOP_ART: Readonly<Record<string, WalkArt>> = { 'dq-builders': BANNER, 'dazhou-formed': PLOT, 'dazhou-revival-2016': KIT, 'dazhou-mc': TOWN, licence: LICENCE, 'cat-fishing': PIER, 'getting-over-it': CAIRN, 'animal-crossing': HOUSE, 'maple-alliance': CLAN_BOARD, 'maple-orbis': ORBIS, 'zakum-raid': ZAKUM_GATE }
 
 const board = TOWN_BOARD.x + TOWN_BOARD.w / 2
 export const STOP_SIGNS: Readonly<Record<string, readonly StopSign[]>> = {
@@ -25,6 +26,9 @@ export const STOP_SIGNS: Readonly<Record<string, readonly StopSign[]>> = {
   'cat-fishing': [{ text: 'home-walk-sign-pier', x: 13, y: -9 }],
   'getting-over-it': [{ text: 'home-walk-sign-cairn', x: 12, y: -10 }],
   'animal-crossing': [{ text: 'home-walk-sign-isle', x: 21, y: -9 }],
+  'maple-alliance': [{ text: 'home-walk-sign-clans', x: 14, y: -9 }],
+  'maple-orbis': [{ text: 'home-walk-sign-orbis', x: 17, y: 27 }],
+  'zakum-raid': [{ text: 'home-walk-sign-raid', x: 17, y: -9 }],
   // 城门上那块匾：BV1gx411n7Rf P2 1092 秒，下面一行后半截是青色的
   'dazhou-mc': [
     { text: 'home-walk-town-1', x: board, y: TOWN_BOARD.y + 1.5, on: '#ffd79a' },
@@ -46,6 +50,18 @@ export const PIECES: readonly { stop: string; spot: number; art: WalkArt; lift?:
   { stop: 'animal-crossing', spot: 112, art: BLOOMS },
   { stop: 'animal-crossing', spot: 86, art: FLAMINGO },
   { ...SWING_AT, art: SWING },
+  // 天空之城：一朵比一朵高的云，踩着能上塔顶；再往前就是雪地
+  { stop: 'maple-orbis', spot: 52, art: CLOUDS[0], lift: 12 },
+  { stop: 'maple-orbis', spot: 86, art: CLOUDS[1], lift: 25 },
+  { stop: 'maple-orbis', spot: 122, art: CLOUDS[2], lift: 38 },
+  { stop: 'maple-orbis', spot: 206, art: PINE },
+  { stop: 'maple-orbis', spot: 262, art: PINE },
+  { stop: 'maple-orbis', spot: 288, art: PINE },
+  // 废矿区：十二月和扎昆一起开的
+  { stop: 'maple-orbis', spot: 366, art: MINE_GATE },
+  { stop: 'zakum-raid', spot: 56, art: MINE_LAMP },
+  { stop: 'zakum-raid', spot: 78, art: CART },
+  { stop: 'zakum-raid', spot: 118, art: MINE_LAMP },
 ]
 /** 城墙、城门、大殿、木塔、跳水台都能上去 */
 export const TOWN_STEPS = [...TOWN_LEDGES.map((one) => ({ ...one, from: one.from + HERO, to: one.to + HERO })), ...[...DIVING_LEDGES, ...topsOf(DIVING).filter(({ top }) => top > 30).map((one) => ({ ...one, id: 'dive-crate' }))].map((one) => ({ ...one, from: one.from + DIVE_AT, to: one.to + DIVE_AT }))]

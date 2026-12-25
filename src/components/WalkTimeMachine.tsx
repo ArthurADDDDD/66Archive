@@ -91,8 +91,8 @@ export function WalkTimeMachine({ stops, from, onSpot, pal, helmets, bare, onBar
   const arriveRef = useRef(onArrive)
   useEffect(() => { arriveRef.current = onArrive }, [onArrive])
   useEffect(() => { if (arrived) { onSpot(HILL); arriveRef.current() } }, [arrived, onSpot])
-  /** 换上衣服那一下自动摘的：不然帽子扣着，看不出变成了谁。出了时光机不算数，路上照戴 */
-  const [shed, setShed] = useState(false)
+  /** 一进时光机头盔就先摘下来搁在旁边：不然帽子扣着，看不出变成了谁；想戴有按钮。出了时光机不算数，路上照戴 */
+  const [shed, setShed] = useState(true)
   const off = bare || shed
   const worn = off ? NONE : helmets
   const dropped = off ? helmets : NONE
@@ -242,7 +242,14 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
     const ways: Record<string, -1 | 1> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }
     let since = 0
     let pressing = 0
+    /** 只按着 Shift 也算往前冲 */
+    let alone = false
     const down = (event: KeyboardEvent) => {
+      if (event.key === 'Shift') {
+        tunnelRef.current?.rush(true)
+        if (!pressing && !event.repeat) { alone = true; early.current = 1; setSteered(true); tunnelRef.current?.hold(1) }
+        return
+      }
       const way = ways[event.key]
       if (event.altKey || event.metaKey || event.ctrlKey || (!way && event.key !== ' ')) return
       if (event.key === ' ' && event.target instanceof HTMLElement && event.target.closest('button')) return
@@ -250,12 +257,18 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
       if (event.repeat) return
       if (!way) { tunnelRef.current?.act(); return }
       setSteered(true)
+      alone = false
       since = performance.now()
       pressing = way
       early.current = way
       tunnelRef.current?.hold(way)
     }
     const up = (event: KeyboardEvent) => {
+      if (event.key === 'Shift') {
+        tunnelRef.current?.rush(false)
+        if (alone) { alone = false; early.current = 0; tunnelRef.current?.hold(0) }
+        return
+      }
       const way = ways[event.key]
       // 换了个方向按着，先松开的那个不算
       if (!way || way !== pressing) return
@@ -264,7 +277,7 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
       if (performance.now() - since < TAP_MS) tunnelRef.current?.tap(way)
       else tunnelRef.current?.hold(0)
     }
-    const blur = () => { pressing = 0; early.current = 0; tunnelRef.current?.hold(0) }
+    const blur = () => { pressing = 0; alone = false; early.current = 0; tunnelRef.current?.rush(false); tunnelRef.current?.hold(0) }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
     window.addEventListener('blur', blur)
@@ -352,16 +365,23 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
         <Steer way={-1} tunnel={tunnelRef} disabled={!ready || at === 0} onUse={() => setSteered(true)} className="px-btn px-btn--quiet">◀ {t('home-trip-back')}</Steer>
         <button type="button" className="px-btn px-btn--quiet" onClick={onLeave}>{t('home-trip-leave')}</button>
         <Steer way={1} tunnel={tunnelRef} disabled={!ready} onUse={() => setSteered(true)} className={`px-btn ${ready && !steered ? 'trip__go' : ''}`}>{t('home-trip-forward')} ▶</Steer>
+        <span aria-hidden className="trip__rush"><kbd>Shift</kbd>{t('home-trip-rush')}</span>
       </div>
     </>
   )
 }
 
+/** 屏幕上的键按着不松多久就冲起来 */
+const RUSH_AFTER = 2600
 /** 按着一直飞，松手就停；点一下飞到下一段。 */
 function Steer({ way, tunnel, disabled, onUse, className, children }: { way: -1 | 1; tunnel: { readonly current: Tunnel | null }; disabled: boolean; onUse: () => void; className: string; children: React.ReactNode }) {
   /** 哪一刻按下去的；没按着是 0 */
   const since = useRef(0)
+  /** 一直按着不松：手机上没有 Shift，按久了就冲起来 */
+  const urge = useRef(0)
   const release = () => {
+    window.clearTimeout(urge.current)
+    tunnel.current?.rush(false)
     if (!since.current) return
     if (performance.now() - since.current < TAP_MS) tunnel.current?.tap(way)
     else tunnel.current?.hold(0)
@@ -379,6 +399,7 @@ function Steer({ way, tunnel, disabled, onUse, className, children }: { way: -1 
         onUse()
         since.current = performance.now()
         tunnel.current?.hold(way)
+        urge.current = window.setTimeout(() => tunnel.current?.rush(true), RUSH_AFTER)
       }}
       onPointerUp={release}
       onPointerCancel={release}

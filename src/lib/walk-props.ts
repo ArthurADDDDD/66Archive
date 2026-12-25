@@ -3,6 +3,7 @@ import type { Rect, WalkArt } from './walk-art'
 import { BELT, CARS, carWidth, RAMP, RAMP_ART } from './walk-car'
 import { RIDE, SALUTE } from './walk-licence'
 import { BEDROOM, BUILDER, FLOATING, HOUSE } from './walk-builder'
+import { ALLIANCE, clanFlags, CLANS, POST } from './maple-art'
 import { CALL_VOICES, CITIZENS, CITIZEN_TAGS, DORM, DORM_TAGS, GRANNY_CALL, NASDAQ, PILI_BOARD, PILI_TABLE, RIGHT, TOFU, answerArt, type Answer } from './walk-friends'
 import { ATM, BOILER, ERRAND_VOICES, SHORT_OF, SIGNPOST, SIGNPOST_WAYS, VENDING } from './walk-errand'
 import { BALLOON, PEAR_TREE } from './walk-isle'
@@ -276,6 +277,15 @@ export const PROPS: readonly WalkProp[] = [
     plays: [[400, 'talk'], [160], [160, 'talk'], [160], [420, 'dress', 'paopao', CALL_VOICES[0].src], [2800, undefined, 'paopao', CALL_VOICES[1].src], [CALL_VOICES[1].ms + 60, undefined, undefined, CALL_VOICES[2].src], [CALL_VOICES[2].ms + 500, 'land']],
     signs: [{ text: 'home-walk-call-1', x: 29, y: 2, color: '#fff6e6', tag: true, look: 5 }, { text: 'home-walk-call-2', x: 77, y: 4, color: '#ffe39a', tag: true, look: 6 }, { text: 'home-walk-call-3', x: 77, y: -4, color: '#ffe39a', tag: true, look: 7 }],
   },
+  // 冒险岛怀旧服：他们在「绿水灵」区；五个家族的旗一面面升起来，走过联盟的拱门就亮（见 maple-art）
+  { id: 'server', stop: 'back-maple', spot: 110, looks: [POST], sound: 'land', signs: [{ text: 'home-walk-sign-server', x: 9, y: -9, color: '#d5f5c0', plate: true }] },
+  ...CLANS.map((clan, i): WalkProp => ({
+    id: `clan-${clan.id}`, stop: 'maple-alliance', spot: 50 + i * 26, looks: clanFlags(i), greets: 2, stays: true, sound: 'join',
+    signs: [{ text: clan.text, x: 10.5, y: 5, color: '#fff6e6', look: 2, cover: true }],
+  })),
+  { id: 'alliance', stop: 'maple-alliance', spot: 188, looks: ALLIANCE, greets: 1, stays: true, party: true, sound: 'clear', tops: [{ from: 0, to: 64, top: 46 }], signs: [{ text: 'home-walk-alliance', x: 32, y: 4, color: '#8d84ad', look: 0 }, { text: 'home-walk-alliance', x: 32, y: 4, color: '#ffcf4d', look: 1 }] },
+  { id: 'elnath', stop: 'maple-orbis', spot: 172, looks: [POST], sound: 'land', signs: [{ text: 'home-walk-sign-elnath', x: 9, y: -9, color: '#e6f3ff', plate: true }] },
+  { id: 'mine', stop: 'maple-orbis', spot: 315, looks: [POST], sound: 'land', signs: [{ text: 'home-walk-sign-mine', x: 9, y: -9, color: '#ffcf4d', plate: true }] },
   // 2017.04.22《寻找霹雳侠》：画架上一道题，头上四个答案，顶哪个算选哪个（出处见 walk-friends）
   {
     id: 'pili', stop: 'cat-fishing', spot: 246, looks: [PILI_BOARD], halts: true, sound: 'land',

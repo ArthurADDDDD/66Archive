@@ -57,6 +57,8 @@ const GAP = 11
 const FOCUS = 3.4
 /** 飞过她身边的东西（衣服）离多近算穿上了 */
 const TOUCH = 2.1
+/** 狂冲的时候一秒飞多远（平时最快 10） */
+const RUSH = 42
 const RING = 1.6
 const FAR = 40
 const ENTER_MS = 1300
@@ -169,6 +171,8 @@ export type Tunnel = {
   /** 手指或滚轮直接推多少（正数往前） */
   push: (by: number) => void
   settle: (speed?: number) => void
+  /** 狂冲：看过几遍的人按住 Shift 一路飞到头，经过回忆也不慢下来 */
+  rush: (on: boolean) => void
   /** 空格：前面有史莱姆就接住它，没有就大家一起蹦一下 */
   act: () => void
   /** 点了画面上的某处；没点中东西返回 false */
@@ -322,6 +326,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
   let cell = 4
   let pos = from !== null ? restOf(Math.max(0, Math.min(last, from))) : still ? first : first - 9
   let speed = 0
+  let rushing = false
   let held: -1 | 0 | 1 = 0
   let goal: number | null = null
   /** 刚进来还没站稳时，先记着他按了什么 */
@@ -710,7 +715,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
     } else if (held) {
       // 经过一段回忆时慢下来，看得清
       const beside = Math.abs(pos - restOf(nearest(pos)))
-      const want = held * (beside < 1.7 ? 3.6 : 10)
+      const want = held * (rushing ? RUSH : beside < 1.7 ? 3.6 : 10)
       speed += (want - speed) * Math.min(1, dt * 7)
       pos += speed * dt
     } else if (goal !== null) {
@@ -801,6 +806,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
       pos = Math.max(first, Math.min(length, pos + by))
       refresh()
     },
+    rush: (on) => { rushing = on },
     settle: (fling = 0) => { if (!entering && !ended) settle(fling) },
     act: () => {
       if (entering) { entering = 1; return }

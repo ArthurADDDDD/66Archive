@@ -29,9 +29,9 @@ for (const shape of Object.keys(NAME) as NameShape[]) {
     const { blocks, oops, cheer, end } = plan
     assert.equal(blocks.length, bricks.length, '一块一只')
 
-    // 头几秒天上空着；一开始隔得开，越往后越密
+    // 一开始隔得开，越往后越密；人刚到就看得见它开始，不用干等
     const leaves = blocks.slice(0, -1).map((one) => one.leaves)
-    assert.ok(leaves[0] >= (seen ? 1 : 6), `${shape} 第一只 ${leaves[0]}s`)
+    assert.ok(leaves[0] >= 0.7 && leaves[0] <= 2, `${shape} 第一只 ${leaves[0]}s`)
     assert.ok(leaves.every((at, i) => i === 0 || at >= leaves[i - 1]))
     const gaps = leaves.slice(1).map((at, i) => at - leaves[i])
     assert.ok(gaps[0] > 0.4 && gaps[0] > gaps[gaps.length - 1] * 4, `${shape} 先慢后快：${gaps[0].toFixed(2)} → ${gaps[gaps.length - 1].toFixed(2)}`)
@@ -47,7 +47,7 @@ for (const shape of Object.keys(NAME) as NameShape[]) {
     assert.deepEqual(order.map((one) => one.cells), bricks.map((one) => one.cells))
     assert.ok(order[0].flips > cheer + 0.5)
     assert.ok(order.every((one, i) => i === 0 || one.flips >= order[i - 1].flips))
-    assert.ok(end > order[order.length - 1].flips + 0.3 && end < 24, `${shape} 一共 ${end.toFixed(1)}s`)
+    assert.ok(end > order[order.length - 1].flips + 0.3 && end < 14, `${shape} 一共 ${end.toFixed(1)}s`)
   }
 }
 

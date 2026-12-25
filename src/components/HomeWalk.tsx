@@ -34,6 +34,8 @@ import { useSiteTexts } from './LiveContentProvider'
 import { WalkKey, WalkPad } from './WalkPad'
 import { swingOf, WalkSwingSeat, WalkSwingSet } from './WalkSwing'
 import { WalkTools } from './WalkTools'
+import { crowdOf, MapleAlliance, MapleCrowd, MaplePhoto, photoOf } from './MapleCrowd'
+import { ALLIANCE_AT, crowdRoad, MAPLE_IDS, PHOTO_AT, PHOTO_DONE } from '@/lib/maple-crowd'
 import { markEgg, type EggId } from '@/lib/egg-book'
 import { PixelArt } from './PixelArt'
 import { WalkFindIcon } from './WalkFindIcon'
@@ -53,6 +55,7 @@ const WalkZakum = dynamic(() => import('./WalkZakum').then((mod) => mod.WalkZaku
 const WalkGear = dynamic(() => import('./WalkZakum').then((mod) => mod.WalkGear), { ssr: false })
 const WalkAura = dynamic(() => import('./WalkZakum').then((mod) => mod.WalkAura), { ssr: false })
 const WalkRain = dynamic(() => import('./WalkRain').then((mod) => mod.WalkRain), { ssr: false })
+const WalkSnow = dynamic(() => import('./WalkRain').then((mod) => mod.WalkSnow), { ssr: false })
 const WalkTimeMachine = dynamic(() => openDrawer().then((mod) => mod.WalkTimeMachine), { ssr: false })
 
 /**
@@ -405,6 +408,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   useEffect(() => {
     try { if (window.localStorage.getItem(HASTE_KEY) === '1') { hasteRef.current = true; setHaste(true) } } catch { /* 读不到就照常说话 */ }
   }, [])
+  /** 到了冒险岛：脚下的名字换成游戏里的 ID；进了冰封雪域：下雪 */
+  const [mapled, setMapled] = useState(false)
+  const [snowing, setSnowing] = useState(false)
   /** 坐在秋千上：刚坐下、荡得够高能飞了；`swung` 是学会了几样（荡、飞） */
   const [swinging, setSwinging] = useState<'low' | 'high' | null>(null)
   const [besideSwing, setBesideSwing] = useState(false)
@@ -461,6 +467,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const places = useMemo(() => placesOf(stops), [stops])
   const end = places[last] ?? START
   const exitAt = end + EXIT
+  /** 冒险岛那几站在哪、水友们在哪儿等着 */
+  const maple = useMemo(() => crowdRoad(stops, places, end + FIELD_AT), [end, places, stops])
   const farWidth = Math.round(exitAt * 0.4) + 620
   const boxAt = useMemo(() => skinBoxAt(stops, places), [places, stops])
   /** 动森那架秋千的正中在第几格 */
@@ -1440,6 +1448,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       raise()
       soar()
     }
+    const crowd = maple ? crowdOf(root, maple.homes, ground, maple.low, maple.high, still) : null
+    const photo = photoOf(root, still)
+    const photoAt = end + PHOTO_AT
     let footing: LeapWorld | null = null
     /** 这会儿能站的、能顶的：顶碎了的不再挡着，车开走了台子跟着走 */
     const solid = (): LeapWorld => (footing ??= seated || aboard ? { ground, ledges: [], blocks: [], bouncy: [] } : {
@@ -1788,7 +1799,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
 
     /** 路滚到哪，人就在哪：全从 scrollLeft 算 */
     /** 每一帧都要报一遍的几样：没变就不去惊动 React。迈出第一步要多画一批东西，让 React 切成小段画，慢的手机上第一步才不会卡一下 */
-    const tell = { started: quietly((on: boolean) => startTransition(() => setStarted(on))), close: quietly(setClose), at: quietly(setAt), scene: quietly(setScene), asking: quietly(setAsking), ailing: quietly(setAiling) }
+    const tell = { started: quietly((on: boolean) => startTransition(() => setStarted(on))), close: quietly(setClose), at: quietly(setAt), scene: quietly(setScene), asking: quietly(setAsking), ailing: quietly(setAiling), mapled: quietly(setMapled), snowing: quietly(setSnowing) }
     /** 别处也会改它们：每次起步、被叫到的时候重新报 */
     const afresh = () => { for (const one of Object.values(tell)) one.forget() }
     const sight = createSight(world)
@@ -1838,6 +1849,18 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         }
       }
       rides.place(x, (cells) => snap(screen(cells)), facing, unit)
+      crowd?.place(x, scrolled / unit, view / unit, unit)
+      tell.mapled(maple !== null && x >= maple.from)
+      tell.snowing(maple !== null && x >= maple.snow[0] && x <= maple.snow[1])
+      // 打完扎昆，大家换上雪人装在台子上站好；她一家人走到正中间，三二一
+      photo.near(x > photoAt - 130)
+      if (keepRef.current.helmets && x > photoAt - 130) {
+        photo.gather(heard.has(PHOTO_DONE))
+        if (x >= photoAt + 60 && !heard.has(PHOTO_DONE)) {
+          heard.add(PHOTO_DONE)
+          turnsRef.current?.take({ run: (done) => { photo.shoot(() => { markEgg('photo'); crowd?.cheer(); for (const who of ['nvliu', ...mates.filter((mate) => mate.joined).map((mate) => mate.who)] as const) walkRef.current.hopOne(who); listenRef.current(PHOTO_DONE); done() }) }, miss: () => { heard.delete(PHOTO_DONE) } })
+        }
+      }
       garageCar()
       // 开打前那三句听完、音乐响了，才拿得到武器
       arm(tuned && !keepRef.current.helmets && x >= rackAt + 8 && x <= fieldAt + FIELD.to)
@@ -2262,6 +2285,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       spoils: () => {
         keepRef.current = { ...keepRef.current, helmets: [] }
         setHelmets([])
+        crowd?.cheer()
+        markEgg('raid')
         arm(false)
         band(false)
         pick(x, x)
@@ -2472,6 +2497,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       dives = []
       rides.reset()
       rock.stop()
+      crowd?.stop()
+      photo.stop()
       window.clearInterval(walking)
       window.clearInterval(blink)
       calm()
@@ -2493,7 +2520,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       window.removeEventListener('touchend', wakeWalkSound)
       window.clearTimeout(easing)
     }
-  }, [air, boxAt, end, escorts, ground, exitAt, family, finds, gates, lake, last, meets, places, pool, props, stops, swingAt, t, veiled])
+  }, [air, boxAt, end, escorts, ground, exitAt, family, finds, gates, lake, last, maple, meets, places, pool, props, stops, swingAt, t, veiled])
 
   // 出发了才去取那几句原声，和后面招牌上用到的几个生僻字（像素字的第二份切片，一百多 KB，首屏用不着）。
   useEffect(() => {
@@ -2591,6 +2618,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       if (secret && top >= secret.from) { if (secret.kind !== 'bell') markEgg(secret.kind); setRain((now) => now ?? { kind: secret.kind, id: performance.now() }); playWalkSound('clear') }
       if (id === THRONE.on) { setRank(THRONE.rank); markEgg('empress'); playWalkSound('join') }
       // 爬到塔顶：旗升起来，放一阵烟花
+      if (id === 'stop:maple-orbis' && top > 50) markEgg('cloud')
       if (id !== FLAG.on || flag) return
       setFlag(true)
       markEgg('flag')
@@ -2849,7 +2877,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         </div>
         {/* 画在她身后，但要排在后面：别处拿这个人的第一张画布当她的小人 */}
         {key === 'nvliu' && <WalkSwingSeat />}
-        <span className="walk__name">{who === 'nvliu' ? streamerName : name ? t(name) : null}</span>
+        <span className="walk__name">{mapled && MAPLE_IDS[who] ? t(MAPLE_IDS[who]) : who === 'nvliu' ? streamerName : name ? t(name) : null}</span>
       </div>
     )
   }
@@ -2909,6 +2937,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           <div ref={worldRef} className="walk__world" style={{ width: `calc(var(--u) * ${end})` }}>
             <div className="walk__ground" />
             <WalkTerrain stops={stops} places={places} reach={reach} />
+            {close && <MapleAlliance left={`calc(var(--u) * ${end + ALLIANCE_AT})`} />}
+            {close && <MaplePhoto left={`calc(var(--u) * ${end + PHOTO_AT})`} />}
             {close && <WalkZakum ref={zakumRef} left={end + FIELD_AT} rack={end + RACK_AT} armed={armed} worn={helmets} name={t('home-walk-name-zakum')} loot={[t('home-walk-name-helmet'), t('home-walk-name-helmet-small')]} arms={[t('home-walk-name-bow'), t('home-walk-name-claw')]} hands={hands} onStrike={recoil} onDown={spoils} />}
             <WalkBackdrop stops={stops} places={places} ground={ground} things={things} flag={flag} out={out} dark={doors[BYE_DOOR] === DOOR_DONE} reach={reach} t={t} />
             {swingAt !== null && swingAt < reach && <WalkSwingSet left={`calc(var(--u) * ${swingAt - SWING.w / 2})`} bottom={`calc(var(--u) * ${FLOOR + baseOf(ground, swingAt - SWING.w / 2, SWING.w)})`} hint={besideSwing && !swinging && swung <= SWING_LEARNT ? t('home-walk-sit') : null} />}
@@ -2943,6 +2973,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           </div>
         </div>
         <div className="walk__cast" data-power={power?.kind}>
+          {maple && <MapleCrowd />}
           <WalkBoat name={t('home-walk-moga')} />
           {close && !bare && (helmets ?? []).map((who) => {
             const size = spriteSize(who)
@@ -2956,6 +2987,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           {person('nvliu', 'nvliu', 'walk__person--you', { transform: `translateX(calc(var(--u) * ${START}))` })}
         </div>
         {rain && <WalkRain key={rain.id} kind={rain.kind} />}
+        {snowing && <WalkSnow />}
         {trophy === 'kept' && <button type="button" className="walk__cup" aria-label={t('home-walk-trophy-kind')} onClick={() => setTrophy('given')}><WalkCup /></button>}
       </div>
 

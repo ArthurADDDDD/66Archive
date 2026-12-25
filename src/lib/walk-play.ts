@@ -45,7 +45,7 @@ export const MEETS: readonly { who: SpriteName; stop: string; spot: number; appe
 ]
 
 /** 有些站后面的路要长一点，给路边的东西（walk-props）腾地方。单位是格。带着疼得走不动的壮壮，到大夫跟前要三四秒。 */
-export const EXTRA_ROAD: Record<string, number> = { 'journey-video-2013': 148, 'door-156277': 146, 'xinling-first': 84, 'dazhou-formed': 132, 'dq-builders': 310, 'dazhou-revival-2016': 140, 'brother-first': 112, 'cat-fishing': 462, 'dazhou-mc': 372, 'getting-over-it': 108, 'zhushi-ji': 602 + TAXI.road, shishizi: 300, 'animal-crossing': 140, 'kemu-2': 244, licence: 500, 'double-mode': 36, 'back-again': 44, 'duoduo-lail': 150 }
+export const EXTRA_ROAD: Record<string, number> = { 'journey-video-2013': 148, 'door-156277': 146, 'xinling-first': 84, 'dazhou-formed': 132, 'dq-builders': 310, 'dazhou-revival-2016': 140, 'brother-first': 112, 'cat-fishing': 462, 'dazhou-mc': 372, 'getting-over-it': 108, 'zhushi-ji': 602 + TAXI.road, shishizi: 300, 'animal-crossing': 140, 'back-maple': 132, 'maple-alliance': 176, 'maple-orbis': 372, 'kemu-2': 244, licence: 500, 'double-mode': 36, 'back-again': 44, 'duoduo-lail': 150 }
 
 /**
  * 加长的那段路上摆什么（`spot` 相对那一站）。《结石记》里先打车（见 walk-taxi），到了又跑了两家：先去急诊，碎石机坏了，再转去碎石中心，大夫在第二家。
@@ -108,6 +108,10 @@ export const ROADSIDE: Record<string, readonly { art: WalkArtName; spot: number;
     { art: 'grass', spot: 526 },
   ],
   // 门开了，等着她的人站在门后面这一段（见 walk-doors）
+  // 冒险岛后来那三段，东西都写在 walk-props、walk-dazhou 里，这里只添几丛草
+  'back-maple': [{ art: 'grass', spot: 104 }, { art: 'grass', spot: 206 }],
+  'maple-alliance': [{ art: 'grass', spot: 41 }, { art: 'grass', spot: 178 }, { art: 'grass', spot: 256 }],
+  'maple-orbis': [{ art: 'grass', spot: 140 }],
   'back-again': [
     { art: 'lamp', spot: 103 },
     { art: 'grass', spot: 98 },
@@ -136,12 +140,15 @@ export const LEDGES: Record<string, readonly { id: string; from: number; to: num
 }
 
 /** 路边的史莱姆，点一下会蹦，踩一脚会把人弹起来（睡着的那只不弹）。`spot` 相对那一站，都放在两站之间空着的地方。 */
-export const SLIMES: Record<string, { art: Extract<WalkArtName, `slime${string}`>; spot: number }> = {
-  'door-156277': { art: 'slimeBlue', spot: 57 },
-  'darksouls-3': { art: 'slimeTower', spot: 55 },
-  shishizi: { art: 'slimePlush', spot: 107 },
-  'see-you-around': { art: 'slimeAsleep', spot: 57 },
-  'back-again': { art: 'slimeCoral', spot: 106 },
+export type RoadSlime = { art: Extract<WalkArtName, `slime${string}`>; spot: number }
+export const SLIMES: Record<string, readonly RoadSlime[]> = {
+  'door-156277': [{ art: 'slimeBlue', spot: 57 }],
+  'darksouls-3': [{ art: 'slimeTower', spot: 55 }],
+  shishizi: [{ art: 'slimePlush', spot: 107 }],
+  'see-you-around': [{ art: 'slimeAsleep', spot: 57 }],
+  'back-again': [{ art: 'slimeCoral', spot: 106 }],
+  // 他们在「绿水灵」区，2026.08.04 那场的标题就写着
+  'back-maple': [{ art: 'slimeGreen', spot: 138 }, { art: 'slimeGreen', spot: 160 }, { art: 'slimeGreen', spot: 182 }],
 }
 
 /**
@@ -203,6 +210,10 @@ const VOICES = {
   quiet: { src: '/audio/voice-zakum-quiet.mp3', ms: 2440 },
   sing: { src: '/audio/voice-zakum-sing.mp3', ms: 5750 },
   own: { src: '/audio/voice-zakum-own.mp3', ms: 3720 },
+  // 同一场，BV1QxUxzcEiy P1 30:19
+  warm: { src: '/audio/voice-zakum-warm.mp3', ms: 4940 },
+  // 打完合影那会儿，P2 40:07
+  thanks: { src: '/audio/voice-zakum-thanks.mp3', ms: 1860 },
 } as const
 
 export const VOICE_FILES: readonly string[] = [...Object.values(VOICES), ...Object.values(ERRAND_VOICES), ...Object.values(TAXI_VOICES), ...CALL_VOICES].map((voice) => voice.src)
@@ -234,6 +245,9 @@ export const LINES: Record<string, readonly WalkLine[]> = {
   'kemu-2': [{ who: 'nvliu', text: 'home-walk-say-kemu', voice: VOICES.kemu }],
   'double-mode': [{ who: 'paopao', text: 'home-walk-say-honest', voice: VOICES.honest }],
   'see-you-around': [{ who: 'nvliu', text: 'home-walk-say-bye' }],
+  'zakum-raid': [{ who: 'nvliu', text: 'home-walk-say-warm', voice: VOICES.warm }],
+  // 合影照完了，见 MapleCrowd 的 photoOf
+  'maple-photo': [{ who: 'nvliu', text: 'home-walk-say-thanks', voice: VOICES.thanks }],
   'duoduo-lail': [{ who: 'duoduo', mark: '♥' }],
   musketeer: [{ who: 'musketeer', text: 'home-walk-say-quiz-talk', voice: VOICES.talk }, { who: 'nvliu', text: 'home-walk-say-quiz-sure', voice: VOICES.sure }],
   // 2017.11，BV12Y411F7WZ。就这几个字，不补全：懂的人自己会接；是哪三本，去点书
@@ -260,7 +274,7 @@ const COLORS: Record<string, string> = {
 }
 
 /** 每一站跳出来的东西，8×8。 */
-export const FINDS: Record<'plot' | 'licence' | 'pier' | 'cairn' | 'house' | Exclude<WalkArtName, 'sign' | 'skinBox' | 'catBed' | 'star' | 'hospital' | 'ambulance' | 'stoneCenter' | 'waterDesk' | 'lamp' | 'lampDark' | 'tree' | 'grass' | 'timeDesk' | 'timeDeskOpen' | `slime${string}`>, readonly string[]> = {
+export const FINDS: Record<'plot' | 'licence' | 'pier' | 'cairn' | 'house' | 'clans' | 'orbis' | 'gate' | Exclude<WalkArtName, 'sign' | 'skinBox' | 'catBed' | 'star' | 'hospital' | 'ambulance' | 'stoneCenter' | 'waterDesk' | 'lamp' | 'lampDark' | 'tree' | 'grass' | 'timeDesk' | 'timeDeskOpen' | `slime${string}`>, readonly string[]> = {
   // 一盘录好的带子
   desk: ['........', 'BBBBBBBB', 'BwwwwwwB', 'BwkwwkwB', 'BwwwwwwB', 'BBssssBB', 'BsssssSB', '........'],
   // 《风之旅人》的红围巾
@@ -299,6 +313,12 @@ export const FINDS: Record<'plot' | 'licence' | 'pier' | 'cairn' | 'house' | Exc
   // 朵朵的花
   pram: ['..pp....', '.pppp.pp', '.ppyyppp', 'ppyyyypp', 'pppyypp.', 'pp.pppp.', '...gpp..', '...g....'],
   maple: ['...o....', '.o.o.o..', '.ooooo..', 'oooroooo', '.oorooo.', '..ooroo.', '...oro..', '....r...'],
+  // 联盟的小旗
+  clans: ['n.......', 'nrrooyyg', 'nrrooyyg', 'nrrooyyg', 'nrrooyyg', 'nr.o.y.g', 'n.......', 'n.......'],
+  // 冰封雪域的雪花
+  orbis: ['...bb...', '.b.bb.b.', '..bwwb..', 'bbwwwwbb', 'bbwwwwbb', '..bwwb..', '.b.bb.b.', '...bb...'],
+  // 扎昆的石头脸
+  gate: ['.ssssss.', 'ssssssss', 'skksskks', 'skrssrks', 'ssssssss', 'skkkkkks', 'skwkwkws', '.kkkkkk.'],
 }
 
 export type WalkFind = keyof typeof FINDS

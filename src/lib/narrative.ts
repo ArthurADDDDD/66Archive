@@ -315,6 +315,15 @@ export const HOMEPAGE_ACTS: Act[] = [
         // 那一期是她和爱人一起玩，和「姐弟俩」对不上。
         target: { kind: 'entry', id: '2026-08-03-live-02' },
       },
+      {
+        id: 'zakum-raid',
+        important: true,
+        date: '2026',
+        size: 'hero',
+        title: '一家人，去打扎昆。',
+        body: '还是冒险岛。这回炮炮也在，联盟里来了好多人，凑成一支三十人的远征队。',
+        target: { kind: 'entry', id: '2026-12-20-live-01' },
+      },
     ],
   },
 ]
@@ -1288,6 +1297,28 @@ export const STORY_ACTS: Act[] = [
         target: { kind: 'game', id: 'maplestory' },
       },
       {
+        // 区名见 2026-08-04 那场的标题「冒险岛怀旧服三区绿水灵」；建家族联盟见 08-31 那场的标题；五个家族和联盟的名字由维护者提供。
+        id: 'maple-alliance',
+        date: '2026.08.31',
+        storyYear: 2026,
+        size: 'small',
+        kicker: '何颜悦色',
+        title: '五个家族，一个联盟。',
+        body: '在「绿水灵」区，和炮炮、壮壮建起了自己的家族。石全石美、何去何从、石话石说、壮言壮语、朵才朵艺，后来合成一个联盟，叫「何颜悦色」。',
+        target: { kind: 'entry', id: '2026-08-31-live-01' },
+      },
+      {
+        // 新地图开放的月份由维护者提供；三转开放见这一场的标题。
+        id: 'maple-orbis',
+        date: '2026.10',
+        storyYear: 2026,
+        size: 'small',
+        kicker: '新地图',
+        title: '天空之城，冰封雪域。',
+        body: '怀旧服开了新地图，也能三转了。联盟里的人，一路从天上走到雪地里。',
+        target: { kind: 'entry', id: '2026-10-15-live-01' },
+      },
+      {
         // 「10 万」来自站长本人的直播观察，暂无公开报道可引；不是从档案派生的数字。
         id: 'phantom-blade-zero-launch',
         date: '2026.10',
@@ -1307,8 +1338,20 @@ export const STORY_ACTS: Act[] = [
         kicker: '首发',
         title: '时之笛，重制版首发。',
         body: '11 月 4 日《塞尔达传说：时之笛》重制版发售，66 当天开播，一连播了好几天。',
-        tail: 'TO BE CONTINUED...',
         target: { kind: 'entry', id: '2026-11-04-live-01' },
+      },
+      {
+        // 三十人、「心里莫名其妙暖暖的」都是那场里说的：BV1QxUxzcEiy P2 42:02、P1 30:19。
+        id: 'zakum-raid',
+        date: '2026.12.20',
+        storyYear: 2026,
+        size: 'type',
+        important: true,
+        kicker: '一家人',
+        title: '三十个人，去打扎昆。',
+        body: '十二月，废矿区和扎昆都开了。这回不只是姐弟俩，炮炮也在。联盟里的人凑成一支三十人的远征队，把扎昆围得满满当当。她说，看到这么多人，心里莫名其妙暖暖的。',
+        tail: 'TO BE CONTINUED...',
+        target: { kind: 'entry', id: '2026-12-20-live-01' },
       },
     ],
   },

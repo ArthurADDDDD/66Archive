@@ -16,3 +16,12 @@ export function WalkRain({ kind }: { kind: RainKind }) {
     </div>
   )
 }
+
+/** 冰封雪域一直在下的雪：两层，近的大一点、快一点 */
+export function WalkSnow() {
+  return (
+    <div aria-hidden className="walk__snow">
+      {Array.from({ length: 46 }, (_, i) => <i key={i} data-near={i % 3 === 0 || undefined} style={{ left: `${(i * 41 + (i % 7) * 5) % 100}%`, animationDuration: `${(i % 3 === 0 ? 5 : 8) + (i % 5) * 0.7}s`, animationDelay: `${-((i * 137) % 90) / 10}s` }} />)}
+    </div>
+  )
+}

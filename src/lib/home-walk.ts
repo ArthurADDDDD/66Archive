@@ -9,8 +9,8 @@ import type { WalkArtName } from './walk-art'
  * 挑哪几件是编辑判断：能让没见过她的人想认识她，也让她自己看到会笑一下的。
  * 日期、标题、配图、链接取自大事件的同一张卡；正文这里另有一份短的（`home-stop-*`），大事件页上还是原来的长文。
  */
-/** `plot`、`kit` 是大周那几站，画在 walk-dazhou；`licence` 在 walk-licence；`pier` 在 walk-boat，`cairn` 在 walk-pot，`house` 在 walk-isle */
-export type StopArt = WalkArtName | 'banner' | 'plot' | 'kit' | 'licence' | 'pier' | 'cairn' | 'house'
+/** `plot`、`kit` 是大周那几站，画在 walk-dazhou；`licence` 在 walk-licence；`pier` 在 walk-boat，`cairn` 在 walk-pot，`house` 在 walk-isle，`clans`、`orbis`、`gate` 在 maple-art */
+export type StopArt = WalkArtName | 'banner' | 'plot' | 'kit' | 'licence' | 'pier' | 'cairn' | 'house' | 'clans' | 'orbis' | 'gate'
 
 export type WalkStop = {
   id: string
@@ -56,6 +56,10 @@ export const STOPS: readonly { id: string; art: StopArt; cover?: string; title?:
   { id: 'back-again', art: 'doorAgain', body: 'home-stop-again' },
   { id: 'duoduo-lail', art: 'pram', cover: '/images/home/duoduo.jpg' },
   { id: 'back-maple', art: 'maple', body: 'home-stop-maple' },
+  // 冒险岛后来的三段：建家族、合成联盟；开了新地图；十二月打扎昆（见 maple-art、maple-crowd）
+  { id: 'maple-alliance', art: 'clans', body: 'home-stop-alliance' },
+  { id: 'maple-orbis', art: 'orbis', body: 'home-stop-orbis' },
+  { id: 'zakum-raid', art: 'gate', body: 'home-stop-raid' },
 ]
 
 /** 某张卡在大事件里没了就跳过那一站，不拿别的顶上。 */

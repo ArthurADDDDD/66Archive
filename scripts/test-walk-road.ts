@@ -16,7 +16,7 @@ import { slopesOf, waterOf } from '../src/lib/walk-terrain'
 
 const words = (id: string) => SITE_COPY.texts.find((one) => one.id === id)?.text ?? id
 /** 路边默认摆什么要看年份；没写在 STOPS 里的几站按大事件的日子补上 */
-const YEARS: Readonly<Record<string, string>> = { 'first-video-chronicle': '2010', 'journey-video-2013': '2013', 'see-you-around': '2023', 'back-again': '2024', 'duoduo-lail': '2025', 'back-maple': '2026' }
+const YEARS: Readonly<Record<string, string>> = { 'first-video-chronicle': '2010', 'journey-video-2013': '2013', 'see-you-around': '2023', 'back-again': '2024', 'duoduo-lail': '2025', 'back-maple': '2026', 'maple-alliance': '2026', 'maple-orbis': '2026', 'zakum-raid': '2026' }
 const stops = STOPS.map((stop) => ({ id: stop.id, art: stop.art, date: stop.own?.date ?? YEARS[stop.id] ?? '2017' }))
 const places = road.placesOf(stops)
 const at = (id: string) => { const i = stops.findIndex((stop) => stop.id === id); assert.ok(i >= 0, `没有这一站：${id}`); return places[i] }
@@ -49,7 +49,7 @@ road.withCab(props, true).filter((prop) => prop.id === 'taxi').forEach((prop) =>
 PIECES.filter((piece) => !piece.lift).forEach((piece) => flat(`大件 ${piece.stop}`, at(piece.stop) + piece.spot, piece.art.w))
 ;[...FAMILY, ...ESCORTS, ...MEETS].forEach((one) => flat(`人 ${one.who}`, at(one.stop) + one.spot - 6, 12))
 // 这几样没算脚下的地有多高，只能放在路面上
-Object.entries(SLIMES).forEach(([id, slime]) => flat(`史莱姆 ${id}`, at(id) + slime.spot, WALK_ART[slime.art].w, 0))
+Object.entries(SLIMES).forEach(([id, all]) => all.forEach((slime) => flat(`史莱姆 ${id}`, at(id) + slime.spot, WALK_ART[slime.art].w, 0)))
 DEBUTS.forEach((one) => flat(`牌子 ${one.text}`, at(one.stop) + one.spot - 4, 8, 0))
 FANS.forEach((fan) => flat(`粉丝 ${fan.spot}`, at(BACK_DOOR) + fan.spot, fan.art.w, 0))
 if (box !== null) flat('皮套箱子', box - 7, 14, 0)

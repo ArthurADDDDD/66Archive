@@ -1216,6 +1216,120 @@ body {
   display: none;
 }
 
+/* 冒险岛跟着走的水友们：一张画布，在路上的东西前面、她一家人后面 */
+.walk__crowd {
+  position: absolute;
+  left: 0;
+  max-width: none;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* 联盟里的五百个雪人，站在最后头 */
+.walk__alliance {
+  width: calc(var(--u) * 352);
+  height: calc(var(--u) * 66);
+  max-width: none;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* 打完扎昆的合影：台子、台子上的人、倒数的数字 */
+.walk__photo > canvas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--u) * 128);
+  height: calc(var(--u) * 74);
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+.walk__photo > b {
+  position: absolute;
+  bottom: calc(var(--u) * 58);
+  left: 50%;
+  font-family: theme('fontFamily.sign');
+  font-size: calc(var(--u) * 12);
+  font-weight: inherit;
+  line-height: 1;
+  color: rgb(var(--facade-video));
+  transform: translateX(-50%);
+}
+
+/* 冰封雪域的雪 */
+.walk__snow {
+  position: absolute;
+  inset: calc(var(--u) * -10) 0 var(--floor);
+  overflow: clip;
+  pointer-events: none;
+  animation: walk-snow-in 1.2s steps(6);
+}
+
+.walk__snow i {
+  position: absolute;
+  top: calc(var(--u) * -3);
+  width: var(--u);
+  height: var(--u);
+  background: #e6f0ff;
+  opacity: 0.7;
+  animation: walk-snow linear infinite;
+}
+
+.walk__snow i[data-near] {
+  width: calc(var(--u) * 2);
+  height: calc(var(--u) * 2);
+  opacity: 0.95;
+}
+
+@keyframes walk-snow-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes walk-snow {
+  50% {
+    transform: translate(calc(var(--u) * 5), calc(var(--tall) * 0.5));
+  }
+  100% {
+    transform: translate(calc(var(--u) * -3), calc(var(--tall) + var(--u) * 12));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walk__snow {
+    display: none;
+  }
+}
+
+/* 时光机里 Shift 的提示：只给用键盘的人看，坐在按钮右边，不占位置 */
+.trip__rush {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .trip__rush {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    align-self: center;
+    width: 0;
+    font-family: theme('fontFamily.sign');
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0.75;
+  }
+
+  .trip__rush kbd {
+    padding: 0.25rem 0.375rem;
+    font: inherit;
+    color: rgb(22 31 66);
+    background: rgb(var(--c-ink));
+  }
+}
+
 /* 动森的秋千：她坐着的那把画在她身后，路上那把没人坐的先收起来 */
 .walk__swing {
   position: absolute;
@@ -3436,6 +3550,11 @@ body {
   position: absolute;
   bottom: var(--hill);
   left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 全站按钮按下去会缩一点，用的也是 transform：不写这条，按住的那一下整座城会跳走半个屏幕，松手才回来，点也点不上 */
+.hill__city:not(:disabled):active {
   transform: translateX(-50%);
 }
 

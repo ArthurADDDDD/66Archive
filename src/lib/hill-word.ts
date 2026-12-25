@@ -3,8 +3,8 @@ import type { SlimeColor } from './walk-slimes'
 /**
  * 最后一幕天上那个名字：史莱姆王一只一只往天上弹小史莱姆，把名字垒起来，再从左到右翻开，每只都变成几张照片。
  *
- * 为什么这么慢：人是刚从隧道里出来的，这一幕要看的东西多。头几秒天上空着，先看人、看城里亮灯；
- * 然后才一只、两只，越来越密；差最后一只的时候卡一下，补上了才翻照片。点一下天上的空处可以直接拼完。
+ * 快慢：人是刚从隧道里出来的，先空一秒多看看人；然后一只、两只，越来越密；差最后一只的时候卡一下，补上了才翻照片。
+ * 第一版开头空了六秒、一共二十来秒，维护者自己走一遍都没等到它出来（2026.12.25），所以现在十二秒左右就拼完。点一下天上的空处可以直接拼完。
  *
  * 字是一块一块砌的：一个字符一张照片，挨着的同一个字母是一块，一只史莱姆正好站满一块。笔画都是三格粗，四个字一样高。
  * 这里只算时间和路线，不碰画布，构建脚本和测试也用它。
@@ -124,13 +124,13 @@ export type NamePlan = {
 }
 
 /** 秒：天上先空着多久（刷新回来的已经看过了，短一点）；弹完要多久；飞一趟多久 */
-const [QUIET, AGAIN] = [6.2, 1.2]
-const SPAN = { wide: 8.6, tall: 7.4 } as const
-const FLIGHT = 1.15
+const [QUIET, AGAIN] = [1.4, 0.8]
+const SPAN = { wide: 5.6, tall: 4.6 } as const
+const FLIGHT = 1
 /** 开头一只一只的，越往后越密 */
 const RUSH = 0.52
 /** 从左翻到右要多久 */
-const SWEEP = 1.7
+const SWEEP = 1.3
 const STRAY: readonly SlimeColor[] = ['green', 'lilac', 'coral', 'lemon', 'silver']
 
 /** 每一格一个固定的「随机数」 */
@@ -153,10 +153,10 @@ export function planName(shape: NameShape, seen = false): NamePlan {
   const start = seen ? AGAIN : QUIET
   const span = SPAN[shape]
   const leaves = order.slice(0, -1).map((_, i) => start + span * (i / Math.max(1, order.length - 2)) ** RUSH)
-  const oops = { leaves: start + span + 0.35, drops: start + span + 1.75, again: start + span + 2.7 }
-  const last = oops.again + 0.7
-  const cheer = last + 0.2
-  const turned = cheer + 1
+  const oops = { leaves: start + span + 0.2, drops: start + span + 1.25, again: start + span + 1.8 }
+  const last = oops.again + 0.6
+  const cheer = last + 0.15
+  const turned = cheer + 0.75
   const [cols, rows] = [lines[0].length, lines.length]
   const widest = flipKey({ col: cols - 1, row: rows - 1 })
   const blocks = order.map((one, turn): Block => {

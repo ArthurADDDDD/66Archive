@@ -21,7 +21,7 @@ export const HERO = 10
 /** 架子紧挨着扎昆：手机上拿起武器的时候，它也已经在画面里了 */
 export const RACK_AT = 226
 export const FIELD_AT = 180
-export const EXIT = 436
+export const EXIT = 572
 export const DESK_AT = 12
 export const DRAWER_AT = 24
 
@@ -121,7 +121,7 @@ export function steadyLedges(stops: readonly Spot[], places: readonly number[], 
     ...stops.flatMap((stop, i) => (ROADSIDE[stop.id] ?? []).flatMap((thing) => (thing.signs ?? []).filter((sign) => sign.dy <= 0).map((sign) => ({
       id: `roof:${sign.text}`, from: places[i] + thing.spot + sign.dx, to: places[i] + thing.spot + sign.dx + wide(words(sign.text)) * 2, top: WALK_ART[thing.art].h - sign.dy,
     })))),
-    ...stops.flatMap((stop, i) => (SLIMES[stop.id]?.art === 'slimeAsleep' ? [{ id: `slime:${stop.id}`, from: places[i] + SLIMES[stop.id].spot + 3, to: places[i] + SLIMES[stop.id].spot + WALK_ART.slimeAsleep.w - 3, top: WALK_ART.slimeAsleep.h - 1 }] : [])),
+    ...stops.flatMap((stop, i) => (SLIMES[stop.id] ?? []).filter((one) => one.art === 'slimeAsleep').map((one) => ({ id: `slime:${stop.id}`, from: places[i] + one.spot + 3, to: places[i] + one.spot + WALK_ART.slimeAsleep.w - 3, top: WALK_ART.slimeAsleep.h - 1 }))),
     ...standOn('time-desk', WALK_ART.timeDesk, end + EXIT + DESK_AT),
     ...standOn('start-sign', WALK_ART.sign, START + 14),
   ]
@@ -166,7 +166,6 @@ export function roadBlocks(props: readonly PlacedProp[], boxAt: number | null): 
 export const boxLedge = (boxAt: number | null): Ledge[] => (boxAt === null ? [] : [{ id: BOX, from: boxAt - WALK_ART.skinBox.w / 2, to: boxAt + WALK_ART.skinBox.w / 2, top: SKIN_BOX.lift + WALK_ART.skinBox.h }])
 
 /** 史莱姆踩一下会把人弹起来，睡着的那只不弹 */
-export const roadBouncy = (stops: readonly Pick<WalkStop, 'id'>[], places: readonly number[]): Bouncy[] => stops.flatMap((stop, i) => {
-  const slime = SLIMES[stop.id]
-  return slime && slime.art !== 'slimeAsleep' ? [{ id: stop.id, from: places[i] + slime.spot + 2, to: places[i] + slime.spot + WALK_ART[slime.art].w - 2, top: WALK_ART[slime.art].h }] : []
-})
+export const roadBouncy = (stops: readonly Pick<WalkStop, 'id'>[], places: readonly number[]): Bouncy[] => stops.flatMap((stop, i) => (SLIMES[stop.id] ?? []).flatMap((slime, n) => (slime.art === 'slimeAsleep' ? [] : [{
+  id: `${stop.id}-${n}`, from: places[i] + slime.spot + 2, to: places[i] + slime.spot + WALK_ART[slime.art].w - 2, top: WALK_ART[slime.art].h,
+}])))

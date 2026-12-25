@@ -79,7 +79,7 @@ export const WalkRoadProp = memo(function WalkRoadProp({ prop, look, low, hint, 
 })
 
 export const WalkSlimes = memo(function WalkSlimes({ stops, places, reach }: Along) {
-  return stops.flatMap((item, i) => (SLIMES[item.id] && places[i] < reach ? [{ ...SLIMES[item.id], id: item.id, x: places[i] + SLIMES[item.id].spot }] : [])).map((slime) => (
+  return stops.flatMap((item, i) => (places[i] < reach ? SLIMES[item.id] ?? [] : []).map((slime, n) => ({ ...slime, id: `${item.id}-${n}`, x: places[i] + slime.spot }))).map((slime) => (
     <span key={slime.x} data-slime={slime.id} data-far={dim(slime.x)} className="walk__thing px-pick" style={{ left: cells(slime.x) }}><PixelArt name={slime.art} /></span>
   ))
 })
