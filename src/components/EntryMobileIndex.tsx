@@ -149,16 +149,17 @@ export function EntryMobileIndex({
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-label={`按年月查找，当前 ${active.year} 年 ${active.month} 月`}
-        className={`ui-press fixed bottom-5 left-1/2 z-40 flex h-11 max-w-[calc(100vw-8.5rem)] -translate-x-1/2 items-center gap-2 rounded-control border border-line/80 bg-surface px-4 text-meta text-ink shadow-hard transition-[opacity,transform] duration-300 md:hidden ${
+        className={`ui-press fixed bottom-5 left-1/2 z-40 flex h-11 max-w-[calc(100vw-8.5rem)] -translate-x-1/2 items-center gap-2 rounded-control border border-line/80 bg-surface px-4 text-meta max-[359px]:gap-1.5 max-[359px]:px-3 text-ink shadow-hard transition-[opacity,transform] duration-300 md:hidden ${
           inView && !open ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
         }`}
       >
         <span aria-hidden className="h-2.5 w-2 shrink-0 rounded-lamp" style={{ background: color }} />
-        <span className="truncate font-mono tnum">
+        <span className="shrink-0 font-mono tnum">
           {active.year}.{String(active.month).padStart(2, '0')}
         </span>
         <span className="shrink-0 text-faint">按年月找</span>
-        <span aria-hidden className="shrink-0 text-faint">▴</span>
+        {/* 最窄的手机上让出这个小箭头，年月要整个看得见 */}
+        <span aria-hidden className="shrink-0 text-faint max-[359px]:hidden">▴</span>
       </button>
 
       {open && (

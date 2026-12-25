@@ -34,6 +34,8 @@ export function ChronicleView({
   const [mounted, setMounted] = useState(false)
   const [storySearch, setStorySearch] = useState('')
   const [era, setEra] = useState<ChronicleEraId>(DEFAULT_CHRONICLE_ERA)
+  // 切时代之后要落到哪里：null = 这一段的开头（分段按钮处）；右侧轨道跨时代跳转、或带 # 的链接直接打开时是那张卡的 id。
+  const pendingTarget = useRef<string | null>(null)
   // 正文顶部的大分段按钮看不见时，页头里的紧凑分段才出现。
   const [tabsOffscreen, setTabsOffscreen] = useState(false)
   useEffect(() => {
@@ -64,13 +66,12 @@ export function ChronicleView({
       ? fromQuery
       : hashYear ? eraOfYear(Number(hashYear)) : beatYear ? eraOfYear(beatYear) : null
     if (initial && initial !== DEFAULT_CHRONICLE_ERA) {
+      // 目标交给下面切时代的那个 effect 去落、去写地址；自己滚的话会被它当成「回到这一段开头」盖掉。
+      pendingTarget.current = hash || null
       setEra(initial)
-      if (hash) requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView({ block: 'start' }))
     }
   }, [router, storySections])
 
-  // 切时代之后要落到哪里：null = 这一段的开头（分段按钮处）；右侧轨道跨时代跳转时是那张卡的 id。
-  const pendingTarget = useRef<string | null>(null)
   const changeEra = (next: ChronicleEraId, targetId: string | null = null) => {
     pendingTarget.current = targetId
     setEra(next)
@@ -84,7 +85,7 @@ export function ChronicleView({
     const targetId = pendingTarget.current
     pendingTarget.current = null
     const land = () => {
-      const target = targetId ? document.getElementById(targetId) : document.getElementById('chronicle-era-tabs')
+      const target = (targetId && document.getElementById(targetId)) || document.getElementById('chronicle-era-tabs')
       target?.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior })
       return target
     }
@@ -97,7 +98,7 @@ export function ChronicleView({
     }
     const first = window.setTimeout(() => {
       const target = land()
-      if (targetId && target) flashLandedTarget(targetId, CHRONICLE_ERAS.find((item) => item.id === era)?.color ?? eraTone.live)
+      if (targetId && target?.id === targetId) flashLandedTarget(targetId, CHRONICLE_ERAS.find((item) => item.id === era)?.color ?? eraTone.live)
       writeUrl()
     }, 0)
     // 轨道跳转时 Next 会在稍后用它记下的地址（没有 ?era=）再同步一次，所以这里再写一遍。

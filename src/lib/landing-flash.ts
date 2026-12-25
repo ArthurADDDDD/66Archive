@@ -18,17 +18,22 @@ const LANDED_WAIT_MS = 3000
 const LANDED_POLL_MS = 60
 
 /**
- * 落点光需要同色的半透明版本。刻度色都是 6 位十六进制，直接补 alpha 位——
- * 用 color-mix() 写在 CSS 里更短，但它一旦不被支持，整条 box-shadow 声明都会作废，
- * 那就是「跳过去完全没有提示」，不是「提示淡一点」。
+ * 落点光需要同色的半透明版本。传进来的颜色多半是 `var(--…)`，先让浏览器算成 rgb() 再补透明度；
+ * 原样返回的话整行会染成实色，浅色字盖在上面看不清。
+ * 不用 color-mix()：它一旦不被支持，整条声明都会作废。算不出来就返回 null，用样式里自带的淡底色。
  */
-function withAlpha(color: string, alpha: string): string {
-  return /^#[0-9a-f]{6}$/i.test(color) ? `${color}${alpha}` : color
+function withAlpha(element: HTMLElement, color: string, alpha: number): string | null {
+  const probe = document.createElement('i')
+  probe.style.color = color
+  probe.style.display = 'none'
+  element.appendChild(probe)
+  const parts = /^rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(window.getComputedStyle(probe).color)
+  probe.remove()
+  return parts ? `rgba(${parts[1]}, ${parts[2]}, ${parts[3]}, ${alpha})` : null
 }
 
 function clearAccent(element: HTMLElement) {
   element.style.removeProperty('--landed-accent')
-  element.style.removeProperty('--landed-accent-soft')
   element.style.removeProperty('--landed-accent-wash')
 }
 
@@ -53,8 +58,9 @@ export function flashLandedTarget(id: string, color: string): void {
       clearAccent(landed.element)
     }
     element.style.setProperty('--landed-accent', color)
-    element.style.setProperty('--landed-accent-soft', withAlpha(color, '8C'))
-    element.style.setProperty('--landed-accent-wash', withAlpha(color, '24'))
+    const wash = withAlpha(element, color, 0.14)
+    if (wash) element.style.setProperty('--landed-accent-wash', wash)
+    else element.style.removeProperty('--landed-accent-wash')
     // 连点同一个目标也要再闪一次：先摘类、强制回流，动画才会从头播。
     element.classList.remove(LANDED_CLASS)
     void element.offsetWidth

@@ -109,7 +109,8 @@ export function Timeline({
   const [order, setOrder] = useState<'desc' | 'asc'>('asc')
   const [sheetOpen, setSheetOpen] = useState(false)
   const t = useSiteTexts()
-  // 月内的游戏 / 标签筛选。只作用于当前这一批条目，换年换月即清空，不写进 URL，也不碰全局筛选。
+  // 月内的游戏 / 标签筛选。只作用于当前这一批条目，换年换月即清空，也不碰全局筛选。
+  // 写进地址：点进一条再返回，还是筛着的样子。
   const [tagSelection, setTagSelection] = useState<EntryTagSelection>(EMPTY_TAG_SELECTION)
   // 网格视图一次只展开一条：整行插入的详情面板很高，同时开两块就没法对照了。
   const [gridExpandedId, setGridExpandedId] = useState<string | null>(null)
@@ -148,15 +149,15 @@ export function Timeline({
     setActiveYear(restored.year)
     setActiveMonth(restored.month)
     setFilters(restored.filters)
-    // Expanded rows and local tags belong to the previous result set.
+    // Expanded rows belong to the previous result set.
     setExpanded(new Set())
-    setTagSelection(EMPTY_TAG_SELECTION)
+    setTagSelection(restored.tagSelection)
     setGridExpandedId(null)
     setSheetOpen(false)
   }, [search, monthsForYear, years])
 
-  const writeUrl = useCallback((nextFilters: Filters, year: number, month: number | null) => {
-    const qs = writeArchiveQuery(nextFilters, year, month, latestYear)
+  const writeUrl = useCallback((nextFilters: Filters, year: number, month: number | null, tags?: EntryTagSelection) => {
+    const qs = writeArchiveQuery(nextFilters, year, month, latestYear, tags)
     appliedSearch.current = qs
     window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname)
   }, [latestYear])
@@ -177,6 +178,12 @@ export function Timeline({
     const next = { ...filters, ...patch }
     setFilters(next)
     writeUrl(next, activeYear, activeMonth)
+  }, [activeMonth, activeYear, filters, writeUrl])
+
+  const changeTags = useCallback((next: EntryTagSelection) => {
+    setTagSelection(next)
+    setGridExpandedId(null)
+    writeUrl(filters, activeYear, activeMonth, next)
   }, [activeMonth, activeYear, filters, writeUrl])
 
   const selectYear = useCallback((year: number) => {
@@ -462,9 +469,9 @@ export function Timeline({
               onClick={openSheet}
               aria-haspopup="dialog"
               aria-label={dirtyCount > 0 ? `筛选记录，已启用 ${dirtyCount} 项` : '筛选记录'}
-              className="ui-press flex h-11 shrink-0 items-center rounded-control px-3 text-meta text-muted transition-colors hover:bg-raised hover:text-ink sm:h-9"
+              className="ui-press relative flex h-11 shrink-0 items-center rounded-control px-3 text-meta text-muted transition-colors hover:bg-raised hover:text-ink sm:h-9"
             >
-              筛选{dirtyCount > 0 && <span className="ml-1.5 tnum text-live">{dirtyCount}</span>}
+              筛选{dirtyCount > 0 && <span className="ml-1.5 tnum text-live max-sm:absolute max-sm:-right-1.5 max-sm:-top-1.5 max-sm:ml-0 max-sm:min-w-[1.125rem] max-sm:rounded-sm max-sm:border max-sm:border-live max-sm:bg-base max-sm:px-0.5 max-sm:text-center max-sm:text-[0.6875rem] max-sm:leading-4">{dirtyCount}</span>}
             </button>
           </>
         }
@@ -472,10 +479,10 @@ export function Timeline({
 
       <header className="ui-slide-down border-b border-line bg-base">
         <div className="site-header-container flex flex-wrap items-center gap-2 px-page py-3 sm:flex-nowrap sm:gap-3">
-          <SiteNav active="archive" />
+          <div className="contents max-[359px]:flex max-[359px]:w-full"><SiteNav active="archive" /></div>
           {/* 手机端 SearchField 已经塌成一个 44px 圆形图标——原本的 order-3 w-full
               会让 sticky header 白白多出一整行，行里只有那一个小圆圈。 */}
-          <div className="w-auto sm:ml-auto sm:w-full sm:max-w-[360px]">
+          <div className="w-auto max-[359px]:ml-auto sm:ml-auto sm:w-full sm:max-w-[360px]">
             <SearchField
               value={filters.q}
               onChange={(v) => set({ q: v })}
@@ -494,7 +501,7 @@ export function Timeline({
             aria-label={dirtyCount > 0 ? `筛选记录，已启用 ${dirtyCount} 项` : '筛选记录'}
             className="ui-press relative flex h-11 shrink-0 items-center rounded-md border border-line bg-surface px-3 text-meta text-muted hover:border-live/60 hover:text-ink sm:h-auto sm:py-2"
           >
-            筛选{dirtyCount > 0 && <span className="ml-1.5 tnum text-live">{dirtyCount}</span>}
+            筛选{dirtyCount > 0 && <span className="ml-1.5 tnum text-live max-sm:absolute max-sm:-right-1.5 max-sm:-top-1.5 max-sm:ml-0 max-sm:min-w-[1.125rem] max-sm:rounded-sm max-sm:border max-sm:border-live max-sm:bg-base max-sm:px-0.5 max-sm:text-center max-sm:text-[0.6875rem] max-sm:leading-4">{dirtyCount}</span>}
           </button>
         </div>
       </header>
@@ -642,10 +649,7 @@ export function Timeline({
                   <EntryTagFilter
                     entries={visible}
                     selection={tagSelection}
-                    onChange={(next) => {
-                      setTagSelection(next)
-                      setGridExpandedId(null)
-                    }}
+                    onChange={changeTags}
                     color={activeEra.color}
                     matched={listed.length}
                     title={searching ? t('archive-tags-title-search') : t('archive-tags-title-month')}
@@ -700,7 +704,7 @@ export function Timeline({
                     <div className="rounded-xl border border-dashed border-line py-16 text-center">
                       <p className="text-body text-muted"><SiteText id="archive-tags-empty" /></p>
                       <button
-                        onClick={() => setTagSelection(EMPTY_TAG_SELECTION)}
+                        onClick={() => changeTags(EMPTY_TAG_SELECTION)}
                         className="mt-3 text-meta text-live underline underline-offset-4"
                       >
                         清除标签筛选

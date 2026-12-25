@@ -2095,7 +2095,8 @@ body {
   position: absolute;
   top: 4.25rem;
   inset-inline: 0;
-  z-index: 4;
+  /* 比走着的人（.walk__cast，3）低一层：她们头顶的话不能被这一行挡住。那一层不接手指，按钮照样能点 */
+  z-index: 2;
   display: flex;
   gap: 0.5rem;
   justify-content: flex-end;

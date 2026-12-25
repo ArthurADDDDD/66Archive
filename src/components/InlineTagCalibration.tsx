@@ -136,6 +136,16 @@ export function InlineTagCalibration({
     setMessage(null)
   }
 
+  /** 点「都不对」就是说现在标的都错了：把它们的勾去掉，只留从搜索里加进来的。 */
+  const togglePicker = () => {
+    if (!pickerOpen) {
+      const candidates = new Set((detail?.task.candidates ?? []).map((candidate) => candidate.gameId))
+      setSelectedGameIds((current) => current.filter((id) => !candidates.has(id)))
+    }
+    setPickerOpen(!pickerOpen)
+    setMessage(null)
+  }
+
   const canSubmit = Boolean(
     detail && !submitting && (
       (answer === 'selection' && selectedGameIds.length > 0)
@@ -226,7 +236,7 @@ export function InlineTagCalibration({
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 <button
                   type="button"
-                  onClick={() => { setPickerOpen((value) => !value); setMessage(null) }}
+                  onClick={togglePicker}
                   aria-expanded={pickerOpen}
                   className={`ui-press min-h-11 rounded-lg border px-3 py-2 text-left text-control ${pickerOpen ? 'border-live/45 bg-live/8 text-ink' : 'border-line text-muted hover:border-muted hover:text-ink'}`}
                 >

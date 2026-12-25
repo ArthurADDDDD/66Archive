@@ -2,6 +2,7 @@
 
 import { tint, tone } from '@/lib/tone'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { decodeHashTarget } from '@/lib/hash-target'
 import { buildJump } from '@/lib/game-time'
 import { labelPartRange, sourceStartHref } from '@/lib/source-links'
 import { getBilibiliVideoMeta } from '@/lib/bilibili'
@@ -105,6 +106,16 @@ export function EntryWatch({
   const active = hovered ?? pinned
   const segmentIds = useMemo(() => segmentAnchors(segments.map((s) => s.atSec)), [segments])
   const sourceIds = useMemo(() => sourceAnchors(sources.map((s) => s.url)), [sources])
+  // 打开的是「分享这个来源」的链接：不只滚到那一行，也把它选上，主按钮打开的就是对方分享的那一个。
+  useEffect(() => {
+    const pick = () => {
+      const index = sourceIds.indexOf(decodeHashTarget(window.location.hash))
+      if (index >= 0) setSourceIndex(index)
+    }
+    pick()
+    window.addEventListener('hashchange', pick)
+    return () => window.removeEventListener('hashchange', pick)
+  }, [sourceIds])
   const sourceGroups = useMemo(() => groupSources(sources), [sources])
   const source = sources[sourceIndex]
   const sourcePlatform = source ? detectPlatform(source.url) : null

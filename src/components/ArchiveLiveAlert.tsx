@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Bell } from './LiveAlertBell'
 import { useSiteTexts } from './LiveContentProvider'
 import dynamic from 'next/dynamic'
@@ -30,9 +30,36 @@ export function ArchiveLiveAlert() {
   const days = daysSinceLastLive(status)
   const [open, setOpen] = useState(openedOnce)
   const [justOpened, setJustOpened] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+
+  const close = () => {
+    openedOnce = false
+    setOpen(false)
+    setJustOpened(false)
+  }
+
+  // 表单浮在标题下面，不推开下面的内容：点外面收起；按 Esc 收起并把焦点还给按钮。
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) close()
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      close()
+      toggle.current?.focus()
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
   return (
-    <div className="mt-3">
+    <div ref={root} className="relative mt-3">
       <p className="flex min-h-11 flex-wrap items-center gap-x-2 text-meta text-muted">
         {days !== null && (
           <>
@@ -41,6 +68,7 @@ export function ArchiveLiveAlert() {
           </>
         )}
         <button
+          ref={toggle}
           type="button"
           aria-expanded={open}
           aria-controls={`${id}-form`}
@@ -58,8 +86,22 @@ export function ArchiveLiveAlert() {
           {t('archive-live-alert-toggle')}
         </button>
       </p>
-      <div id={`${id}-form`} hidden={!open} className="max-w-[28rem]">
-        {open && <LiveAlertInlineForm target="live-alert-archive" keep="archive" autoFocus={justOpened} className="mt-1 pb-1" />}
+      <div id={`${id}-form`} hidden={!open} className="absolute left-0 top-full z-20 w-full max-w-[28rem] border border-line bg-base p-3 text-left shadow-hard">
+        {open && (
+          <>
+            <div className="flex justify-end">
+              <button
+                type="button"
+                aria-label="关闭开播提醒"
+                onClick={() => { close(); toggle.current?.focus() }}
+                className="ui-press tap-area relative rounded-sm px-1 text-meta text-muted hover:text-ink"
+              >
+                关闭
+              </button>
+            </div>
+            <LiveAlertInlineForm target="live-alert-archive" keep="archive" autoFocus={justOpened} className="mt-2" />
+          </>
+        )}
       </div>
     </div>
   )

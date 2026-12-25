@@ -73,7 +73,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
   if (!originalProfile) notFound()
   const shared = sharedSourceIds(timeline)
   const entries = originalProfile.entries.map(entry => gameFootageEntry(entry, id, shared))
-  const coverEntry = originalProfile.entries.find(entry => entry.cover)
+  const coverEntry = originalProfile.entries.find(entry => entry.id === originalProfile.coverEntryId)
   const coverWasFiltered = !originalProfile.heroHref && coverEntry
     && entries.find(entry => entry.id === coverEntry.id)?.cover !== coverEntry.cover
   const profile = {

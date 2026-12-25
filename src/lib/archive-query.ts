@@ -1,3 +1,4 @@
+import type { EntryTagSelection } from '../components/EntryTagFilter'
 import type { Filters } from '../components/FilterRail'
 
 /** URL state is shared by initial links, client navigation and browser history. */
@@ -14,10 +15,15 @@ export function readArchiveQuery(search: string, years: number[], monthsForYear:
     games: params.get('g')?.split(',').filter(Boolean) ?? [],
     onlyAlive: params.get('alive') === '1',
   }
-  return { year, month, filters }
+  // 列表上方那排快捷标签；标签名是自由文本，可能带逗号，所以一个标签一个参数。
+  const tagSelection: EntryTagSelection = {
+    games: params.get('fg')?.split(',').filter(Boolean) ?? [],
+    tags: params.getAll('ft').filter(Boolean),
+  }
+  return { year, month, filters, tagSelection }
 }
 
-export function writeArchiveQuery(filters: Filters, year: number, month: number | null, latestYear: number): string {
+export function writeArchiveQuery(filters: Filters, year: number, month: number | null, latestYear: number, tagSelection?: EntryTagSelection): string {
   const params = new URLSearchParams()
   if (year !== latestYear) params.set('y', String(year))
   if (month !== null) params.set('m', String(month))
@@ -26,6 +32,8 @@ export function writeArchiveQuery(filters: Filters, year: number, month: number 
   if (filters.types.length) params.set('t', filters.types.join(','))
   if (filters.games.length) params.set('g', filters.games.join(','))
   if (filters.onlyAlive) params.set('alive', '1')
+  if (tagSelection?.games.length) params.set('fg', tagSelection.games.join(','))
+  for (const tag of tagSelection?.tags ?? []) params.append('ft', tag)
   return params.toString()
 }
 

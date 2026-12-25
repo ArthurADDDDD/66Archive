@@ -129,12 +129,13 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
   const endIndex = Math.min(startIndex + PAGE_SIZE, filtered.length)
   const visible = filtered.slice(startIndex, endIndex)
 
-  const scrollToLibrary = () => {
-    const target = document.getElementById('games-library')
-    if (!target) return
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
-  }
+  // 换页、换排序之后回到列表开头。等新的一页画出来再跳，而且直接到位：
+  // 先滚再换列表的话，Safari 会把滚到一半的动画取消，人就停在新一页的末尾。
+  const [jumps, setJumps] = useState(0)
+  useEffect(() => {
+    if (jumps > 0) document.getElementById('games-library')?.scrollIntoView({ behavior: 'instant', block: 'start' })
+  }, [jumps])
+  const scrollToLibrary = () => setJumps((count) => count + 1)
 
   const changePage = (nextPage: number) => {
     const bounded = Math.max(1, Math.min(pageCount, nextPage))
@@ -164,7 +165,8 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
   }
 
   return (
-    <div id="games-library" className="scroll-mt-6">
+    // 往回跳时左上角会浮出导航胶囊，给它留出位置，别压住搜索框
+    <div id="games-library" className="scroll-mt-20">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {/* 手机上直接给一整条输入框：八百多款里找一款，搜索是这一页的第一件事，不收成一个图标 */}
         <input
@@ -185,7 +187,7 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
           inputClassName="h-11 w-full max-w-xs rounded-control border border-line bg-surface px-4 text-control text-ink outline-none transition-colors placeholder:text-faint focus:border-ink sm:w-72"
         />
         </div>
-        <div className="-mx-2 flex items-center max-sm:w-[calc(100%+1rem)] max-sm:justify-between sm:mx-0 sm:flex-wrap">
+        <div className="no-scrollbar -mx-2 flex items-center max-sm:w-[calc(100%+1rem)] max-sm:justify-between max-sm:overflow-x-auto sm:mx-0 sm:flex-wrap">
           {SORTS.map((s) => (
             <button
               key={s.id}
@@ -193,7 +195,7 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
               data-analytics-target="sort"
               onClick={() => changeSort(s.id)}
               aria-pressed={sort === s.id}
-              className={`tab-door ui-press h-11 whitespace-nowrap px-2 text-control sm:px-3 transition-colors ${
+              className={`tab-door ui-press h-11 shrink-0 whitespace-nowrap px-2 text-control sm:px-3 transition-colors ${
                 sort === s.id ? 'text-ink' : 'text-muted hover:text-ink'
               }`}
             >

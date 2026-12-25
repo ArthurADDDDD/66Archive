@@ -1,5 +1,6 @@
 import type { Dataset, TimelineEntry } from './data'
 import { summarizeGameTime, type GameTimeSummary } from './game-time'
+import { visibleGameIds } from './games'
 import { footageApproxLabel, footageRangeNumbers, toGameTimeView, type GameTimeView } from './game-time-view'
 import { proxyImage } from './platforms'
 import { isXinlingPishuangEntry } from './series'
@@ -2068,6 +2069,8 @@ export type GameProfile = {
   footageLabel: string
   /** 最近一次场次的封面（详情页用） */
   cover: string | null
+  /** 上面这张封面取自哪一场；封面不来自场次时为 null */
+  coverEntryId: string | null
   /** 首播那天的封面（游戏库墙用）；无截图时回退到 games.yaml 的已核验 cover */
   face: string | null
   /** 相邻场次间最长中断天数（≥180 天才算「又打开了」）；没有长中断为 0 */
@@ -2116,7 +2119,11 @@ export function getGameProfile(ds: Dataset, timeline: TimelineEntry[], gameId: s
 
   const time = summarizeGameTime(gameId, matches, ds.timelines)
   const timeView = toGameTimeView(time)
-  const latestCover = matches.find((e) => e.cover)?.cover ?? null
+  // 封面只从「整场就是这一款」的场次里挑：一场播了几款时，封面常常是另一款的画面。没有这样的场次才退回全部。
+  const covered = matches.filter((e) => e.cover)
+  const solo = covered.filter((e) => visibleGameIds(e.games.map((g) => g.id)).length <= 1)
+  const coverEntries = solo.length > 0 ? solo : covered
+  const latestCover = coverEntries[0]?.cover ?? null
   const registeredCover = registered?.cover ?? null
   const name = curated?.name ?? registered?.name ?? gameId
   const heroStory = GAME_HERO_STORIES[gameId]
@@ -2127,7 +2134,7 @@ export function getGameProfile(ds: Dataset, timeline: TimelineEntry[], gameId: s
   const first = matches.length ? matches[matches.length - 1] : null
   const last = matches[0] ?? null
   // 首播封面 = 最早一条带封面的场次（不是商店页宣传图，是她第一次播它那天的截图）
-  const firstCover = [...matches].reverse().find((e) => e.cover)?.cover ?? null
+  const firstCover = coverEntries[coverEntries.length - 1]?.cover ?? null
   // 相邻场次最长中断（≥180 天才算「隔了 N 天又打开」）
   const ascending = [...matches].reverse()
   let comebackDays = 0
@@ -2152,6 +2159,7 @@ export function getGameProfile(ds: Dataset, timeline: TimelineEntry[], gameId: s
     cover: heroStory?.cover
       ? proxyImage(heroStory.cover, 900)
       : latestCover ? proxyImage(latestCover, 900) : registeredCover ? proxyImage(registeredCover, 900) : null,
+    coverEntryId: heroStory?.cover ? null : coverEntries[0]?.id ?? null,
     face: firstCover
       ? proxyImage(firstCover, 480)
       : registeredCover ? proxyImage(registeredCover, 480) : null,
