@@ -10,6 +10,7 @@ import { drawSprite, SKINS, spriteSize, type SkinName, type SpriteFrame, type Sp
 import { WALK_ART } from '@/lib/walk-art'
 import { SWING, SWING_AT } from '@/lib/walk-isle'
 import { createTurns } from '@/lib/walk-turns'
+import { useWalkClock } from '@/lib/use-walk-clock'
 import { ESCORTS, FAMILY, findColor, hasVoice, isFind, LINES, MEETS, NAMES, QUIZ, SKIN_BOX, STONE_DOCTOR, STONE_JUMPS, STONE_STOP, STONE_WALL, VOICE_FILES, ZAKUM_TUNE, type WalkFind, type WalkLine } from '@/lib/walk-play'
 import { BACK_DOOR, BYE_DOOR, DOOR_DONE, DOORS, DOORWAY, FANS } from '@/lib/walk-doors'
 import { FLAG, LAND_GONE, LAND_PACE, LAND_PARTS, POOL, STOP_ART, THRONE } from '@/lib/walk-dazhou'
@@ -347,6 +348,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   /** 去过的几站 */
   const readRef = useRef(new Set<number>())
   const talkingRef = useRef(false)
+  /** 玩了多久、第几遍，见 walk-clock */
+  const clockRef = useWalkClock(rootRef, talkingRef)
   const hushRef = useRef<() => void>(() => {})
   const [at, setAt] = useState(-1)
   /** 眼前是哪一站；走在半路上是空的 */
@@ -765,6 +768,11 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     return () => window.cancelIdleCallback(idle)
   }, [exitAt, reach])
   useLayoutEffect(() => { reachRef.current = reach; walkRef.current.survey() }, [close, reach])
+
+  // 秒表：迈出第一步开始，走到哪一站、进了时光机都告诉它
+  useEffect(() => { if (started) clockRef.current?.begin() }, [clockRef, started])
+  useEffect(() => { if (at >= 0 && stops[at]) clockRef.current?.reach(at, stops[at].id) }, [at, clockRef, stops])
+  useEffect(() => { if (tripping) clockRef.current?.reach(stops.length, 'time-machine') }, [clockRef, stops.length, tripping])
 
   // 坎过去了：前面的路接着铺
   useEffect(() => { walkRef.current.refresh() }, [looks, stone])
@@ -3199,13 +3207,14 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           onBare={setBare}
           from={tripRef.current}
           onSpot={onTrip}
-          onArrive={() => walkRef.current.finish()}
+          onArrive={() => { walkRef.current.finish(); clockRef.current?.reach(stops.length + 1, 'hill'); clockRef.current?.finish() }}
           onLeave={(again) => {
             tripRef.current = undefined
             setTripping(false)
             setDrawer(false)
             setTalking(false)
             talkingRef.current = false
+            if (again) clockRef.current?.again()
             // 路上的东西摆回原样，捡到的、走过的都留着（见 unlock）
             if (again) { setShaken(0); setNudged(false); setCareful(0); setAt(-1); setStarted(false); setRank(null); setStruck(false); setFlag(false); setOut({}); setOpened([]); setPower(null); setNear(false); setBesideCab(false); looksRef.current = {}; setLooks({}); toldRef.current = {} }
             walkRef.current.leave(again)

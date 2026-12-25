@@ -1,5 +1,7 @@
 'use client'
 
+import type { WalkPlay } from './walk-clock'
+
 export type SiteAnalyticsEventName =
   | 'page.view'
   | 'nav.click'
@@ -278,6 +280,24 @@ export function currentViewportClass(): ViewportClass {
 export function trackPerfSample(sample: SitePerfSample) {
   if (typeof window === 'undefined' || isOptedOut() || isAutomatedBrowser()) return
   const body = JSON.stringify({ version: 1, perf: [sample] })
+  const blob = new Blob([body], { type: 'application/json' })
+  if (navigator.sendBeacon?.(ENDPOINT, blob)) return
+  void fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body,
+    keepalive: true,
+    credentials: 'omit',
+  }).catch(() => undefined)
+}
+
+/**
+ * 首页小游戏的一遍（见 walk-clock）。同一遍会先后报几次，服务端按 `id` 合成一条。
+ * 和首屏诊断一样单独发：后台还不认识 `play` 字段的话，只丢这一份，不连累浏览和点击。
+ */
+export function trackWalkPlay(play: WalkPlay) {
+  if (typeof window === 'undefined' || isOptedOut() || isAutomatedBrowser()) return
+  const body = JSON.stringify({ version: 1, play: { ...play, viewport: viewportClass() } })
   const blob = new Blob([body], { type: 'application/json' })
   if (navigator.sendBeacon?.(ENDPOINT, blob)) return
   void fetch(ENDPOINT, {
