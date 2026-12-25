@@ -327,6 +327,8 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
   let pos = from !== null ? restOf(Math.max(0, Math.min(last, from))) : still ? first : first - 9
   let speed = 0
   let rushing = false
+  /** 冲得多猛，0～1：速度线、火苗都跟着它，松开慢慢收 */
+  let gust = 0
   let held: -1 | 0 | 1 = 0
   let goal: number | null = null
   /** 刚进来还没站稳时，先记着他按了什么 */
@@ -378,7 +380,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
     const width = DRAWER.w * seat
     const bob = still ? 0 : Math.round(Math.sin(clock * 2.1) * 1.6)
     const sway = Math.max(-1, Math.min(1, (bendX(pos + 6) - bendX(pos)) / (w * 0.2)))
-    return { x: Math.round((w - width) / 2 + sway * w * 0.05), y: Math.round(h - foot - 21 * seat + (bob - Math.min(4, Math.abs(speed) * 0.35)) * seat * 0.8) }
+    return { x: Math.round((w - width) / 2 + sway * w * 0.05), y: Math.round(h - foot - 21 * seat + (bob - Math.min(4, Math.abs(speed) * 0.35) + (gust > 0.3 ? (Math.floor(clock * 24) % 2) * 1.2 : 0)) * seat * 0.8) }
   }
 
   /* ── 画 ── */
@@ -435,10 +437,11 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
       if (d > deep) continue
       const angle = noise(i + 70) * Math.PI * 2
       const reach = R * (0.5 + noise(i + 140) * 0.42)
-      const trail = Math.min(1.6, Math.abs(speed) * 0.1)
+      const trail = Math.min(1.6 + gust * 2.6, Math.abs(speed) * 0.1)
       ctx.fillStyle = SPARKS[i % SPARKS.length]
-      for (let k = 0; k < (trail > 0.2 ? 4 : 1); k++) {
-        const at = project(pos + d + (trail * k) / 4, Math.cos(angle) * reach, Math.sin(angle) * reach)
+      const links = gust > 0.2 ? 9 : 4
+      for (let k = 0; k < (trail > 0.2 ? links : 1); k++) {
+        const at = project(pos + d + (trail * k) / links, Math.cos(angle) * reach, Math.sin(angle) * reach)
         const size = Math.max(px, Math.round((px * at.near * 0.9) / px) * px)
         ctx.fillRect(Math.round(at.x / px) * px, Math.round(at.y / px) * px, size, size)
       }
@@ -593,8 +596,38 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
       if (here && clip.ready && clip.from === null) clip.from = clock
     }
   }
+  /** 狂冲：四周拉出一道一道的速度线，从外圈往里收，正中间留空，不挡回忆 */
+  const drawRush = () => {
+    if (gust < 0.05) return
+    const [mx, my] = [w / 2, h / 2]
+    const far = Math.hypot(mx, my)
+    const beat = Math.floor(clock * 18)
+    for (let i = 0; i < 46; i++) {
+      const seed = i * 7 + (beat + i) % 5 * 31
+      const angle = ((i + noise(seed) * 0.8) / 46) * Math.PI * 2
+      const inner = far * (0.98 - gust * (0.2 + noise(seed + 9) * 0.3))
+      const step = px * 2
+      const thick = px * (i % 3 === 0 ? 2 : 1)
+      ctx.fillStyle = i % 4 === 0 ? '#ffcf4d' : i % 4 === 2 ? '#8fe3ff' : CREAM
+      for (let r = inner; r < far; r += step) ctx.fillRect(Math.round((mx + Math.cos(angle) * r) / px) * px, Math.round((my + Math.sin(angle) * r) / px) * px, thick, thick)
+    }
+  }
+  /** 抽屉底下两股火苗，一格一格地蹿 */
+  const drawFlames = (left: number, top: number) => {
+    if (gust < 0.05) return
+    const beat = Math.floor(clock * 20)
+    for (const [side, x] of [10, DRAWER.w - 18].entries()) for (let i = 0; i < 8; i++) {
+      const tall = Math.round((7 + noise(beat * 3 + i * 5 + side * 41) * 13) * gust * (1 - Math.abs(i - 3.5) / 5.5))
+      for (const [part, color] of [[1, '#ff6b6b'], [0.68, '#ff8a3c'], [0.36, '#ffcf4d']] as const) {
+        ctx.fillStyle = color
+        ctx.fillRect(Math.round(left + (x + i) * seat), Math.round(top + 17 * seat), Math.ceil(seat), Math.round(tall * part) * seat)
+      }
+    }
+  }
   const drawRiders = () => {
     const at = drawer()
+    drawRush()
+    drawFlames(at.x, at.y)
     const put = (art: Sprite, x: number, y: number, grow = 1) => ctx.drawImage(art, Math.round(at.x + x * seat - (art.width * seat * (grow - 1)) / 2), Math.round(at.y + y * seat - art.height * seat * (grow - 1)), art.width * seat * grow, art.height * seat * grow)
     put(back, -6, -8)
     const fast = Math.abs(speed) > 7
@@ -725,6 +758,8 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
       if (pos === goal) goal = null
     }
     if (!entering) pos = Math.max(first, Math.min(length, pos))
+    gust += ((rushing && held && !entering ? 1 : 0) - gust) * Math.min(1, dt * 7)
+    if (gust < 0.02) gust = 0
     if (!held) speed = dt ? (pos - was) / dt : 0
     report()
     draw()

@@ -65,7 +65,9 @@ export const STOPS: readonly { id: string; art: StopArt; cover?: string; title?:
 /** 某张卡在大事件里没了就跳过那一站，不拿别的顶上。 */
 export function homeWalkStops(acts: readonly ResolvedAct[], colorOf: (beat: Pick<ResolvedBeat, 'date' | 'storyYear'>) => string): WalkStop[] {
   const byId = new Map(acts.flatMap((act) => act.beats).map((beat) => [beat.id, beat]))
-  return STOPS.flatMap(({ id, art, cover, title, body, own }) => {
+  // 雪地、废矿区一路铺到扎昆门口：最后那张卡没了，这一段也不要，不然场子会落在坡上
+  const whole = byId.has('zakum-raid')
+  return STOPS.filter(({ id }) => id !== 'maple-orbis' || whole).flatMap(({ id, art, cover, title, body, own }) => {
     const words = { ...(title ? { title } : {}), ...(body ? { body } : {}) }
     if (own) return [{ id, art, date: own.date, color: colorOf({ date: own.date }), kicker: null, title: '', body: null, href: own.href, external: false, cover: cover ?? null, words }]
     const beat = byId.get(id)

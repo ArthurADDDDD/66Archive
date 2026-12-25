@@ -32,8 +32,8 @@ export type SwingRide = {
   stop: () => void
 }
 
-/** 坐秋千这一段怎么动，都是直接改节点。`onChange`：没坐着、坐着、荡得够高可以飞了 */
-export function swingOf(root: HTMLElement, still: boolean, onChange: (now: 'low' | 'high' | null) => void, onPose: () => void): SwingRide {
+/** 坐秋千这一段怎么动，都是直接改节点。`onFrame`：她每动一下叫一次，头盔的光圈好跟着；`onChange`：没坐着、坐着、荡得够高可以飞了 */
+export function swingOf(root: HTMLElement, still: boolean, onChange: (now: 'low' | 'high' | null) => void, onPose: () => void, onFrame: () => void): SwingRide {
   const you = root.querySelector<HTMLElement>('.walk__person--you')
   const canvas = you?.querySelector<HTMLCanvasElement>('[data-swing-seat]')
   const pen = canvas?.getContext('2d') ?? null
@@ -48,6 +48,7 @@ export function swingOf(root: HTMLElement, still: boolean, onChange: (now: 'low'
     // 人跟着椅子歪，一次歪十五度
     figure.style.transform = `rotate(${Math.round((-swing.a * 180) / Math.PI / 15) * 15}deg)`
     if (pen) paintSwing(pen, swing)
+    onFrame()
     const now = Math.abs(swing.a) > HIGH * 0.8
     if (now !== raised) { raised = now; onPose() }
   }

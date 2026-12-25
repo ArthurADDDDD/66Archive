@@ -23,9 +23,11 @@ export type Crowd = {
 }
 
 const cache = new Map<string, HTMLCanvasElement>()
-function sprite(art: WalkArt, key: string): HTMLCanvasElement {
+/** `make`：没画过才去算这张画长什么样 */
+function sprite(make: () => WalkArt, key: string): HTMLCanvasElement {
   const kept = cache.get(key)
   if (kept) return kept
+  const art = make()
   const canvas = document.createElement('canvas')
   canvas.width = art.w
   canvas.height = art.h
@@ -57,7 +59,7 @@ export function crowdOf(root: HTMLElement, homes: readonly number[], ground: Gro
       if (x < -10 || x > wide + 10) return
       const step = fan.moving && Math.floor(now * 7 + i) % 2 === 1
       const art = arts[i][step ? 1 : 0]
-      const drawn = sprite(art, `${i}:${step ? 1 : 0}`)
+      const drawn = sprite(() => art, `${i}:${step ? 1 : 0}`)
       const y = TALL - FOOT - Math.round(liftOf(fan, ground, now)) - drawn.height + 1
       if (fan.facing > 0) { pen.drawImage(drawn, x - Math.floor(drawn.width / 2), y); return }
       pen.save()
@@ -78,9 +80,12 @@ export function crowdOf(root: HTMLElement, homes: readonly number[], ground: Gro
   return {
     place: (x, from, wide, unit) => {
       if (!canvas) return
-      const jumped = !started || Math.abs(x - here) > 60
-      ;[here, left, span, size, started] = [x, from, wide, unit, true]
+      const far = Math.abs(x - here) > 60
+      ;[here, left, span, size] = [x, from, wide, unit]
       const seen = near()
+      // 头一回走近（或者从头再走一遍）才把人摆好
+      const jumped = seen && (!started || far)
+      if (seen) started = true
       canvas.toggleAttribute('data-far', !seen)
       if (!seen) { if (frame) { cancelAnimationFrame(frame); frame = 0 } return }
       if (jumped || still) settleCrowd(fans, x, low, high)
@@ -114,7 +119,7 @@ export type Photo = {
   shoot: (done: () => void) => void
   stop: () => void
 }
-export function photoOf(root: HTMLElement, still: boolean): Photo {
+export function photoOf(root: HTMLElement, still: boolean, asleep: () => boolean): Photo {
   const people = STAGE.rows.flatMap(({ n, up, inset }, row) => Array.from({ length: n }, (_, i) => ({
     // 底下那排让开正中间
     x: row === 2 ? (i < n / 2 ? inset + i * 9 : STAGE.w - inset - 14 - (n - 1 - i) * 9) : inset + Math.round((i * (STAGE.w - inset * 2 - 14)) / (n - 1)),
@@ -142,13 +147,13 @@ export function photoOf(root: HTMLElement, still: boolean): Photo {
     mass.forEach((one, i) => {
       const age = now - since - one.order * 0.018
       // 五面家族旗插在第三排前头
-      if (one.row === 3 && i % perRow === 0) [0, 1, 2, 3, 4].forEach((clan) => { const drawn = sprite(clanFlags(clan)[2], `flag${clan}`); pen.drawImage(drawn, 22 + clan * 68, canvas.height - 6 - drawn.height) })
+      if (one.row === 3 && i % perRow === 0) [0, 1, 2, 3, 4].forEach((clan) => { const drawn = sprite(() => clanFlags(clan)[2], `flag${clan}`); pen.drawImage(drawn, 22 + clan * 68, canvas.height - 6 - drawn.height) })
       if (age < 0) return
       const cheer = now - jump - one.x * 0.0016
       const high = age < 0.3 ? Math.sin((age / 0.3) * Math.PI) * 6 : cheer > 0 && cheer < 0.45 ? Math.sin((cheer / 0.45) * Math.PI) * 6 : still ? 0 : wave(now, one.x)
       // 越往后越暗；最前一排也压一点，她一家人才站得出来
       const far = 0.24 + ((CROWD.rows - 1 - one.row) / (CROWD.rows - 1)) * 0.42
-      const drawn = sprite(tinySnowman(one.hair, far), `tiny${one.hair}${one.row}`)
+      const drawn = sprite(() => tinySnowman(one.hair, far), `tiny${one.hair}${one.row}`)
       pen.drawImage(drawn, one.x, canvas.height - one.up - drawn.height - Math.round(high))
     })
   }
@@ -168,7 +173,7 @@ export function photoOf(root: HTMLElement, still: boolean): Photo {
       const high = age < 0.4 ? Math.sin((age / 0.4) * Math.PI) * 8 : cheer > 0 && cheer < 0.45 ? Math.sin((cheer / 0.45) * Math.PI) * 7 : 0
       if (cheer < 0.45) busy = true
       const pose = high > 2 ? 1 : 0
-      const drawn = sprite(snowmanArt(lookOf(i).hair)[pose], `snow${i}:${pose}`)
+      const drawn = sprite(() => snowmanArt(lookOf(i).hair)[pose], `snow${i}:${pose}`)
       pen.drawImage(drawn, one.x, canvas.height - one.up - drawn.height - Math.round(high))
     })
     return busy
@@ -176,12 +181,15 @@ export function photoOf(root: HTMLElement, still: boolean): Photo {
   let drew = 0
   /** 她在跟前就一直有人浪；一秒画二十来回够了 */
   let nearby = false
+  let nap = 0
   const tick = (at: number) => {
+    // 看不见的时候隔一会儿才睁一次眼
+    if (asleep()) { frame = 0; nap = window.setTimeout(() => { nap = 0; wake() }, 700); return }
     const busy = draw(at / 1000)
     if (busy || at - drew > 45) { drew = at; drawMass(at / 1000) }
     frame = busy || (nearby && !still) ? requestAnimationFrame(tick) : 0
   }
-  const wake = () => { if (!frame) frame = requestAnimationFrame(tick) }
+  const wake = () => { if (!frame && !nap) frame = requestAnimationFrame(tick) }
   return {
     near: (on) => { if (on === nearby) return; nearby = on; if (on && since >= 0) wake() },
     gather: (atOnce) => {
@@ -203,6 +211,6 @@ export function photoOf(root: HTMLElement, still: boolean): Photo {
       })
       after(3 * 620 + 700, done)
     },
-    stop: () => { cancelAnimationFrame(frame); frame = 0; for (const timer of timers) window.clearTimeout(timer) },
+    stop: () => { cancelAnimationFrame(frame); frame = 0; window.clearTimeout(nap); for (const timer of timers) window.clearTimeout(timer) },
   }
 }

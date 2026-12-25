@@ -169,6 +169,8 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
   const tunnelRef = useRef<Tunnel | null>(null)
   /** 隧道还在等字体，他已经按住了：开了就照办 */
   const early = useRef<-1 | 0 | 1>(0)
+  /** 隧道还没搭好就按住了 Shift：搭好了接着冲 */
+  const rushing = useRef(false)
   const [at, setAt] = useState<number | null>(null)
   /** 最近停在哪一段：刷新了、文案到了重开隧道，都从这儿接着 */
   const spotRef = useRef(from)
@@ -232,6 +234,7 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
         onReplay: () => playWalkSound('coin'),
         onEnd,
       })
+      if (rushing.current) tunnelRef.current?.rush(true)
       if (early.current) tunnelRef.current?.hold(early.current)
     })
     return () => { live = false; tunnelRef.current?.destroy(); tunnelRef.current = null }
@@ -246,7 +249,9 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
     let alone = false
     const down = (event: KeyboardEvent) => {
       if (event.key === 'Shift') {
+        rushing.current = true
         tunnelRef.current?.rush(true)
+        if (!event.repeat) playWalkSound('warp')
         if (!pressing && !event.repeat) { alone = true; early.current = 1; setSteered(true); tunnelRef.current?.hold(1) }
         return
       }
@@ -265,6 +270,7 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
     }
     const up = (event: KeyboardEvent) => {
       if (event.key === 'Shift') {
+        rushing.current = false
         tunnelRef.current?.rush(false)
         if (alone) { alone = false; early.current = 0; tunnelRef.current?.hold(0) }
         return
@@ -277,7 +283,7 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
       if (performance.now() - since < TAP_MS) tunnelRef.current?.tap(way)
       else tunnelRef.current?.hold(0)
     }
-    const blur = () => { pressing = 0; alone = false; early.current = 0; tunnelRef.current?.rush(false); tunnelRef.current?.hold(0) }
+    const blur = () => { pressing = 0; alone = false; early.current = 0; rushing.current = false; tunnelRef.current?.rush(false); tunnelRef.current?.hold(0) }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
     window.addEventListener('blur', blur)

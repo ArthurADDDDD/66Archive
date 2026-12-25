@@ -2122,6 +2122,8 @@ body {
   overscroll-behavior: contain;
   color: rgb(var(--c-ink));
   outline: none;
+  /* 外面那一行是不接手指的，会传下来：不写回来就点不动、关不掉 */
+  pointer-events: auto;
 }
 
 .egg-book::backdrop {
