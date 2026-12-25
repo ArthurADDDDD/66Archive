@@ -47,6 +47,30 @@ export const slime = (color: SlimeColor, mood?: 'asleep'): Rect[] => [...body(RO
 export const slimeFlat = (color: SlimeColor): Rect[] => [...body(FLAT, 9, 4, color), ...face(9, 8, 3)]
 /** 坐在抽屉边上的小个子，12×10 */
 export const slimeSmall = (color: SlimeColor): Rect[] => [...body(SMALL, 6, 1, color), [4, 5, 1, 2, INK], [7, 5, 1, 2, INK]]
+/**
+ * 垒名字用的小家伙，没有描边：一只正好填满字上的一格。`mini` 给电脑（一格 6 格宽），`small` 给手机（一格 9 格多宽）。
+ * 三个样子：往上冲的时候拉长、平时、落地压扁；脚底对齐。
+ */
+const BITS = {
+  mini: { tall: [1, 3, 4, 4, 4, 4, 4], still: [2, 4, 6, 6, 6, 6], flat: [4, 8, 8, 8] },
+  small: { tall: [2, 2, 4, 6, 8, 8, 8, 8, 8, 6], still: [2, 4, 8, 10, 10, 10, 10, 10, 8], flat: [6, 10, 12, 12, 12, 10] },
+} as const
+export type BitSize = keyof typeof BITS
+export type BitPose = keyof (typeof BITS)['mini']
+export function slimeBit(size: BitSize, pose: BitPose, color: SlimeColor, blink = false): { w: number; h: number; rects: Rect[] } {
+  const [base, light, dark] = SLIME_COLORS[color]
+  const widths = BITS[size][pose]
+  const [w, h] = [Math.max(...widths), widths.length]
+  const [eye, apart] = [Math.max(2, Math.round(h * 0.55) - (size === 'mini' ? 1 : 0)), size === 'mini' ? 1 : pose === 'flat' ? 3 : 2]
+  return {
+    w, h,
+    rects: [
+      ...widths.map((wide, y): Rect => [(w - wide) / 2, y, wide, 1, y === h - 1 ? dark : base]),
+      [w / 2 - (size === 'mini' ? 2 : 3), eye - 1, size === 'mini' ? 1 : 2, 1, light],
+      ...(blink ? [] : [w / 2 - apart - 1, w / 2 + apart].map((x): Rect => [x, eye, 1, size === 'mini' ? 1 : 2, INK])),
+    ],
+  }
+}
 /** 戴王冠的大块头，34×27 */
 export const slimeKing = (): Rect[] => [
   ...body(HUGE, 17, 7, 'blue'),

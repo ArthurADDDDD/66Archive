@@ -8,7 +8,7 @@ import type { Rect } from './walk-art'
 import { OUTFIT_H, OUTFIT_W, outfitRects, type Outfit } from './walk-outfits'
 import { PAL_OVER_HELMET, PAL_PARTS } from './walk-pal'
 import { slimeKing, slimeSmall, type SlimeColor } from './walk-slimes'
-import { HELMET, HELMET_FIT, HELMET_SMALL } from './zakum-art'
+import { HELMET, HELMET_DROP, HELMET_FIT, HELMET_SMALL, HELMET_SMALL_DROP } from './zakum-art'
 import { AURA_TIME, auraSize, auraSpots, GLOW, RINGS, SEALS } from './zakum-aura'
 import type { Wearer } from './zakum-field'
 
@@ -174,12 +174,12 @@ export type Tunnel = {
   press: (x: number, y: number) => boolean
   /** 指针在不在放完了的屏幕上：那儿点一下就从头放 */
   over: (x: number, y: number) => boolean
-  /** 摘下、戴上头盔 */
-  wear: (helmets: readonly Wearer[]) => void
+  /** 摘下、戴上头盔；摘下来的搁在抽屉边上 */
+  wear: (helmets: readonly Wearer[], dropped: readonly Wearer[]) => void
   destroy: () => void
 }
 
-export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, replay, pal, helmets: given, still, foot, card, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onReplay, onEnd }: {
+export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, replay, pal, helmets: given, dropped: laid, still, foot, card, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onReplay, onEnd }: {
   stops: readonly TripStop[]
   /** 从第几段开始：刷新之前停在哪儿，就还在哪儿；从头飞是空的 */
   from: number | null
@@ -189,6 +189,8 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
   /** 她头顶举着艾瑞克；谁戴着扎昆头盔 */
   pal: boolean
   helmets: readonly Wearer[]
+  /** 摘下来、搁在抽屉边上的 */
+  dropped: readonly Wearer[]
   still: boolean
   /** 画面底下留给按钮的高度 */
   foot: number
@@ -209,6 +211,8 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
   if (!ctx || !stops.length) return null
 
   let helmets = given
+  let aside = laid
+  let asideAt = -9999
   const zOf = (i: number) => 9 + i * GAP
   const restOf = (i: number) => zOf(i) - FOCUS
   const last = stops.length - 1
@@ -302,6 +306,8 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
     return art
   }
   const back = sprite(82, 28, (pen) => fill(pen, DRAWER.back, 6, 8))
+  /** 抽屉边上伸出去的小托板，搁摘下来的头盔 */
+  const tray = sprite(24, 4, (pen) => fill(pen, [[0, 0, 24, 3, '#c98d55'], [0, 0, 24, 1, '#e8b27a'], [0, 3, 24, 1, '#7a5230']]))
   const front = sprite(82, 28, (pen) => fill(pen, DRAWER.front, 6, 8))
 
   /* ── 状态 ── */
@@ -562,7 +568,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
     if (clip.runner && line === clip.say[1] && line && clip.ran !== clip.from) { clip.ran = clip.from; clip.runner.poke = clock }
     if (clip.done) signOff(age - 0.3 - lasting(clip), inner, one)
   }
-  const [helmetArt, helmetSmall] = [draft(HELMET), draft(HELMET_SMALL)]
+  const [helmetArt, helmetSmall, helmetDrop, helmetSmallDrop] = [HELMET, HELMET_SMALL, HELMET_DROP, HELMET_SMALL_DROP].map(draft)
   const rings = { big: RINGS.big.map(draft), small: RINGS.small.map(draft) }
   const seals = SEALS.map(draft)
   const [palBack, palArms, palFace] = [draft(PAL_PARTS.back.art), draft(PAL_PARTS.arms.art), draft(PAL_PARTS.face.art)]
@@ -614,6 +620,21 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
       if (wears) put(wears === 'duoduo' ? helmetSmall : helmetArt, one.x + HELMET_FIT[wears].x, one.y + HELMET_FIT[wears].y - lift)
       if (carries) put(palFace, one.x + PAL_PARTS.face.x, one.y + PAL_PARTS.face.y - (wears ? PAL_OVER_HELMET : 0) - lift)
     })
+    // 摘下来的头盔搁在抽屉左边的托板上（右边是按钮），一顶一顶往上摞，朵朵那顶小的在最上头；刚摘的那一下从头上飞过去
+    if (aside.length) {
+      put(tray, -23, 15)
+      const k = still ? 1 : Math.min(1, (clock - asideAt) / 0.5)
+      let top = 15
+      ;[...aside].sort((a, b) => Number(a === 'duoduo') - Number(b === 'duoduo')).forEach((who, level) => {
+        const [small, one] = [who === 'duoduo', RIDERS.find((rider) => rider.who === who)]
+        // 摞得越高晃得越厉害
+        const lean = still || k < 1 ? 0 : Math.round(Math.sin(clock * 2.6 - level * 0.7) * level * 0.45)
+        const to = { x: (small ? -20 : -23) + lean, y: top - (small ? 9 : 16) }
+        top -= 9
+        const from = one ? { x: one.x + HELMET_FIT[who].x, y: one.y + HELMET_FIT[who].y } : to
+        put(small ? helmetSmallDrop : helmetDrop, from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k - Math.sin(k * Math.PI) * 14)
+      })
+    }
     const rider = (index: number) => {
       const one = riding[index]
       const place = SEATS[index % SEATS.length]
@@ -816,7 +837,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
       const [d, box] = [thing.z - pos, boxOf(thing)]
       return Boolean(thing.clip?.done) && d >= 1 && d <= 6 && x >= box.x && x <= box.x + box.width && y >= box.y && y <= box.y + box.height
     }),
-    wear: (list) => { helmets = list; hopped = clock * 1000; refresh() },
+    wear: (list, rest) => { helmets = list; aside = rest; asideAt = clock; hopped = clock * 1000; refresh() },
     destroy: () => { ended = true; cancelAnimationFrame(frame); observer.disconnect() },
   }
 }

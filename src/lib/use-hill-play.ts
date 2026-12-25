@@ -8,7 +8,8 @@ import type { Rect } from './walk-art'
 import { playWalkSound } from './walk-sound'
 
 /**
- * 最后一幕里自己会发生的事。平时每个人忙自己的（见 hill-acts），隔几秒凑到一起演一小段：
+ * 最后一幕里自己会发生的事。平时每个人忙自己的（见 hill-acts），隔几秒凑到一起演一小段。
+ * 开头史莱姆往天上拼名字的那十几秒（见 hill-word）谁也不主动开口，除了第 4 秒朵朵要「拿拿」；点他们照样有反应。
  * - 朵朵凑过来「妈妈，拿拿！」，她递一颗果子过去
  * - 炮炮看着一直跳的壮壮，来一句「我说实话真没办法」（他的口头禅，维护者点的）。这一幕都不配原声
  * - 天上掉一颗鱼丸，小涡跑过去叼回来（鱼丸是斗鱼送的礼物；小涡是她家的猫）
@@ -21,12 +22,16 @@ import { playWalkSound } from './walk-sound'
 export type HillLine = { who: SpriteName; id: string }
 type Scene = 'gimme' | 'honest' | 'ball' | 'tease' | 'pat' | 'meow'
 
-/** 秒：第一段什么时候开始（天上的照片拼好之前没人往下看）、两段之间歇多久、什么时候提醒刷牙 */
-const FIRST = 6
-const REST = [3, 5] as const
-const BRUSH = 38
-/** 朵朵的「拿拿」隔两三段就来一回：排得太稀，来看一会儿的人就以为她不会说 */
-const ORDER: readonly Scene[] = ['gimme', 'honest', 'ball', 'gimme', 'meow', 'tease', 'gimme', 'honest', 'pat', 'ball']
+/** 秒：朵朵第一声「拿拿」、名字拼好以后歇多久才接着演、两段之间歇多久、什么时候提醒刷牙 */
+const FIRST = 4
+const SETTLE = 4
+const REST = [5, 8] as const
+const BRUSH = 55
+/** 名字一直没拼好（图没下完、没开始放），也不能就这么晾着 */
+const PATIENCE = 40
+/** 朵朵的「拿拿」至少隔这么久才有下一回：太密了吵（维护者定的 20 秒） */
+const HUSH = 20
+const ORDER: readonly Scene[] = ['gimme', 'honest', 'ball', 'gimme', 'meow', 'tease', 'gimme', 'pat', 'honest', 'ball']
 /** 鱼丸落在离正中几格，轮着来；都在一家人前面的草地上 */
 export const BALL_SPOTS = [46, -62] as const
 /** 小涡站的地方，和它跑到前面那排要往下几格 */
@@ -48,7 +53,15 @@ export function useHillPlay(outline: string) {
   const [heart, setHeart] = useState<{ who: SpriteName; n: number }>({ who: 'duoduo', n: 0 })
   /** 正在演哪一出：同一时间只演一出 */
   const busy = useRef(false)
+  /** 正演着的时候又点了谁：记着，这一段演完马上轮到 */
+  const wish = useRef<(() => void) | null>(null)
   const timers = useRef(new Set<number>())
+  /** 天上的名字拼好了没有 */
+  const built = useRef(false)
+  const onBuilt = useCallback(() => { built.current = true }, [])
+  /** 到这一幕多少秒了；朵朵上一回什么时候要的（点出来的也算） */
+  const clock = useRef(0)
+  const asked = useRef(-1)
 
   const stage = useMemo(() => {
     const after = (ms: number, run: () => void) => {
@@ -154,6 +167,9 @@ export function useHillPlay(outline: string) {
       setLine(null)
       cast.forEach((who, i) => { stage.stop(who); stage.solo(who, 500 + i * 350) })
       busy.current = false
+      const next = wish.current
+      wish.current = null
+      if (next) stage.after(250, next)
     }))
     return true
   }, [stage])
@@ -174,6 +190,7 @@ export function useHillPlay(outline: string) {
   /** 「妈妈，拿拿！」 */
   const gimme = useCallback(() => gather(['duoduo', 'nvliu'], (done) => {
     const { after, pose, hands, jump, walk } = stage
+    asked.current = clock.current
     const near = walk('duoduo', 5)
     after(near + 80, () => { pose('duoduo', 'point'); setLine({ who: 'duoduo', id: 'home-hill-gimme' }); jump('duoduo', 4); playWalkSound('talk') })
     after(near + 700, () => { pose('nvliu', 'left0'); jump('duoduo', 4) })
@@ -279,16 +296,26 @@ export function useHillPlay(outline: string) {
     const watch = new IntersectionObserver(([entry]) => { shown = entry.isIntersecting })
     watch.observe(element)
     ;(Object.keys(SOLO) as SpriteName[]).forEach((who, i) => stage.solo(who, 700 + i * 420))
-    let [seconds, next, brushed, played, drops] = [0, FIRST as number, false, 0, 0]
+    let [next, rest, brushed, played, drops] = [Infinity, SETTLE as number, false, 0, 0]
     const tick = window.setInterval(() => {
-      if (document.hidden || !shown || busy.current) return
-      seconds += 0.5
+      if (document.hidden || !shown) return
+      const seconds = (clock.current += 0.5)
+      // 歇多久从上一段演完算起
+      if (busy.current) { if (next !== Infinity) next = seconds + rest; return }
+      if (asked.current < 0 && seconds >= FIRST) { gimme(); return }
+      if (next === Infinity) {
+        if (built.current || seconds >= PATIENCE) next = seconds + rest
+        return
+      }
+      if (seconds < next) return
+      rest = REST[0] + Math.random() * (REST[1] - REST[0])
+      next = seconds + rest
       if (!brushed && seconds >= BRUSH) {
         brushed = true
         gather(['nvliu'], (done) => { setLine({ who: 'nvliu', id: 'home-hill-brush' }); playWalkSound('talk'); done(5200) })
-      } else if (seconds >= next) {
-        next = seconds + REST[0] + Math.random() * (REST[1] - REST[0])
-        const scene = ORDER[played++ % ORDER.length]
+      } else {
+        let scene = ORDER[played++ % ORDER.length]
+        if (scene === 'gimme' && seconds - asked.current < HUSH) scene = ORDER[played++ % ORDER.length]
         if (scene === 'gimme') gimme()
         else if (scene === 'honest') honest()
         else if (scene === 'meow') meow()
@@ -305,8 +332,12 @@ export function useHillPlay(outline: string) {
       waits.forEach((timer) => window.clearTimeout(timer))
       waits.clear()
       busy.current = false
+      wish.current = null
     }
   }, [fetchBall, gather, gimme, honest, meow, pat, stage, tease])
 
-  return { root, line, heart, meow, gimme }
+  /** 点出来的：手上正忙就排在后面，返回 false（先蹦一下，算是听见了） */
+  const ask = useCallback((play: () => boolean) => { if (play()) return true; wish.current = play; return false }, [])
+
+  return { root, line, heart, meow, gimme, ask, onBuilt }
 }

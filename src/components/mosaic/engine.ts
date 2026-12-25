@@ -64,6 +64,19 @@ export interface MosaicOptions {
   onEngage?: (active: boolean) => void
   /** 缩放变了（含尺寸变化后上限变了）：当前倍数与这块舞台能放到的最大倍数 */
   onView?: (view: MosaicView) => void
+  /** 首页最后一幕用：什么时候贴哪张由外面定，画面里别的东西跟着同一只表画。画廊、/mosaic/ 不传，一切照旧 */
+  scene?: MosaicScene
+}
+
+export interface MosaicScene {
+  /** 版式里第 col 列、第 row 行那张什么时候出现（秒）。必须和格子的先后一致：后面的不早于前面的 */
+  at: (col: number, row: number) => number
+  /** 全部演完的时刻（秒） */
+  end: number
+  /** 每画一帧、每次尺寸变了都叫一次：`x`、`y` 是字形左上角在舞台里的位置，`cell` 是一格多宽（都是 CSS 像素） */
+  frame: (t: number, view: { x: number; y: number; cell: number }) => void
+  /** 拼好以后隔 `every` 秒按同样的先后换一批，第 page 批里第 k 格放 `tile(k, page)`。读者正看着哪张时先不换 */
+  turn?: { every: number; tile: (k: number, page: number) => number }
 }
 
 export interface MosaicView {
@@ -345,11 +358,16 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   const reduced = qs.get('still') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const L: MosaicLayout = D.layouts[mobile ? 'mobile' : 'desktop']
-  const cells = L.cells
+  const { scene } = opts
+  // 夜空里的名字会换照片：自己留一份，不动传进来的
+  const cells = scene ? L.cells.slice() : L.cells
   const N = cells.length / 3
   const grid = new Int32Array(L.cols * L.rows).fill(-1)
   for (let k = 0; k < N; k++) grid[cells[k * 3 + 1] * L.cols + cells[k * 3]] = k
   const daySpan = Math.max(1, L.days[N - 1] - L.days[0])
+  /** 夜空里的名字是一整块一整块的像素：照片紧挨着（略微压住一点，缩放过的屏幕上才不露缝），不切圆角，也不要软影子 */
+  const [gap, radius] = scene ? [-0.03, 0] : [TILE_GAP, TILE_RADIUS]
+  if (scene) P.shadow = 0
   let sw = 0, sh = 0, cell = 1, ox = 0, oy = 0, dpr = 1
   // 缩放与平移：cell = baseCell × zoom；ox / oy 是字形左上角在舞台里的位置，放大后由拖动改。
   // 一切命中、放大镜、卡片定位都只读 ox / oy / cell，所以缩放不用另外处理它们。
@@ -389,6 +407,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     // 2D 全靠 CPU 画：像素密度最多 1.5，画面差别不大，每帧要搬的像素少将近一半
     dpr = Math.min(window.devicePixelRatio || 1, c2d ? 1.5 : 2)
     baseCell = Math.max(1, Math.min(sw / L.cols, sh / L.rows))
+    if (scene) baseCell = Math.floor(baseCell)
     maxZoom = Math.max(2, ZOOM_MAX_TILE_PX / baseCell)
     zoom = Math.min(zoom, maxZoom)
     cell = baseCell * zoom
@@ -408,6 +427,8 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     const W = L.cols * cell, H = L.rows * cell
     ox = W <= sw ? (sw - W) / 2 : Math.min(0, Math.max(sw - W, ox))
     oy = H <= sh ? (sh - H) / 2 : Math.min(0, Math.max(sh - H, oy))
+    // 落在整像素上，边才是齐的
+    if (scene) { ox = Math.round(ox); oy = Math.round(oy) }
   }
 
   /** 缩放到 z 倍，(ax, ay)（舞台坐标）底下那一点不动 */
@@ -461,7 +482,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   function lens() {
     // 放大以后每格已经变大，放大镜跟着收小、放得少一些，免得一鼓就盖住半个舞台
     const sigma = Math.max(P.sigma / Math.sqrt(zoom), LENS_MIN_SIGMA_PX / cell)
-    const mag = Math.max(P.mag / zoom, LENS_MIN_TILE_PX / (cell * (1 - TILE_GAP)) - 1, 0)
+    const mag = Math.max(P.mag / zoom, LENS_MIN_TILE_PX / (cell * (1 - gap)) - 1, 0)
     const push = P.push * Math.min(2, sigma / Math.max(0.1, P.sigma))
     return { sigma, mag, push }
   }
@@ -497,7 +518,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
         const g = bulge(d, sigma)
         const px = mouse.x + (cx - mouse.x) * (1 + push * g)
         const py = mouse.y + (cy - mouse.y) * (1 + push * g)
-        const half = cell * 0.5 * (1 - TILE_GAP) * (1 + mag * g)
+        const half = cell * 0.5 * (1 - gap) * (1 + mag * g)
         if (Math.abs(x - px) <= half && Math.abs(y - py) <= half) {
           best = k
           bestD = d
@@ -514,6 +535,14 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   function schedule() {
     t0 = new Float32Array(N)
     adur = new Float32Array(N)
+    if (scene) {
+      for (let i = 0; i < N; i++) {
+        t0[i] = scene.at(cells[i * 3], cells[i * 3 + 1])
+        adur[i] = 0.3
+      }
+      endTime = scene.end
+      return
+    }
     const k = paceCurve(L.days, P.ease, Math.min(1, Math.max(0, P.mix)))
     for (let i = 0; i < N; i++) {
       t0[i] = P.delay + P.dur * k[i]
@@ -638,11 +667,14 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
   cleanups.push(() => objectUrls.forEach((u) => URL.revokeObjectURL(u)))
 
   let atlasSeq: number[] = []
+  let loadAtlas: ((i: number) => Promise<void>) | null = null
   function computeNeeds(count: number) {
     const { firstCell, order } = atlasOrder(L, D.perAtlas, count)
     // t0 随格子序号非递减：最早用上的格子就是最早用上的时刻
     atlasNeed = firstCell.map((i) => (i < N ? t0[i] : Infinity))
-    atlasSeq = order
+    // 夜空那一版开头只要第一批用得上的，后面的翻到了再取（见 turnPage）
+    const used = new Set(Array.from({ length: N }, (_, i) => Math.floor(cells[i * 3 + 2] / D.perAtlas)))
+    atlasSeq = scene ? order.filter((a) => used.has(a)) : order
     updateHold()
   }
 
@@ -679,8 +711,8 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
    * 返回两个 promise：开拼要的那一张到了 / 全部到了。取的结果在这一页里共享（见 data.ts），
    * 预取过的直接接上；中途离开也不掐断，下次进来不用重下。
    */
-  function streamAtlases(count: number, use: (i: number, img: ImageBitmap | HTMLImageElement) => boolean) {
-    const jobs = atlasSeq.map((i) =>
+  function streamAtlases(use: (i: number, img: ImageBitmap | HTMLImageElement) => boolean) {
+    const load = (i: number) =>
       fetchMosaicAtlas(base + D.atlases[i])
         .then(decodeAtlas)
         .then((img) => {
@@ -696,8 +728,9 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
             if (hold === Infinity) skipPending = false
           }
           kick()
-        }),
-    )
+        })
+    loadAtlas = load
+    const jobs = atlasSeq.map(load)
     return { first: jobs[0] ?? Promise.resolve(), all: Promise.all(jobs) }
   }
 
@@ -805,8 +838,8 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     g.uniform1f(U.uInset ?? null, 3 / D.tile)
     g.uniform1f(U.uShadowA ?? null, P.shadow)
     g.uniform3f(U.uShadowCol ?? null, opts.shadowRgb[0], opts.shadowRgb[1], opts.shadowRgb[2])
-    g.uniform1f(U.uGap ?? null, TILE_GAP)
-    g.uniform1f(U.uRadius ?? null, TILE_RADIUS)
+    g.uniform1f(U.uGap ?? null, gap)
+    g.uniform1f(U.uRadius ?? null, radius)
     g.uniform1i(U.uYearMask ?? null, yearMask)
     g.uniform1i(U.uLoaded ?? null, loadedMask)
     updateNear(g, ln.sigma)
@@ -854,8 +887,10 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     mouse.y += (mouse.ty - mouse.y) * follow
     mouse.s += (mouse.ts - mouse.s) * 0.14
     if (mouse.ts === 0 && mouse.s < 0.002) mouse.s = 0
+    if (scene?.turn) turnPage(t, scene.turn)
     if (c2d) draw2d(t)
     else draw(t)
+    scene?.frame(t, { x: ox, y: oy, cell })
     report(t)
     if (showFps && dom.fps) {
       fpsN++
@@ -868,11 +903,83 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     if (!finished && t >= endTime) {
       finished = true
       onPhase('done')
+      if (scene?.turn) kick()
     }
     const moving = Math.abs(mouse.tx - mouse.x) + Math.abs(mouse.ty - mouse.y) > 0.3 || Math.abs(mouse.ts - mouse.s) > 0.002
     // 播完且鼠标不动就停掉 rAF，等下一次事件再 kick
     // 停在 hold 上等图集时也不空转：图集到了会 kick
-    if ((t < endTime && t < hold) || moving || showFps) kick()
+    if ((t < endTime && t < hold) || moving || showFps || turnAt >= 0) kick()
+  }
+
+  // ---------- 换一批（只有夜空里的名字用） ----------
+  // 素材比字上的格子多得多：每格轮着放那段日子的照片，几轮下来每一张都露过面。一格一格重新「贴」，和第一次翻开时一个样。
+  let page = 0
+  /** 这一批从什么时候开始换（-1 = 没在换）、换到第几格了、下一批什么时候 */
+  let turnAt = -1, turnedTo = 0, nextTurn = -1
+  let looking = false
+  let turnTimer: ReturnType<typeof setTimeout> | undefined
+  const asked = new Set<number>()
+  cleanups.push(() => clearTimeout(turnTimer))
+  const wait = (t: number) => {
+    clearTimeout(turnTimer)
+    turnTimer = setTimeout(kick, Math.max(0, ((nextTurn - t) / speed) * 1000) + 20)
+  }
+
+  function turnPage(t: number, { every, tile }: NonNullable<MosaicScene['turn']>) {
+    if (!finished || reduced) return
+    if (turnAt < 0) {
+      if (nextTurn < 0) nextTurn = t + every
+      // 正看着哪张就先不换；看完了也缓几秒
+      if (mouse.ts > 0 || shownK >= 0) { looking = true; return }
+      if (looking) { looking = false; nextTurn = Math.max(nextTurn, t + 3) }
+      // 下一批要用的图集先取好，没到就等它（到了会 kick）
+      let ready = true
+      for (let k = 0; k < N; k++) {
+        const a = Math.floor(tile(k, page + 1) / D.perAtlas)
+        if (loadedMask & (1 << a)) continue
+        ready = false
+        if (asked.has(a)) continue
+        asked.add(a)
+        loadAtlas?.(a).catch(() => {
+          // 网断了：过一轮再试
+          asked.delete(a)
+          nextTurn = now() + every
+          wait(now())
+        })
+      }
+      if (!ready) return
+      if (t < nextTurn) { wait(t); return }
+      page += 1
+      turnAt = t
+      turnedTo = 0
+    }
+    const from = turnedTo
+    const lead = (k: number) => (scene?.at(cells[k * 3], cells[k * 3 + 1]) ?? 0) - (scene?.at(cells[0], cells[1]) ?? 0)
+    while (turnedTo < N && t >= turnAt + lead(turnedTo)) {
+      const k = turnedTo++
+      const next = tile(k, page)
+      if (next === cells[k * 3 + 2]) continue
+      cells[k * 3 + 2] = next
+      yearOf[k] = Number.parseInt(D.items[next].d.slice(0, 4), 10) || 0
+      t0[k] = turnAt + lead(k)
+      if (gl) { inst[k * 8 + 2] = next; inst[k * 8 + 3] = yearOf[k]; inst[k * 8 + 4] = t0[k] }
+      if (bctx) {
+        baked[k] = 0
+        bakeFrom = Math.min(bakeFrom, k)
+        bctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+        bctx.clearRect(ox + cells[k * 3] * cell, oy + cells[k * 3 + 1] * cell, cell, cell)
+      }
+      if (shownK === k) showCard(k)
+    }
+    if (gl && turnedTo > from) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufMain)
+      gl.bufferSubData(gl.ARRAY_BUFFER, from * 32, inst.subarray(from * 8, turnedTo * 8))
+    }
+    if (turnedTo === N && t > t0[N - 1] + adur[N - 1]) {
+      turnAt = -1
+      nextTurn = t + every
+      wait(t)
+    }
   }
   function kick() {
     if (!raf && live() && running() && !destroyed) raf = requestAnimationFrame(frame)
@@ -1008,7 +1115,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       lift += g * 1.3
       rot *= 1 - g * 0.7
     }
-    const hh = cell * 0.5 * (1 - TILE_GAP) * scale
+    const hh = cell * 0.5 * (1 - gap) * scale
     // 放大后大部分块在舞台外：不画
     if (cx + hh * 1.5 < 0 || cy + hh * 1.5 < 0 || cx - hh * 1.5 > sw || cy - hh * 1.5 > sh) return
     if (lift > 0.04) {
@@ -1035,7 +1142,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     if (Math.abs(rot) >= 0.002) ctx.rotate(rot)
     if (round) {
       ctx.beginPath()
-      ctx.roundRect(-hh, -hh, 2 * hh, 2 * hh, cell * TILE_RADIUS * scale)
+      ctx.roundRect(-hh, -hh, 2 * hh, 2 * hh, cell * radius * scale)
       ctx.clip()
     }
     ctx.drawImage(img, sx, sy, ss, ss, -hh, -hh, 2 * hh, 2 * hh)
@@ -1609,7 +1716,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     if (qs.get('render') !== '2d') {
       try { ok = initGL() } catch (e) { console.error(e); ok = false }
     }
-    const tiles = mobile ? D.mobileTiles : D.items.length
+    const tiles = mobile && !scene ? D.mobileTiles : D.items.length
     const count = Math.ceil(tiles / D.perAtlas)
     computeNeeds(count)
     if (ok) {
@@ -1618,9 +1725,10 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       if (!g) return
       prepareAtlasTex(g, count)
       buildInstances()
-      const atlases = streamAtlases(count, (i, img) => uploadAtlas(g, i, img))
+      const atlases = streamAtlases((i, img) => uploadAtlas(g, i, img))
       atlases.all.catch(fail)
-      await atlases.first
+      // 夜空那一版开头是史莱姆在跳，照片后面才用得上：不等图
+      if (!scene) await atlases.first
       if (destroyed || gl !== g) return
       start()
       return
@@ -1632,7 +1740,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     }
     fit()
     build2d()
-    const atlases = streamAtlases(count, (i, img) => {
+    const atlases = streamAtlases((i, img) => {
       if (!c2d) return false
       atlasImgs[i] = img
       // 底图里可能已经烤进了「图集没到、所以没画出来」的空位：清掉重烤
@@ -1640,7 +1748,7 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
       return true
     })
     atlases.all.catch(fail)
-    await atlases.first
+    if (!scene) await atlases.first
     if (destroyed || !c2d) return
     start()
   }

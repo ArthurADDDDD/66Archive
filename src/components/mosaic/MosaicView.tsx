@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { palette } from '@/config/site'
 import { useSiteTexts } from '@/components/LiveContentProvider'
-import { createMosaic, type MosaicHandle, type MosaicPhase, type MosaicView as MosaicViewState } from './engine'
+import { createMosaic, type MosaicHandle, type MosaicPhase, type MosaicScene, type MosaicView as MosaicViewState } from './engine'
 import { MOSAIC_BASE, type MosaicData, type MosaicKind } from './data'
 
 /** 站点色板里的十六进制色转成 0–1 浮点，传给着色器 */
@@ -24,6 +24,8 @@ export interface MosaicViewProps {
   query?: URLSearchParams
   /** 预览卡上沿最高到视口哪里（见 engine 的 cardTop）；不给就夹在舞台以内 */
   cardTop?: number
+  /** 首页最后一幕：由外面排先后（见 engine 的 MosaicScene）。建引擎时读一次 */
+  scene?: MosaicScene
   onHandle?: (handle: MosaicHandle | null) => void
   onPhase?: (phase: MosaicPhase) => void
   onProgress?: (fraction: number) => void
@@ -44,6 +46,7 @@ export function MosaicView({
   className = '',
   query,
   cardTop,
+  scene,
   onHandle,
   onPhase,
   onProgress,
@@ -92,6 +95,7 @@ export function MosaicView({
       base: MOSAIC_BASE,
       query: query ?? EMPTY_QUERY,
       cardTop,
+      scene,
       shadowRgb: rgbOf(palette.base).map((v) => v * 0.3) as [number, number, number],
       kindLabel: (kind) => callbacks.current.kindLabels[kind],
       navigate: (href) => callbacks.current.onNavigate(href),
@@ -105,7 +109,7 @@ export function MosaicView({
       handle.destroy()
       callbacks.current.onHandle?.(null)
     }
-    // cardTop 只在建引擎时读一次，变了也不必重建
+    // cardTop、scene 只在建引擎时读一次，变了也不必重建
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, query])
 

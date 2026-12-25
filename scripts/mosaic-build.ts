@@ -11,6 +11,10 @@
  *                            两套字形格子（桌面一行「女流66」、手机一个大大的「6」）
  *                            与每格日期，以及 nights
  *
+ * 首页最后一幕天上的名字另有一份（sky.json + sky-<hash8>-N.webp，见 src/lib/hill-word.ts）：素材是同一批、一张不少，
+ * 和 data.json 一起重新生成。字形是网站标题的像素字，一格四张照片，块大、格子少，所以每格轮着换；
+ * 偏暗的提亮——原来那些有一半偏暗、几乎没颜色，缩小了压在夜空上是一片灰。
+ *
  * 远程封面缩小后缓存在 .cache/mosaic-tiles/<sha1(地址)>.webp（不进仓库，CI 用 actions/cache 保存）。
  * 先查这份缓存，再查旧版 Python 脚本留下的 demos/mosaic/.cache/covers/（存在时），都没有才联网。
  *
@@ -31,6 +35,7 @@ import { getGalleryPhotos } from '../src/lib/gallery-photos-manifest'
 import { galleryPhotoLabel, galleryThumbSources } from '../src/lib/gallery-photos'
 import { entryCoverSources } from '../src/lib/entry-covers'
 import { proxyImage } from '../src/lib/platforms'
+import { flipKey, NAME, share, SIDE, type NameShape } from '../src/lib/hill-word'
 
 const ROOT = process.cwd()
 const PUBLIC = path.join(ROOT, 'public')
@@ -44,12 +49,17 @@ const FAILED_FILE = path.join(CACHE_DIR, 'failed.json')
 const STAMP_FILE = path.join(ROOT, '.cache/mosaic-build.stamp')
 
 /** 改了生成逻辑就加一，让旧的输出作废 */
-const BUILD_VERSION = 6
+const BUILD_VERSION = 7
 const TILE = 64
 const ATLAS = 2048
 const PER_ROW = ATLAS / TILE
 const PER_ATLAS = PER_ROW * PER_ROW
 const ATLAS_QUALITY = 70
+/** 天上那一份：块大，图要清楚一点 */
+const SKY_QUALITY = 78
+/** 提亮以后，每张照片大致落在这个亮度 */
+const SKY_LIGHT = 0.5
+const SKY_VIVID = 1.18
 /** 缓存里存的缩小图：短边 96px，保留原比例（卡片按比例显示要用） */
 const SMALL = 96
 const MIN_ITEMS = 200
@@ -555,6 +565,56 @@ function layout(level: GlyphLevel, tileIds: number[], rank: number[], tileDay: n
   }
 }
 
+// ---------- 天上的名字 ----------
+
+/** 一张 64×64 的方块看着亮不亮、鲜不鲜（0～1） */
+function look(raw: Buffer) {
+  let light = 0
+  let vivid = 0
+  const n = raw.length / 3
+  for (let i = 0; i < raw.length; i += 3) {
+    const [r, g, b] = [raw[i], raw[i + 1], raw[i + 2]]
+    light += 0.299 * r + 0.587 * g + 0.114 * b
+    vivid += Math.max(r, g, b) - Math.min(r, g, b)
+  }
+  return { light: light / n / 255, vivid: vivid / n / 255 }
+}
+
+/** 颜色鲜的先挑；一片白（多半是文字截图）、一片黑的往后排 */
+const appeal = ({ light, vivid }: ReturnType<typeof look>) => vivid * 1.6 - Math.max(0, light - 0.66) * 1.8 - Math.max(0, 0.26 - light) * 1.6
+
+/** 暗的提亮、灰的提鲜，免得压在夜空上发灰 */
+function grade(raw: Buffer): Buffer {
+  const { light } = look(raw)
+  const gamma = Math.min(1.15, Math.max(0.55, Math.log(SKY_LIGHT) / Math.log(Math.min(0.95, Math.max(0.05, light)))))
+  const out = Buffer.alloc(raw.length)
+  for (let i = 0; i < raw.length; i += 3) {
+    const lit = [0, 1, 2].map((c) => (raw[i + c] / 255) ** gamma)
+    const grey = (lit[0] + lit[1] + lit[2]) / 3
+    for (let c = 0; c < 3; c++) out[i + c] = Math.round(Math.min(1, Math.max(0, grey + (lit[c] - grey) * SKY_VIVID)) * 255)
+  }
+  return out
+}
+
+/** 名字的格子，从左往右翻的先后排好；一格 SIDE×SIDE 张照片 */
+function nameCells(shape: NameShape): [number, number][] {
+  const lines = NAME[shape]
+  return lines
+    .flatMap((line, row) => [...line].flatMap((dot, col) => (dot === '#' ? [[col, row] as const] : [])))
+    .sort((a, b) => flipKey(a[0], a[1]) - flipKey(b[0], b[1]))
+    .flatMap(([col, row]) => Array.from({ length: SIDE * SIDE }, (_, i): [number, number] => [col * SIDE + (i % SIDE), row * SIDE + Math.floor(i / SIDE)]))
+}
+
+/** 天上那一份齐不齐 */
+function skyReady(): boolean {
+  try {
+    const sky = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'sky.json'), 'utf8')) as { atlases: string[] }
+    return sky.atlases.every((name) => exists(path.join(OUT_DIR, name)))
+  } catch {
+    return false
+  }
+}
+
 // ---------- 输出 ----------
 
 async function removeOutputs(keep: Set<string>) {
@@ -567,7 +627,7 @@ async function removeOutputs(keep: Set<string>) {
   for (const name of entries) {
     if (keep.has(name)) continue
     // 只清自己（和旧版 Python 脚本）生成的东西：图集、data.json、旧的中图与静态图
-    const ours = /^atlas-.*\.webp$/.test(name) || name === 'data.json' || name === '.stamp' || name === 'mid' || /^static-(desktop|mobile)\.webp$/.test(name)
+    const ours = /^(atlas|sky)-.*\.webp$/.test(name) || name === 'data.json' || name === 'sky.json' || name === '.stamp' || name === 'mid' || /^static-(desktop|mobile)\.webp$/.test(name)
     if (ours) await fsp.rm(path.join(OUT_DIR, name), { recursive: true, force: true })
   }
 }
@@ -662,7 +722,7 @@ async function main() {
       nights: number
       items: unknown[]
     }
-    if (stamp === fingerprint && stampVersion === data.version && data.atlases.every((name) => exists(path.join(OUT_DIR, name)))) {
+    if (stamp === fingerprint && stampVersion === data.version && data.atlases.every((name) => exists(path.join(OUT_DIR, name))) && skyReady()) {
       console.log(`mosaic: 输入没变，沿用现有输出（${data.items.length} 张、${data.atlases.length} 张图集、nights ${data.nights}）`)
       return
     }
@@ -803,7 +863,63 @@ async function main() {
   const version = sha1(JSON.stringify(payload)).slice(0, 8)
   const json = JSON.stringify({ version, ...payload })
   await writeAtomic(path.join(OUT_DIR, 'data.json'), json)
-  await removeOutputs(new Set([...atlases, 'data.json']))
+
+  // 9) 天上的名字：一样是全部素材，新来的自动进来。字上的格子没那么多，一格装着那段日子的好几张，在站上轮着翻（见 engine 的 turnPage）。
+  //    图集按「第几批翻到」排：每格最鲜亮的那张在第一批，所以开头只要第一张图集，后面的翻到了再下
+  const score = items.map((item) => appeal(look(tiles.get(item.key)!.raw)))
+  const wideCells = nameCells('wide')
+  const tallCells = nameCells('tall')
+  const drawers = wideCells.map((_, i) => [...share(chrono, wideCells.length, i)].sort((x, y) => score[y] - score[x] || x - y))
+  const skyOrder: number[] = []
+  const skyIndex = new Map<number, number>()
+  for (let batch = 0; skyIndex.size < n; batch++) {
+    for (const drawer of drawers) {
+      if (batch >= drawer.length || skyIndex.has(drawer[batch])) continue
+      skyIndex.set(drawer[batch], skyOrder.length)
+      skyOrder.push(drawer[batch])
+    }
+  }
+  const skyAtlases: string[] = []
+  let skyBytes = 0
+  for (let a = 0; a < Math.ceil(n / PER_ATLAS); a++) {
+    const sheet = Buffer.alloc(ATLAS * ATLAS * 3)
+    skyOrder.slice(a * PER_ATLAS, (a + 1) * PER_ATLAS).forEach((old, slot) => {
+      const raw = grade(tiles.get(items[old].key)!.raw)
+      const x0 = (slot % PER_ROW) * TILE
+      const y0 = Math.floor(slot / PER_ROW) * TILE
+      for (let y = 0; y < TILE; y++) raw.copy(sheet, ((y0 + y) * ATLAS + x0) * 3, y * TILE * 3, (y + 1) * TILE * 3)
+    })
+    const webp = await sharp(sheet, { raw: { width: ATLAS, height: ATLAS, channels: 3 } }).webp({ quality: SKY_QUALITY }).toBuffer()
+    const name = `sky-${sha1(webp).slice(0, 8)}-${a}.webp`
+    await writeAtomic(path.join(OUT_DIR, name), webp)
+    skyAtlases.push(name)
+    skyBytes += webp.length
+  }
+  const skyChrono = chrono.map((old) => skyIndex.get(old)!)
+  const skyLayout = (shape: NameShape, cells: [number, number][]): Layout => {
+    const first = cells.map((_, i) => share(skyChrono, cells.length, i)[0])
+    return {
+      cols: NAME[shape][0].length * SIDE,
+      rows: NAME[shape].length * SIDE,
+      count: cells.length,
+      duplicates: cells.length - new Set(first).size,
+      unused: 0,
+      cells: cells.flatMap(([c, r], i) => [c, r, first[i]]),
+      days: first.map((slot) => sortKeys[skyOrder[slot]][0]),
+    }
+  }
+  const sky = {
+    ...payload,
+    atlases: skyAtlases,
+    // 预取只取这么多：第一批用得上的
+    mobileTiles: Math.min(n, wideCells.length),
+    items: skyOrder.map((old) => payload.items[newIndex[old]]),
+    layouts: { desktop: skyLayout('wide', wideCells), mobile: skyLayout('tall', tallCells) },
+    chrono: skyChrono,
+  }
+  const skyJson = JSON.stringify({ version: sha1(JSON.stringify(sky)).slice(0, 8), ...sky })
+  await writeAtomic(path.join(OUT_DIR, 'sky.json'), skyJson)
+  await removeOutputs(new Set([...atlases, 'data.json', ...skyAtlases, 'sky.json']))
   await writeAtomic(STAMP_FILE, `${fingerprint} ${version}`)
 
   console.log(
@@ -814,6 +930,7 @@ async function main() {
     `mosaic: 字形 手机「6」 ${mobile.cols}×${mobile.rows}（字高 ${mobileLevel.rows} 格，${mobile.count} 格；重复 ${mobile.duplicates}、少用 ${mobile.unused}；` +
       `375×812 上约 ${mobileCellPx.toFixed(1)}px/格）`,
   )
+  console.log(`mosaic: 天上的名字 ${skyOrder.length} 张都在（电脑一批 ${wideCells.length}、手机一批 ${tallCells.length}），${skyAtlases.length} 张图集共 ${kb(skyBytes)}，sky.json ${kb(Buffer.byteLength(skyJson))}`)
   console.log(`mosaic: nights ${nights}（${firstDate} → ${lastEntryDate}）`)
   console.log(
     `mosaic: 写出 ${n} 张方块、${atlases.length} 张图集共 ${kb(atlasBytes)}，data.json ${kb(Buffer.byteLength(json))}（version ${version}），` +

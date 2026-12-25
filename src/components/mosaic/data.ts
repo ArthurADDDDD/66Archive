@@ -50,6 +50,8 @@ export interface MosaicData {
   items: MosaicItem[]
   /** desktop 一行「女流66」、mobile 一个大大的「6」 */
   layouts: { desktop: MosaicLayout; mobile: MosaicLayout }
+  /** 只有 sky.json 有：全部方块按日期排好的序号，每一格轮着放哪几张由它分（见 lib/hill-word 的 share） */
+  chrono?: number[]
   /**
    * 全直播合集的切片（都在本站）：每行 cols 格；hd 是 avif 高清版，lite 是 webp 轻量版。
    * 预览卡的大图走图片代理，取不到或太慢时从这里裁出这一条的画面，不依赖任何外部服务。
@@ -68,7 +70,9 @@ export const MOSAIC_BASE = '/mosaic/'
  * 图集文件名带内容哈希，同一个名字内容永远不变，所以在这一页的生命周期里取一次就一直用。
  */
 const DATA_REUSE_MS = 2 * 60 * 1000
-let dataJob: { at: number; promise: Promise<MosaicData | null> } | null = null
+/** 画廊的拼图；首页最后一幕天上的名字（同一批素材，一格轮着放好几张，见 lib/hill-word.ts） */
+export type MosaicFile = 'data.json' | 'sky.json'
+const dataJobs = new Map<MosaicFile, { at: number; promise: Promise<MosaicData | null> }>()
 const atlasJobs = new Map<string, Promise<Blob>>()
 /** 图集排队一张接一张取：同时取会平分带宽，开拼最先要用的那张反而和别的一起拖到最后才到 */
 let atlasQueue: Promise<unknown> = Promise.resolve()
@@ -114,12 +118,12 @@ export function atlasOrder(layout: MosaicLayout, perAtlas: number, count: number
 }
 
 /** 有意图就预取：data.json，以及不论手机、电脑都会用到的那批图集，按最早要用的先后排队 */
-export function preloadMosaic() {
+export function preloadMosaic(file: MosaicFile = 'data.json') {
   if (typeof window === 'undefined') return
   // 省流量模式不预取：等读者真点进去再下
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
   if (conn?.saveData) return
-  void loadMosaicData().then((data) => {
+  void loadMosaicData(undefined, file).then((data) => {
     if (!data) return
     const count = Math.min(data.atlases.length, Math.ceil(data.mobileTiles / data.perAtlas))
     // 版式只是粗判（引擎另有完整判断）；两种版式都按日期贴，图集先后基本一致，判错了也只是顺序略有出入
@@ -135,16 +139,18 @@ export function preloadMosaic() {
  * 没变时只回 304）；图集文件名带哈希，不用操心。取不到、格式不对一律返回 null。
  * 刚预取过（见 preloadMosaic）就直接用那一次的结果。signal 只决定调用方还要不要这个结果，不会掐断共享的那次请求。
  */
-export function loadMosaicData(signal?: AbortSignal): Promise<MosaicData | null> {
-  if (!dataJob || Date.now() - dataJob.at > DATA_REUSE_MS) {
-    const promise = requestMosaicData()
-    dataJob = { at: Date.now(), promise }
+export function loadMosaicData(signal?: AbortSignal, file: MosaicFile = 'data.json'): Promise<MosaicData | null> {
+  let job = dataJobs.get(file)
+  if (!job || Date.now() - job.at > DATA_REUSE_MS) {
+    const promise = requestMosaicData(file)
+    job = { at: Date.now(), promise }
+    dataJobs.set(file, job)
     // 没取到就别留着，下次重新取
     void promise.then((d) => {
-      if (!d && dataJob?.promise === promise) dataJob = null
+      if (!d && dataJobs.get(file)?.promise === promise) dataJobs.delete(file)
     })
   }
-  const shared = dataJob.promise
+  const shared = job.promise
   if (!signal) return shared
   return new Promise((resolve) => {
     if (signal.aborted) return resolve(null)
@@ -153,9 +159,9 @@ export function loadMosaicData(signal?: AbortSignal): Promise<MosaicData | null>
   })
 }
 
-async function requestMosaicData(): Promise<MosaicData | null> {
+async function requestMosaicData(file: MosaicFile): Promise<MosaicData | null> {
   try {
-    const res = await fetch(`${MOSAIC_BASE}data.json`, { cache: 'no-cache' })
+    const res = await fetch(`${MOSAIC_BASE}${file}`, { cache: 'no-cache' })
     if (!res.ok) return null
     const data = (await res.json()) as MosaicData
     const ok =

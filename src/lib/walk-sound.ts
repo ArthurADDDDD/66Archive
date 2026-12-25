@@ -6,7 +6,7 @@
 const OFF_KEY = '66archive:walk-sound-off:v1'
 export const WALK_SOUND_EVENT = '66archive:walk-sound'
 
-export type WalkSound = 'jump' | 'again' | 'land' | 'talk' | 'join' | 'clear' | 'coin' | 'ending' | 'drawer' | 'warp' | 'slime' | 'dress' | 'meow' | 'meowBack' | 'splash' | 'shoot' | 'hit' | 'meso' | 'crumble' | 'roar' | 'fall' | 'win' | 'honk'
+export type WalkSound = 'jump' | 'again' | 'land' | 'talk' | 'join' | 'clear' | 'coin' | 'ending' | 'drawer' | 'warp' | 'slime' | 'dress' | 'meow' | 'meowBack' | 'splash' | 'shoot' | 'hit' | 'meso' | 'crumble' | 'roar' | 'fall' | 'win' | 'honk' | 'pop'
 
 /** 每段是一串 [起始毫秒, 频率, 时长毫秒, 滑到的频率?] */
 type Note = readonly [at: number, hz: number, ms: number, to?: number]
@@ -29,6 +29,8 @@ const TUNES: Record<WalkSound, readonly Note[]> = {
   meowBack: [[0, 470, 110, 760], [110, 760, 330, 430]],
   // 史莱姆弹一下
   slime: [[0, 300, 90, 640], [95, 640, 120, 420]],
+  // 小史莱姆落到位：一只接一只，很轻
+  pop: [[0, 340, 42, 560]],
   // 跳进水里
   splash: [[0, 900, 60, 200], [50, 260, 160, 90], [130, 700, 50, 1100], [200, 620, 50, 980]],
   // 打扎昆：放箭、打中、钱袋子炸开、手碎掉、它吼一声、倒下、打完了
@@ -45,7 +47,7 @@ const TUNES: Record<WalkSound, readonly Note[]> = {
 }
 
 /** 一句话里响好几声的、打起来一串一串的，要更轻 */
-const QUIET: Partial<Record<WalkSound, number>> = { talk: 0.018, shoot: 0.012, hit: 0.01, meso: 0.014, crumble: 0.026 }
+const QUIET: Partial<Record<WalkSound, number>> = { pop: 0.007, talk: 0.018, shoot: 0.012, hit: 0.01, meso: 0.014, crumble: 0.026 }
 
 let context: AudioContext | null = null
 

@@ -1,32 +1,18 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { useRouter } from 'next/navigation'
 import { streamerName } from '@/config/site'
+import { paintName, type NamePainter } from '@/lib/hill-name-paint'
+import { planName, share, SIDE, TURN_EVERY } from '@/lib/hill-word'
 import { loadMosaicData, openMosaicLink, supportsMosaic, type MosaicData, type MosaicLayout } from './mosaic/data'
-import { mosaicUsesMobileLayout } from './mosaic/engine'
+import { mosaicUsesMobileLayout, type MosaicHandle, type MosaicScene } from './mosaic/engine'
 import { MosaicView } from './mosaic/MosaicView'
 
-/** 只留一行字里最后两个字形，也就是「66」：照片、先后顺序都照旧 */
-function sixes(name: MosaicLayout): MosaicLayout {
-  const used = new Set<number>()
-  for (let i = 0; i < name.cells.length; i += 3) used.add(name.cells[i])
-  const starts = [...used].filter((x) => !used.has(x - 1)).sort((a, b) => a - b)
-  const from = starts.at(-2) ?? 0
-  const cells: number[] = []
-  const days: number[] = []
-  for (let i = 0; i < name.cells.length; i += 3) {
-    if (name.cells[i] < from) continue
-    cells.push(name.cells[i] - from, name.cells[i + 1], name.cells[i + 2])
-    days.push(name.days[i / 3])
-  }
-  return { cols: name.cols - from, rows: name.rows, count: days.length, cells, days }
-}
-
-/** 四周留几格空：字不贴边，边上的照片放大时也有地方展开 */
+/** 四周留几格空：字不贴边，边上的照片放大时也有地方展开；右下角还有一道影子 */
+const marginOf = ({ cols, rows }: Pick<MosaicLayout, 'cols' | 'rows'>, share: number) => ({ x: Math.round(cols * share), y: Math.max(1, Math.round(rows * share * 0.5)) })
 function roomy(layout: MosaicLayout, share: number): MosaicLayout {
-  const x = Math.round(layout.cols * share)
-  const y = Math.round(layout.rows * share * 0.5)
+  const { x, y } = marginOf(layout, share)
   return {
     ...layout,
     cols: layout.cols + x * 2,
@@ -34,27 +20,87 @@ function roomy(layout: MosaicLayout, share: number): MosaicLayout {
     cells: layout.cells.map((v, i) => (i % 3 === 0 ? v + x : i % 3 === 1 ? v + y : v)),
   }
 }
+const EMPTY = new URLSearchParams()
 
 /**
- * 出口夜空里的照片墙：和画廊「拼图」是同一套引擎，指针或手指划过会放大、浮出那一天的卡片，点一下打开。
+ * 出口夜空里她的名字：先由一群史莱姆垒出来，再翻成照片（先后见 lib/hill-word，画法见 lib/hill-name-paint）。
+ * 照片和画廊「拼图」是同一套引擎、同一批素材：站上有新的，这里也跟着有；一格装着那段日子的好几张，隔一会儿换一批。
+ * 指针或手指划过会放大、浮出那一天的卡片，点一下打开。
  * 电脑拼「女流66」，手机拼「66」。画不了就直接写出名字。
  */
-export function WalkPhotoWall() {
+export function WalkPhotoWall({ hillRef, slimesRef, seen, onBuilt }: {
+  hillRef: RefObject<HTMLElement | null>
+  /** 盖在整个山坡前面的那张画布 */
+  slimesRef: RefObject<HTMLCanvasElement | null>
+  /** 刷新回来的：已经看过一遍，头几秒不用再空着 */
+  seen: boolean
+  /** 名字拼好了（或者画不了、直接写出来了） */
+  onBuilt: () => void
+}) {
   const router = useRouter()
   const [data, setData] = useState<MosaicData | null>(null)
   const [failed, setFailed] = useState(false)
-  // 画廊里慢慢贴满要十几秒，这里是走到头的一下惊喜，贴快一点；手机本来就快
-  const query = useMemo(() => new URLSearchParams(mosaicUsesMobileLayout(new URLSearchParams()) ? '' : 'dur=6'), [])
+  const skyRef = useRef<HTMLDivElement>(null)
+  const underRef = useRef<HTMLCanvasElement>(null)
+  const painterRef = useRef<NamePainter | null>(null)
+  const handleRef = useRef<MosaicHandle | null>(null)
+  const doneRef = useRef(false)
+  /** 每一格轮着放的那几张 */
+  const drawersRef = useRef<readonly (readonly number[])[]>([])
+  const shape = useMemo(() => (mosaicUsesMobileLayout(EMPTY) ? 'tall' : 'wide'), [])
+  const room = shape === 'wide' ? 0.16 : 0.05
+  const plan = useMemo(() => planName(shape, seen), [seen, shape])
+  const scene = useMemo((): MosaicScene => {
+    const margin = marginOf({ cols: plan.cols * SIDE, rows: plan.rows * SIDE }, room)
+    const flips = new Map(plan.blocks.map((one) => [one.row * 100 + one.col, one.flips]))
+    return {
+      at: (col, row) => flips.get(Math.floor((row - margin.y) / SIDE) * 100 + Math.floor((col - margin.x) / SIDE)) ?? 0,
+      end: plan.end,
+      turn: { every: TURN_EVERY, tile: (k, page) => { const mine = drawersRef.current[k]; return mine[page % mine.length] } },
+      frame: (t, view) => {
+        const [hill, sky, under, slimes] = [hillRef.current, skyRef.current, underRef.current, slimesRef.current]
+        if (!hill || !sky || !under || !slimes) return
+        painterRef.current ??= paintName(plan, margin, { hill, sky, under, slimes, king: hill.querySelector<HTMLElement>('[data-king]') })
+        painterRef.current.frame(t, view)
+      },
+    }
+  }, [hillRef, plan, room, slimesRef])
+
   useEffect(() => {
     const stop = new AbortController()
-    void (supportsMosaic() ? loadMosaicData(stop.signal) : Promise.resolve(null)).then((loaded) => {
+    void (supportsMosaic() ? loadMosaicData(stop.signal, 'sky.json') : Promise.resolve(null)).then((loaded) => {
       if (stop.signal.aborted) return
-      if (loaded) setData({ ...loaded, layouts: { desktop: roomy(loaded.layouts.desktop, 0.16), mobile: roomy(sixes(loaded.layouts.desktop), 0.05) } })
-      else setFailed(true)
+      if (!loaded?.chrono) { setFailed(true); return }
+      const { chrono, layouts } = loaded
+      const { cells } = layouts[shape === 'wide' ? 'desktop' : 'mobile']
+      drawersRef.current = Array.from({ length: cells.length / 3 }, (_, i) => share(chrono, cells.length / 3, i))
+      setData({ ...loaded, layouts: { desktop: roomy(layouts.desktop, room), mobile: roomy(layouts.mobile, room) } })
     })
     return () => stop.abort()
-  }, [])
+  }, [room, shape])
+  useEffect(() => {
+    const sky = skyRef.current
+    if (!sky) return
+    // 尺寸一变，史莱姆王、天空的位置都要重新量；引擎自己会接着重画一帧
+    const watch = new ResizeObserver(() => painterRef.current?.measure())
+    watch.observe(sky)
+    return () => { watch.disconnect(); painterRef.current = null }
+  }, [plan])
+  const built = useCallback(() => { doneRef.current = true; onBuilt() }, [onBuilt])
+  useEffect(() => {
+    if (!failed) return
+    // 半路画不下去了：天上的史莱姆收掉，直接写出名字
+    const slimes = slimesRef.current
+    slimes?.getContext('2d')?.clearRect(0, 0, slimes.width, slimes.height)
+    built()
+  }, [built, failed, slimesRef])
+
   const open = useCallback((href: string) => openMosaicLink(href, (to) => router.push(to)), [router])
-  if (failed) return <p className="hill__name font-sign">{streamerName}</p>
-  return data && <MosaicView data={data} query={query} label={streamerName} className="h-full w-full" cardTop={8} onPhase={(phase) => { if (phase === 'failed') setFailed(true) }} onNavigate={open} />
+  return (
+    <div ref={skyRef} className="hill__sky" onClick={() => { if (!doneRef.current) handleRef.current?.skip() }}>
+      {!failed && <canvas ref={underRef} aria-hidden className="hill__plate" />}
+      {failed && <p className="hill__name font-sign">{streamerName}</p>}
+      {data && !failed && <MosaicView data={data} query={EMPTY} label={streamerName} className="h-full w-full" cardTop={8} scene={scene} onHandle={(handle) => { handleRef.current = handle }} onPhase={(phase) => { if (phase === 'failed') setFailed(true); else if (phase === 'done') built() }} onNavigate={open} />}
+    </div>
+  )
 }
