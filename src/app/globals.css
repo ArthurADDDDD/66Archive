@@ -2696,10 +2696,14 @@ body {
   }
 }
 
-/* 最窄的手机只留书和数字 */
-@media (pointer: coarse) and (max-width: 345px) and (orientation: portrait) {
+/* 手机上只留书和数字；名字留给读屏 */
+@media (pointer: coarse) and (max-width: 639px) and (orientation: portrait) {
   .home-play .walk__tools .walk__tool-name {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
