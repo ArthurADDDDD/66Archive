@@ -54,7 +54,7 @@ export function useHillPlay(outline: string) {
   /** 正在演哪一出：同一时间只演一出 */
   const busy = useRef(false)
   /** 正演着的时候又点了谁：记着，这一段演完马上轮到 */
-  const wish = useRef<(() => void) | null>(null)
+  const wish = useRef<(() => boolean) | null>(null)
   const timers = useRef(new Set<number>())
   /** 天上的名字拼好了没有 */
   const built = useRef(false)
@@ -167,9 +167,12 @@ export function useHillPlay(outline: string) {
       setLine(null)
       cast.forEach((who, i) => { stage.stop(who); stage.solo(who, 500 + i * 350) })
       busy.current = false
-      const next = wish.current
-      wish.current = null
-      if (next) stage.after(250, next)
+      // 点过谁就先轮到谁；这一小会儿里又点了别人，它接着排
+      if (wish.current) stage.after(250, () => {
+        const next = wish.current
+        wish.current = null
+        if (next && !next()) wish.current = next
+      })
     }))
     return true
   }, [stage])
@@ -301,7 +304,7 @@ export function useHillPlay(outline: string) {
       if (document.hidden || !shown) return
       const seconds = (clock.current += 0.5)
       // 歇多久从上一段演完算起
-      if (busy.current) { if (next !== Infinity) next = seconds + rest; return }
+      if (busy.current || wish.current) { if (next !== Infinity) next = seconds + rest; return }
       if (asked.current < 0 && seconds >= FIRST) { gimme(); return }
       if (next === Infinity) {
         if (built.current || seconds >= PATIENCE) next = seconds + rest

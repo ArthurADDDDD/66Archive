@@ -929,8 +929,8 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     if (!finished || reduced) return
     if (turnAt < 0) {
       if (nextTurn < 0) nextTurn = t + every
-      // 正看着哪张就先不换；看完了也缓几秒
-      if (mouse.ts > 0 || shownK >= 0) { looking = true; return }
+      // 正看着哪张就先不换；看完了也缓几秒。鼠标只是停在空处不算
+      if (shownK >= 0) { looking = true; return }
       if (looking) { looking = false; nextTurn = Math.max(nextTurn, t + 3) }
       // 下一批要用的图集先取好，没到就等它（到了会 kick）
       let ready = true
@@ -1381,6 +1381,8 @@ export function createMosaic(opts: MosaicOptions): MosaicHandle {
     if (ay < Math.max(sr.top, 0) || ay > Math.min(sr.bottom, innerHeight)) {
       curK = -1
       hideCard()
+      // 夜空里：放大镜一起收，接着换照片
+      if (scene) { mouse.ts = 0; kick() }
       return
     }
     const w = card.offsetWidth, h = card.offsetHeight

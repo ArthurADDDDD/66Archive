@@ -8,7 +8,7 @@ import { playWalkSound } from './walk-sound'
  * - `under` 垫在照片后面：翻开了的那几格先铺一圈奶白的边、一块往右下错开的硬影子，和标题、小人一个画法。
  * 时间全听照片引擎那只表：切后台、滚走了一起停。
  */
-const [CREAM, SHADE] = ['#fff6e6', '#18204f']
+const [CREAM, SHADE, BED] = ['#fff6e6', '#18204f', '#1f2860']
 /** 落地压扁多久、起跳冲过头几格 */
 const [SQUASH, OVER] = [0.13, 13]
 /** 史莱姆王最多隔多久抖一下；落地声最多隔多久响一下（毫秒） */
@@ -71,7 +71,7 @@ export function paintName(plan: NamePlan, margin: { x: number; y: number }, { hi
     crown = seat ? [(seat.left - box.left + seat.width / 2) / unit, (seat.top - box.top) / unit + 4] : [slimes.width / 2, slimes.height]
   }
 
-  /** 翻开了的那几块：先铺所有的影子，再铺所有的边，照片在上面那一层 */
+  /** 翻开了的那几块：先铺所有的影子，再铺所有的边，最后铺底；照片在上面那一层，被放大镜推开的地方露出来的是底，不是一块白 */
   const plate = (t: number, x: number, y: number, cell: number) => {
     if (!back) return
     const open = plan.blocks.filter((one) => t >= one.flips)
@@ -80,9 +80,9 @@ export function paintName(plan: NamePlan, margin: { x: number; y: number }, { hi
     drawn = now
     back.clearRect(0, 0, under.width, under.height)
     const rim = Math.max(2, Math.round(unit))
-    for (const [shift, color] of [[rim * 2, SHADE], [0, CREAM]] as const) {
+    for (const [shift, grow, color] of [[rim * 2, rim, SHADE], [0, rim, CREAM], [0, 0, BED]] as const) {
       back.fillStyle = color
-      for (const one of open) for (const [col, row] of one.cells) back.fillRect(x + col * cell - rim + shift, y + row * cell - rim + shift, cell + rim * 2, cell + rim * 2)
+      for (const one of open) for (const [col, row] of one.cells) back.fillRect(x + col * cell - grow + shift, y + row * cell - grow + shift, cell + grow * 2, cell + grow * 2)
     }
   }
 

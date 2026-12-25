@@ -2942,12 +2942,12 @@ body {
 /* 往上让一点，别压着杏树和塔尖 */
 @media (min-width: 640px) and (min-height: 521px) {
   .hill__sky {
-    bottom: calc(var(--hill) + var(--u) * 49);
+    bottom: calc(var(--hill) + var(--u) * 52);
   }
 }
 
 /* 矮手机：上头让开月亮，底下让开城 */
-@media (max-width: 639px) and (max-height: 700px) {
+@media (max-width: 639px) and (max-height: 760px) {
   .hill__sky {
     top: 5.75rem;
     bottom: calc(var(--hill) + var(--u) * 54);

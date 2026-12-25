@@ -38,7 +38,7 @@ const hop = (node: Element | null | undefined, delay = 0) => {
 const KING = { w: 36, h: 29, rects: slimeKing().map(([x, y, w, h, color]) => [x + 1, y + 1, w, h, color] as const) }
 
 /** 出口：夜里的山坡，一家人站着看天，照片在天上拼成她的名字。 */
-export function NightHill({ slimes, pal, trophies, docked, onLeave, onDown }: { slimes: readonly SlimeColor[]; /** 一路抱着艾瑞克来的 */ pal: boolean; /** 打完扎昆捡到的头盔，是谁的；到这儿都收在架子上 */ trophies: readonly Wearer[]; docked: boolean; onLeave: (again: boolean) => void; onDown: () => void }) {
+export function NightHill({ slimes, pal, trophies, docked, onWear, onLeave, onDown }: { slimes: readonly SlimeColor[]; /** 一路抱着艾瑞克来的 */ pal: boolean; /** 打完扎昆捡到的头盔，是谁的；到这儿都收在架子上 */ trophies: readonly Wearer[]; docked: boolean; /** 从架子上拿来戴了：回到路上也戴着 */ onWear: () => void; onLeave: (again: boolean) => void; onDown: () => void }) {
   const t = useSiteTexts()
   const groupRef = useRef<HTMLDivElement>(null)
   const slimesRef = useRef<HTMLCanvasElement>(null)
@@ -124,9 +124,10 @@ export function NightHill({ slimes, pal, trophies, docked, onLeave, onDown }: { 
         <PixelArt name="grass" className="hill__thing" style={at(-58)} />
         <PixelArt name="grass" className="hill__thing" style={at(56)} />
         <button type="button" tabIndex={-1} aria-hidden data-hop className="hill__thing" style={at(19)} onClick={(event) => poke(event, 'slime')}><span data-king className="block"><PixelArt art={KING} /></span></button>
-        {FAMILY.filter(([who]) => helmets.some((one) => one === who)).map(([who, x]) => {
+        {/* 光圈的位置一直留着：人走开了几步再戴上，也跟在脚边 */}
+        {FAMILY.filter(([who]) => trophies.some((one) => one === who)).map(([who, x]) => {
           const { w, h } = spriteSize(who)
-          return <span key={who} aria-hidden data-aura={who} data-hop className="hill__thing hill__aura" style={{ ...at(x), width: `calc(var(--u) * ${w})`, height: `calc(var(--u) * ${h})` }}><WalkAura who={who} /></span>
+          return <span key={who} aria-hidden data-aura={who} data-hop className="hill__thing hill__aura" style={{ ...at(x), width: `calc(var(--u) * ${w})`, height: `calc(var(--u) * ${h})` }}>{wearing && <WalkAura who={who} />}</span>
         })}
         {FAMILY.map(([who, x]) => (
           <button
@@ -177,7 +178,7 @@ export function NightHill({ slimes, pal, trophies, docked, onLeave, onDown }: { 
         </div>
         <button type="button" className="hill__down" aria-label={t('home-trip-down')} onClick={onDown}>▼</button>
       </div>
-      {trophies.length > 0 && <Trophies owners={trophies} wearing={wearing} onSwap={() => { playWalkSound('dress'); setWearing((on) => !on); cheer() }} />}
+      {trophies.length > 0 && <Trophies owners={trophies} wearing={wearing} onSwap={() => { playWalkSound('dress'); setWearing(!wearing); if (!wearing) onWear(); cheer() }} />}
       <canvas ref={slimesRef} aria-hidden className="hill__slimes" />
     </div>
   )

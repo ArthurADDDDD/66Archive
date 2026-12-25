@@ -130,7 +130,7 @@ export function WalkTimeMachine({ stops, from, onSpot, pal, helmets, bare, onBar
   return (
     <dialog ref={dialogRef} tabIndex={-1} className="trip" aria-label={t('home-trip-label')} onCancel={(event) => { event.preventDefault(); onLeave(false) }}>
       {arrived
-        ? <NightHill slimes={caught.length ? caught : WAITING} pal={pal} trophies={helmets} docked={docked} onLeave={onLeave} onDown={descend} />
+        ? <NightHill slimes={caught.length ? caught : WAITING} pal={pal} trophies={helmets} docked={docked} onWear={() => onBare(false)} onLeave={onLeave} onDown={descend} />
         : <Flight stops={stops} from={from} onSpot={onSpot} pal={pal} helmets={worn} dropped={dropped} swap={swap} onOutfit={undress} onCatch={take} onEnd={arrive} onLeave={() => onLeave(false)} />}
     </dialog>
   )
