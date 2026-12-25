@@ -239,7 +239,7 @@ export const PROPS: readonly WalkProp[] = [
   { id: 'phone', stop: 'xinling-first', spot: -34, looks: [phone(false), phone(true)], greets: 1, sound: 'coin', signs: [{ text: 'home-walk-phone', x: 9, y: -11, color: '#fff6e6', plate: true }] },
   // BV1EfzQBGEP4 0:59：摄像头往显示器左上角一挂，身后一个屏风就开播
   { id: 'screen', stop: 'xinling-first', spot: 82, looks: [screen(false), screen(true)], greets: 1, stays: true, sound: 'drawer' },
-  // 《创世小玩家》那半个月：起名字、两张床、悬空的木块、旅馆做成了道具店、拆迁办主任（出处见 walk-builder）
+  // 《创世小玩家》那半个月：起名字、两张床、悬空的木块、旅馆手滑做成了道具店又改回来、拆迁办主任（出处见 walk-builder）
   {
     id: 'builder', stop: 'dq-builders', spot: 39, looks: BUILDER, stays: true, halts: true, sound: 'coin',
     plays: [[500, 'hit'], [2300, 'coin']],
@@ -261,14 +261,15 @@ export const PROPS: readonly WalkProp[] = [
     says: { 1: [{ who: 'nvliu', text: 'home-walk-say-float' }], 2: [{ who: 'nvliu', text: 'home-walk-say-newton-2' }] },
   },
   {
-    id: 'inn', stop: 'dq-builders', spot: 314, looks: HOUSE, greets: 1, stays: true, halts: true, sound: 'crumble', ranks: { 4: 'home-walk-rank-wreck' },
+    id: 'inn', stop: 'dq-builders', spot: 314, looks: HOUSE, stays: true, halts: true, sound: 'crumble', ranks: { 5: 'home-walk-rank-wreck' },
+    // 要改成旅馆 → 手滑成了道具店 → 改回旅馆；演完以后踩屋顶才会塌
+    plays: [[2100, 'crumble', 'nvliu'], [3300, 'join', 'nvliu']],
     signs: [
-      { text: 'home-walk-inn', x: 24, y: 14.5, color: '#ffe39a', look: 0, small: true },
-      { text: 'home-walk-shop', x: 24, y: 14.5, color: '#ffe39a', look: 1, small: true },
-      { text: 'home-walk-shop', x: 24, y: 14.5, color: '#ffe39a', look: 2, small: true },
-      { text: 'home-walk-wreck', x: 30, y: -5, color: '#fff6e6', look: 4, tag: true },
+      { text: 'home-walk-shop', x: 24, y: 6, color: '#ffe39a', look: 1, small: true },
+      ...[2, 3].map((look) => ({ text: 'home-walk-inn', x: 24, y: 14.5, color: '#ffe39a', look, small: true as const })),
+      { text: 'home-walk-wreck', x: 30, y: -5, color: '#fff6e6', look: 5, tag: true },
     ],
-    says: { 1: [{ who: 'nvliu', text: 'home-walk-say-shop', back: true }], 4: [{ who: 'nvliu', text: 'home-walk-say-wreck' }, { who: 'nvliu', text: 'home-walk-say-stop' }] },
+    says: { 0: [{ who: 'nvliu', text: 'home-walk-say-inn', back: true }], 1: [{ who: 'nvliu', text: 'home-walk-say-shop', back: true }], 5: [{ who: 'nvliu', text: 'home-walk-say-wreck' }, { who: 'nvliu', text: 'home-walk-say-stop' }] },
   },
   {
     id: 'tofu', stop: 'brother-first', spot: 114, looks: TOFU, stays: true, tops: [{ from: 0, to: 42, top: 39 }, { from: 0, to: 42, top: 13 }], sound: 'land',
@@ -393,6 +394,9 @@ export const BROTHER_RANK = 'home-walk-rank-brother'
 /** 下一个样子 */
 /** 有没有话要说：有的话她站住听完 */
 export const talks = (prop: WalkProp): boolean => prop.says !== undefined || (prop.plays ?? []).some((act) => act[3])
+
+/** 说过、演完以后停在第几个样子。演完还能接着变的（那栋小楼踩上去会塌），停在演完那一刻 */
+export const restOf = (prop: WalkProp): number => Math.min(prop.looks.length - 1, prop.plays?.length ?? Infinity)
 
 export const nextLook = (prop: WalkProp, look: number): number => (look + 1 < prop.looks.length ? look + 1 : prop.stays ? look : 0)
 

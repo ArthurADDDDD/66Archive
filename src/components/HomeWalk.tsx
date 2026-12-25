@@ -16,7 +16,7 @@ import { backOf, BELT, carWidth, NOSE_AT, poseOf, RAMP, rampAt, seatOf, SEATS, s
 import { RIDE } from '@/lib/walk-licence'
 import { ease, HOPES, LEGS, TAXI } from '@/lib/walk-taxi'
 import { POT, POT_REST, POT_ROAD } from '@/lib/walk-pot'
-import { BROTHER_RANK, nextLook, PAL, PILI_CREW, PROPS, talks } from '@/lib/walk-props'
+import { BROTHER_RANK, nextLook, PAL, PILI_CREW, PROPS, restOf, talks } from '@/lib/walk-props'
 import { RIGHT, YARN, type Answer } from '@/lib/walk-friends'
 import { waterOf } from '@/lib/walk-terrain'
 import { artOf, baseOf, BOX, boxLedge, DESK_AT, DRAWER_AT, EXIT, FIELD_AT, FIRST, gone, groundAlong, HERO, hiddenBlocks, PAL_HOME, placedProps, placesOf, propLedges, RACK_AT, roadBlocks, roadBouncy, scenery, skinBoxAt, START, steadyLedges, withCab, withPal, type Pal } from '@/lib/walk-road'
@@ -602,7 +602,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     // 已经在排队了：碰它、点它、走过它，都算同一遍
     if (!done && waitingRef.current.has(id)) return
     if (talks(prop) && (done || !prop.plays)) heardRef.current.add(seenKey(id))
-    if (prop.plays) {
+    // 演完了还能接着变的，往下就和别的东西一样，碰一下变一下
+    if (prop.plays && ((looksRef.current[id] ?? 0) < restOf(prop) || restOf(prop) === prop.looks.length - 1 || playing.current.has(id))) {
       // 散了就是散了，不再从头演
       if (prop.stays && looksRef.current[id] === prop.looks.length - 1) { playWalkSound('land'); done?.() }
       else if (done || !talks(prop)) play(prop, done)
@@ -638,7 +639,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   /** 跳着碰到的：说过的那一段不再从头演，想再看就点它 */
   const brush = useCallback((id: string) => {
     const prop = PROPS.find((one) => one.id === id)
-    if (prop?.plays && talks(prop) && heardRef.current.has(seenKey(id))) playWalkSound('land')
+    if (prop?.plays && talks(prop) && restOf(prop) === prop.looks.length - 1 && heardRef.current.has(seenKey(id))) playWalkSound('land')
     else touch(id)
   }, [touch])
   useEffect(() => { touchRef.current = touch; brushRef.current = brush }, [brush, touch])
@@ -768,7 +769,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       setLooks(looksRef.current)
       // 吃完的甘蔗不会又长回来
       // 说过话的那些也停在演完的样子，刷新了、看完录像回来了，都不再从头说一遍
-      for (const prop of props) if ((prop.bars && heard.has(prop.id)) || (prop.stays && heard.has(seenKey(prop.id)))) { looksRef.current = { ...looksRef.current, [prop.id]: prop.looks.length - 1 }; setLooks(looksRef.current) }
+      for (const prop of props) if ((prop.bars && heard.has(prop.id)) || (prop.stays && heard.has(seenKey(prop.id)) && !kept.looks?.[prop.id])) { looksRef.current = { ...looksRef.current, [prop.id]: restOf(prop) }; setLooks(looksRef.current) }
       x = Math.max(START, Math.min(exitAt, kept.x))
       position = x
       const had = kept.found.filter((name): name is WalkFind => isFind(name as WalkFind))
@@ -808,7 +809,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     // 接着上次的地方站：眼前这一段先铺好
     if (x + PAVE / 2 > FIRST_SIGHT) setReach((now) => Math.max(now, x + PAVE))
     /** 变了就不变回去的那些各是什么样子；正演到一半的不算，回来从头演 */
-    const settledLooks = () => Object.fromEntries(props.flatMap((prop) => { const look = looksRef.current[prop.id]; return prop.stays && look && (!prop.plays || look === prop.looks.length - 1) ? [[prop.id, look]] : [] }))
+    const settledLooks = () => Object.fromEntries(props.flatMap((prop) => { const look = looksRef.current[prop.id]; return prop.stays && look && (!prop.plays || look >= restOf(prop)) ? [[prop.id, look]] : [] }))
     const keep = () => { saveWalkProgress({ x: aboard && cab ? cab.x + TAXI.seat + TAXI.far : x, looks: settledLooks(), ...(leap.perch && !seated && !aboard ? { y: leap.y } : {}), ...(carAt !== homeAt || seated ? { car: { at: carAt, way: carWay > 0 ? 1 : -1, seats, on: seated } } : {}), ...(tripRef.current !== undefined ? { trip: tripRef.current } : {}), read: [...read], heard: [...heard].filter((key) => !queuedRef.current.has(key)), found: [...keepRef.current.found], trophy: keepRef.current.trophy, stone: finished ? 'out' : keepRef.current.stone, pal: palRef.current, ...(boated ? { moga: true } : {}), ...(worn ? { skin: worn } : {}), ...(finished ? { zakum: DROPS.map(({ who }) => who) } : keepRef.current.helmets ? { zakum: [...keepRef.current.helmets] } : {}), ...(bareRef.current ? { bare: true } : {}), ...(finished ? { done: true } : {}) }) }
     /** 路上所有会拦人站住听的、要过的坎 */
     const everything = [...gates.map((gate) => gate.key), ...Object.keys(LINES), ...props.flatMap((prop) => [...(talks(prop) ? [seenKey(prop.id)] : []), ...(prop.bars ? [prop.id] : [])]), TAXI.id]
@@ -817,7 +818,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       for (const key of everything) heard.add(key)
       tuned = hailed = true
       setHired(true)
-      looksRef.current = { ...looksRef.current, ...Object.fromEntries(props.filter((prop) => prop.bars || (prop.stays && talks(prop))).map((prop) => [prop.id, prop.looks.length - 1])) }
+      looksRef.current = { ...looksRef.current, ...Object.fromEntries(props.filter((prop) => prop.bars || (prop.stays && talks(prop))).map((prop) => [prop.id, restOf(prop)])) }
       setLooks(looksRef.current)
       doorsRef.current = Object.fromEntries(Object.keys(DOORS).map((id) => [id, DOOR_DONE]))
       setDoors(doorsRef.current)

@@ -480,6 +480,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'home-walk-say-newton-2', group: '首页 · 顶部', label: '那条路 · 创世小玩家：再顶一下，她说', text: '牛顿又哭晕在厕所' },
     { id: 'home-walk-inn', group: '首页 · 顶部', label: '那条路 · 创世小玩家：小楼的招牌，本来要做的', text: '旅馆' },
     { id: 'home-walk-shop', group: '首页 · 顶部', label: '那条路 · 创世小玩家：小楼的招牌，做出来的', text: '道具店' },
+    { id: 'home-walk-say-inn', group: '首页 · 顶部', label: '那条路 · 创世小玩家：对着那间没名字的屋，她说', text: '改成旅馆吧' },
     { id: 'home-walk-say-shop', group: '首页 · 顶部', label: '那条路 · 创世小玩家：招牌做错了，她说', text: '哎呀呀，做错了，道具店了' },
     { id: 'home-walk-rank-wreck', group: '首页 · 顶部', label: '那条路 · 创世小玩家：小楼拆完了，她头顶的称号', text: '拆迁办主任' },
     { id: 'home-walk-wreck', group: '首页 · 顶部', label: '那条路 · 创世小玩家：小楼拆完了，飘着的弹幕', text: '前有魔王后有66拆迁办啊' },

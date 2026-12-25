@@ -1648,7 +1648,8 @@ body {
   font-size: 1.125rem;
   line-height: 1.2;
   width: max-content;
-  max-width: 12.5em;
+  /* 一行正好放得下十二个字 */
+  max-width: 13.25em;
   color: rgb(22 31 66);
   background: rgb(var(--c-ink));
   box-shadow: 0 -3px 0 rgb(var(--c-ink)), 0 3px 0 rgb(var(--c-ink)), 3px 0 0 rgb(var(--c-ink)), -3px 0 0 rgb(var(--c-ink));
