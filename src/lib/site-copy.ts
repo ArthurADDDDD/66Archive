@@ -491,7 +491,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'home-egg-photo', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '全员合影\n打倒扎昆以后，走到木头台子中间' },
     { id: 'home-walk-say-warm', group: '首页 · 顶部', label: '那条路 · 快到扎昆跟前，她说的话（有原声）', text: '哎呀，看到扎昆这么多人，心里莫名其妙暖暖的。' },
     { id: 'home-egg-cloud', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '天空之城\n踩着三朵云，跳上最高的塔顶' },
-    { id: 'home-egg-raid', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '三十个人\n带上联盟里的人，一起把扎昆打倒' },
+    { id: 'home-egg-raid', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '何颜悦色出征\n带上联盟里的人，一起把扎昆打倒' },
     { id: 'home-walk-passing', group: '首页 · 顶部', label: '那条路 · 头一回上车时，她头顶的提醒，第一行', text: '开着车会错过小东西' },
     { id: 'home-walk-passing-why', group: '首页 · 顶部', label: '那条路 · 头一回上车时，她头顶的提醒，第二行（后面跟着按键）', text: '想捡、想玩就下车' },
     { id: 'home-walk-sit', group: '首页 · 顶部', label: '那条路 · 走到动森那架秋千跟前的提示', text: '坐上去' },
