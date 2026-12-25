@@ -185,6 +185,7 @@ export const Entry = z
     sources: z.array(Source).default([]),
     segments: z.array(Segment).default([]),
     contributed_by: z.string().optional(),
+    /** 考据过程与依据，只留在数据里，任何页面都不显示。 */
     note: z.string().optional(),
     /** 仅供演示数据使用；真实条目不得设置 */
     demo: z.literal(true).optional(),
