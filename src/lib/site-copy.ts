@@ -476,7 +476,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'home-walk-say-digits', group: '首页 · 顶部', label: '那条路 · 创世小玩家：名字被屏蔽了，她说', text: '为什么？连数字都不让用啊' },
     { id: 'home-walk-bedroom', group: '首页 · 顶部', label: '那条路 · 创世小玩家：小屋门上的字', text: '两个睡觉的地方就更好了' },
     { id: 'home-walk-say-know', group: '首页 · 顶部', label: '那条路 · 创世小玩家：她回那个姑娘', text: '我们熟吗' },
-    { id: 'home-walk-say-newton', group: '首页 · 顶部', label: '那条路 · 创世小玩家：顶一下悬空的木块，她说', text: '这为什么会悬在半空中啊，这不符合……牛顿，哭啦！' },
+    { id: 'home-walk-say-newton-1', group: '首页 · 顶部', label: '那条路 · 创世小玩家：顶一下悬空的木块，她说', text: '牛顿，哭啦！' },
     { id: 'home-walk-say-newton-2', group: '首页 · 顶部', label: '那条路 · 创世小玩家：再顶一下，她说', text: '牛顿又哭晕在厕所' },
     { id: 'home-walk-inn', group: '首页 · 顶部', label: '那条路 · 创世小玩家：小楼的招牌，本来要做的', text: '旅馆' },
     { id: 'home-walk-shop', group: '首页 · 顶部', label: '那条路 · 创世小玩家：小楼的招牌，做出来的', text: '道具店' },
