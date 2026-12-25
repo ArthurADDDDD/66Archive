@@ -2662,43 +2662,41 @@ body {
     width: calc(100% - var(--pad) - 0.5rem);
   }
 
+  /* 「跳过」在按键里，手册在右上角（见 .home-book），路上面这一排就不要了 */
   .home-play > .walk__tools {
-    top: auto;
-    right: auto;
-    bottom: 2.25rem;
-    left: 5.25rem;
-    max-width: calc(100% - var(--page-pad, 1.25rem) - 5.25rem - 10.75rem);
-    padding: 0;
-  }
-
-  .home-play .walk__tools .walk__tool {
-    gap: 0.375rem;
-    min-width: 0;
-    min-height: 2rem;
-    padding: 0.25rem 0.375rem;
-    font-size: 0.875rem;
-  }
-
-  .home-play .walk__tools .walk__tool > span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .home-play .walk__tools .walk__tool--haste {
     display: none;
   }
 }
 
-/* 又窄又矮的手机：对话框的边距收过，跟着往下挪 */
-@media (pointer: coarse) and (max-width: 345px) and (max-height: 640px) and (orientation: portrait) {
-  .home-play > .walk__tools {
-    bottom: 1.25rem;
-  }
+/* 手机上的手册：右上角月亮正下方，一本书一个数 */
+.home-book {
+  display: none;
 }
 
-/* 手机上只留书和数字；名字留给读屏 */
 @media (pointer: coarse) and (max-width: 639px) and (orientation: portrait) {
-  .home-play .walk__tools .walk__tool-name {
+  .home-book {
+    position: absolute;
+    z-index: 3;
+    top: 4.25rem;
+    right: calc(var(--page-pad, 1.25rem) - 0.5rem);
+    display: block;
+  }
+
+  .home-book .walk__tool {
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 3rem;
+    padding: 0.375rem;
+    font-size: 0.875rem;
+    background: transparent;
+  }
+
+  .home-book .walk__tool[data-fresh] {
+    background: rgb(var(--facade-video));
+  }
+
+  /* 名字留给读屏 */
+  .home-book .walk__tool-name {
     position: absolute;
     width: 1px;
     height: 1px;

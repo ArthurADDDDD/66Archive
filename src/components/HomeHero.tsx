@@ -21,6 +21,8 @@ const LiveAlertInlineForm = dynamic(() => import('./LiveAlertInlineForm').then((
  * 那条路也单独成块，照样服务端渲染。原因同上，只是它更大：录播室、大事件本来各要白白多下八十多 KB。
  */
 const HomeWalk = dynamic(() => import('./HomeWalk').then((mod) => mod.HomeWalk))
+/** 手机上的手册在右上角，见 .home-book */
+const EggBookButton = dynamic(() => import('./WalkTools').then((mod) => mod.EggBookButton))
 
 /** 路上那只信箱，不带旁边的砒霜瓶 */
 const MAILBOX: WalkArt = { w: 24, h: 30, rects: WALK_ART.mailbox.rects.slice(0, 14) }
@@ -65,6 +67,7 @@ export function HomeHero({ historyYears, stops, trip }: { historyYears: number; 
         <h1 className="home-logo px-page pt-3 sm:pt-10 lg:px-0 lg:pt-0">{copy.hero.title}<span aria-hidden className="home-logo__66"><i>6</i><i>6</i></span></h1>
         {/* 月亮挂在右上角，右边和订阅框对齐，不动 */}
         <div aria-hidden className="home-moon"><PixelArt art={MOON} /></div>
+        <div className="home-book"><EggBookButton /></div>
         {/* 「找录像」12-03、「开始 ↓」12-06 先后按站长意见去掉：首屏只留标题、简介和就地订阅。 */}
         <div className="relative order-last w-full bg-[rgb(var(--facade-ground))] px-page pb-10 pt-14 lg:order-none lg:max-w-[26rem] lg:bg-transparent lg:px-0 lg:pb-3 lg:pt-0">
           <PixelArt art={MAILBOX} className="home-mailbox lg:hidden" />
