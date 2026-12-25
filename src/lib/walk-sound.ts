@@ -204,6 +204,16 @@ export function muteBattle(on: boolean) {
 }
 export const battleMuted = () => muted
 
+/** 就在扎昆跟前刷新的：还没碰过页面，浏览器不让出声，等他按下第一个键再响 */
+let asleep = false
+function awaitTouch() {
+  if (asleep || !walkSoundOn()) return
+  asleep = true
+  const kinds = ['pointerup', 'touchend', 'keydown'] as const
+  const wake = () => { asleep = false; for (const kind of kinds) window.removeEventListener(kind, wake, true); follow() }
+  for (const kind of kinds) window.addEventListener(kind, wake, true)
+}
+
 function follow() {
   const on = wanted && !muted
   if (live === on) return
@@ -217,10 +227,11 @@ function follow() {
     band = null
     return
   }
-  warmBattle()
   const audio = ready()
-  void voices.get(BATTLE.src)?.then((clip) => (audio ? decode(audio, clip.slice(0)) : null)).then((buffer) => {
-    if (!live || band || !audio || !buffer) return
+  if (!audio) { live = false; awaitTouch(); return }
+  warmBattle()
+  void voices.get(BATTLE.src)?.then((clip) => decode(audio, clip.slice(0))).then((buffer) => {
+    if (!live || band) return
     const source = audio.createBufferSource()
     const volume = audio.createGain()
     source.buffer = buffer

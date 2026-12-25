@@ -1,10 +1,13 @@
 /**
- * 首页那条路走到哪了：点「去看看」去翻一场录像，回来还站在原地，捡到的东西也还在。
- * 只记在这个标签页里；自己按刷新就是想重来，从头开始。
+ * 首页那条路走到哪了：刷新、点「去看看」去翻一场录像，回来都还站在原地，捡到的东西也还在。
+ * 只记在这个标签页里；关掉再开是从头走，想在半路重来就这样。
  * 走完过一次的人不一样：到过最后一幕就记在这台机器上，以后从哪儿开始走，坎不拦、剧情不拦、捡到的东西都还在。
  */
 const KEY = '66archive:walk:v2'
 const DONE = '66archive:walk:done:v1'
+
+/** 在最后一幕的夜空底下，见 `trip` */
+export const HILL = 'hill'
 
 export interface WalkProgress {
   x: number
@@ -13,6 +16,14 @@ export interface WalkProgress {
   found: string[]
   trophy: boolean
   stone: 'in' | 'due' | 'out'
+  /** 站在高处：脚离地几格 */
+  y?: number
+  /** 她那辆车：停在第几格、车头朝哪、坐过几个人；`on`：正开着 */
+  car?: { at: number; way: 1 | -1; seats: number; on: boolean }
+  /** 正在书桌抽屉里：飞到哪一段回忆了（刚进去是空字符串），或者已经到了 `HILL` */
+  trip?: string
+  /** 路边的东西各变到第几个样子了 */
+  looks?: Record<string, number>
   /** 正穿着哪个皮套 */
   skin?: string
   /** 艾瑞克：正抱着，或者放在了路上第几格 */
@@ -27,25 +38,51 @@ export interface WalkProgress {
   done?: boolean
 }
 
-/** 刷新这件事一次载入只算一回，之后在站内来回走照样接着上次 */
-let checked = false
+const isNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
+const isCount = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0
+const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every((item) => typeof item === 'string')
 
 const palOf = (value: unknown): WalkProgress['pal'] => {
   const { held, x } = (value ?? {}) as { held?: unknown; x?: unknown }
-  return typeof held === 'boolean' && (x === null || (typeof x === 'number' && Number.isFinite(x))) ? { held, x } : undefined
+  return typeof held === 'boolean' && (x === null || isNumber(x)) ? { held, x } : undefined
 }
-const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every((item) => typeof item === 'string')
+const carOf = (value: unknown): WalkProgress['car'] => {
+  const { at, way, seats, on } = (value ?? {}) as Record<string, unknown>
+  return isNumber(at) && (way === 1 || way === -1) && isCount(seats) && typeof on === 'boolean' ? { at, way, seats, on } : undefined
+}
+const looksOf = (value: unknown): WalkProgress['looks'] => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
+  const looks = Object.entries(value).filter((one): one is [string, number] => isCount(one[1]))
+  return looks.length ? Object.fromEntries(looks) : undefined
+}
 
 export function parseWalkProgress(raw: string | null): WalkProgress | null {
   if (!raw) return null
   try {
     const value = JSON.parse(raw) as Partial<WalkProgress> | null
-    if (!value || typeof value.x !== 'number' || !Number.isFinite(value.x)) return null
+    if (!value || !isNumber(value.x)) return null
     if (!Array.isArray(value.read) || !value.read.every((item) => Number.isInteger(item))) return null
     if (!strings(value.heard) || !strings(value.found)) return null
     if (value.stone !== 'in' && value.stone !== 'due' && value.stone !== 'out') return null
-    const pal = palOf(value.pal)
-    return { x: value.x, read: value.read, heard: value.heard, found: value.found, trophy: value.trophy === true, stone: value.stone, ...(typeof value.skin === 'string' ? { skin: value.skin } : {}), ...(value.moga === true ? { moga: true } : {}), ...(strings(value.zakum) ? { zakum: value.zakum } : {}), ...(pal ? { pal } : {}), ...(value.bare === true ? { bare: true } : {}), ...(value.done === true ? { done: true } : {}) }
+    const [pal, car, looks] = [palOf(value.pal), carOf(value.car), looksOf(value.looks)]
+    return {
+      x: value.x,
+      read: value.read,
+      heard: value.heard,
+      found: value.found,
+      trophy: value.trophy === true,
+      stone: value.stone,
+      ...(isNumber(value.y) ? { y: value.y } : {}),
+      ...(car ? { car } : {}),
+      ...(typeof value.trip === 'string' ? { trip: value.trip } : {}),
+      ...(looks ? { looks } : {}),
+      ...(typeof value.skin === 'string' ? { skin: value.skin } : {}),
+      ...(value.moga === true ? { moga: true } : {}),
+      ...(strings(value.zakum) ? { zakum: value.zakum } : {}),
+      ...(pal ? { pal } : {}),
+      ...(value.bare === true ? { bare: true } : {}),
+      ...(value.done === true ? { done: true } : {}),
+    }
   } catch {
     return null
   }
@@ -53,22 +90,22 @@ export function parseWalkProgress(raw: string | null): WalkProgress | null {
 
 export function loadWalkProgress(): WalkProgress | null {
   try {
-    if (!checked) {
-      checked = true
-      const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
-      if (entry?.type === 'reload') window.sessionStorage.removeItem(KEY)
-    }
     return parseWalkProgress(window.sessionStorage.getItem(KEY)) ?? parseWalkProgress(window.localStorage.getItem(DONE))
   } catch {
     return null
   }
 }
 
+/** 改天再来从头上站：站在哪儿、车停在哪儿、在不在抽屉里、东西变成了什么样都不算，别的照旧 */
+export const fromTheTop = (progress: WalkProgress): WalkProgress => ({ ...progress, x: 0, y: undefined, car: undefined, trip: undefined, looks: undefined })
+
+/** 页面刚打开、游戏还没醒过来的那一小会儿：路上有人在半道等着，就先别画起点那几个人，免得闪一下又跳走（见 globals.css 的 data-walk） */
+export const BACK_SCRIPT = `try{var w=JSON.parse(sessionStorage.getItem('${KEY}'));if(w&&w.x>31)document.documentElement.dataset.walk='back'}catch(e){}`
+
 export function saveWalkProgress(progress: WalkProgress) {
   try {
     window.sessionStorage.setItem(KEY, JSON.stringify(progress))
-    // 走完过的：改天再来从头上站，别的都照旧
-    if (progress.done) window.localStorage.setItem(DONE, JSON.stringify({ ...progress, x: 0 }))
+    if (progress.done) window.localStorage.setItem(DONE, JSON.stringify(fromTheTop(progress)))
   } catch {
     // 存不下就只是回来时从头走
   }

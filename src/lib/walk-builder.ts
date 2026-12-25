@@ -6,7 +6,6 @@ import type { Rect, WalkArt } from './walk-art'
  * - 起名字：05.10 BV14s411B7qn P1 6:46～8:30。先打 66，框里变成「####」，她说「为什么？连数字都不让用啊」（7:21），最后打的是「史學生肉」（7:50）。
  * - 两张床：同一场 P1 29:31，游戏里的姑娘说「两个睡觉的地方就更好了……我就可以睡在你旁边了」，她回「我们熟吗」（29:41）。
  * - 悬空的木块：同一场 P4 43:18「这为什么会悬在半空中啊，这不符合……牛顿，哭啦！」，05.16 又一回：「牛顿又哭晕在厕所」（P2 6:27）。
- * - 帽子：同一场 P5 7:35「怎么总有人问什么游戏啊，以后我是不是应该戴个帽子，然后把游戏名掖在帽子上，大家才会看得见」。
  * - 旅馆：同一场 P5 36:12 要改成旅馆，36:25「哎呀呀，做错了，道具店了」。
  * - 拆迁办：同一场 P4 17:39「所到之处，无所不拆」、8:02「根本停不下来」，弹幕刷「前有魔王后有66拆迁办啊」；05.26 她自称「拆迁办主任」（BV1ns411i74m P1 43:47、55:28）。
  */
@@ -54,18 +53,6 @@ export const FLOATING: readonly WalkArt[] = [0, 1, 2].map((tears): WalkArt => ({
     [4, 2, 1, 2, DEEP], [9, 5, 1, 3, DEEP], [5, 9, 1, 3, DEEP],
   ],
   ...(tears ? { flicker: [[[3, 15, 1, 2, '#7fe3ff'], [10, 18, 1, 2, '#7fe3ff'], ...(tears > 1 ? [[6, 20, 1, 2, '#7fe3ff'], [7, 16, 1, 2, '#7fe3ff']] as Rect[] : [])], [[3, 19, 1, 2, '#7fe3ff'], [10, 15, 1, 2, '#7fe3ff'], ...(tears > 1 ? [[6, 16, 1, 2, '#7fe3ff'], [7, 21, 1, 2, '#7fe3ff']] as Rect[] : [])]] } : {}),
-}))
-
-/** 一顶草帽，帽檐上掖着张小卡片（字由网页写在她头顶） */
-const straw = (x: number, y: number): Rect[] => [
-  [x, y + 5, 14, 2, '#e8c35a'], [x, y + 6, 14, 1, '#b8862a'], [x + 3, y + 1, 8, 4, '#f2d27a'], [x + 4, y, 6, 1, '#f2d27a'], [x + 3, y + 4, 8, 1, RED],
-  [x + 8, y - 2, 5, 6, OUTLINE], [x + 9, y - 1, 3, 1, '#241d33'], [x + 9, y + 1, 3, 1, '#241d33'],
-]
-export const CAP: WalkArt = { w: 14, h: 7, rects: straw(0, 0) }
-export const HAT_STAND: readonly WalkArt[] = [true, false].map((hung): WalkArt => ({
-  w: 14,
-  h: 24,
-  rects: [[6, 6, 2, 17, WOOD], [7, 6, 1, 17, DEEP], [2, 22, 10, 2, DEEP], [4, 21, 6, 1, WOOD], ...(hung ? straw(0, 3) : [[5, 5, 4, 2, LIGHT] as Rect])],
 }))
 
 const plank = (x: number, y: number, w: number, h: number): Rect[] => [[x, y, w, h, WOOD], ...Array.from({ length: Math.floor(h / 4) }, (_, i): Rect => [x, y + 3 + i * 4, w, 1, DEEP]), [x, y, w, 1, LIGHT]]

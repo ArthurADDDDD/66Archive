@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { startTunnel, type TripStop, type Tunnel } from '@/lib/tunnel'
 import type { Wearer } from '@/lib/zakum-field'
+import { HILL } from '@/lib/walk-progress'
 import type { SlimeColor } from '@/lib/walk-slimes'
 import { hushWalkVoice, playWalkSound } from '@/lib/walk-sound'
 import { useSiteTexts } from './LiveContentProvider'
@@ -20,13 +21,23 @@ const quiet = () => window.matchMedia('(prefers-reduced-motion: reduce)').matche
 
 /** 最后一幕留在页面里的时候摆在那条路（.home-play）里，往上补到页面顶端：导航、名字那一截也归这片夜空 */
 const dock = (dialog: HTMLElement) => dialog.style.setProperty('--dock', `${Math.round((dialog.parentElement ?? dialog).getBoundingClientRect().top + window.scrollY)}px`)
+const settle = (dialog: HTMLElement) => {
+  dock(dialog)
+  dialog.dataset.docked = ''
+  const stage = document.getElementById('home-top')
+  if (stage) stage.dataset.docked = ''
+}
 
 /**
  * 路尽头那张书桌的抽屉里面：从现在出发，一路飞回小时候，出口是一片夜空，照片在天上拼出她的名字。
  * 隧道怎么画、怎么动见 lib/tunnel.ts。
  */
-export function WalkTimeMachine({ stops, pal, helmets, bare, onBare, onArrive, onLeave }: {
+export function WalkTimeMachine({ stops, from, onSpot, pal, helmets, bare, onBare, onArrive, onLeave }: {
   stops: readonly TripStop[]
+  /** 刷新之前在哪一段（一段回忆的 id，或者 `HILL`）；刚跳进来是空的 */
+  from?: string
+  /** 飞到哪一段了、到了最后一幕 */
+  onSpot: (spot: string) => void
   /** 一路抱着艾瑞克来的 */
   pal: boolean
   /** 打完扎昆捡到的头盔，谁戴着 */
@@ -41,18 +52,28 @@ export function WalkTimeMachine({ stops, pal, helmets, bare, onBare, onArrive, o
 }) {
   const t = useSiteTexts()
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const [arrived, setArrived] = useState(stops.length === 0)
+  const [arrived, setArrived] = useState(stops.length === 0 || from === HILL)
   const [caught, setCaught] = useState<readonly SlimeColor[]>([])
-  /** 已经留在页面第一屏了，不再是弹层 */
-  const [docked, setDocked] = useState(false)
+  /** 已经留在页面第一屏了，不再是弹层。在最后一幕刷新的，回来直接就是这样：能往下滑，也看得见导航 */
+  const [docked, setDocked] = useState(from === HILL)
+  const landed = useRef(docked)
   useEffect(() => {
     const dialog = dialogRef.current
     if (!dialog) return
-    dialog.showModal()
-    // 默认会选中第一个按钮，空格就变成按它了
-    dialog.focus()
     const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    if (landed.current) {
+      settle(dialog)
+      // 打开的时候浏览器会选中第一个按钮、还会滚过去：都不要，停在他刷新前看到的地方
+      const { scrollY } = window
+      dialog.show()
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+      window.scrollTo({ top: scrollY, behavior: 'instant' })
+    } else {
+      dialog.showModal()
+      // 默认会选中第一个按钮，空格就变成按它了
+      dialog.focus()
+      document.body.style.overflow = 'hidden'
+    }
     hushWalkVoice()
     // 出口要用的照片先取回来
     preloadMosaic()
@@ -69,7 +90,7 @@ export function WalkTimeMachine({ stops, pal, helmets, bare, onBare, onArrive, o
   const arrive = useCallback(() => setArrived(true), [])
   const arriveRef = useRef(onArrive)
   useEffect(() => { arriveRef.current = onArrive }, [onArrive])
-  useEffect(() => { if (arrived) arriveRef.current() }, [arrived])
+  useEffect(() => { if (arrived) { onSpot(HILL); arriveRef.current() } }, [arrived, onSpot])
   const worn = bare ? NONE : helmets
   const swap = helmets.length > 0 ? <button type="button" className="px-btn px-btn--quiet trip__helmet" aria-pressed={!bare} onClick={(event) => { if (event.detail > 0) event.currentTarget.blur(); playWalkSound('dress'); onBare(!bare) }}>{t(bare ? 'home-trip-helmet-on' : 'home-trip-helmet-off')}</button> : null
   /**
@@ -83,9 +104,7 @@ export function WalkTimeMachine({ stops, pal, helmets, bare, onBare, onArrive, o
     if (dialog.dataset.docked === undefined) {
       document.body.style.overflow = ''
       window.scrollTo({ top: 0, behavior: 'instant' })
-      dock(dialog)
-      dialog.dataset.docked = ''
-      stage.dataset.docked = ''
+      settle(dialog)
       dialog.close()
       dialog.show()
       dialog.focus({ preventScroll: true })
@@ -107,7 +126,7 @@ export function WalkTimeMachine({ stops, pal, helmets, bare, onBare, onArrive, o
     <dialog ref={dialogRef} tabIndex={-1} className="trip" aria-label={t('home-trip-label')} onCancel={(event) => { event.preventDefault(); onLeave(false) }}>
       {arrived
         ? <NightHill slimes={caught.length ? caught : WAITING} pal={pal} helmets={worn} swap={swap} docked={docked} onLeave={onLeave} onDown={descend} />
-        : <Flight stops={stops} pal={pal} helmets={worn} swap={swap} onCatch={take} onEnd={arrive} onLeave={() => onLeave(false)} />}
+        : <Flight stops={stops} from={from} onSpot={onSpot} pal={pal} helmets={worn} swap={swap} onCatch={take} onEnd={arrive} onLeave={() => onLeave(false)} />}
     </dialog>
   )
 }
@@ -137,7 +156,7 @@ const ownWords = (t: (id: string) => string): Record<string, Partial<TripStop>> 
   'nes-night': { title: t('home-trip-nes'), body: t('home-trip-nes-body') },
 })
 
-function Flight({ stops: dated, pal, helmets, swap, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]; pal: boolean; helmets: readonly Wearer[]; swap: ReactNode; onCatch: (color: SlimeColor) => void; onEnd: () => void; onLeave: () => void }) {
+function Flight({ stops: dated, from, onSpot, pal, helmets, swap, onCatch, onEnd, onLeave }: { stops: readonly TripStop[]; from?: string; onSpot: (spot: string) => void; pal: boolean; helmets: readonly Wearer[]; swap: ReactNode; onCatch: (color: SlimeColor) => void; onEnd: () => void; onLeave: () => void }) {
   const t = useSiteTexts()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const footRef = useRef<HTMLDivElement>(null)
@@ -146,6 +165,8 @@ function Flight({ stops: dated, pal, helmets, swap, onCatch, onEnd, onLeave }: {
   /** 隧道还在等字体，他已经按住了：开了就照办 */
   const early = useRef<-1 | 0 | 1>(0)
   const [at, setAt] = useState<number | null>(null)
+  /** 最近停在哪一段：刷新了、文案到了重开隧道，都从这儿接着 */
+  const spotRef = useRef(from)
   const [ready, setReady] = useState(false)
   /** 还没动过之前，告诉人怎么开 */
   const [steered, setSteered] = useState(false)
@@ -176,15 +197,22 @@ function Flight({ stops: dated, pal, helmets, swap, onCatch, onEnd, onLeave }: {
     const font = document.fonts.load('12px "Nvliu Pixel"', pants + fish + note + replay + words).catch(() => [])
     void Promise.race([font, new Promise((resolve) => window.setTimeout(resolve, 600))]).then(() => {
       if (!live) return
+      const resumed = stops.findIndex((stop) => stop.id === spotRef.current)
       tunnelRef.current = startTunnel(canvas, {
         stops,
+        from: resumed < 0 ? null : resumed,
         signs: { pants, fish, note },
         replay,
         pal,
         helmets: wornRef.current,
         still: quiet(),
         foot: footRef.current?.offsetHeight ?? 90,
-        onStop: setAt,
+        onStop: (index) => {
+          setAt(index)
+          if (index === null) return
+          spotRef.current = stops[index].id
+          onSpot(stops[index].id)
+        },
         onYear: (year) => { if (yearRef.current) yearRef.current.textContent = year },
         onReady: () => setReady(true),
         card: () => {
@@ -201,7 +229,7 @@ function Flight({ stops: dated, pal, helmets, swap, onCatch, onEnd, onLeave }: {
       if (early.current) tunnelRef.current?.hold(early.current)
     })
     return () => { live = false; tunnelRef.current?.destroy(); tunnelRef.current = null }
-  }, [fish, note, onCatch, onEnd, pal, pants, replay, stops, words])
+  }, [fish, note, onCatch, onEnd, onSpot, pal, pants, replay, stops, words])
 
   // 键盘：→ ↑ 往前，← ↓ 往回，按着飞、松手停；点一下飞到下一段。空格接史莱姆。
   useEffect(() => {

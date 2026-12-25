@@ -179,8 +179,10 @@ export type Tunnel = {
   destroy: () => void
 }
 
-export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, pal, helmets: given, still, foot, card, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onReplay, onEnd }: {
+export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, replay, pal, helmets: given, still, foot, card, onStop, onYear, onReady, onNear, onCatch, onDress, onHop, onReplay, onEnd }: {
   stops: readonly TripStop[]
+  /** 从第几段开始：刷新之前停在哪儿，就还在哪儿；从头飞是空的 */
+  from: number | null
   signs: Record<keyof typeof GATE_ART, string>
   /** 放完以后屏幕当中那个按钮上的字 */
   replay: string
@@ -311,13 +313,13 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, p
   let seat = 4
   /** 屏幕停在跟前时，画面里一格占几个像素：取整数，格子才一样大 */
   let cell = 4
-  let pos = still ? first : first - 9
+  let pos = from !== null ? restOf(Math.max(0, Math.min(last, from))) : still ? first : first - 9
   let speed = 0
   let held: -1 | 0 | 1 = 0
   let goal: number | null = null
   /** 刚进来还没站稳时，先记着他按了什么 */
   let wish: { hold?: -1 | 1; tap?: -1 | 1 } = {}
-  let entering = still ? 0 : performance.now()
+  let entering = still || from !== null ? 0 : performance.now()
   let hopped = -9999
   let clock = 0
   let frame = 0
@@ -753,8 +755,8 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, signs, replay, p
   observer.observe(canvas)
   measure()
   report()
-  if (still) onReady()
-  else { before = performance.now(); frame = requestAnimationFrame(tick) }
+  if (!entering) onReady()
+  if (!still) { before = performance.now(); frame = requestAnimationFrame(tick) }
 
   return {
     hold: (direction) => {

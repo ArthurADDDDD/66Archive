@@ -2,7 +2,7 @@ import { GROUP, ORE } from './dazhou-town'
 import type { Rect, WalkArt } from './walk-art'
 import { BELT, CARS, carWidth, RAMP, RAMP_ART } from './walk-car'
 import { RIDE, SALUTE } from './walk-licence'
-import { BEDROOM, BUILDER, FLOATING, HAT_STAND, HOUSE } from './walk-builder'
+import { BEDROOM, BUILDER, FLOATING, HOUSE } from './walk-builder'
 import { CALL_VOICES, CITIZENS, CITIZEN_TAGS, DORM, DORM_TAGS, GRANNY_CALL, NASDAQ, PILI_BOARD, PILI_TABLE, RIGHT, TOFU, answerArt, type Answer } from './walk-friends'
 import { ATM, BOILER, ERRAND_VOICES, SHORT_OF, SIGNPOST, SIGNPOST_WAYS, VENDING } from './walk-errand'
 import { BALLOON, PEAR_TREE } from './walk-isle'
@@ -209,9 +209,6 @@ const ANSWERS: Readonly<Record<Answer, string>> = { a: 'home-walk-answer-a', b: 
 /** 桌子后面那两位：答对了一起挥手 */
 export const PILI_CREW = 'pili-crew'
 
-/** 帽子上掖着的游戏名，戴在她头顶 */
-export const HAT_RANK = 'home-walk-rank-dqb'
-
 /** 能抱起来带走的那一只：艾瑞克 */
 export const PAL = 'eric'
 
@@ -242,7 +239,7 @@ export const PROPS: readonly WalkProp[] = [
   { id: 'phone', stop: 'xinling-first', spot: -34, looks: [phone(false), phone(true)], greets: 1, sound: 'coin', signs: [{ text: 'home-walk-phone', x: 9, y: -11, color: '#fff6e6', plate: true }] },
   // BV1EfzQBGEP4 0:59：摄像头往显示器左上角一挂，身后一个屏风就开播
   { id: 'screen', stop: 'xinling-first', spot: 82, looks: [screen(false), screen(true)], greets: 1, stays: true, sound: 'drawer' },
-  // 《创世小玩家》那半个月：起名字、两张床、悬空的木块、把游戏名掖在帽子上、旅馆做成了道具店、拆迁办主任（出处见 walk-builder）
+  // 《创世小玩家》那半个月：起名字、两张床、悬空的木块、旅馆做成了道具店、拆迁办主任（出处见 walk-builder）
   {
     id: 'builder', stop: 'dq-builders', spot: 39, looks: BUILDER, stays: true, halts: true, sound: 'coin',
     plays: [[500, 'hit'], [2300, 'coin']],
@@ -264,11 +261,7 @@ export const PROPS: readonly WalkProp[] = [
     says: { 1: [{ who: 'nvliu', text: 'home-walk-say-newton' }], 2: [{ who: 'nvliu', text: 'home-walk-say-newton-2' }] },
   },
   {
-    id: 'hat', stop: 'dq-builders', spot: 314, looks: HAT_STAND, greets: 1, stays: true, halts: true, sound: 'dress', ranks: { 1: HAT_RANK },
-    says: { 1: [{ who: 'nvliu', text: 'home-walk-say-game' }, { who: 'nvliu', text: 'home-walk-say-hat' }] },
-  },
-  {
-    id: 'inn', stop: 'dq-builders', spot: 426, looks: HOUSE, greets: 1, stays: true, halts: true, sound: 'crumble', ranks: { 4: 'home-walk-rank-wreck' },
+    id: 'inn', stop: 'dq-builders', spot: 314, looks: HOUSE, greets: 1, stays: true, halts: true, sound: 'crumble', ranks: { 4: 'home-walk-rank-wreck' },
     signs: [
       { text: 'home-walk-inn', x: 24, y: 14.5, color: '#ffe39a', look: 0, small: true },
       { text: 'home-walk-shop', x: 24, y: 14.5, color: '#ffe39a', look: 1, small: true },
@@ -292,8 +285,9 @@ export const PROPS: readonly WalkProp[] = [
     id: 'pili', stop: 'cat-fishing', spot: 246, looks: [PILI_BOARD], halts: true, sound: 'land',
     signs: [{ text: 'home-walk-pili', x: 23, y: 4, color: '#ffe3a3' }, { text: 'home-walk-pili-ask', x: 23, y: 15, color: '#fff6e6', small: true }],
   },
+  // 桌子、盔甲都跳不上去：站上去正好把大梁和凯源挡住
   {
-    id: PILI_CREW, stop: 'cat-fishing', spot: 312, looks: PILI_TABLE, tops: [{ from: 0, to: 74, top: 12 }, { from: 78, to: 84, top: 31 }], greets: 1, stays: true, sound: 'join',
+    id: PILI_CREW, stop: 'cat-fishing', spot: 312, looks: PILI_TABLE, tops: [], greets: 1, stays: true, sound: 'join',
     names: [{ text: 'home-walk-name-liang', x: 11 }, { text: 'home-walk-name-kai', x: 62 }],
   },
   // 两个两个挨着，中间空出一段给壮壮站

@@ -361,6 +361,21 @@ body {
   height: var(--tall);
 }
 
+/* 刷新以后接着上次的地方站：游戏醒过来之前先只留地面和对话框的边，不画起点那几个人。万一一直没醒，过几秒照样露出来 */
+[data-walk='back'] .walk-help,
+[data-walk='back'] .walk__cast,
+[data-walk='back'] .walk__world > :not(.walk__ground),
+[data-walk='back'] .walk-card > * {
+  visibility: hidden;
+  animation: walk-back 1ms 8s forwards;
+}
+
+@keyframes walk-back {
+  to {
+    visibility: visible;
+  }
+}
+
 /* 手机、平板上第一屏正好是名字、路和对话框，多出来的高度都给天空；开播来信在它下面，滑一下才到。
    --sky：导航加上名字一共多高 */
 @media (max-width: 1023px) {
@@ -842,17 +857,6 @@ body {
 /* 称号写在头上那个圆印的上面 */
 [data-top='helmet'] > .walk__rank {
   margin-bottom: calc(var(--u) * 11);
-}
-
-/* 把游戏名掖在帽子上 */
-.walk__cap {
-  position: absolute;
-  top: calc(var(--u) * -4);
-  left: 0;
-}
-
-[data-top='cap'] > .walk__rank {
-  margin-bottom: calc(var(--u) * 5);
 }
 
 /* 戴上扎昆头盔，身后那几个圈：大圆环里的光一直转，头上、左右三个圆印一起暗下去再亮起来（照游戏里的九帧） */

@@ -12,12 +12,11 @@ import { createTurns } from '@/lib/walk-turns'
 import { ESCORTS, FAMILY, findColor, hasVoice, isFind, LINES, MEETS, NAMES, QUIZ, SKIN_BOX, STONE_DOCTOR, STONE_JUMPS, STONE_STOP, STONE_WALL, VOICE_FILES, ZAKUM_TUNE, type WalkFind, type WalkLine } from '@/lib/walk-play'
 import { BACK_DOOR, BYE_DOOR, DOOR_DONE, DOORS, DOORWAY, FANS } from '@/lib/walk-doors'
 import { FLAG, LAND_GONE, LAND_PACE, LAND_PARTS, POOL, STOP_ART, THRONE } from '@/lib/walk-dazhou'
-import { CAP } from '@/lib/walk-builder'
 import { backOf, BELT, carWidth, NOSE_AT, poseOf, RAMP, rampAt, seatOf, SEATS, sitOf, spanOf } from '@/lib/walk-car'
 import { RIDE } from '@/lib/walk-licence'
 import { ease, HOPES, LEGS, TAXI } from '@/lib/walk-taxi'
 import { POT, POT_REST, POT_ROAD } from '@/lib/walk-pot'
-import { BROTHER_RANK, HAT_RANK, nextLook, PAL, PILI_CREW, PROPS, talks } from '@/lib/walk-props'
+import { BROTHER_RANK, nextLook, PAL, PILI_CREW, PROPS, talks } from '@/lib/walk-props'
 import { RIGHT, YARN, type Answer } from '@/lib/walk-friends'
 import { waterOf } from '@/lib/walk-terrain'
 import { artOf, baseOf, BOX, boxLedge, DESK_AT, DRAWER_AT, EXIT, FIELD_AT, FIRST, gone, groundAlong, HERO, hiddenBlocks, PAL_HOME, placedProps, placesOf, propLedges, RACK_AT, roadBlocks, roadBouncy, scenery, skinBoxAt, START, steadyLedges, withCab, withPal, type Pal } from '@/lib/walk-road'
@@ -121,6 +120,10 @@ const PARTY_MS = 6500
 const FAR = 150
 /** 按键点一下也至少挪这么久，不然看不出动过 */
 const TAP_MS = 90
+/** 一句话冒出来至少这么久才跳得过去：连着按空格赶路的人，不会一开口就按没了 */
+const SKIP_AFTER = 320
+/** 打车的时候按了跳过，这一段车开得快几倍 */
+const HURRY = 3
 /** 点一下（不是按着）那种跳，算按了多久 */
 const TAP_JUMP_MS = 110
 /** 手指玩的：按键换一套，也不能拖着路面走 */
@@ -321,10 +324,15 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   /** 站在书桌跟前，等着拉开抽屉 */
   const [asking, setAsking] = useState<string | null>(null)
   const [talking, setTalking] = useState(false)
+  /** 她正站住听人说话：跳的键这会儿是「跳过」 */
+  const [hearing, setHearing] = useState(false)
   /** 抽屉拉开了 */
   const [drawer, setDrawer] = useState(false)
   /** 正在时光隧道里 */
   const [tripping, setTripping] = useState(false)
+  /** 飞到哪儿了，见 walk-progress；不在抽屉里就是空的 */
+  const tripRef = useRef<string | undefined>(undefined)
+  const onTrip = useCallback((spot: string) => { tripRef.current = spot }, [])
   const askingRef = useRef<string | null>(null)
   useEffect(() => { askingRef.current = asking }, [asking])
   const [started, setStarted] = useState(false)
@@ -437,9 +445,25 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const finds = useMemo(() => stops.flatMap((stop) => (isFind(stop.art) ? [stop.art] : [])), [stops])
   const complete = finds.length > 0 && found.length === finds.length
 
-  /** 一句接一句说完。带原声的等声音真的放完，别的给人留够看字的时间。 */
+  /** 正在说的这一句、正在演的这一小段，怎么跳过去；没有就是空的 */
+  const lineRef = useRef<{ at: number; pass: () => void } | null>(null)
+  const skitRef = useRef<{ at: number; pass: () => void } | null>(null)
+  /** 按了一下跳过：这一句不听了，接着下一句。没人在说就返回 false */
+  const skipRef = useRef(() => {
+    const [line, skit] = [lineRef.current, skitRef.current]
+    if (!line && !skit) return false
+    if (performance.now() - Math.max(line?.at ?? 0, skit?.at ?? 0) < SKIP_AFTER) return true
+    hushWalkVoice()
+    line?.pass()
+    skit?.pass()
+    return true
+  })
+
+  /** 一句接一句说完。带原声的等声音真的放完，别的给人留够看字的时间；按空格就跳到下一句。 */
   const tell = useCallback((lines: readonly WalkLine[], after?: () => void, over?: () => void) => {
     let live = true
+    let mine: typeof lineRef.current = null
+    const settled = () => { if (mine && lineRef.current === mine) lineRef.current = null }
     const timers: number[] = []
     const wait = (ms: number) => new Promise<void>((resolve) => { timers.push(window.setTimeout(resolve, ms)) })
     const next = async (i: number): Promise<void> => {
@@ -448,11 +472,18 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       const words = line.text ? t(line.text) : line.mark ?? ''
       if (words) {
         setSaying({ who: line.who, words, id: ++sayingId.current, back: line.back })
-        const read = wait(1300 + words.length * 130)
-        // 网络太慢、声音卡住的话也不会一直堵在这儿
-        if (line.voice) await Promise.race([playWalkVoice(line.voice.src).then(() => wait(350)), wait(line.voice.ms + 4000)])
-        else if (line.text) playWalkSound('talk')
-        await read
+        const passed = new Promise<void>((resolve) => { mine = { at: performance.now(), pass: resolve } })
+        // 只冒一颗心的不算在说话
+        if (line.text) lineRef.current = mine
+        const heardOut = async () => {
+          const read = wait(1300 + words.length * 130)
+          // 网络太慢、声音卡住的话也不会一直堵在这儿
+          if (line.voice) await Promise.race([playWalkVoice(line.voice.src).then(() => wait(350)), wait(line.voice.ms + 4000)])
+          else if (line.text) playWalkSound('talk')
+          await read
+        }
+        await Promise.race([heardOut(), passed])
+        settled()
       }
       if (live) await next(i + 1)
     }
@@ -461,6 +492,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       hushWalkVoice()
       if (!live) return
       live = false
+      settled()
       timers.forEach((timer) => window.clearTimeout(timer))
       setSaying(null)
       over?.()
@@ -481,11 +513,20 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const playing = useRef(new Map<string, { timer: number; stop: () => void }>())
   /** 等着轮到它演的 */
   const waitingRef = useRef(new Set<string>())
+  /** 排着队、还没轮到开口的那几个人：这会儿刷新，不能当成听过了 */
+  const queuedRef = useRef(new Set<string>())
   const play = useCallback(({ id, plays = [], says, later, stays }: (typeof PROPS)[number], done?: () => void) => {
     if (playing.current.has(id)) { done?.(); return }
     let [acted, speaking, dropped] = [false, 0, false]
+    /** 下一幕是第几幕；`hush`：正放着的那句原声不听了 */
+    let [ahead, hush] = [0, () => {}]
+    const mine = { at: performance.now(), pass: () => { hush(); hurry() } }
+    // 轮到它演、她站着看的，才能跳过
+    if (done) skitRef.current = mine
+    const offstage = () => { if (skitRef.current === mine) skitRef.current = null }
     const over = () => {
       if (!acted || speaking || dropped) return
+      offstage()
       if (later) turns.take({ free: true, run: (end) => speak(later, end) })
       done?.()
     }
@@ -494,24 +535,39 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     /** 演到一半不演了：停在演完的样子 */
     const stop = () => {
       dropped = true
+      offstage()
       window.clearTimeout(playing.current.get(id)?.timer)
       playing.current.delete(id)
       if (stays) show(plays.length)
     }
+    const perform = (i: number) => {
+      const [, sound, who, voice] = plays[i]
+      show(i + 1)
+      if (sound) playWalkSound(sound)
+      if (who) walkRef.current.hopOne(who)
+      if (voice) {
+        speaking += 1
+        mine.at = performance.now()
+        void Promise.race([playWalkVoice(voice), new Promise<void>((resolve) => { hush = resolve; window.setTimeout(resolve, 11000) })]).then(() => { speaking -= 1; over() })
+      }
+      say(i + 1)
+      next(i + 1)
+    }
     const next = (i: number) => {
+      ahead = i
       const act = plays[i]
       if (!act) { playing.current.delete(id); acted = true; over(); return }
-      playing.current.set(id, { stop, timer: window.setTimeout(() => {
-        show(i + 1)
-        if (act[1]) playWalkSound(act[1])
-        if (act[2]) walkRef.current.hopOne(act[2])
-        if (act[3]) {
-          speaking += 1
-          void Promise.race([playWalkVoice(act[3]), new Promise((resolve) => window.setTimeout(resolve, 11000))]).then(() => { speaking -= 1; over() })
-        }
-        say(i + 1)
-        next(i + 1)
-      }, act[0]) })
+      playing.current.set(id, { stop, timer: window.setTimeout(() => perform(i), act[0]) })
+    }
+    /** 跳过：没人说话的几幕一下子翻过去，停在下一句话开口的地方；后面没话了就是演完了 */
+    const hurry = () => {
+      if (acted || dropped) return
+      window.clearTimeout(playing.current.get(id)?.timer)
+      let i = ahead
+      while (plays[i] && !plays[i][3] && !says?.[i + 1]) i += 1
+      if (plays[i]) { perform(i); return }
+      show(plays.length)
+      next(plays.length)
     }
     show(0)
     say(0)
@@ -643,7 +699,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   useEffect(() => {
     dropRef.current = drop
     listenRef.current = (key) => {
-      const turn = { run: (done: () => void) => listen(key, undefined, done), miss: () => heardRef.current.delete(key) }
+      const queued = queuedRef.current
+      queued.add(key)
+      const turn = { run: (done: () => void) => { queued.delete(key); listen(key, undefined, done) }, miss: () => { queued.delete(key); heardRef.current.delete(key) }, drop: () => { queued.delete(key) } }
       // 开车一路冲到扎昆跟前，前面的话可能还没说完：都收掉，先把开打前这三句听完
       if (key === ZAKUM_TUNE) turns.first(turn)
       else turns.take(turn)
@@ -655,6 +713,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const dive = useCallback(() => {
     if (talkingRef.current) return
     talkingRef.current = true
+    tripRef.current = ''
     setTalking(true)
     setAsking(null)
     setDrawer(true)
@@ -699,11 +758,14 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     let before = 0
     /** 身上的皮套 */
     let worn: SkinName | null = null
-    // 去看了一场录像再回来：接着上次的地方站
+    // 刷新了、去看了一场录像再回来：接着上次的地方站
     const resume = (kept: WalkProgress | null) => {
       if (!kept) return
       for (const i of kept.read) read.add(i)
       for (const key of kept.heard) heard.add(key)
+      // 路边的东西停在上次的样子
+      looksRef.current = { ...looksRef.current, ...Object.fromEntries(props.flatMap((prop) => { const look = kept.looks?.[prop.id]; return prop.stays && look !== undefined && look < prop.looks.length ? [[prop.id, look]] : [] })) }
+      setLooks(looksRef.current)
       // 吃完的甘蔗不会又长回来
       // 说过话的那些也停在演完的样子，刷新了、看完录像回来了，都不再从头说一遍
       for (const prop of props) if ((prop.bars && heard.has(prop.id)) || (prop.stays && heard.has(seenKey(prop.id)))) { looksRef.current = { ...looksRef.current, [prop.id]: prop.looks.length - 1 }; setLooks(looksRef.current) }
@@ -729,6 +791,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       setAt(places.filter((place) => place <= x + 26).length - 1)
       doorsRef.current = Object.fromEntries(Object.keys(DOORS).filter((id) => kept.done || read.has(stops.findIndex((stop) => stop.id === id))).map((id) => [id, DOOR_DONE]))
       setDoors(doorsRef.current)
+      tripRef.current = kept.trip
     }
     const palHome = props.find((prop) => prop.id === PAL)
     /** 她离艾瑞克还有几格：不在路上就是够不着 */
@@ -744,7 +807,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     resume(saved)
     // 接着上次的地方站：眼前这一段先铺好
     if (x + PAVE / 2 > FIRST_SIGHT) setReach((now) => Math.max(now, x + PAVE))
-    const keep = () => { saveWalkProgress({ x, read: [...read], heard: [...heard], found: [...keepRef.current.found], trophy: keepRef.current.trophy, stone: finished ? 'out' : keepRef.current.stone, pal: palRef.current, ...(boated ? { moga: true } : {}), ...(worn ? { skin: worn } : {}), ...(finished ? { zakum: DROPS.map(({ who }) => who) } : keepRef.current.helmets ? { zakum: [...keepRef.current.helmets] } : {}), ...(bareRef.current ? { bare: true } : {}), ...(finished ? { done: true } : {}) }) }
+    /** 变了就不变回去的那些各是什么样子；正演到一半的不算，回来从头演 */
+    const settledLooks = () => Object.fromEntries(props.flatMap((prop) => { const look = looksRef.current[prop.id]; return prop.stays && look && (!prop.plays || look === prop.looks.length - 1) ? [[prop.id, look]] : [] }))
+    const keep = () => { saveWalkProgress({ x: aboard && cab ? cab.x + TAXI.seat + TAXI.far : x, looks: settledLooks(), ...(leap.perch && !seated && !aboard ? { y: leap.y } : {}), ...(carAt !== homeAt || seated ? { car: { at: carAt, way: carWay > 0 ? 1 : -1, seats, on: seated } } : {}), ...(tripRef.current !== undefined ? { trip: tripRef.current } : {}), read: [...read], heard: [...heard].filter((key) => !queuedRef.current.has(key)), found: [...keepRef.current.found], trophy: keepRef.current.trophy, stone: finished ? 'out' : keepRef.current.stone, pal: palRef.current, ...(boated ? { moga: true } : {}), ...(worn ? { skin: worn } : {}), ...(finished ? { zakum: DROPS.map(({ who }) => who) } : keepRef.current.helmets ? { zakum: [...keepRef.current.helmets] } : {}), ...(bareRef.current ? { bare: true } : {}), ...(finished ? { done: true } : {}) }) }
     /** 路上所有会拦人站住听的、要过的坎 */
     const everything = [...gates.map((gate) => gate.key), ...Object.keys(LINES), ...props.flatMap((prop) => [...(talks(prop) ? [seenKey(prop.id)] : []), ...(prop.bars ? [prop.id] : [])]), TAXI.id]
     /** 走完过一次：坎都开着，剧情都演完了，扎昆也打过了，捡到的一样不少 */
@@ -774,7 +839,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     let slipped = false
     let flying = 0
     let flewAt = 0
-    let locked = false
+    /** 正在抽屉里：路上的键都不管用 */
+    let locked = tripRef.current !== undefined
     /** 站着听人说话；`onward` 是听完接着要去的地方 */
     let listening = false
     let onward: number | null = null
@@ -787,6 +853,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     let hailed = false
     let fare: object | null = null
     let aboard = false
+    /** 这一段路上按了跳过：开快点 */
+    let hurried = false
     let quit = () => {}
     /** 切到后台太久，这一趟不等了：直接到地方下车 */
     let arrive = () => {}
@@ -1078,12 +1146,12 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const potEnd = potAt < 0 ? undefined : places[potAt] + POT_REST.after + POT.w
     const lane = garage && { from: Math.max(START, ...[lake?.to, pool?.to, potEnd].filter((to) => to !== undefined && to < garage.x).map(Number)) + 4, to: Math.min(exitAt, fieldAt) - 4 }
     const homeAt = (garage?.x ?? 0) + seatOf(0)
-    let carAt = homeAt
-    let carWay = 1
-    let turn = 1
+    let carAt = saved?.car?.at ?? homeAt
+    let carWay: number = saved?.car?.way ?? 1
+    let turn = carWay
     let turning = { from: 1, at: 0, frame: 0 }
     /** 车现在多长：坐过几个人就是几，人下来了也不缩回去 */
-    let seats = 0
+    let seats = Math.min(SEATS, saved?.car?.seats ?? 0)
     /** 已经坐在车上的人，挨着她的在前；`called` 是正要上来的 */
     let crew: SpriteName[] = []
     const called = new Map<SpriteName, number>()
@@ -1349,12 +1417,14 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       }
       /** 推着路走到第几格；快到了叫一声 `near` */
       const roll = (to: number, ms: number, near?: () => void) => new Promise<void>((resolve) => {
-        const [start, began] = [x, performance.now()]
-        let told = false
+        const start = x
+        let [spent, last, told] = [0, performance.now(), false]
         if (ms <= 0) { resolve(); return }
         const tick = (now: number) => {
           if (!live()) return
-          const k = Math.max(0, Math.min(1, (now - began) / ms))
+          spent += Math.max(0, now - last) * (hurried ? HURRY : 1)
+          last = now
+          const k = Math.min(1, spent / ms)
           const next = start + (to - start) * ease(k)
           position = next
           scroller.scrollLeft = scrollOf(next)
@@ -1388,6 +1458,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         await pause(560)
         for (const leg of LEGS) {
           if (!live()) return
+          hurried = false
           if (leg.shows === 'phone') root.dataset.inset = 'phone'
           if (HOPES.includes(leg.says[0]?.text ?? '')) void hope(250)
           const talk = (async () => {
@@ -1471,7 +1542,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       playBattle(now)
       yieldBgm(now, 'zakum')
     }
-    const away = () => { if (document.hidden || !inView) band(false); else place() }
+    // 微信里切走以后，这一页可能直接就没了：先记下来
+    const away = () => { if (document.hidden) keep(); if (document.hidden || !inView) band(false); else place() }
     // 往下翻去看别的了，扎昆的音乐也停，翻回来再响
     let inView = true
     const watch = new IntersectionObserver(([entry]) => { if (entry && inView !== entry.isIntersecting) { inView = entry.isIntersecting; away() } }, { threshold: 0.2 })
@@ -1926,6 +1998,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       hold: (on) => {
         if (on === listening || (on && (seated || locked))) return
         listening = on
+        setHearing(on)
         root.toggleAttribute('data-listening', on)
         scroller.style.overflowX = on || locked ? 'hidden' : ''
         if (on) { onward = goal; stop(); return }
@@ -1950,6 +2023,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       },
       tune: () => { tuned = true; place() },
       act: () => {
+        if (listening) { hurried = true; skipRef.current(); return }
         if (!ready) { if (leap.airborne || locked || listening || !rides.angle()) walkRef.current.jump(); return }
         const to = x > fieldAt + FIELD.boss.x + 22 ? 'left' : 'right'
         if (facing !== to) { facing = to; pose(); place() }
@@ -2025,7 +2099,11 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         pick(x, x)
       },
       jump: () => {
-        if (locked || listening || (caring() && leap.airborne)) return
+        if (listening) { walkRef.current.act(); return }
+        if (locked) return
+        // 边开车、边走边听的时候，按一下也不听了
+        skipRef.current()
+        if (caring() && leap.airborne) return
         if (seated) {
           playWalkSound('honk')
           joltRef.current()
@@ -2103,6 +2181,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       leave: (again) => {
         locked = false
         listening = false
+        setHearing(false)
         onward = null
         root.removeAttribute('data-listening')
         thumb = 0
@@ -2169,8 +2248,26 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       delete node.dataset.frame
       paint(key, key === 'nvliu' ? worn ?? 'nvliu' : node.dataset.who as SpriteName, 'stand')
     }
+    if (locked) {
+      // 刷新之前就在抽屉里：接着飞，或者接着看那片夜空
+      talkingRef.current = true
+      setTalking(true)
+      setDrawer(true)
+      setTripping(true)
+      scroller.style.overflowX = 'hidden'
+    }
     measure()
+    // 刷新之前站在高处、开着车，就还在那儿
+    if (saved?.y !== undefined && !locked) {
+      const { y } = saved
+      const on = solid().ledges.find((one) => Math.abs(one.top - y) < 1 && x >= one.from - 3 && x <= one.to + 3)
+      if (on) { Object.assign(leap, { y: on.top, perch: on }); place() }
+    }
+    if (saved?.car) setDrove(true)
+    if (saved?.car?.on && !locked) board()
     raise()
+    // 都摆好了，可以露面了（见 BACK_SCRIPT）
+    delete document.documentElement.dataset.walk
     scroller.addEventListener('scroll', place, { passive: true })
     const wheeled = (event: WheelEvent) => { stop(); if (event.deltaX > 6 && x > limit() - 1) shove() }
     scroller.addEventListener('wheel', wheeled, { passive: true })
@@ -2219,6 +2316,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       window.removeEventListener(WALK_SOUND_EVENT, away)
       band(false)
       root.removeAttribute('data-listening')
+      setHearing(false)
       scroller.style.overflowX = ''
       scroller.removeEventListener('wheel', wheeled)
       scroller.removeEventListener('touchstart', touched)
@@ -2239,8 +2337,10 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const lines = LINES[scene ?? '']
     const said = heardRef.current
     if (!scene || !lines || hasVoice(scene) || said.has(scene)) return
+    const queued = queuedRef.current
     said.add(scene)
-    turns.take({ free: !lines.some((line) => line.text), run: (done) => speak(lines, done, scene === BYE_DOOR ? () => swing(BYE_DOOR) : undefined), miss: () => said.delete(scene) })
+    queued.add(scene)
+    turns.take({ free: !lines.some((line) => line.text), run: (done) => { queued.delete(scene); speak(lines, done, scene === BYE_DOOR ? () => swing(BYE_DOOR) : undefined) }, miss: () => { queued.delete(scene); said.delete(scene) }, drop: () => { queued.delete(scene) } })
   }, [scene, speak, swing, turns])
 
   // 抖音那扇门：她到了才开。斗鱼那扇：等她说完，话没说完就走了也随手带上。
@@ -2509,7 +2609,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const hidden = stop && scene === stop.id && !asking && !talking && stop.id !== STONE_STOP && isFind(stop.art) && !found.includes(stop.art)
   const hint = shaking ? 'home-walk-shake' : hidden && at === 0 && !taught ? 'home-walk-hop' : null
   const urge = armed && !struck
-  const hand = armed ? t('home-walk-attack') : driving ? t('home-walk-honk') : rod === 'cast' ? t('home-walk-cast') : rod === 'pull' ? t('home-walk-pull') : rod === 'wait' ? t('home-walk-wait') : t('home-walk-jump')
+  const hand = hearing ? t('home-walk-skip') : armed ? t('home-walk-attack') : driving ? t('home-walk-honk') : rod === 'cast' ? t('home-walk-cast') : rod === 'pull' ? t('home-walk-pull') : rod === 'wait' ? t('home-walk-wait') : t('home-walk-jump')
   const action = asking || drawer ? t('home-walk-drawer') : hand
   /** `lift`：坐在高处的人，名字还是写在地上 */
   const person = (key: string, who: SpriteName, className: string, style?: CSSProperties, lift = 0) => {
@@ -2519,7 +2619,6 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const saysNow = saying?.who === who
     /** 头上戴着、背着什么：说的话、称号要让到它们上面去 */
     const [hat, back] = [close && !bare && key === who && (helmets?.some((one) => one === who) ?? false), key === 'nvliu' && pal.held]
-    const cap = key === 'nvliu' && rank === HAT_RANK && !pal.held && (bare || !helmets?.length)
     const urged = mine && !saysNow && !saying && (urge || (driving && !drove && !hint && !armed) || (!fished && (rod === 'cast' || rod === 'pull')) || hint !== null)
     const titled = mine && Boolean(rank ?? skin.name) && !saying && !hint && !urge && (!driving || drove)
     return (
@@ -2533,13 +2632,12 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         className={`walk__person ${className}`}
         style={{ width: `calc(var(--u) * ${size.w})`, height: `calc(var(--u) * ${size.h})`, marginLeft: `calc(var(--u) * ${-size.w / 2})`, ...(lift ? { '--rise': lift } : {}), ...style } as CSSProperties}
       >
-        <div className="walk__body" data-top={hat ? (back ? 'both' : 'helmet') : back ? 'pal' : cap ? 'cap' : undefined}>
+        <div className="walk__body" data-top={hat ? (back ? 'both' : 'helmet') : back ? 'pal' : undefined}>
           <div className="walk__figure">
             {key === 'nvliu' && pal.held && <WalkPal part="back" />}
             <canvas width={size.w} height={size.h} className="relative block h-full w-full [image-rendering:pixelated]" />
             {key === 'nvliu' && pal.held && <WalkPal part="arms" />}
             {close && key === who && <WalkGear who={who} armed={armed} helmet={hat} />}
-            {cap && <PixelArt art={CAP} className="walk__cap" />}
             {key === 'nvliu' && pal.held && <WalkPal part="face" helmet={!bare && helmets?.includes('nvliu')} />}
           </div>
           {key === 'nvliu' && started && <WalkPot />}
@@ -2610,7 +2708,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           className="walk__scroller"
           tabIndex={0}
           role="group"
-          aria-label="从 2010 年走到现在的一条路。左右方向键走动，按住 Shift 跑，空格跳，路上每一件东西是一段回忆。"
+          aria-label="从 2010 年走到现在的一条路。左右方向键走动，按住 Shift 跑，空格跳，有人说话的时候按空格跳过这一句，路上每一件东西是一段回忆。"
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onClick={onClick}
@@ -2714,8 +2812,11 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           helmets={helmets ?? BARE}
           bare={bare}
           onBare={setBare}
+          from={tripRef.current}
+          onSpot={onTrip}
           onArrive={() => walkRef.current.finish()}
           onLeave={(again) => {
+            tripRef.current = undefined
             setTripping(false)
             setDrawer(false)
             setTalking(false)

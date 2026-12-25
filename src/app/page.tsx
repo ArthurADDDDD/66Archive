@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { SiteNav } from '@/components/SiteNav'
 import { BackToTop, MobileQuickNav } from '@/components/ScrollAffordances'
 import { HomeHero } from '@/components/HomeHero'
+import { BACK_SCRIPT } from '@/lib/walk-progress'
 import { ResumeStrip } from '@/components/Trail'
 import { HomeSectionRail, type HomeSectionRailItem } from '@/components/HomeSectionRail'
 import { TimelineProgress } from '@/components/TimelineProgress'
@@ -137,6 +138,7 @@ export default async function HomePage() {
           </header>
 
           {/* 第一屏：人物，不是数据。PC 端连同导航占满一整个视口，不提前露出 ACT I。 */}
+          <script dangerouslySetInnerHTML={{ __html: BACK_SCRIPT }} />
           <HomeHero historyYears={data.totals.years} stops={walkStops} trip={tripStops} />
         </div>
 
