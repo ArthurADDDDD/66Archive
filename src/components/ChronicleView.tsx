@@ -23,6 +23,15 @@ import { eraTone } from '@/config/site'
  */
 const ARCHIVE_PARAMS = ['y', 'm', 'q', 'p', 't', 'g', 'alive'] as const
 
+/** `#story-year-2019` / `#story-beat-xxx` 落在哪个时代；认不出就是 null。 */
+function eraOfHash(hash: string, sections: StorySection[]): ChronicleEraId | null {
+  const hashYear = /^story-year-(\d{4})$/.exec(hash)?.[1]
+  if (hashYear) return eraOfYear(Number(hashYear))
+  if (!hash.startsWith('story-beat-')) return null
+  const section = sections.find((item) => [...item.featured, ...item.secondary].some((beat) => `story-beat-${beat.id}` === hash))
+  return section ? eraOfYear(section.year) : null
+}
+
 export function ChronicleView({
   storySections,
   latestYear,
@@ -58,19 +67,36 @@ export function ChronicleView({
     // 分段：?era= 优先；旧的 #story-year-2019 / #story-beat-xxx 链接按它所在的年份切到对应时代。
     const fromQuery = p.get('era')
     const hash = decodeHashTarget(window.location.hash)
-    const hashYear = /^story-year-(\d{4})$/.exec(hash)?.[1]
-    const beatYear = hash.startsWith('story-beat-')
-      ? storySections.find((section) => [...section.featured, ...section.secondary].some((beat) => `story-beat-${beat.id}` === hash))?.year
-      : undefined
-    const initial = isChronicleEra(fromQuery)
-      ? fromQuery
-      : hashYear ? eraOfYear(Number(hashYear)) : beatYear ? eraOfYear(beatYear) : null
+    const initial = isChronicleEra(fromQuery) ? fromQuery : eraOfHash(hash, storySections)
     if (initial && initial !== DEFAULT_CHRONICLE_ERA) {
       // 目标交给下面切时代的那个 effect 去落、去写地址；自己滚的话会被它当成「回到这一段开头」盖掉。
       pendingTarget.current = hash || null
       setEra(initial)
     }
   }, [router, storySections])
+
+  // 开着这一页时地址换到另一个时代（手改 #、点了站内链接、按返回）：目标不在当前这一段里，浏览器自己跳不过去。
+  // 返回时 ?era= 和 # 一起变，有的浏览器只发 popstate，所以两个都听。
+  useEffect(() => {
+    const follow = (next: ChronicleEraId | null) => {
+      if (!next || next === era) return
+      pendingTarget.current = decodeHashTarget(window.location.hash) || null
+      setEra(next)
+    }
+    const fromHash = () => eraOfHash(decodeHashTarget(window.location.hash), storySections)
+    const onHash = () => follow(fromHash())
+    const onPop = () => {
+      if (!window.location.pathname.startsWith('/chronicle')) return
+      const query = new URLSearchParams(window.location.search).get('era')
+      follow(fromHash() ?? (isChronicleEra(query) ? query : null))
+    }
+    window.addEventListener('hashchange', onHash)
+    window.addEventListener('popstate', onPop)
+    return () => {
+      window.removeEventListener('hashchange', onHash)
+      window.removeEventListener('popstate', onPop)
+    }
+  }, [era, storySections])
 
   const changeEra = (next: ChronicleEraId, targetId: string | null = null) => {
     pendingTarget.current = targetId

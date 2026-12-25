@@ -285,6 +285,13 @@ export function createArchiveShardStore({
     ensureAll,
     /** 首屏：`all` 为真（深链带搜索词）直接取整份，否则只取这一年。成功即 `ready`。 */
     start,
+    /** 读者点了「再试一次」：不等退避的间隔，马上把缺的年份从眼前这一年开始重取。 */
+    retryMissing(nearYear: number): Promise<void> {
+      failures.clear()
+      backgroundFailed = false
+      emit()
+      return ensureAll({ concurrency: 2, nearYear })
+    },
     /** 失败后重来：清掉失败状态，重新走首屏。 */
     retry(initial: { year: number; all: boolean }): Promise<void> {
       if (status === 'failed') {

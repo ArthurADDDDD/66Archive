@@ -12,6 +12,7 @@ import { LiveAlertHost } from '@/components/LiveAlertHost'
 import { UpdateNotice } from '@/components/UpdateNotice'
 import { OldBrowserHead, OldBrowserNote } from '@/components/OldBrowserNote'
 import { Sturdy } from '@/components/Sturdy'
+import { SkipLink } from '@/components/SkipLink'
 import { SiteAnalytics } from '@/components/SiteAnalytics'
 import { RouteIntentPrefetch } from '@/components/RouteIntentPrefetch'
 import { fetchBakedNavShell } from '@/lib/baked-content'
@@ -184,6 +185,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* 有了 manifest，Android Chrome 可能自动弹出「安装应用」横幅。本站不推销安装：拦下自动提示，浏览器菜单里的手动安装不受影响。 */}
         <script dangerouslySetInnerHTML={{ __html: "addEventListener('beforeinstallprompt',function(e){e.preventDefault()})" }} />
         <LiveContentProvider initial={baked}>
+          <SkipLink />
           <OldBrowserNote />
           <LiveDocumentMeta bakedSiteName={SITE_NAME} />
           <Sturdy><SiteAnalytics /></Sturdy>

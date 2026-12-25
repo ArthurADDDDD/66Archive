@@ -393,17 +393,28 @@ export function GalleryBoard({
 
   const openIndex = openId === null ? -1 : visible.findIndex((p) => p.id === openId)
 
+  // 打开一张照片算往前走一步：地址里带上它（能直接发给别人），按返回是关掉照片，不是离开画廊。
+  // 翻到下一张只改地址，不再加一步，免得要按很多次返回。
+  const pushedPhoto = useRef(false)
+  const openPhoto = useCallback((id: string) => {
+    setOpenId(id)
+    writePhotoParam(id, 'push')
+    pushedPhoto.current = true
+  }, [])
+
   const step = useCallback(
     (delta: number) => {
       if (openIndex < 0 || visible.length === 0) return
-      setOpenId(visible[(openIndex + delta + visible.length) % visible.length].id)
+      const id = visible[(openIndex + delta + visible.length) % visible.length].id
+      setOpenId(id)
+      writePhotoParam(id, 'replace')
     },
     [openIndex, visible],
   )
 
   const randomOpen = () => {
     if (visible.length === 0) return
-    setOpenId(visible[Math.floor(Math.random() * visible.length)].id)
+    openPhoto(visible[Math.floor(Math.random() * visible.length)].id)
   }
 
   const filtered = q.trim().length > 0 || tag !== null
@@ -428,6 +439,7 @@ export function GalleryBoard({
   // 和合集参数一样只在挂载后认一次。参数在关掉灯箱时才从地址里拿掉（见 closeLightbox）：
   // 挂载时就改地址，会被路由水合时写回的初始地址盖掉。
   const pendingPhoto = useRef<string | null>(null)
+  const [missingPhoto, setMissingPhoto] = useState(false)
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('photo')
     if (!id) return
@@ -449,15 +461,36 @@ export function GalleryBoard({
     // 第一次拿到清单时还没有它。排行榜里正是这类新照片最容易被点上榜。
     if (!allPhotos.some((photo) => photo.id === id)) return
     pendingPhoto.current = null
+    setMissingPhoto(false)
     setOpenId(id)
+  }, [allPhotos])
+  // 清单到了、又等过后补的那一批，还是没有这张：说一声，别让人对着一整面墙发愣。
+  useEffect(() => {
+    if (!allPhotos || !pendingPhoto.current) return
+    const timer = window.setTimeout(() => setMissingPhoto(pendingPhoto.current !== null), 2500)
+    return () => window.clearTimeout(timer)
   }, [allPhotos])
 
   const closeLightbox = useCallback(() => {
     setOpenId(null)
-    const url = new URL(window.location.href)
-    if (!url.searchParams.has('photo')) return
-    url.searchParams.delete('photo')
-    window.history.replaceState(null, '', url)
+    // 从墙上点开的，退回打开之前那一步；直接从链接进来的没有上一步可退，只把参数拿掉。
+    if (pushedPhoto.current) {
+      pushedPhoto.current = false
+      window.history.back()
+      return
+    }
+    writePhotoParam(null, 'replace')
+  }, [])
+
+  // 按返回：关掉照片；再按前进：重新打开。
+  useEffect(() => {
+    const onPop = () => {
+      const id = new URLSearchParams(window.location.search).get('photo')
+      pushedPhoto.current = id !== null
+      setOpenId(id)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
   }, [])
 
   // 拼图里点到一格：画廊照片就切到全量版直接开灯箱——同一页换个 ?photo= 不会重新挂载，读不到参数；
@@ -477,7 +510,7 @@ export function GalleryBoard({
     setTag(null)
     setQ('')
     if (allPhotos?.some((photo) => photo.id === id)) {
-      setOpenId(id)
+      openPhoto(id)
     } else {
       pendingPhoto.current = id
       onWantAll?.()
@@ -771,6 +804,10 @@ export function GalleryBoard({
         </p>
       )}
 
+      {missingPhoto && (
+        <p role="status" className="mb-4 text-meta text-muted"><SiteText id="gallery-photo-missing" /></p>
+      )}
+
       {/* 图墙沿用全站 px-page 的左右安全边距，再给右侧年份轨让出一条：
           轨道的悬停区有 5–7rem 宽，不让路的话最右一列图会被它盖住，点不动。 */}
       <PhotoWall
@@ -780,7 +817,7 @@ export function GalleryBoard({
         density={density}
         boardW={boardW}
         boardRef={boardRef}
-        onOpen={setOpenId}
+        onOpen={openPhoto}
       />
 
       {visible.length === 0 && <p className="py-16 text-center text-meta text-faint"><SiteText id="gallery-empty" /></p>}
@@ -858,7 +895,7 @@ function PhotoWall({
               {y === UNDATED ? (
                 <span className="shrink-0 text-meta text-faint"><SiteText id="gallery-year-undated" /></span>
               ) : (
-                <Link href={`/archive/?y=${y}`} prefetch={false} className="ui-press tap-area relative shrink-0 rounded-sm text-meta text-faint transition-colors hover:text-live">
+                <Link href={`/chronicle/#story-year-${y}`} prefetch={false} className="ui-press tap-area relative shrink-0 rounded-sm text-meta text-faint transition-colors hover:text-live">
                   <SiteText id="gallery-year-link" />
                 </Link>
               )}
@@ -1630,4 +1667,14 @@ function Lightbox({
       </div>
     </div>
   )
+}
+
+/** 把正在看的照片写进地址；`null` 表示拿掉。历史状态传 null 就行，路由需要的信息 Next 会自己补上。 */
+function writePhotoParam(id: string | null, mode: 'push' | 'replace') {
+  const url = new URL(window.location.href)
+  if (id === null) url.searchParams.delete('photo')
+  else url.searchParams.set('photo', id)
+  if (url.href === window.location.href) return
+  if (mode === 'push') window.history.pushState(null, '', url)
+  else window.history.replaceState(null, '', url)
 }

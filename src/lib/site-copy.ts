@@ -310,6 +310,7 @@ export const SITE_COPY: SiteCopy = {
   // —— 各页面上的固定文字（一条一句）——
   // group 是后台列表里的分组，label 说明是哪一句；带 vars 的句子里，`{名字}` 由页面填数字。
   texts: [
+    { id: 'site-skip-link', group: '全站', label: '键盘用户按 Tab 才出现的「跳到正文」', text: '跳到正文' },
     { id: 'site-footer-disclaimer', group: '全站 · 页脚', label: '免责声明（第一行）', text: '粉丝自建的非官方档案，与女流本人及其所属机构无关 · 只索引，不搬运，所有播放回到原平台' },
     { id: 'site-footer-takedown', group: '全站 · 页脚', label: '免责声明（第二行）', text: '如本人或版权方希望调整任何内容，请从这里联系，会尽快处理。' },
     { id: 'site-footer-live-alert', group: '全站 · 页脚', label: '开播提醒入口', text: '开播时提醒我' },
@@ -793,6 +794,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'gallery-year-undated', group: '画廊', label: '年份还没核实的那一组', text: '还没核实出拍摄年份' },
     { id: 'gallery-year-link', group: '画廊', label: '每一年右侧的链接', text: '这一年的大事件 →' },
     { id: 'gallery-empty', group: '画廊', label: '筛不出结果时', text: '没有符合的画面。' },
+    { id: 'gallery-photo-missing', group: '画廊', label: '链接里的那张照片找不到时', text: '没找到链接里的那张照片，可能已经换了地方。下面是全部画面。' },
     { id: 'gallery-untitled', group: '画廊', label: '照片还没有标题时', text: '标题待命名' },
     { id: 'gallery-source-link', group: '画廊', label: '打开照片来源的链接', text: '查看公开来源' },
     { id: 'gallery-lightbox-day-entry', group: '画廊', label: '大图下方 · 同一天有一场直播时的入口', text: '这一天的直播 →' },
@@ -913,6 +915,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'archive-load-failed-title', group: '录播室', label: '档案加载失败 · 标题', text: '档案数据暂时没有加载成功' },
     { id: 'archive-load-failed-body', group: '录播室', label: '档案加载失败 · 说明', text: '页面已经打开，可以直接重试；其他栏目和背景音乐不会被这次失败卡住。' },
     { id: 'archive-load-retry', group: '录播室', label: '档案加载失败 · 按钮', text: '重新加载档案' },
+    { id: 'archive-load-again', group: '录播室', label: '后台载入没成功 · 重试按钮', text: '再试一次' },
     { id: 'archive-year-loading', group: '录播室', label: '这一年的记录还在载入时', vars: ['year'], text: '正在载入 {year} 年的记录……' },
     { id: 'archive-all-loading', group: '录播室', label: '搜索时全部年份还在载入、暂无结果时', text: '正在载入全部年份的记录，稍等一下……' },
     { id: 'archive-load-slow-hint', group: '录播室', label: '后台载入没成功 · 提示', text: '网络好像不太顺，刷新页面可以重试。' },

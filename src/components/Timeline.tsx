@@ -55,7 +55,7 @@ function buildTitleSegments(summary: MonthSummary) {
  */
 export type TimelineYearIndex = { year: number; count: number; months: number; titles?: string[] }
 export type TimelineLoadState = { loadedYears: ReadonlySet<number>; complete: boolean; failed: boolean }
-export type TimelineNeed = { year: (year: number) => void; all: () => void }
+export type TimelineNeed = { year: (year: number) => void; all: () => void; retry: (year: number) => void }
 const ALL_MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
 
 /** 载荷没带别名表（边缘上的上一版）时用的空表；放在模块里，免得每次渲染都换一个对象、让索引白算。 */
@@ -67,6 +67,26 @@ const NO_ALIASES: GameAliasMap = {}
  * 用 WeakMap：换数据版本（整页重载 / key 变）后旧条目随之回收。
  */
 const SEARCH_INDEX_CACHE = new WeakMap<TimelineEntry, EntrySearchIndex>()
+
+/** 上一次按返回 / 前进的时刻：退回来的人由浏览器放回原来的位置，不能再替他滚到月份列表。 */
+let lastPopState = -Infinity
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => { lastPopState = performance.now() })
+
+/** 这次打开是「新来的」，还是刷新、返回回来的。 */
+function isFreshArrival(): boolean {
+  if (performance.now() - lastPopState < 5_000) return false
+  const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  // 整页刷新 / 返回只影响刚打开的那一页；之后在站内点进来的仍算新来的。
+  return !navigation || navigation.type === 'navigate' || !navigation.name.includes('/archive/')
+}
+
+function RetryLoad({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="tap-area relative ml-2 text-live underline underline-offset-4">
+      <SiteText id="archive-load-again" />
+    </button>
+  )
+}
 
 export function Timeline({
   entries,
@@ -138,6 +158,8 @@ export function Timeline({
   const searchParams = useSearchParams()
   const search = searchParams.toString()
   const appliedSearch = useRef<string | null>(null)
+  /** 带着 ?y=&m= 的链接点进来：那个月的列表画出来以后直接送到眼前，不用自己往下找。 */
+  const landOnMonth = useRef(false)
 
   useEffect(() => {
     // Local controls already applied this state. Avoid replaying each keystroke.
@@ -154,6 +176,7 @@ export function Timeline({
     setTagSelection(restored.tagSelection)
     setGridExpandedId(null)
     setSheetOpen(false)
+    if (initial && restored.month !== null && !restored.filters.q && isFreshArrival()) landOnMonth.current = true
   }, [search, monthsForYear, years])
 
   const writeUrl = useCallback((nextFilters: Filters, year: number, month: number | null, tags?: EntryTagSelection) => {
@@ -269,6 +292,13 @@ export function Timeline({
   }, [complete, dirtyFilters, need, searching, sheetOpen])
   const activeYearPending = !searching && !yearLoaded(activeYear)
   const resultsPending = searching && !complete
+  useEffect(() => {
+    if (!landOnMonth.current || activeYearPending || activeMonth === null) return
+    landOnMonth.current = false
+    // 等这一轮画完再滚；用 setTimeout 而不是 rAF，后台标签页里打开也能落对。
+    const timer = window.setTimeout(() => listRef.current?.scrollIntoView({ behavior: 'instant', block: 'start' }), 0)
+    return () => window.clearTimeout(timer)
+  }, [activeMonth, activeYearPending])
 
   const yearCounts = useMemo(() => {
     const counts = new Map<number, number>()
@@ -621,7 +651,10 @@ export function Timeline({
                 {activeYearPending ? <SiteText id="archive-year-loading" vars={{ year: activeYear }} /> : <SiteText id="archive-all-loading" />}
               </p>
               {loadState?.failed && (
-                <p className="mt-2 text-meta text-faint"><SiteText id="archive-load-slow-hint" /></p>
+                <p className="mt-2 text-meta text-faint">
+                  <SiteText id="archive-load-slow-hint" />
+                  {need && <RetryLoad onClick={() => need.retry(activeYear)} />}
+                </p>
               )}
             </div>
           ) : visible.length === 0 ? (
@@ -660,6 +693,7 @@ export function Timeline({
                     <p role="status" className="mt-4 rounded-md border border-line bg-surface/45 px-3 py-2 text-meta text-muted">
                       <SiteText id="archive-results-partial" />
                       {loadState?.failed && <SiteText id="archive-results-partial-failed" />}
+                      {loadState?.failed && need && <RetryLoad onClick={() => need.retry(activeYear)} />}
                     </p>
                   )}
                   <div className="mb-4 mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">

@@ -261,6 +261,23 @@ test('subscribers are notified on every change', async () => {
   assert.ok(notes > afterStart)
 })
 
+test('retryMissing skips the backoff wait and clears the failure notice', async () => {
+  let down = true
+  const { fetcher } = server()
+  const store = createArchiveShardStore({
+    manifest,
+    retryDelayMs: () => 60_000,
+    fetcher: (async (url: string) => (down && url !== refOf(latest).url ? new Response('', { status: 500 }) : fetcher(url))) as typeof fetch,
+  })
+  await store.start({ year: latest, all: false })
+  await assert.rejects(store.ensureAll())
+  assert.equal(store.getSnapshot().backgroundFailed, true)
+  down = false
+  await store.retryMissing(oldest)
+  assert.equal(store.getSnapshot().backgroundFailed, false)
+  assert.equal(store.getSnapshot().complete, true)
+})
+
 test('initialArchiveView follows the url: y picks the year, q wants everything', () => {
   assert.deepEqual(initialArchiveView('', years), { year: latest, all: false })
   assert.deepEqual(initialArchiveView(`?y=${oldest}&m=3`, years), { year: oldest, all: false })

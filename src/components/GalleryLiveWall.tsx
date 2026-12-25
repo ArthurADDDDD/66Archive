@@ -125,6 +125,8 @@ export function GalleryLiveWall({
 }) {
   const [manifest, setManifest] = useState<Manifest | null>(null)
   const [failed, setFailed] = useState(false)
+  /** 点「再试一次」加一，重新取清单。 */
+  const [attempt, setAttempt] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [size, setSize] = useState<TileSize>('m')
   const [full, setFull] = useState(false)
@@ -166,9 +168,9 @@ export function GalleryLiveWall({
     return () => {
       active = false
     }
-    // 只在挂载时取一次；hidden 来自构建期，不会变。
+    // 挂载时取一次，失败后由读者点了再取；hidden 来自构建期，不会变。
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [attempt])
 
   // 格子宽度决定用哪一档切片，所以要知道墙有多宽；只在宽度真变了时才更新。
   useEffect(() => {
@@ -377,7 +379,21 @@ export function GalleryLiveWall({
       ref={rootRef}
       className={full ? 'fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-base px-page pb-24' : undefined}
     >
-      {failed && <p className="py-16 text-center text-meta text-faint">合集清单暂时没有加载成功，稍后再试。</p>}
+      {failed && (
+        <p className="py-16 text-center text-meta text-faint">
+          合集清单暂时没有加载成功。
+          <button
+            type="button"
+            onClick={() => {
+              setFailed(false)
+              setAttempt((count) => count + 1)
+            }}
+            className="ml-2 text-live underline underline-offset-4"
+          >
+            再试一次
+          </button>
+        </p>
+      )}
       {!failed && !manifest && <p className="py-16 text-center text-meta text-faint">正在铺开……</p>}
 
       {manifest && (
@@ -541,9 +557,16 @@ const YearGrid = memo(function YearGrid({
         <span className="text-meta text-faint tnum">{bucket.cells.length} 张</span>
       </h3>
       <div
-        role="img"
-        aria-label={`${bucket.year} 年 ${bucket.cells.length} 张视频与直播的截图`}
-        className="grid cursor-pointer select-none"
+        // 几千个格子不逐个进 Tab 顺序：一年是一站，回车打开这一年的第一张，再用左右键翻。
+        role="button"
+        tabIndex={0}
+        aria-label={`${bucket.year} 年 ${bucket.cells.length} 张视频与直播的截图，按回车从第一张看起，左右键翻看`}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return
+          event.preventDefault()
+          onPick(bucket.cells[0].index)
+        }}
+        className="grid cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-today"
         style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`, gap: `${gap}px` }}
         onPointerMove={(event) => {
           if (event.pointerType !== 'mouse') return
@@ -663,12 +686,38 @@ function LiveLightbox({
   onClose: () => void
 }) {
   const swipe = useRef<{ x: number; y: number } | null>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  // 打开时把焦点带进来，Tab 只在这一层里转，关掉再还回去（同照片墙的灯箱）。
+  useEffect(() => {
+    const previous = document.activeElement as HTMLElement | null
+    closeRef.current?.focus({ preventScroll: true })
+    const onKey = (event: KeyboardEvent) => {
+      const root = dialogRef.current
+      if (event.key !== 'Tab' || !root) return
+      const focusable = [...root.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((node) => node.getClientRects().length > 0)
+      if (focusable.length === 0) return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const outside = !root.contains(document.activeElement)
+      if (event.shiftKey ? document.activeElement === first || outside : document.activeElement === last || outside) {
+        event.preventDefault()
+        ;(event.shiftKey ? last : first).focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      previous?.focus({ preventScroll: true })
+    }
+  }, [])
   const rows = cell ? Math.ceil(cell.slice.count / cols) : 1
   const col = cell ? cell.offset % cols : 0
   const row = cell ? Math.floor(cell.offset / cols) : 0
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={`${tile[1]} ${tile[2]}`}
@@ -690,6 +739,7 @@ function LiveLightbox({
       }}
     >
       <button
+        ref={closeRef}
         type="button"
         onClick={onClose}
         aria-label="关闭"

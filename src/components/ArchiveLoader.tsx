@@ -53,6 +53,7 @@ function ArchiveVersion({ nav, manifest }: { nav: ArchiveNav; manifest: ArchiveM
   const need = useMemo(() => ({
     year: (year: number) => { store.requestYear(year).catch(() => {}) },
     all: () => { store.ensureAll({ concurrency: 6 }).catch(() => {}) },
+    retry: (year: number) => { store.retryMissing(year).catch(() => {}) },
   }), [store])
 
   const yearIndex = useMemo<TimelineYearIndex[]>(() => {
@@ -94,6 +95,18 @@ function ArchiveVersion({ nav, manifest }: { nav: ArchiveNav; manifest: ArchiveM
 }
 
 function ArchiveLoadingShell({ nav, failed, onRetry }: { nav: ArchiveNav; failed: boolean; onRetry: () => void }) {
+  // HTML 里烤的是最新那个时期；带 ?y= 打开别的年份时，载荷没到之前就先换成那个时期，免得到了再跳一次。
+  const [era, setEra] = useState<ArchiveNav['eras'][number] | null>(null)
+  useEffect(() => {
+    const { year } = initialArchiveView(window.location.search, nav.allYears.map((item) => item.year))
+    const found = nav.eras.find((item) => year >= item.from && year <= item.to)
+    // 地址只在浏览器里有，挂载后同步一次。
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (found && found.label !== nav.activeEraLabel) setEra(found)
+  }, [nav])
+  const shownYears = era
+    ? nav.allYears.filter((item) => item.year >= era.from && item.year <= era.to).sort((a, b) => a.year - b.year)
+    : nav.years
   return (
     <>
       <header className="ui-slide-down border-b border-line bg-base">
@@ -151,10 +164,10 @@ function ArchiveLoadingShell({ nav, failed, onRetry }: { nav: ArchiveNav; failed
               <div className="mt-7">
                 <div className="mb-3 flex items-center justify-between">
                   <h2 className="text-meta text-faint"><SiteText id="archive-year-clues" /></h2>
-                  <span className="text-meta text-faint"><SiteText id="archive-year-pick" vars={{ era: nav.activeEraLabel }} /></span>
+                  <span className="text-meta text-faint"><SiteText id="archive-year-pick" vars={{ era: era?.label ?? nav.activeEraLabel }} /></span>
                 </div>
                 <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
-                  {nav.years.map((year) => (
+                  {shownYears.map((year) => (
                     <a key={year.year} href={`/archive/?y=${year.year}`} className={ARCHIVE_YEAR_CLASS}>
                       <ArchiveYearCard year={year.year} titles={year.titles} />
                     </a>

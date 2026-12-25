@@ -36,3 +36,33 @@ export function filterGamesByGenres<T extends { genres: string[] }>(games: T[], 
   const wanted = new Set(selected)
   return games.filter((game) => game.genres.some((id) => wanted.has(id)))
 }
+
+/** 游戏厅列表的状态，写在 `/games/` 的地址里。默认值不写，地址保持干净。 */
+export type GameListQuery = { q: string; genres: string[]; sort: string | null; page: number }
+
+/** 认不出的类型、排序和页码一律当没写，不让一个坏链接把列表筛空。 */
+export function readGameListQuery(search: string, sorts: readonly string[], genreIds: readonly string[]): GameListQuery {
+  const params = new URLSearchParams(search)
+  const requested = (params.get('genre') ?? '').split(',')
+  // 「未分类」和具体类型互斥，与按钮的规则一致。
+  const genres = requested.includes(UNCLASSIFIED_GENRE)
+    ? [UNCLASSIFIED_GENRE]
+    : [...new Set(requested)].filter((id) => genreIds.includes(id))
+  const sort = params.get('sort')
+  const page = params.get('page') ?? ''
+  return {
+    q: params.get('q') ?? '',
+    genres,
+    sort: sort !== null && sorts.includes(sort) ? sort : null,
+    page: /^[1-9]\d{0,3}$/.test(page) ? Number(page) : 1,
+  }
+}
+
+export function writeGameListQuery({ q, genres, sort, page }: GameListQuery): string {
+  const params = new URLSearchParams()
+  if (q.trim()) params.set('q', q)
+  if (genres.length > 0) params.set('genre', genres.join(','))
+  if (sort) params.set('sort', sort)
+  if (page > 1) params.set('page', String(page))
+  return params.toString()
+}

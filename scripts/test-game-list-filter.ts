@@ -10,7 +10,8 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import yaml from 'js-yaml'
-import { UNCLASSIFIED_GENRE, filterGameList, filterGamesByGenres } from '../src/lib/game-list-filter'
+import { UNCLASSIFIED_GENRE, filterGameList, filterGamesByGenres, readGameListQuery, writeGameListQuery } from '../src/lib/game-list-filter'
+import { GENRES } from '../src/lib/genres'
 
 type RawGame = { id: string; name: string; genres?: string[] }
 const raw = yaml.load(fs.readFileSync(path.join(process.cwd(), 'data/games.yaml'), 'utf8')) as RawGame[]
@@ -79,5 +80,14 @@ assert.deepEqual(filterGamesByGenres(tagged, ['visual-novel']).map((game) => gam
 assert.equal(filterGamesByGenres(tagged, []).length, tagged.length)
 // 「未分类」只看 genres 为空的游戏。
 assert.ok(filterGamesByGenres(tagged, [UNCLASSIFIED_GENRE]).every((game) => game.genres.length === 0))
+
+// 列表状态写进地址再读回来要一样；认不出的值当没写。
+const sorts = ['newest', 'duration']
+const ids = GENRES.map((genre) => genre.id)
+const state = { q: '塞尔达 王国', genres: ['visual-novel', 'chengguang'], sort: 'duration', page: 3 }
+assert.deepEqual(readGameListQuery(writeGameListQuery(state), sorts, ids), state)
+assert.equal(writeGameListQuery({ q: ' ', genres: [], sort: null, page: 1 }), '', '默认状态不往地址里写东西')
+assert.deepEqual(readGameListQuery('?genre=nope,roguelike,roguelike&sort=x&page=-2', sorts, ids), { q: '', genres: ['roguelike'], sort: null, page: 1 })
+assert.deepEqual(readGameListQuery(`?genre=roguelike,${UNCLASSIFIED_GENRE}`, sorts, ids).genres, [UNCLASSIFIED_GENRE])
 
 console.log(`game list filter: ${list.length} 款游戏上的查找全部通过；类型多选并集通过（视觉小说+橙光 ${vn.union} 款，Roguelike+动作 ${dedup.union} 款，去重 ${dedup.overlap} 款）`)

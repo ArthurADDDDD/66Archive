@@ -7,7 +7,7 @@ import { GENRES, genreLabel } from '@/lib/genres'
 import { LIBRARY_COLUMNS, libraryTimeView, type LibraryColumns, type LibraryGame } from '@/lib/games'
 import { footageApproxLabel } from '@/lib/game-time-view'
 import { buildTextSearchIndex, matchesSearch, parseSearchQuery } from '@/lib/archive-search'
-import { UNCLASSIFIED_GENRE, filterGamesByGenres } from '@/lib/game-list-filter'
+import { UNCLASSIFIED_GENRE, filterGamesByGenres, readGameListQuery, writeGameListQuery } from '@/lib/game-list-filter'
 import { actColorForDate } from '@/lib/narrative'
 import { ResponsiveCover } from './ResponsiveCover'
 import { trackSiteEvent } from '@/lib/site-analytics'
@@ -48,6 +48,8 @@ const SORTS: { id: SortKey; label: string; hint: string }[] = [
   { id: 'sessions', label: '播得最多', hint: '按出场场次排' },
 ]
 
+const DEFAULT_SORT: SortKey = 'newest'
+
 export type { LibraryColumns, LibraryGame } from '@/lib/games'
 
 const PAGE_SIZE = 60
@@ -65,7 +67,7 @@ const TILE_SIZES = '(min-width: 1280px) 17vw, (min-width: 1024px) 22vw, (min-wid
 export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
   const [q, setQ] = useState('')
   const [selectedGenres, setSelectedGenres] = useState<string[]>([])
-  const [sort, setSort] = useState<SortKey>('newest')
+  const [sort, setSort] = useState<SortKey>(DEFAULT_SORT)
   const [page, setPage] = useState(1)
   const searchPlaceholder = useSiteText('games-search-placeholder')
   const reportedZero = useRef(false)
@@ -73,14 +75,28 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
   // 装回对象数组一次，下面的筛选 / 排序 / 渲染完全不用改。
   const games = useMemo(() => toLibraryGames(columns), [columns])
 
-  // 从游戏页 / 录播室点类型标签过来（`/games/?genre=<id>`）：直接按那个类型筛好。
+  // 筛选、排序、搜索词和页码都跟着地址走：点进一款游戏再返回，还是刚才那一页；分享出去也是同一个样子。
+  // 从游戏页 / 录播室点类型标签过来（`/games/?genre=<id>`）也走这里。
   // 放在挂载后读，页面仍是静态导出、服务端渲染出来的是不筛选的版本。
   useEffect(() => {
-    const genre = new URLSearchParams(window.location.search).get('genre')
+    const restored = readGameListQuery(window.location.search, SORTS.map((item) => item.id), GENRES.map((item) => item.id))
     // 网址参数只在浏览器里有，挂载后同步一次是有意的（同 SiteNav 的 portalReady）。
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (genre && GENRES.some((item) => item.id === genre)) setSelectedGenres([genre])
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setQ(restored.q)
+    setSelectedGenres(restored.genres)
+    setSort((restored.sort as SortKey | null) ?? DEFAULT_SORT)
+    setPage(restored.page)
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [])
+
+  // 读者动过之后才写地址：挂载时就写，会和路由水合时写回的初始地址打架。
+  const touched = useRef(false)
+  useEffect(() => {
+    if (!touched.current) return
+    const qs = writeGameListQuery({ q, genres: selectedGenres, sort: sort === DEFAULT_SORT ? null : sort, page })
+    const next = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`
+    if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(null, '', next)
+  }, [q, selectedGenres, sort, page])
 
   // 每个类型有多少游戏：只列出至少有一款的类型；一款都没分类时整排筛选不出现。
   const genreOptions = useMemo(() => {
@@ -148,16 +164,19 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
   const changePage = (nextPage: number) => {
     const bounded = Math.max(1, Math.min(pageCount, nextPage))
     if (bounded === currentPage) return
+    touched.current = true
     setPage(bounded)
     scrollToLibrary()
   }
 
   const changeSearch = (value: string) => {
+    touched.current = true
     setQ(value)
     setPage(1)
   }
 
   const toggleGenre = (id: string) => {
+    touched.current = true
     setSelectedGenres((current) => {
       if (id === UNCLASSIFIED_GENRE) return current.includes(UNCLASSIFIED_GENRE) ? [] : [UNCLASSIFIED_GENRE]
       const rest = current.filter((item) => item !== UNCLASSIFIED_GENRE)
@@ -167,6 +186,7 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
   }
 
   const changeSort = (nextSort: SortKey) => {
+    touched.current = true
     setSort(nextSort)
     setPage(1)
     scrollToLibrary()
@@ -246,6 +266,7 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
             <button
               type="button"
               onClick={() => {
+                touched.current = true
                 setSelectedGenres([])
                 setPage(1)
               }}
