@@ -33,6 +33,8 @@ import { animateOver } from '@/lib/old-browser'
 import { useSiteTexts } from './LiveContentProvider'
 import { WalkKey, WalkPad } from './WalkPad'
 import { swingOf, WalkSwingSeat, WalkSwingSet } from './WalkSwing'
+import { WalkTools } from './WalkTools'
+import { markEgg, type EggId } from '@/lib/egg-book'
 import { PixelArt } from './PixelArt'
 import { WalkFindIcon } from './WalkFindIcon'
 import { WalkPal } from './WalkPal'
@@ -109,6 +111,10 @@ const GENTLE = 0.85
 const REMIND_MS = 4200
 /** 开车的那句提醒亮多久；说过了记在「听过的」里，用这个名字 */
 const [DRIVE_TIP_MS, DRIVE_TIP] = [6000, 'seen:drive-tip'] as const
+/** 「跳过对话」打了勾，记在这台浏览器里 */
+const HASTE_KEY = 'chronicle-66-walk-haste'
+/** 头顶亮出这几个称号，就是找到了手册上的哪一个 */
+const RANK_EGGS: Readonly<Record<string, EggId>> = { 'home-walk-rank-pick': 'ore', 'home-walk-rank-wreck': 'wreck', 'home-walk-rank-licence': 'cartop', 'home-walk-rank-empress': 'empress' }
 /** 离秋千几格以内能坐上去；荡几下就算会了 */
 const [SWING_NEAR, SWING_LEARNT] = [23, 4]
 /** 顶着过不去的地方不放，隔这么久算又顶了一下 */
@@ -384,6 +390,21 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const timer = window.setTimeout(() => setPassing(false), DRIVE_TIP_MS)
     return () => window.clearTimeout(timer)
   }, [passing, saying])
+  /** 跳过对话：路上的人不再拦着说话，要演的一下子就演完；点他还是会说 */
+  const [haste, setHaste] = useState(false)
+  const hasteRef = useRef(false)
+  /** 这一句是点出来的：跳过对话也照说 */
+  const askedRef = useRef(false)
+  const hurryUp = useCallback((on: boolean) => {
+    hasteRef.current = on
+    setHaste(on)
+    try { window.localStorage.setItem(HASTE_KEY, on ? '1' : '0') } catch { /* 存不了就只管这一次 */ }
+    // 正说着的也不听了
+    if (on) skipRef.current()
+  }, [])
+  useEffect(() => {
+    try { if (window.localStorage.getItem(HASTE_KEY) === '1') { hasteRef.current = true; setHaste(true) } } catch { /* 读不到就照常说话 */ }
+  }, [])
   /** 坐在秋千上：刚坐下、荡得够高能飞了；`swung` 是学会了几样（荡、飞） */
   const [swinging, setSwinging] = useState<'low' | 'high' | null>(null)
   const [besideSwing, setBesideSwing] = useState(false)
@@ -535,11 +556,18 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   }, [t])
 
   /** 一个说完下一个才开口；说的时候她站住听，见 walk-turns */
-  const turns = useMemo(() => createTurns({ where: () => walkRef.current.where(), grounded: () => walkRef.current.grounded(), hold: (on) => walkRef.current.hold(on) }), [])
+  const turns = useMemo(() => {
+    const made = createTurns({ where: () => walkRef.current.where(), grounded: () => walkRef.current.grounded(), hold: (on) => walkRef.current.hold(on) })
+    // 跳过对话的时候不用站住听；只有打车那一段（写了 `most` 的）还得坐好
+    return { ...made, take: (turn: Parameters<typeof made.take>[0]) => made.take(hasteRef.current && !turn.most ? { ...turn, free: true } : turn) }
+  }, [])
   useEffect(() => { turnsRef.current = turns; turns.open(); return () => turns.close() }, [turns])
   /** 说这几句：`done` 是说完了，或者被打断了 */
   const speak = useCallback((lines: readonly WalkLine[], done?: () => void, after?: () => void) => {
+    const asked = askedRef.current
+    askedRef.current = false
     hushRef.current()
+    if (hasteRef.current && !asked && lines.some((line) => line.text)) { after?.(); done?.(); return }
     hushRef.current = tell(lines, after, done)
   }, [tell])
   useEffect(() => { speakRef.current = speak }, [speak])
@@ -552,6 +580,14 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const queuedRef = useRef(new Set<string>())
   const play = useCallback(({ id, plays = [], says, later, stays }: (typeof PROPS)[number], done?: () => void) => {
     if (playing.current.has(id)) { done?.(); return }
+    // 跳过对话：有话说的那几段直接摆成演完的样子；点它的话照演
+    const asked = askedRef.current
+    askedRef.current = false
+    if (hasteRef.current && !asked && (says || plays.some((act) => act[3]))) {
+      if (stays) { looksRef.current = { ...looksRef.current, [id]: plays.length }; setLooks(looksRef.current) }
+      done?.()
+      return
+    }
     let [acted, speaking, dropped] = [false, 0, false]
     /** 下一幕是第几幕；`hush`：正放着的那句原声不听了 */
     let [ahead, hush] = [0, () => {}]
@@ -627,6 +663,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       brother?.toggleAttribute('data-snapped', true)
       window.setTimeout(() => { brother?.toggleAttribute('data-snapped', false); walkRef.current.hopOne('musketeer') }, 420)
     }
+    if (missed === 3) markEgg('quiz')
     turns.take({ run: (done) => speak(right ? QUIZ.right : QUIZ.wrong[Math.min(missed, QUIZ.wrong.length) - 1], done) })
   }, [speak, turns])
 
@@ -645,7 +682,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       // 正演着、或者已经在排队了，再碰一下不多排一遍；轮到的时候重新看一眼，演完了的就不再说第二遍
       else if (!playing.current.has(id)) {
         waitingRef.current.add(id)
-        turns.take({ run: (end) => { waitingRef.current.delete(id); touchRef.current(id, end) }, miss: () => waitingRef.current.delete(id), drop: () => drop(id) })
+        const asked = askedRef.current
+        turns.take({ run: (end) => { waitingRef.current.delete(id); askedRef.current = asked; touchRef.current(id, end) }, miss: () => waitingRef.current.delete(id), drop: () => drop(id) })
       }
       return
     }
@@ -660,6 +698,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     if (node) animateOver(node, [{ transform: 'none' }, { transform: 'scale(1.08, 0.9)' }, { transform: 'translateY(calc(var(--u) * -3)) scale(0.97, 1.04)' }, { transform: 'none' }], { duration: 300, easing: 'steps(5)' })
     const title = prop.ranks?.[look]
     if (title) setRank(title)
+    if (title && RANK_EGGS[title]) markEgg(RANK_EGGS[title])
+    if (id === 'floating' && look === 2) markEgg('newton')
+    if (id === 'pear-tree') markEgg('pear')
     const lines = look === before ? undefined : prop.says?.[look]
     if (!lines) done?.()
     else if (done) speak(lines, done)
@@ -668,7 +709,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     if (prop.answer && look !== before) answered(prop.answer)
     if (prop.party) setParty(true)
     const { rain: falls } = prop
-    if (falls) setRain((now) => now ?? { kind: falls, id: performance.now() })
+    if (falls) { setRain((now) => now ?? { kind: falls, id: performance.now() }); markEgg('balloon') }
   }, [answered, drop, play, speak, turns])
   /** 跳着碰到的：说过的那一段不再从头演，想再看就点它 */
   const brush = useCallback((id: string) => {
@@ -866,7 +907,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     }
     const rides = ridesOf(root, stops, places, still, (what) => {
       if (what === 'landed' || what === 'moga') setFished(true)
-      if (what === 'moga') { boated = true; playWalkSound('splash'); playWalkSound('win'); setFound((list) => (list.includes(CATCH) ? list : [...list, CATCH])) } else if (ROD_SOUND[what]) playWalkSound(ROD_SOUND[what])
+      if (what === 'moga') { boated = true; markEgg('moga'); playWalkSound('splash'); playWalkSound('win'); setFound((list) => (list.includes(CATCH) ? list : [...list, CATCH])) } else if (ROD_SOUND[what]) playWalkSound(ROD_SOUND[what])
     }, setRod)
     if (boated) { rides.stow(); setFished(true) }
     const leap = { ...standing(), y: ground(x) }
@@ -1032,6 +1073,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       if (a.high < 0 || b.high < 0) return
       const spot = (x: number, high: number) => `translate(${snap(x)}px, ${snap(-high * unit)}px)`
       yarn.style.visibility = 'visible'
+      markEgg('yarn')
       hop(cast.get(thrower.who), 4)
       toss?.cancel()
       toss = yarn.animate([
@@ -1146,6 +1188,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     }
     const bonk = () => {
       playWalkSound('dress')
+      if (worn === SKINS[SKINS.length - 2]) markEgg('skins')
       wear(SKINS[worn ? SKINS.indexOf(worn) + 1 : 0] ?? null)
       if (!still) root.querySelector('[data-skins] > *')?.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-6 * unit}px)`, easing: 'ease-in' }, { transform: 'translateY(0)' }], { duration: 260 })
     }
@@ -1157,6 +1200,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       openedRef.current = [...openedRef.current, id]
       setOpened(openedRef.current)
       setPower({ kind: hidden.gives, id: performance.now() })
+      markEgg(hidden.gives)
       playWalkSound('coin')
       window.setTimeout(() => playWalkSound('clear'), 260)
       return true
@@ -1289,6 +1333,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       if (crew.length > seats) {
         const was = carWidth(seats)
         seats = crew.length
+        if (seats === SEATS) markEgg('limo')
         for (const car of [rolling, parked]) if (!still) car?.querySelector(`[data-size="${seats}"]`)?.animate([{ transform: `scale(${was / carWidth(seats)}, 1)` }, { transform: 'scale(1.04, 0.94)', offset: 0.7 }, { transform: 'scale(1, 1)' }], { duration: 260, easing: 'steps(6)' })
         glide()
       }
@@ -1383,6 +1428,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const flingOff = (way: -1 | 1) => {
       const { dx, up, vy, boost: fast } = rock.leave(way)
       setSwung((n) => (fast > 1.5 ? SWING_LEARNT + 1 : n))
+      if (fast > 1.5) markEgg('swing')
       facing = way > 0 ? 'right' : 'left'
       lean = way * 0.9
       if (still) { Object.assign(leap, standing(), { y: ground(x) }); raise(); pose(); return }
@@ -1544,7 +1590,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         await pause(560)
         for (const leg of LEGS) {
           if (!live()) return
-          hurried = false
+          hurried = hasteRef.current
           if (leg.shows === 'phone') root.dataset.inset = 'phone'
           if (HOPES.includes(leg.says[0]?.text ?? '')) void hope(250)
           const talk = (async () => {
@@ -1784,7 +1830,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         // 开得快，一帧能跨过好几格坡：在车上只有冲出跳板才算飞起来
         const floor = roadAt(x)
         const flies = seated && ramp !== undefined && was < ramp.x + RAMP.w && x >= ramp.x + RAMP.w && !leap.airborne && leap.y > floor + RAMP.h / 2
-        if (flies) { Object.assign(leap, { airborne: true, vy: RAMP.kick * Math.min(1, gear / RIDE.pace), jumps: 2, pressed: true }); playWalkSound('again'); soar() }
+        if (flies) { Object.assign(leap, { airborne: true, vy: RAMP.kick * Math.min(1, gear / RIDE.pace), jumps: 2, pressed: true }); playWalkSound('again'); if (gear > RIDE.pace * 0.8) markEgg('ramp'); soar() }
         else if (seated && !leap.airborne) { if (leap.y !== floor) { leap.y = floor; raise() } }
         else {
           const trod = tread(leap, floor)
@@ -2534,7 +2580,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         const { art } = things[Number(key)]
         const lamp = art === 'lamp' || art === 'lampDark'
         // 站到路灯上，灯灭了；再跳一下又亮
-        if (lamp) { tone = '#ffc22e'; setOut(({ [Number(key)]: was, ...rest }) => (was ? rest : { ...rest, [Number(key)]: true })) }
+        if (lamp) { markEgg('lamp'); tone = '#ffc22e'; setOut(({ [Number(key)]: was, ...rest }) => (was ? rest : { ...rest, [Number(key)]: true })) }
         if (art === 'tree') tone = '#5fae7d'
         playWalkSound(lamp ? 'dress' : art === 'slimeJar' || art === 'catBed' ? 'slime' : 'land')
         if (!lamp) wobble(root?.querySelector(`[data-thing="${key}"]`))
@@ -2542,17 +2588,18 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       else collect(x)
       setSplash({ x, y: top, tone, id: performance.now() })
       const secret = RAINS[id]
-      if (secret && top >= secret.from) { setRain((now) => now ?? { kind: secret.kind, id: performance.now() }); playWalkSound('clear') }
-      if (id === THRONE.on) { setRank(THRONE.rank); playWalkSound('join') }
+      if (secret && top >= secret.from) { if (secret.kind !== 'bell') markEgg(secret.kind); setRain((now) => now ?? { kind: secret.kind, id: performance.now() }); playWalkSound('clear') }
+      if (id === THRONE.on) { setRank(THRONE.rank); markEgg('empress'); playWalkSound('join') }
       // 爬到塔顶：旗升起来，放一阵烟花
       if (id !== FLAG.on || flag) return
       setFlag(true)
+      markEgg('flag')
       setParty(true)
       playWalkSound('clear')
     }
     landedRef.current = () => {
       const x = walkRef.current.where()
-      if (pool && x > pool.from && x < pool.to) { setSplash({ x, y: 6, tone: '#a9e4ff', id: performance.now() }); playWalkSound('splash'); return }
+      if (pool && x > pool.from && x < pool.to) { setSplash({ x, y: 6, tone: '#a9e4ff', id: performance.now() }); playWalkSound('splash'); markEgg('pool'); return }
       if (jolt()) return
       const off = (prop: (typeof placed)[number]) => Math.abs(x - prop.x - prop.w / 2)
       const beside = placed.filter((prop) => !prop.lift && !gone(prop, looksRef.current) && x > prop.x - 14 && x < prop.x + prop.w + 6).sort((a, b) => off(a) - off(b))[0]
@@ -2573,6 +2620,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   // 一路都捡齐了：放一会儿烟花。
   useEffect(() => {
     if (!complete) return
+    markEgg('platinum')
     playWalkSound('clear')
     // 先让最后一件飘上去、烟花放起来，再颁奖
     const timer = window.setTimeout(() => setTrophy((now) => (now === 'none' ? 'given' : now)), 1500)
@@ -2661,7 +2709,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const prop = placed.find((one) => one.id === (event.target as HTMLElement).closest<HTMLElement>('[data-prop]')?.dataset.prop)
     if (prop?.id === RIDE.id) { walkRef.current.ride(); return }
     if ((event.target as HTMLElement).closest('[data-swing-set]')) { walkRef.current.swing(); return }
-    if (prop) { if (prop.id !== PAL) touch(prop.id); else if (!walkRef.current.carry()) walkRef.current.fetch(); return }
+    if (prop) { if (prop.id !== PAL) { askedRef.current = true; touch(prop.id); askedRef.current = false } else if (!walkRef.current.carry()) walkRef.current.fetch(); return }
     const fan = (event.target as HTMLElement).closest('[data-fan]')
     if (fan) { cheer(fan); playWalkSound('jump'); return }
     const slime = (event.target as HTMLElement).closest<HTMLElement>('[data-slime]')
@@ -2689,10 +2737,12 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       const told = toldRef.current[who] ?? 0
       toldRef.current[who] = told + 1
       const line = lines[told % lines.length]
+      askedRef.current = true
       // 只有一句的，这就算说过了，走到跟前不再说一遍
       if (from && LINES[from].length === 1) heardRef.current.add(from)
       if (from && line?.voice) turns.cut((done) => listen(from, [line], done))
       else if (line) turns.cut((done) => speak([line], done))
+      askedRef.current = false
       return
     }
     if (thing) {
@@ -2835,6 +2885,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           </div>
         </div>
       )}
+      {started && <WalkTools haste={haste} onHaste={hurryUp} />}
       <div className="walk">
         <div aria-hidden className="walk__back">
           <svg ref={farRef} shapeRendering="crispEdges" className="walk__far" viewBox={`0 0 ${farWidth} 60`} style={{ width: `calc(var(--u) * ${farWidth})`, height: 'calc(var(--u) * 60)' }}>

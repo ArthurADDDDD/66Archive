@@ -3,6 +3,7 @@ import { spriteCells, spriteSize, type SpriteFrame, type SpriteName } from './pi
 import { CLOCK_FACE, DRAWER, GATE_ART, TUNNEL_ART } from './tunnel-art'
 import { CAST, CAST_TRICKS, castArt } from './tunnel-cast'
 import { CLIP_COLS, CLIP_FPS, CLIP_H, CLIP_W, TRIP_CLIPS, clipSrc } from './trip-clips'
+import { markEgg } from './egg-book'
 import { TRIP_SCENES, type TripScene } from './trip-scenes'
 import type { Rect } from './walk-art'
 import { OUTFIT_H, OUTFIT_W, outfitRects, type Outfit } from './walk-outfits'
@@ -758,7 +759,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
     const box = boxOf(thing)
     thing.caught = clock
     riding.push({ art: thing.art, from: { x: box.x, y: box.y, size: box.width }, at: still ? -9 : clock })
-    if (thing.color) onCatch(thing.color)
+    if (thing.color) { onCatch(thing.color); markEgg('slime') }
     refresh()
   }
   const hop = () => { hopped = clock * 1000; onHop() }
@@ -826,7 +827,7 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
         const box = boxOf(thing)
         if (x < box.x - 16 || x > box.x + box.width + 16 || y < box.y - 16 || y > box.y + box.height + 16) continue
         if (thing.kind === 'slime') take(thing)
-        else { thing.poke = clock; onHop() }
+        else { thing.poke = clock; if (thing.trick) markEgg(thing.trick); onHop() }
         return true
       }
       const at = drawer()

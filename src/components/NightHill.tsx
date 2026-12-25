@@ -8,6 +8,7 @@ import { CLOUDS, FULL_MOON, METEORS } from '@/lib/hill-sky'
 import { DUCK_BOX } from '@/lib/hill-acts'
 import { helmetRack, ZAKUM_EYES, ZAKUM_HEAD } from '@/lib/hill-trophy'
 import { HANDS, useHillPlay } from '@/lib/use-hill-play'
+import { markEgg } from '@/lib/egg-book'
 import { drawSprite, spriteSize, type SpriteName } from '@/lib/pixel-art'
 import { slimeKing, slimeSmall, type SlimeColor } from '@/lib/walk-slimes'
 import { playWalkSound } from '@/lib/walk-sound'
@@ -17,6 +18,7 @@ import { PixelArt } from './PixelArt'
 import { WalkFindIcon } from './WalkFindIcon'
 import { WalkPhotoWall } from './WalkPhotoWall'
 import { WalkPal } from './WalkPal'
+import { EggBookButton } from './WalkTools'
 import { WalkAura, WalkGear } from './WalkZakum'
 
 const OUTLINE = '#fff6e6'
@@ -52,6 +54,7 @@ export function NightHill({ slimes, pal, trophies, docked, onWear, onLeave, onDo
     playWalkSound('ending')
     cheer()
   }, [cheer])
+  useEffect(() => { if (pal) markEgg('eric') }, [pal])
   useEffect(() => {
     // 留在页面里以后，空格还给网页翻页
     if (docked) return
@@ -178,7 +181,8 @@ export function NightHill({ slimes, pal, trophies, docked, onWear, onLeave, onDo
         </div>
         <button type="button" className="hill__down" aria-label={t('home-trip-down')} onClick={onDown}>▼</button>
       </div>
-      {trophies.length > 0 && <Trophies owners={trophies} wearing={wearing} onSwap={() => { playWalkSound('dress'); setWearing(!wearing); if (!wearing) onWear(); cheer() }} />}
+      <div className="hill__book"><EggBookButton /></div>
+      {trophies.length > 0 && <Trophies owners={trophies} wearing={wearing} onSwap={() => { playWalkSound('dress'); markEgg('rack'); setWearing(!wearing); if (!wearing) onWear(); cheer() }} />}
       <canvas ref={slimesRef} aria-hidden className="hill__slimes" />
     </div>
   )
@@ -191,7 +195,7 @@ function Trophies({ owners, wearing, onSwap }: { owners: readonly Wearer[]; wear
   return (
     <div className="hill__trophies">
       <button type="button" tabIndex={-1} aria-hidden data-rack onClick={onSwap}><PixelArt art={rack} /></button>
-      <button type="button" tabIndex={-1} aria-hidden data-head onClick={() => { playWalkSound('land'); setLit((n) => n + 1) }}>
+      <button type="button" tabIndex={-1} aria-hidden data-head onClick={() => { playWalkSound('land'); markEgg('head'); setLit((n) => n + 1) }}>
         <PixelArt art={ZAKUM_HEAD} />
         {lit > 0 && <span key={lit} className="hill__glare"><PixelArt art={ZAKUM_EYES} /></span>}
       </button>
@@ -225,7 +229,7 @@ function Moon() {
         tabIndex={-1}
         aria-hidden
         className="hill__moon"
-        onClick={(event) => { playWalkSound('coin'); hop(event.currentTarget.querySelector('[data-sleeper]')); if (!quiet()) setShower((n) => n + 1) }}
+        onClick={(event) => { playWalkSound('coin'); markEgg('moon'); hop(event.currentTarget.querySelector('[data-sleeper]')); if (!quiet()) setShower((n) => n + 1) }}
       >
         <PixelArt art={FULL_MOON} />
         <span data-sleeper className="hill__sleeper"><PixelArt art={SLEEPER} /></span>
@@ -244,7 +248,7 @@ const SPARKS = ['#ffd27a', '#ff8fb0', '#7fe3ff', '#b3ecc0'] as const
 function City() {
   const [party, setParty] = useState(0)
   return (
-    <button type="button" tabIndex={-1} aria-hidden className="hill__city" onClick={() => { playWalkSound('coin'); if (!quiet()) setParty((n) => n + 1) }}>
+    <button type="button" tabIndex={-1} aria-hidden className="hill__city" onClick={() => { playWalkSound('coin'); markEgg('city'); if (!quiet()) setParty((n) => n + 1) }}>
       <PixelArt art={CITY} />
       <svg className="hill__lights" shapeRendering="crispEdges" viewBox={`0 0 ${CITY.w} ${CITY.h}`}>
         {CITY_LIGHTS.map((light, i) => <rect key={i} x={light.x} y={light.y} width={light.w} height={light.h} fill={light.color} className={light.flicker ? 'hill__lamp hill__lamp--b' : 'hill__lamp'} style={{ animationDelay: `${light.wait}ms${light.flicker ? `, ${light.wait + 2000}ms` : ''}` }} />)}
@@ -260,7 +264,7 @@ const TINTS = ['blue', 'pink', 'gold', 'green'] as const
 function Balloon() {
   const [tint, setTint] = useState(0)
   return (
-    <button type="button" tabIndex={-1} aria-hidden className="hill__balloon" data-tint={TINTS[tint % TINTS.length]} onClick={() => { playWalkSound('dress'); setTint((n) => n + 1) }}>
+    <button type="button" tabIndex={-1} aria-hidden className="hill__balloon" data-tint={TINTS[tint % TINTS.length]} onClick={() => { playWalkSound('dress'); markEgg('glow'); setTint((n) => n + 1) }}>
       <svg shapeRendering="crispEdges" viewBox={`0 0 ${BALLOON.w} ${BALLOON.h}`}>
         <g fill="#dfe6ff" opacity="0.16">{BALLOON.glass.map(([x, y, w, h]) => <rect key={y} x={x} y={y} width={w} height={h} />)}</g>
         <g fill="#c9d4ff">{BALLOON.shell.map(([x, y, w, h]) => <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} />)}</g>

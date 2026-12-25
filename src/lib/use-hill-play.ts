@@ -1,5 +1,6 @@
 'use client'
 
+import { markEgg } from './egg-book'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { MUNCH, OFFER, PAT, SOLO, WAND, type Beat } from './hill-acts'
 import { hasTranslate } from './old-browser'
@@ -315,7 +316,7 @@ export function useHillPlay(outline: string) {
       next = seconds + rest
       if (!brushed && seconds >= BRUSH) {
         brushed = true
-        gather(['nvliu'], (done) => { setLine({ who: 'nvliu', id: 'home-hill-brush' }); playWalkSound('talk'); done(5200) })
+        gather(['nvliu'], (done) => { setLine({ who: 'nvliu', id: 'home-hill-brush' }); markEgg('brush'); playWalkSound('talk'); done(5200) })
       } else {
         let scene = ORDER[played++ % ORDER.length]
         if (scene === 'gimme' && seconds - asked.current < HUSH) scene = ORDER[played++ % ORDER.length]

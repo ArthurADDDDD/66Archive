@@ -1887,6 +1887,204 @@ body {
   }
 }
 
+/* 小东西底下一行：彩蛋手册、跳过对话。浮在路上面，只有按钮自己接手指 */
+.walk__tools {
+  position: absolute;
+  top: 4.25rem;
+  inset-inline: 0;
+  z-index: 4;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  max-width: theme('maxWidth.home', 80rem);
+  margin-inline: auto;
+  padding-inline: var(--page-pad, 1.25rem);
+  pointer-events: none;
+}
+
+/* 横着拿的手机：天空矮，挪到小东西左边 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .walk__tools {
+    top: -1rem;
+    justify-content: flex-start;
+  }
+}
+
+/* 矮手机：路上面没有空地，放进对话框左下角，录音机旁边 */
+@media (max-width: 639px) and (max-height: 700px) {
+  .walk__tools {
+    top: auto;
+    right: auto;
+    bottom: 2rem;
+    left: 5.75rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0;
+  }
+
+  .walk__tools .walk__tool {
+    min-height: 1.75rem;
+    padding: 0.25rem 0.375rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* 最后一幕也能翻手册：右下角空着 */
+.hill__book {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 3;
+}
+
+@media (min-width: 640px) {
+  .hill__book {
+    right: 1rem;
+    bottom: 3.5rem;
+  }
+}
+
+.walk__tool {
+  --u: 2px;
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  font-family: theme('fontFamily.sign');
+  font-size: 1rem;
+  line-height: 1;
+  color: rgb(var(--c-ink));
+  white-space: nowrap;
+  cursor: pointer;
+  background: rgb(22 31 66 / 0.86);
+  pointer-events: auto;
+}
+
+.walk__tool:hover {
+  background: rgb(38 50 98);
+}
+
+.walk__tool b {
+  font-weight: inherit;
+  color: rgb(var(--facade-video));
+}
+
+.walk__tool[data-fresh] {
+  color: rgb(22 31 66);
+  background: rgb(var(--facade-video));
+}
+
+.walk__tool[data-fresh] b {
+  color: inherit;
+}
+
+.walk__tool input {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  background: rgb(13 20 48);
+  box-shadow: inset 0 0 0 2px rgb(var(--c-ink));
+}
+
+.walk__tool input:checked::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background: rgb(var(--facade-video));
+}
+
+/* 彩蛋手册：摊开的一页，找到的上了色 */
+.egg-book {
+  width: min(60rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 3rem);
+  max-height: calc(100dvh - 3rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: rgb(var(--c-ink));
+  outline: none;
+}
+
+.egg-book::backdrop {
+  background: rgb(13 20 48 / 0.72);
+}
+
+.egg-book__page {
+  padding: 1.25rem;
+}
+
+.egg-book__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin: -1.25rem -1.25rem 0;
+  padding: 1rem 1.25rem;
+  background: rgb(22 31 66);
+}
+
+.egg-book__head h2 {
+  font-family: theme('fontFamily.sign');
+  font-size: 1.875rem;
+  line-height: 1.1;
+}
+
+.egg-book__head p {
+  flex: 1;
+  color: rgb(var(--facade-video));
+}
+
+.egg-book h3 {
+  margin: 1.25rem 0 0.75rem;
+  font-family: theme('fontFamily.sign');
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: #bcd6f2;
+}
+
+.egg-book ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.875rem 1.25rem;
+}
+
+.egg-book li {
+  --u: 3px;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.egg-book li svg {
+  flex: none;
+}
+
+.egg-book strong {
+  display: block;
+  font-family: theme('fontFamily.sign');
+  font-size: 1.125rem;
+  font-weight: inherit;
+  line-height: 1.3;
+}
+
+.egg-book li:not([data-got]) strong {
+  opacity: 0.55;
+}
+
+.egg-book li span {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
 /* 抖音那扇门没开之前，门头上的字也没亮 */
 [data-stop][data-door='0'] > .walk__sign {
   opacity: 0.45;
