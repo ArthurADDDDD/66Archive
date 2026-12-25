@@ -3192,7 +3192,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
               {stop && open(stop, 'mr-auto max-sm:hidden sm:ml-14 lg:ml-0 lg:mr-3')}
               {/* 手指用的一套；鼠标用的在下面，两套只显示一套（见 .walk-keys） */}
               <WalkKey label={action} asked={asking !== null && !talking} onPress={jumpOn} onRelease={jumpOff} onAnswer={dive} />
-              <WalkPad idle={tripping || trophy === 'given'} onSteer={steer} onStep={stepOnce} onRise={riseOn} onFall={jumpOff} />
+              <WalkPad idle={tripping || trophy === 'given'} haste={haste} onHaste={hurryUp} onSteer={steer} onStep={stepOnce} onRise={riseOn} onFall={jumpOff} />
               <button type="button" className="walk-mouse px-btn px-btn--quiet w-11 px-0 disabled:opacity-40 max-[359px]:hidden" disabled={at < 0 || talking} aria-label={t('home-walk-prev')} data-act="prev" onClick={press}>◀</button>
               <button type="button" className={`walk-mouse px-btn min-w-[3.75rem] px-3 ${hint || armed ? '' : 'px-btn--quiet'}`} data-act="jump" onPointerDown={(event) => { if (event.button === 0) jumpOn() }} onPointerUp={jumpOff} onPointerLeave={jumpOff} onPointerCancel={jumpOff} onClick={press}>{hand}</button>
               <button type="button" className="walk-mouse px-btn walk__next aria-disabled:opacity-40" aria-disabled={talking} data-act="next" onClick={press}>{asking || drawer ? t('home-walk-drawer') : `${t('home-walk-next')} ▶`}</button>

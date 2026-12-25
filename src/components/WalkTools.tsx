@@ -49,7 +49,7 @@ export const EggBookButton = memo(function EggBookButton() {
     <>
       <button type="button" className="walk__tool" data-fresh={fresh ? '' : undefined} onClick={(event) => { event.currentTarget.blur(); setOpen(true) }}>
         <PixelArt key={found.length} art={fresh ? SHELLS[(found.length - 1) % SHELLS.length] : BOOK} />
-        <span>{fresh ? t(fresh).split('\n')[0] : t('home-book-open')}</span>
+        <span className="walk__tool-name">{fresh ? t(fresh).split('\n')[0] : t('home-book-open')}</span>
         <b>{found.length}/{EGGS.length}</b>
       </button>
       {open && <EggBook found={found} onClose={() => setOpen(false)} />}
@@ -63,7 +63,7 @@ export const WalkTools = memo(function WalkTools({ haste, onHaste }: { haste: bo
   return (
     <div className="walk__tools">
       <EggBookButton />
-      <label className="walk__tool">
+      <label className="walk__tool walk__tool--haste">
         <input type="checkbox" checked={haste} onChange={(event) => { onHaste(event.currentTarget.checked); event.currentTarget.blur() }} />
         <span>{t('home-walk-haste')}</span>
       </label>

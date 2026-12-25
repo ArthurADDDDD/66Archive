@@ -2635,6 +2635,74 @@ body {
   }
 }
 
+.walk-pad__skip {
+  display: none;
+}
+
+/* 手机竖着拿：「跳过」在 ◀ ▶ 中间，「手册」和录音机、按键排一行。天上和正文上面都不压东西，拇指也不用往上够 */
+@media (pointer: coarse) and (max-width: 639px) and (orientation: portrait) {
+  .walk-card.walk-card {
+    --pad-key: clamp(2.75rem, 11.8vw, 3.25rem);
+    --pad-mid: 2.5rem;
+    --pad: calc(var(--pad-key) * 2 + var(--pad-mid) + 18px);
+  }
+
+  .walk-pad {
+    gap: 9px;
+  }
+
+  .walk-pad > .walk-pad__skip {
+    display: inline-flex;
+    width: var(--pad-mid);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .walk-card > .walk-card__body {
+    width: calc(100% - var(--pad) - 0.5rem);
+  }
+
+  .home-play > .walk__tools {
+    top: auto;
+    right: auto;
+    bottom: 2.25rem;
+    left: 5.25rem;
+    max-width: calc(100% - var(--page-pad, 1.25rem) - 5.25rem - 10.75rem);
+    padding: 0;
+  }
+
+  .home-play .walk__tools .walk__tool {
+    gap: 0.375rem;
+    min-width: 0;
+    min-height: 2rem;
+    padding: 0.25rem 0.375rem;
+    font-size: 0.875rem;
+  }
+
+  .home-play .walk__tools .walk__tool > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .home-play .walk__tools .walk__tool--haste {
+    display: none;
+  }
+}
+
+/* 又窄又矮的手机：对话框的边距收过，跟着往下挪 */
+@media (pointer: coarse) and (max-width: 345px) and (max-height: 640px) and (orientation: portrait) {
+  .home-play > .walk__tools {
+    bottom: 1.25rem;
+  }
+}
+
+/* 最窄的手机只留书和数字 */
+@media (pointer: coarse) and (max-width: 345px) and (orientation: portrait) {
+  .home-play .walk__tools .walk__tool-name {
+    display: none;
+  }
+}
+
 .walk__cup {
   position: absolute;
   top: 1.75rem;

@@ -10,9 +10,12 @@ type Side = -1 | 1
  * 往上滑到「跳」就是边走边跳：一只手也能玩。
  * 键盘和读屏按到它们时（`detail` 是 0）还是一站一站走。
  */
-export function WalkPad({ idle, onSteer, onStep, onRise, onFall }: {
+export function WalkPad({ idle, haste, onHaste, onSteer, onStep, onRise, onFall }: {
   /** 有东西盖在上面了：手指还按着也不算 */
   idle: boolean
+  /** 跳过对话开着没有 */
+  haste: boolean
+  onHaste: (on: boolean) => void
   onSteer: (direction: -1 | 0 | 1) => void
   onStep: (direction: Side) => void
   /** 按着走的拇指往上滑出去了；滑回来或者抬起来是 `onFall` */
@@ -79,6 +82,8 @@ export function WalkPad({ idle, onSteer, onStep, onRise, onFall }: {
       onContextMenu={(event) => event.preventDefault()}
     >
       <button type="button" className="px-btn px-btn--quiet" aria-label={t('home-walk-prev')} data-act="left" onClick={(event) => { if (event.detail === 0) onStep(-1) }}>◀</button>
+      {/* 手机竖着拿时「跳过对话」在两个箭头中间；按它不算走路 */}
+      <button type="button" className={`walk-pad__skip px-btn ${haste ? '' : 'px-btn--quiet'}`} aria-pressed={haste} aria-label={t('home-walk-haste')} onPointerDown={(event) => event.stopPropagation()} onClick={() => onHaste(!haste)}>{t('home-walk-haste-key')}</button>
       <button type="button" className="px-btn px-btn--quiet" aria-label={t('home-walk-next')} data-act="right" onClick={(event) => { if (event.detail === 0) onStep(1) }}>▶</button>
     </div>
   )
