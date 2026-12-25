@@ -2942,7 +2942,7 @@ body {
 /* 往上让一点，别压着杏树和塔尖 */
 @media (min-width: 640px) and (min-height: 521px) {
   .hill__sky {
-    bottom: calc(var(--hill) + var(--u) * 42);
+    bottom: calc(var(--hill) + var(--u) * 49);
   }
 }
 
@@ -3151,7 +3151,7 @@ body {
 
 @media (min-width: 640px) {
   .hill__moon {
-    right: 4%;
+    right: 1%;
   }
 }
 

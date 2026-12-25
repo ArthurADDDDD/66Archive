@@ -1,48 +1,105 @@
 import type { SlimeColor } from './walk-slimes'
 
 /**
- * 最后一幕天上那个名字：史莱姆王一只一只往天上弹小史莱姆，把名字垒起来，再从左到右翻开，每只都变成四张照片。
+ * 最后一幕天上那个名字：史莱姆王一只一只往天上弹小史莱姆，把名字垒起来，再从左到右翻开，每只都变成几张照片。
  *
  * 为什么这么慢：人是刚从隧道里出来的，这一幕要看的东西多。头几秒天上空着，先看人、看城里亮灯；
  * 然后才一只、两只，越来越密；差最后一只的时候卡一下，补上了才翻照片。点一下天上的空处可以直接拼完。
  *
- * 字形就是网站标题那套像素字，一格一只史莱姆。这里只算时间和路线，不碰画布，构建脚本和测试也用它。
+ * 字是一块一块砌的：一个字符一张照片，挨着的同一个字母是一块，一只史莱姆正好站满一块。笔画都是三格粗，四个字一样高。
+ * 这里只算时间和路线，不碰画布，构建脚本和测试也用它。
  */
+const SIX = [
+  '.aabbbcc.',
+  'aaabbbccc',
+  'aaabbbccc',
+  'bbb...aaa',
+  'bbb...aaa',
+  'bbb......',
+  'aaabbbcc.',
+  'aaabbbccc',
+  'aaabbbccc',
+  'ccc...aaa',
+  'ccc...aaa',
+  'ccc...aaa',
+  'aaabbbccc',
+  'aaabbbccc',
+  '.aabbbcc.',
+]
+const NV = [
+  '.....aaa.......',
+  '.....aaa.......',
+  '.....aaa.......',
+  'aaabbbcccaaabbb',
+  'aaabbbcccaaabbb',
+  'aaabbbcccaaabbb',
+  '...aaa....ccc..',
+  '...aaa....ccc..',
+  '...aaa....ccc..',
+  '...bbb...aaa...',
+  '...bbbcccaaa...',
+  '...bbbcccaa....',
+  '..aaa.cccbbb...',
+  'dddaa....bbbccc',
+  'ddda.....bbbccc',
+]
+const LIU = [
+  'aaa......aaa.....',
+  'aaab.....aaa.....',
+  '.bbb.aaabbbcccaaa',
+  '.bbb.aaabbbcccaaa',
+  '......ccc..ddd...',
+  'aaa..cccc..dddd..',
+  'aaab.aaabbbaaabbb',
+  '.bbb.aaabbbaaabbb',
+  '.bbb.............',
+  '.....aaa.bbb.aaa.',
+  '.aaa.aaa.bbb.aaa.',
+  '.aaa.aaa.bbb.aaa.',
+  '.aaa.bbb.aaa.bbb.',
+  'bbb.bbbb.aaa.bbbb',
+  'bbb.bbb..aaa.bbbb',
+]
+/** 并排放，`gap` 是每两个字中间空几格 */
+const lay = (letters: readonly (readonly string[])[], gap: readonly number[]) => letters[0].map((_, y) => letters.map((letter, i) => (i > 0 ? '.'.repeat(gap[i - 1]) : '') + letter[y]).join(''))
 export const NAME = {
-  wide: [
-    '....#.......#.....#................',
-    '....#........#.########..###...###.',
-    '....#............#......#...#.#...#',
-    '###########.#...#....#..#.....#....',
-    '...#....#....#.######.#.#.....#....',
-    '...#....#...............####..####.',
-    '..#....#........#.#.#...#...#.#...#',
-    '...##..#.....#..#.#.#...#...#.#...#',
-    '.....##......#..#.#.#.#.#...#.#...#',
-    '...##..##...#...#.#.#.#..###...###.',
-    '###......##.#..#..#.###............',
-  ],
+  wide: lay([NV, LIU, SIX, SIX], [2, 2, 1]),
   /** 手机竖着：只有「66」 */
-  tall: [
-    '.###...###.',
-    '#...#.#...#',
-    '#.....#....',
-    '#.....#....',
-    '####..####.',
-    '#...#.#...#',
-    '#...#.#...#',
-    '#...#.#...#',
-    '.###...###.',
-  ],
+  tall: lay([SIX, SIX], [1]),
 } as const
 export type NameShape = keyof typeof NAME
+/** 一个字一种颜色，偶尔混进来一只别的 */
+const LETTERS: Readonly<Record<NameShape, readonly { until: number; color: SlimeColor }[]>> = {
+  wide: [{ until: 16, color: 'coral' }, { until: 35, color: 'lemon' }, { until: 46, color: 'green' }, { until: 99, color: 'lilac' }],
+  tall: [{ until: 9, color: 'lemon' }, { until: 99, color: 'coral' }],
+}
 
-/** 一格横竖各几张照片 */
-export const SIDE = 2
+/** 一块：外框，和里头真的有照片的那几格 */
+export type Brick = { col: number; row: number; w: number; h: number; cells: readonly (readonly [col: number, row: number])[] }
+/** 拆成一块一块，从左往右翻的先后排好；照片也按这个先后排：最左边 2010 年，最右边是现在 */
+export function bricksOf(shape: NameShape): readonly Brick[] {
+  const lines = NAME[shape]
+  const taken = new Set<string>()
+  const bricks: Brick[] = []
+  lines.forEach((line, y) => [...line].forEach((letter, x) => {
+    if (letter === '.' || taken.has(`${x},${y}`)) return
+    const cells: [number, number][] = []
+    const ahead: [number, number][] = [[x, y]]
+    while (ahead.length > 0) {
+      const [cx, cy] = ahead.pop() ?? [0, 0]
+      if (taken.has(`${cx},${cy}`) || lines[cy]?.[cx] !== letter) continue
+      taken.add(`${cx},${cy}`)
+      cells.push([cx, cy])
+      ahead.push([cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1])
+    }
+    cells.sort((a, b) => a[0] - b[0] || a[1] - b[1])
+    const [col, top] = [Math.min(...cells.map((one) => one[0])), Math.min(...cells.map((one) => one[1]))]
+    bricks.push({ col, row: top, w: Math.max(...cells.map((one) => one[0])) - col + 1, h: Math.max(...cells.map((one) => one[1])) - top + 1, cells })
+  }))
+  return bricks.sort((a, b) => flipKey(a) - flipKey(b))
+}
 
-export type Block = {
-  col: number
-  row: number
+export type Block = Brick & {
   color: SlimeColor
   /** 第几只跳上去的 */
   turn: number
@@ -74,11 +131,6 @@ const FLIGHT = 1.15
 const RUSH = 0.52
 /** 从左翻到右要多久 */
 const SWEEP = 1.7
-/** 一个字一种颜色，偶尔混进来一只别的 */
-const LETTERS: Readonly<Record<NameShape, readonly { until: number; color: SlimeColor }[]>> = {
-  wide: [{ until: 11, color: 'coral' }, { until: 23, color: 'lemon' }, { until: 29, color: 'green' }, { until: 99, color: 'lilac' }],
-  tall: [{ until: 5, color: 'lemon' }, { until: 99, color: 'coral' }],
-}
 const STRAY: readonly SlimeColor[] = ['green', 'lilac', 'coral', 'lemon', 'silver']
 
 /** 每一格一个固定的「随机数」 */
@@ -87,17 +139,17 @@ const chance = (col: number, row: number, seed: number) => {
   return value - Math.floor(value)
 }
 
-/** 从左往右翻，同一列上面的先翻一点点。照片也按这个先后排：最左边 2010 年，最右边是现在 */
-export const flipKey = (col: number, row: number) => col + row * 0.12
+/** 从左往右翻，同一列上面的先翻一点点 */
+export const flipKey = ({ col, row }: Pick<Brick, 'col' | 'row'>) => col + row * 0.12
 
 export function planName(shape: NameShape, seen = false): NamePlan {
   const lines = NAME[shape]
-  const spots = lines.flatMap((line, row) => [...line].flatMap((dot, col) => (dot === '#' ? [{ col, row }] : [])))
+  const spots = bricksOf(shape)
   // 最后一格留在右上角：缺一个角，一眼看得见
   const gap = spots.reduce((best, one) => (one.row < best.row || (one.row === best.row && one.col > best.col) ? one : best))
-  const far = spots.filter((one) => one !== gap)
+  const foot = (one: Brick) => one.row + one.h
   // 从底下往上垒，不那么整齐
-  const order = [...far.sort((a, b) => b.row - a.row + (chance(b.col, b.row, 1) - chance(a.col, a.row, 1)) * 2.6), gap]
+  const order = [...spots.filter((one) => one !== gap).sort((a, b) => foot(b) - foot(a) + (chance(b.col, b.row, 1) - chance(a.col, a.row, 1)) * 5), gap]
   const start = seen ? AGAIN : QUIET
   const span = SPAN[shape]
   const leaves = order.slice(0, -1).map((_, i) => start + span * (i / Math.max(1, order.length - 2)) ** RUSH)
@@ -106,16 +158,17 @@ export function planName(shape: NameShape, seen = false): NamePlan {
   const cheer = last + 0.2
   const turned = cheer + 1
   const [cols, rows] = [lines[0].length, lines.length]
-  const widest = flipKey(cols - 1, rows - 1)
-  const blocks = order.map(({ col, row }, turn): Block => {
-    const letter = LETTERS[shape].find((one) => col < one.until) ?? LETTERS[shape][0]
+  const widest = flipKey({ col: cols - 1, row: rows - 1 })
+  const blocks = order.map((one, turn): Block => {
+    const { col, row } = one
+    const letter = LETTERS[shape].find(({ until }) => col < until) ?? LETTERS[shape][0]
     const final = turn === order.length - 1
     return {
-      col, row, turn,
+      ...one, turn,
       color: !final && chance(col, row, 2) > 0.88 ? STRAY[Math.floor(chance(col, row, 3) * STRAY.length)] : letter.color,
       leaves: final ? oops.again : leaves[turn],
       lands: final ? last : leaves[turn] + FLIGHT + chance(col, row, 4) * 0.15,
-      flips: turned + (flipKey(col, row) / widest) * SWEEP,
+      flips: turned + (flipKey(one) / widest) * SWEEP,
       phase: chance(col, row, 5),
     }
   })

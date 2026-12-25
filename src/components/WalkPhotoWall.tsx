@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { useRouter } from 'next/navigation'
 import { streamerName } from '@/config/site'
 import { paintName, type NamePainter } from '@/lib/hill-name-paint'
-import { planName, share, SIDE, TURN_EVERY } from '@/lib/hill-word'
+import { planName, share, TURN_EVERY } from '@/lib/hill-word'
 import { loadMosaicData, openMosaicLink, supportsMosaic, type MosaicData, type MosaicLayout } from './mosaic/data'
 import { mosaicUsesMobileLayout, type MosaicHandle, type MosaicScene } from './mosaic/engine'
 import { MosaicView } from './mosaic/MosaicView'
@@ -48,13 +48,13 @@ export function WalkPhotoWall({ hillRef, slimesRef, seen, onBuilt }: {
   /** 每一格轮着放的那几张 */
   const drawersRef = useRef<readonly (readonly number[])[]>([])
   const shape = useMemo(() => (mosaicUsesMobileLayout(EMPTY) ? 'tall' : 'wide'), [])
-  const room = shape === 'wide' ? 0.16 : 0.05
+  const room = shape === 'wide' ? 0.13 : 0.05
   const plan = useMemo(() => planName(shape, seen), [seen, shape])
   const scene = useMemo((): MosaicScene => {
-    const margin = marginOf({ cols: plan.cols * SIDE, rows: plan.rows * SIDE }, room)
-    const flips = new Map(plan.blocks.map((one) => [one.row * 100 + one.col, one.flips]))
+    const margin = marginOf(plan, room)
+    const flips = new Map(plan.blocks.flatMap((one) => one.cells.map(([col, row]) => [row * 100 + col, one.flips])))
     return {
-      at: (col, row) => flips.get(Math.floor((row - margin.y) / SIDE) * 100 + Math.floor((col - margin.x) / SIDE)) ?? 0,
+      at: (col, row) => flips.get((row - margin.y) * 100 + col - margin.x) ?? 0,
       end: plan.end,
       turn: { every: TURN_EVERY, tile: (k, page) => { const mine = drawersRef.current[k]; return mine[page % mine.length] } },
       frame: (t, view) => {

@@ -48,26 +48,38 @@ export const slimeFlat = (color: SlimeColor): Rect[] => [...body(FLAT, 9, 4, col
 /** 坐在抽屉边上的小个子，12×10 */
 export const slimeSmall = (color: SlimeColor): Rect[] => [...body(SMALL, 6, 1, color), [4, 5, 1, 2, INK], [7, 5, 1, 2, INK]]
 /**
- * 垒名字用的小家伙，没有描边：一只正好填满字上的一格。`mini` 给电脑（一格 6 格宽），`small` 给手机（一格 9 格多宽）。
- * 三个样子：往上冲的时候拉长、平时、落地压扁；脚底对齐。
+ * 垒名字用的：`w`×`h` 正好填满字上的一块，要多大有多大。身子和奶白的边分开给：先铺所有的边、再画所有的身子，挨在一起的就连成一片。
+ * 三个样子：往上冲的时候拉长、平时、落地压扁；脚底对齐。`w`、`h` 是身子的大小，边往外多一格。
  */
-const BITS = {
-  mini: { tall: [1, 3, 4, 4, 4, 4, 4], still: [2, 4, 6, 6, 6, 6], flat: [4, 8, 8, 8] },
-  small: { tall: [2, 2, 4, 6, 8, 8, 8, 8, 8, 6], still: [2, 4, 8, 10, 10, 10, 10, 10, 8], flat: [6, 10, 12, 12, 12, 10] },
-} as const
-export type BitSize = keyof typeof BITS
-export type BitPose = keyof (typeof BITS)['mini']
-export function slimeBit(size: BitSize, pose: BitPose, color: SlimeColor, blink = false): { w: number; h: number; rects: Rect[] } {
+export type BitPose = 'tall' | 'still' | 'flat'
+export function slimeBit(wide: number, high: number, pose: BitPose, color: SlimeColor, blink = false): { w: number; h: number; rim: Rect[]; rects: Rect[] } {
   const [base, light, dark] = SLIME_COLORS[color]
-  const widths = BITS[size][pose]
-  const [w, h] = [Math.max(...widths), widths.length]
-  const [eye, apart] = [Math.max(2, Math.round(h * 0.55) - (size === 'mini' ? 1 : 0)), size === 'mini' ? 1 : pose === 'flat' ? 3 : 2]
+  const w = Math.max(4, pose === 'tall' ? Math.round(wide * 0.72) : pose === 'flat' ? wide + 2 : wide)
+  const h = Math.max(3, pose === 'tall' ? Math.round(high * 1.25) : pose === 'flat' ? Math.round(high * 0.62) : high)
+  // 头顶一个小尖，往下很快圆开，最底下收一格
+  const odd = w % 2
+  const tip = h >= 9 ? [2 + odd, 4 + odd] : h >= 5 ? [2 + odd] : []
+  const dome = Math.max(1, Math.round(h * (pose === 'flat' ? 0.3 : 0.36)))
+  const widths: number[] = []
+  for (let y = 0; y < h; y += 1) {
+    const k = Math.max(0, (dome - (y - tip.length) - 0.5) / dome)
+    const round = Math.round(w * Math.sqrt(1 - k * k))
+    // 只会越往下越宽，脖子不能细回去
+    widths.push(y < tip.length ? Math.min(w, tip[y]) : y === h - 1 && w > 5 && h > 5 ? w - 2 : Math.max(2 + odd, widths[y - 1] ?? 0, round - ((round - odd) % 2)))
+  }
+  const row = (y: number): Rect => [(w - widths[y]) / 2, y, widths[y], 1, base]
+  const eye = Math.min(h - 2, Math.round(h * 0.5))
+  const [apart, tall] = [Math.max(1, Math.round(w * 0.16)), h >= 8 ? 2 : 1]
+  const [left, right] = [Math.floor(w / 2) - apart - 1, Math.ceil(w / 2) + apart]
   return {
     w, h,
+    rim: widths.flatMap((_, y): Rect[] => { const [x, , wide_] = row(y); return [[x - 1, y, wide_ + 2, 1, OUTLINE], [x, y - 1, wide_, 3, OUTLINE]] }),
     rects: [
-      ...widths.map((wide, y): Rect => [(w - wide) / 2, y, wide, 1, y === h - 1 ? dark : base]),
-      [w / 2 - (size === 'mini' ? 2 : 3), eye - 1, size === 'mini' ? 1 : 2, 1, light],
-      ...(blink ? [] : [w / 2 - apart - 1, w / 2 + apart].map((x): Rect => [x, eye, 1, size === 'mini' ? 1 : 2, INK])),
+      ...widths.map((_, y): Rect => { const [x, , wide_] = row(y); return [x, y, wide_, 1, y >= h - (h > 13 ? 2 : 1) ? dark : base] }),
+      // 左上角一点高光；个头够大的才有红脸和嘴
+      ...(h >= 6 ? [[Math.max(1, Math.round(w * 0.2)), eye - (h > 9 ? 2 : 1), w >= 10 ? 2 : 1, h > 9 ? 2 : 1, light] as Rect] : []),
+      ...[left, right].map((x): Rect => (blink ? [x, eye + tall - 1, 1, 1, dark] : [x, eye, 1, tall, INK])),
+      ...(w >= 11 && h >= 9 ? [[left - 2, eye + 2, 2, 1, '#ff8fb0'], [right + 1, eye + 2, 2, 1, '#ff8fb0'], [Math.floor(w / 2) - (odd ? 0 : 1), eye + 2, 2 - odd, 1, INK]] as Rect[] : []),
     ],
   }
 }

@@ -35,7 +35,7 @@ import { getGalleryPhotos } from '../src/lib/gallery-photos-manifest'
 import { galleryPhotoLabel, galleryThumbSources } from '../src/lib/gallery-photos'
 import { entryCoverSources } from '../src/lib/entry-covers'
 import { proxyImage } from '../src/lib/platforms'
-import { flipKey, NAME, share, SIDE, type NameShape } from '../src/lib/hill-word'
+import { bricksOf, NAME, share, type NameShape } from '../src/lib/hill-word'
 
 const ROOT = process.cwd()
 const PUBLIC = path.join(ROOT, 'public')
@@ -49,7 +49,7 @@ const FAILED_FILE = path.join(CACHE_DIR, 'failed.json')
 const STAMP_FILE = path.join(ROOT, '.cache/mosaic-build.stamp')
 
 /** 改了生成逻辑就加一，让旧的输出作废 */
-const BUILD_VERSION = 7
+const BUILD_VERSION = 8
 const TILE = 64
 const ATLAS = 2048
 const PER_ROW = ATLAS / TILE
@@ -596,15 +596,6 @@ function grade(raw: Buffer): Buffer {
   return out
 }
 
-/** 名字的格子，从左往右翻的先后排好；一格 SIDE×SIDE 张照片 */
-function nameCells(shape: NameShape): [number, number][] {
-  const lines = NAME[shape]
-  return lines
-    .flatMap((line, row) => [...line].flatMap((dot, col) => (dot === '#' ? [[col, row] as const] : [])))
-    .sort((a, b) => flipKey(a[0], a[1]) - flipKey(b[0], b[1]))
-    .flatMap(([col, row]) => Array.from({ length: SIDE * SIDE }, (_, i): [number, number] => [col * SIDE + (i % SIDE), row * SIDE + Math.floor(i / SIDE)]))
-}
-
 /** 天上那一份齐不齐 */
 function skyReady(): boolean {
   try {
@@ -867,8 +858,8 @@ async function main() {
   // 9) 天上的名字：一样是全部素材，新来的自动进来。字上的格子没那么多，一格装着那段日子的好几张，在站上轮着翻（见 engine 的 turnPage）。
   //    图集按「第几批翻到」排：每格最鲜亮的那张在第一批，所以开头只要第一张图集，后面的翻到了再下
   const score = items.map((item) => appeal(look(tiles.get(item.key)!.raw)))
-  const wideCells = nameCells('wide')
-  const tallCells = nameCells('tall')
+  const wideCells = bricksOf('wide').flatMap((one) => one.cells)
+  const tallCells = bricksOf('tall').flatMap((one) => one.cells)
   const drawers = wideCells.map((_, i) => [...share(chrono, wideCells.length, i)].sort((x, y) => score[y] - score[x] || x - y))
   const skyOrder: number[] = []
   const skyIndex = new Map<number, number>()
@@ -896,11 +887,11 @@ async function main() {
     skyBytes += webp.length
   }
   const skyChrono = chrono.map((old) => skyIndex.get(old)!)
-  const skyLayout = (shape: NameShape, cells: [number, number][]): Layout => {
+  const skyLayout = (shape: NameShape, cells: readonly (readonly [number, number])[]): Layout => {
     const first = cells.map((_, i) => share(skyChrono, cells.length, i)[0])
     return {
-      cols: NAME[shape][0].length * SIDE,
-      rows: NAME[shape].length * SIDE,
+      cols: NAME[shape][0].length,
+      rows: NAME[shape].length,
       count: cells.length,
       duplicates: cells.length - new Set(first).size,
       unused: 0,
