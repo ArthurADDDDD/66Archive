@@ -42,6 +42,8 @@ export function ArchiveLiveAlert() {
   // 表单浮在标题下面，不推开下面的内容：点外面收起；按 Esc 收起并把焦点还给按钮。
   useEffect(() => {
     if (!open) return
+    // 「接着上次」浮在屏幕底下，会盖住这张表：填的时候让它先收起来（见 .resume-strip）
+    document.documentElement.dataset.asking = ''
     const onPointerDown = (event: PointerEvent) => {
       if (!root.current?.contains(event.target as Node)) close()
     }
@@ -53,6 +55,7 @@ export function ArchiveLiveAlert() {
     document.addEventListener('pointerdown', onPointerDown)
     document.addEventListener('keydown', onKey)
     return () => {
+      delete document.documentElement.dataset.asking
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKey)
     }

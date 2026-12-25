@@ -19,7 +19,8 @@ import { popularIndexUrl } from '@/lib/popular-index-url'
 import { LiveStatsSection as Section } from '@/components/LiveStatsSection'
 import { buildCoverage } from '@/lib/coverage'
 import { getPublicDataset, toTimelineEntries } from '@/lib/data'
-import { fanName, eraTone } from '@/config/site'
+import { fanName, eraTone, type SiteEraId } from '@/config/site'
+import { CHRONICLE_ERAS, eraOfYear } from '@/lib/chronicle-eras'
 import { getGameProfile } from '@/lib/narrative'
 import { buildSeriesList } from '@/lib/series'
 import { allGameIds } from '@/lib/narrative'
@@ -105,7 +106,7 @@ export default async function StatsPage() {
   // —— 04 时代 ——
   // 2015 是视频投稿与斗鱼直播重叠的过渡年，时代统计按条目类型/平台分，不再按年份硬切。
   /*
-   * 时期按**日期**切，不按平台切。
+   * 时期按**年份**切，不按平台切。
    *
    * 原先是 video / douyu 直播 / douyin 直播 三个 filter，于是 14 条 B 站直播
    * （2015 年 3 条，2023-10 ~ 2024-03 共 11 条）谁都不属于，直接从这一节消失：
@@ -113,21 +114,15 @@ export default async function StatsPage() {
    * 三个总数互相对不上，且没有任何一处会报错。
    *
    * 那 11 条恰恰是离开斗鱼、还没到抖音的那段过渡期——它本来就属于某个时期，
-   * 只是不属于任何一个平台。按日期切之后每条记录必定落进且只落进一个时期，
+   * 只是不属于任何一个平台。按年份切之后每条记录必定落进且只落进一个时期，
    * 相加恒等于全部条目。
    *
-   * 分界点从数据里取，不写死：第一场直播 / 第一场抖音直播。年份标签也由各档
-   * 自己的内容算出来——标签写死就迟早和内容对不上。
+   * 按哪几年切、年份怎么写，跟大事件、录播室用同一份（config/site.ts 的 eras），
+   * 视频时代就是 2010—2014，各页说法一致。
    */
-  const sortedDates = timeline.map((entry) => entry.date).sort()
-  const firstLiveDate = timeline.filter((e) => e.type === 'live').map((e) => e.date).sort()[0] ?? sortedDates[0] ?? ''
   const firstDouyinDate = timeline.filter((e) => e.platform === 'douyin').map((e) => e.date).sort()[0] ?? ''
 
-  const eraLabel = (rows: { date: string }[], openEnded = false) => {
-    if (rows.length === 0) return ''
-    const years = rows.map((row) => row.date.slice(0, 4)).sort()
-    return `${years[0]} — ${openEnded ? '至今' : years[years.length - 1]}`
-  }
+  const inYears = (id: SiteEraId) => timeline.filter((e) => eraOfYear(Number(e.date.slice(0, 4))) === id)
 
   const douyuLastDate = timeline.filter((e) => e.platform === 'douyu').map((e) => e.date).sort().at(-1) ?? ''
   const interimCount = timeline.filter((e) => e.date > douyuLastDate && e.date < firstDouyinDate).length
@@ -135,26 +130,26 @@ export default async function StatsPage() {
   const eras = [
     {
       id: 'video',
-      label: '视频时期',
+      label: '视频时代',
       color: eraTone.video,
       from: 2010,
-      entries: timeline.filter((e) => e.date < firstLiveDate),
+      entries: inYears('video'),
     },
     {
       id: 'douyu',
-      label: '斗鱼时期',
+      label: '斗鱼时代',
       color: eraTone.live,
       from: 2015,
-      entries: timeline.filter((e) => e.date >= firstLiveDate && (firstDouyinDate === '' || e.date < firstDouyinDate)),
+      entries: inYears('douyu'),
     },
     {
       id: 'douyin',
-      label: '现在',
+      label: '抖音时代',
       color: eraTone.douyin,
       from: 2024,
-      entries: timeline.filter((e) => firstDouyinDate !== '' && e.date >= firstDouyinDate),
+      entries: inYears('douyin'),
     },
-  ].map((era) => ({ ...era, years: eraLabel(era.entries, era.id === 'douyin') })).map((era) => {
+  ].map((era) => ({ ...era, years: CHRONICLE_ERAS.find((item) => item.id === era.id)?.years ?? '' })).map((era) => {
     const count = era.entries.length
     const minutes = era.entries.reduce((sum, entry) => sum + (entry.duration_min ?? 0), 0)
     const perYear = new Map<number, number>()
@@ -353,7 +348,7 @@ export default async function StatsPage() {
               那几场不在斗鱼也不在抖音——档案里真实存在，只是落在了 B 站。
               这三个数都从数据里算，改不动也不会和内容对不上。
             */}
-            <SiteText id="stats-eras-summary" vars={{ douyuLast: douyuLastDate, douyinFirst: firstDouyinDate }} />
+            <SiteText id="stats-eras-lead" vars={{ douyuLast: douyuLastDate, douyinFirst: firstDouyinDate }} />
             {interimCount > 0
               ? <SiteText id="stats-eras-interim" vars={{ count: interimCount }} />
               : <SiteText id="stats-eras-interim-none" />}

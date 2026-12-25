@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { SiteText } from './SiteText'
-import { chapterDuration, type GameChapter } from '@/lib/game-chapters'
+import { chapterDuration, jumpLabel, type GameChapter } from '@/lib/game-chapters'
 import { chapterAnchors, clockSeconds } from '@/lib/share-moment'
 import { ShareMomentButton } from './ShareMomentButton'
 
@@ -30,7 +30,7 @@ export function GameTimelineChapters({chapters, names, seriesNames = {}, entryId
         <div className="flex shrink-0 items-center gap-2">
         <ShareMomentButton entryId={entryId} anchor={anchors[i]} kind="segment" />
         {c.jump && <a href={c.jump.url} target="_blank" rel="noopener noreferrer" className="ui-press inline-flex min-h-11 shrink-0 items-center justify-center rounded-control border border-live/40 px-4 py-2 text-control text-live hover:bg-live/10" data-chapter-index={c.index}>
-          {c.jump.platform === 'acfun' || c.precision === 'part' ? `从第 ${c.page} P 看` : `从${c.precision === 'approx' ? '约 ' : ''}${c.at} 看`} ↗
+          {jumpLabel(c.jump, c.at)} ↗
         </a>}
         </div>
       </li>)}

@@ -16,6 +16,8 @@ export type ChronicleEra = {
   label: string
   /** 手机底部胶囊放不下全名时用的两字简称 */
   shortLabel: string
+  /** 写给读者看的年份，全站同一个说法（视频时代从她 2010 年上传第一支视频算起，更早的往事也收在这一段里） */
+  years: string
   /** 年份范围（含）；to 为 null 表示一直到现在。 */
   from: number
   to: number | null

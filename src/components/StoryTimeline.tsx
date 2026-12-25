@@ -60,7 +60,7 @@ export function StoryTimeline({
       </section>
 
       <div id="chronicle-era-tabs" className="scroll-mt-24">
-        <ChronicleEraTabs sections={sections} era={era} onChange={onEraChange} />
+        <ChronicleEraTabs era={era} onChange={onEraChange} />
       </div>
 
       <div id="chronicle-era-panel" role="tabpanel" aria-labelledby={`chronicle-era-tab-${era}`} className="relative mt-16">
@@ -69,7 +69,7 @@ export function StoryTimeline({
         ))}
       </div>
 
-      <ChronicleEraNext sections={sections} era={era} onChange={onEraChange} />
+      <ChronicleEraNext era={era} onChange={onEraChange} />
 
       <p className="mt-8 text-meta text-faint">
         <SiteText

@@ -83,6 +83,8 @@ export type SiteEra = {
   label: string
   /** 手机底部胶囊放不下全名时用的简称 */
   shortLabel: string
+  /** 写给读者看的年份，全站同一个说法 */
+  years: string
   /** 年份范围（含）；to 为 null 表示一直到现在 */
   from: number
   to: number | null
@@ -91,9 +93,9 @@ export type SiteEra = {
 
 /** 编年史三段：id / 名称 / 简称 / 年份范围 / 色 */
 export const eras = [
-  { id: 'video', label: '视频时代', shortLabel: '视频', from: 0, to: 2014, color: eraTone.video },
-  { id: 'douyu', label: `斗鱼${douyuRoomId}`, shortLabel: '斗鱼', from: 2015, to: 2023, color: eraTone.live },
-  { id: 'douyin', label: '抖音时代', shortLabel: '抖音', from: 2024, to: null, color: eraTone.douyin },
+  { id: 'video', label: '视频时代', shortLabel: '视频', years: '2010—2014', from: 0, to: 2014, color: eraTone.video },
+  { id: 'douyu', label: `斗鱼${douyuRoomId}`, shortLabel: '斗鱼', years: '2015—2023', from: 2015, to: 2023, color: eraTone.live },
+  { id: 'douyin', label: '抖音时代', shortLabel: '抖音', years: '2024—现在', from: 2024, to: null, color: eraTone.douyin },
 ] as const satisfies readonly SiteEra[]
 
 /** 汇总视图（给测试与文档用；业务代码请直接用上面的具名常量，便于内联）。 */

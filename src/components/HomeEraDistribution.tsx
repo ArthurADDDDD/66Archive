@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import { tone } from '@/lib/tone'
+import { liveActYears } from '@/lib/live-content'
 import { ERA_SCENES, type WalkArt } from '@/lib/walk-art'
 import { useLiveContent } from './LiveContentProvider'
 import { PixelArt } from './PixelArt'
@@ -41,7 +42,7 @@ export function HomeEraDistribution({ rows }: { rows: HomeEraRow[] }) {
                 {slot && <PixelArt art={slot.art} className="shrink-0" />}
               </span>
               <span className="block px-5 pb-5 pt-4 sm:px-6">
-                <span className="block font-sign text-control tnum max-sm:[word-break:keep-all]" style={{ color }}>{live?.years || row.years}</span>
+                <span className="block font-sign text-control tnum max-sm:[word-break:keep-all]" style={{ color }}>{liveActYears(row.id, live?.years) || row.years}</span>
                 <span className="mt-1 block text-h3 text-ink">{live?.label || row.label}</span>
               </span>
             </Link>

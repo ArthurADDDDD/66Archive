@@ -3,6 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 const ORIGIN=(process.env.NEXT_PUBLIC_CONTENT_ORIGIN??'').replace(/\/$/,'')
+/** 邮件里的钥匙读到以后就从地址栏抹掉；只在这个标签页里留一份，刷新不用重开邮件。用完即删，只记一个「办完了」。 */
+const DONE='done'
+const keep=(action:string,value:string|null)=>{try{const key=`66archive:live-alert:${action}`;if(value===null)sessionStorage.removeItem(key);else sessionStorage.setItem(key,value)}catch{/* 存不了就和以前一样，刷新要重开邮件 */}}
+const kept=(action:string)=>{try{return sessionStorage.getItem(`66archive:live-alert:${action}`)??''}catch{return ''}}
 export function LiveAlertAction({action}:{action:'confirm'|'unsubscribe'}) {
   const read=useRef(false),token=useRef(''),busy=useRef(false)
   const [valid,setValid]=useState<boolean|null>(null),[working,setWorking]=useState(false),[done,setDone]=useState(false),[error,setError]=useState('')
@@ -10,12 +14,16 @@ export function LiveAlertAction({action}:{action:'confirm'|'unsubscribe'}) {
   useEffect(()=>{
     if(!read.current){
       read.current=true
-      token.current=new URLSearchParams(location.hash.slice(1)).get('token')??''
+      const fresh=new URLSearchParams(location.hash.slice(1)).get('token')??'',saved=kept(action)
       history.replaceState(null,'',location.pathname)
-      setValid(token.current.length>=20&&token.current.length<=180)
+      token.current=fresh||saved
+      const usable=token.current.length>=20&&token.current.length<=180
+      if(usable)keep(action,token.current)
+      setValid(usable||token.current===DONE)
+      setDone(token.current===DONE)
     }
     return()=>controller.current?.abort()
-  },[])
+  },[action])
   async function act(){
     if(busy.current||!valid||done)return
     busy.current=true;setWorking(true);setError('')
@@ -24,11 +32,11 @@ export function LiveAlertAction({action}:{action:'confirm'|'unsubscribe'}) {
     try{
       const response=await fetch(`${ORIGIN}/api/live-alerts/${action}`,{method:'POST',credentials:'omit',signal:request.signal,
         headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token.current})})
-      if(response.status===400){setError(action==='confirm'?'链接无效或已过期。请回到首页重新申请订阅。':'链接无效或已过期，可能已经退订过了。如果还在收到提醒，请从最近一封邮件里重新打开退订链接。');return}
+      if(response.status===400){keep(action,null);setError(action==='confirm'?'链接无效或已过期。请回到首页重新申请订阅。':'链接无效或已过期，可能已经退订过了。如果还在收到提醒，请从最近一封邮件里重新打开退订链接。');return}
       if(!response.ok)throw new Error('unavailable')
       const data:unknown=await response.json(),expected=action==='confirm'?'confirmed':'unsubscribed'
       if(!data||typeof data!=='object'||!('status'in data)||data.status!==expected)throw new Error('invalid')
-      setDone(true);token.current=''
+      setDone(true);token.current='';keep(action,DONE)
     }catch{if(!request.signal.aborted||controller.current===request)setError('暂时无法确认操作结果，请稍后重试。重复确认或退订不会产生额外订阅。')}
     finally{clearTimeout(timeout);busy.current=false;setWorking(false)}
   }

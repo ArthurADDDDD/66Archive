@@ -32,6 +32,11 @@ export function chapterDuration(seconds: number): string {
   return minutes >= 60 ? `${Math.floor(minutes / 60)} 小时${minutes % 60 ? ` ${minutes % 60} 分钟` : ''}` : `${minutes} 分钟`
 }
 
+/** 「从 00:12:30 看」；只能定位到分 P 的写「从第 2 P 看」。 */
+export function jumpLabel(jump: GameJump, at: string): string {
+  return jump.platform === 'acfun' || jump.precision === 'part' ? `从第 ${jump.page} P 看` : `从${jump.precision === 'approx' ? '约 ' : ''}${at} 看`
+}
+
 export function gameChapters(timeline: GameTimeline): GameChapter[] {
   return gameSessionSpans(timeline).map((r,index) => {
     const next = timeline.spans[r.sourceIndexes[r.sourceIndexes.length - 1] + 1]

@@ -748,7 +748,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'stats-popular-empty', group: '数据页', label: '水友们最爱点开 · 还没有点击时', text: '还没有累计到点击。等有人在站内点开条目、游戏、节目或照片之后，这里会按次数排出前十。' },
     { id: 'stats-related-footage-order-hint', group: '数据页', label: '游戏相关录像时长 · 排序说明', text: '按已归属的相关录像时长从长到短排列，包含聊天和休息，未拆分的时长不计入排名。' },
     { id: 'stats-eras-chart-title', group: '数据页', label: '时代变化 · 柱状图标题', text: '一年一根柱子，颜色就是当时的主场' },
-    { id: 'stats-eras-summary', group: '数据页', label: '时代变化 · 观察', vars: ['douyuLast', 'douyinFirst'], text: '视频时期靠录像，斗鱼时期靠直播。斗鱼最后一场停在 {douyuLast}，抖音第一场是 {douyinFirst}；' },
+    { id: 'stats-eras-lead', group: '数据页', label: '时代变化 · 观察', vars: ['douyuLast', 'douyinFirst'], text: '视频时代靠录像，斗鱼时代靠直播（录像）。斗鱼最后一场停在 {douyuLast}，抖音第一场是 {douyinFirst}；' },
     { id: 'stats-eras-interim', group: '数据页', label: '时代变化 · 观察（过渡期有 B 站场次时接在后面）', vars: ['count'], text: '中间隔了大半年，但那段时间并不是空的——档案里还留着 {count} 场 B 站的夜话和话疗。' },
     { id: 'stats-eras-interim-none', group: '数据页', label: '时代变化 · 观察（过渡期没有记录时接在后面）', text: '中间隔了大半年。' },
     { id: 'stats-gaps-legend', group: '数据页', label: '档案空白 · 图例说明', text: '一格一个月 · 亮起来＝档案里有记录，空格＝还没有找到任何录像。空格不代表那个月没播。' },

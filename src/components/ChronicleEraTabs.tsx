@@ -1,24 +1,15 @@
 'use client'
 
-import type { StorySection } from '@/lib/story-years'
-import { CHRONICLE_ERAS, inEra, type ChronicleEraId } from '@/lib/chronicle-eras'
-
-function rangeLabel(sections: StorySection[], to: number | null): string {
-  if (sections.length === 0) return ''
-  const first = sections[0].year
-  return to === null ? `${first}—现在` : `${first}—${sections[sections.length - 1].endYear}`
-}
+import { CHRONICLE_ERAS, type ChronicleEraId } from '@/lib/chronicle-eras'
 
 /**
  * 三个时代的切换。手机上三格平分一行（时代名 + 年份 + 节点数），不横向滚动。
  * 用真 tablist 语义：左右键在三段之间切换。
  */
 export function ChronicleEraTabs({
-  sections,
   era,
   onChange,
 }: {
-  sections: StorySection[]
   era: ChronicleEraId
   onChange: (era: ChronicleEraId) => void
 }) {
@@ -36,7 +27,6 @@ export function ChronicleEraTabs({
       }}
     >
       {CHRONICLE_ERAS.map((item) => {
-        const own = inEra(sections, item.id)
         const selected = item.id === era
         return (
           <button
@@ -55,9 +45,9 @@ export function ChronicleEraTabs({
           >
             <span className="block truncate text-control font-medium sm:font-sign sm:text-[1.5rem] xl:text-[2.25rem] sm:font-normal sm:leading-tight">{item.label}</span>
             <span className="mt-0.5 flex flex-wrap items-baseline gap-x-3 text-meta text-muted tnum">
-              {/* 手机上一格只有三分之一屏宽，年份写两位（06—14），不然会被截成「2006—20…」 */}
-              <span className="sm:hidden">{rangeLabel(own, item.to).replace(/20(\d\d)/g, '$1')}</span>
-              <span className="max-sm:hidden">{rangeLabel(own, item.to)}</span>
+              {/* 手机上一格只有三分之一屏宽，年份写两位（10—14），不然会被截成「2010—20…」 */}
+              <span className="sm:hidden">{item.years.replace(/20(\d\d)/g, '$1')}</span>
+              <span className="max-sm:hidden">{item.years}</span>
             </span>
           </button>
         )
@@ -68,11 +58,9 @@ export function ChronicleEraTabs({
 
 /** 一段读完：接到下一段（最后一段不显示）。 */
 export function ChronicleEraNext({
-  sections,
   era,
   onChange,
 }: {
-  sections: StorySection[]
   era: ChronicleEraId
   onChange: (era: ChronicleEraId) => void
 }) {
@@ -83,7 +71,6 @@ export function ChronicleEraNext({
   const next = CHRONICLE_ERAS[at + 1]
   if (!prev && !next) return null
   const card = (target: (typeof CHRONICLE_ERAS)[number], direction: 'prev' | 'next') => {
-    const own = inEra(sections, target.id)
     return (
       <button
         key={direction}
@@ -94,7 +81,7 @@ export function ChronicleEraNext({
       >
         <span className="block text-meta text-muted">{direction === 'prev' ? '上一段' : '下一段'}</span>
         <span className="mt-1 block font-sign text-h2 leading-tight text-ink">{target.label}</span>
-        <span className="mt-1 block text-control text-muted tnum">{rangeLabel(own, target.to)}</span>
+        <span className="mt-1 block text-control text-muted tnum">{target.years}</span>
       </button>
     )
   }

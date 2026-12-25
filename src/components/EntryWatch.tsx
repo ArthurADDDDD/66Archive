@@ -25,10 +25,9 @@ import { SourceVersions } from './SourceVersions'
  * 下面的来源清单选了别的也没人理它。这里把两块合并到同一份状态上——
  * **选中的来源决定所有跳转**，封面也跟着选中的来源换。
  *
- * 分段列表（这场里在打什么）是纯预览，不可点：色带 hover / 点一下只是把对应行
- * 高亮、滚到可见区，不打开任何链接。真正「点了就去看」的动作全部收在右侧的
- * 来源面板里——大封面卡、主 CTA、来源切换按钮。两处职责分开：左边回答
- * 「这场播了什么」，右边回答「去哪儿看」，不要在分段行上再叠一层跳转。
+ * 分段列表（这场里在打什么）：知道这一段在哪支录像的第几秒（`jump`），整行就是链接，
+ * 点了从那里开始看；不知道的只是一行字，悬停也不变色，免得看着能点。
+ * 色带 hover / 点一下只把对应行高亮、滚到可见区。整场的「去哪儿看」在右侧的来源面板里。
  */
 
 export type WatchSource = {
@@ -55,6 +54,8 @@ export type WatchSegment = {
   name: string
   label: string
   gameId: string | null
+  /** 从这一段开始看的链接；没有逐段定位过的录像没有 */
+  jump?: { url: string; label: string }
   color: string
   /** 这一段没有游戏、而整场又是按游戏分的——弱化，别和真正的游戏段抢眼 */
   dim: boolean
@@ -265,9 +266,6 @@ export function EntryWatch({
               </p>
             </div>
 
-            {/* 列表 = 预览，不是动作。点右侧「在哪儿看」的来源才是真正打开视频；
-                这里只回答「这场几点在打什么」，所以整行不做成链接——
-                hover 依然会联动上面的色带高亮，方便对着色带找对应的那一段。 */}
             <ol className="mt-3 divide-y divide-line/60 border-y border-line/60">
               {segments.map((s, i) => {
                 const isActive = active === i
@@ -278,9 +276,9 @@ export function EntryWatch({
                     ref={(el) => {
                       rowRefs.current[i] = el
                     }}
-                    onMouseEnter={() => setHovered(i)}
-                    onMouseLeave={() => setHovered(null)}
-                    className={`group/row grid min-h-[3rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 scroll-mt-24 px-2 py-2 transition-colors target:bg-live/10 ${
+                    onMouseEnter={s.jump ? () => setHovered(i) : undefined}
+                    onMouseLeave={s.jump ? () => setHovered(null) : undefined}
+                    className={`group/row relative grid min-h-[3rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 scroll-mt-24 px-2 py-2 transition-colors target:bg-live/10 ${
                       isActive ? 'bg-surface' : ''
                     }`}
                   >
@@ -289,7 +287,14 @@ export function EntryWatch({
                       <span className="font-mono text-meta text-faint tnum">{s.at}</span>
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-body text-ink">{s.name}</span>
+                      {s.jump ? (
+                        // after 铺满整行：手指点哪儿都行；分享按钮另外抬高一层
+                        <a href={s.jump.url} target="_blank" rel="noopener noreferrer" title={s.jump.label} aria-label={`${s.name}，${s.jump.label}`} className="block truncate text-body text-ink transition-colors after:absolute after:inset-0 group-hover/row:text-live">
+                          {s.name} <span aria-hidden className="font-mono text-meta text-live">↗</span>
+                        </a>
+                      ) : (
+                        <span className="block truncate text-body text-ink">{s.name}</span>
+                      )}
                       {s.gameId && <span className="block truncate text-meta text-faint">{s.label}</span>}
                     </span>
                     <span className="flex shrink-0 items-center justify-end gap-1">
@@ -298,7 +303,7 @@ export function EntryWatch({
                           {formatSpan(s.endSec - s.atSec)}
                         </span>
                       )}
-                      <ShareMomentButton entryId={entryId} anchor={segmentIds[i]} kind="segment" />
+                      <span className="relative z-10"><ShareMomentButton entryId={entryId} anchor={segmentIds[i]} kind="segment" /></span>
                     </span>
                   </li>
                 )

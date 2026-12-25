@@ -12,9 +12,9 @@ export type Era = {
 
 /** 三个时期的分界。录播室的时期按钮与年度线索都按它分组。 */
 export const ERAS: Era[] = [
-  { id: 'video', label: '视频时期', detail: '2010—2014', from: 2010, to: 2014, color: eraTone.video },
-  { id: 'douyu', label: '斗鱼时期', detail: '2015—2023', from: 2015, to: 2023, color: eraTone.live },
-  { id: 'douyin', label: '抖音时期', detail: '2024—至今', from: 2024, to: 9999, color: eraTone.douyin },
+  { id: 'video', label: '视频时代', detail: '2010—2014', from: 2010, to: 2014, color: eraTone.video },
+  { id: 'douyu', label: '斗鱼时代', detail: '2015—2023', from: 2015, to: 2023, color: eraTone.live },
+  { id: 'douyin', label: '抖音时代', detail: '2024—现在', from: 2024, to: 9999, color: eraTone.douyin },
 ]
 
 export type ArchiveNavYear = {

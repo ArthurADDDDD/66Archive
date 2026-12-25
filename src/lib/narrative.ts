@@ -167,7 +167,7 @@ export const ACT_META: Record<ActId, Omit<Act, 'beats'>> = {
   'act-i': {
     id: 'act-i',
     label: '女流',
-    years: '2010 — 2015 · 视频时代',
+    years: '2010 — 2014 · 视频时代',
     from: '2010-05-08',
     to: '2015-12-31',
     color: eraColors.video, // token: video

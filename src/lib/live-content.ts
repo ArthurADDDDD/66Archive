@@ -570,6 +570,11 @@ function resolveCustomHighlight(live: LiveHighlight, emphasisVars: Record<string
   }
 }
 
+/** 视频时代全站统一写 2010—2014；后台还留着「2010 — 2015」这句旧话时当没写，用公开基线。填别的照常优先。 */
+export function liveActYears(id: string, years: string | undefined): string {
+  return !years || (id === 'act-i' && years === '2010 — 2015 · 视频时代') ? '' : years
+}
+
 /**
  * 一幕的实时覆盖。
  *
@@ -659,7 +664,7 @@ function applyLiveAct(act: ResolvedAct, live: LiveAct | null, home = false, dele
       // 管理端填写任何其他文案时仍照常优先使用。
       years: act.act.id === 'act-ii' && live.years === '2015 — 2023 · 大周的那些年'
         ? act.act.years
-        : live.years || act.act.years,
+        : liveActYears(act.act.id, live.years) || act.act.years,
       color: live.color || act.act.color,
       // 固定三幕始终保留一页尾声；旧内容快照里空的 closer 回退到公开基线。
       closer: live.closer.line

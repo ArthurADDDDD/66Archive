@@ -2090,6 +2090,11 @@ body {
   }
 }
 
+/* 录播室正在填开播提醒：「接着上次」先收起来，不盖住表单 */
+[data-asking] .resume-strip {
+  display: none;
+}
+
 /* 小东西底下一行：彩蛋手册、跳过对话。浮在路上面，只有按钮自己接手指 */
 .walk__tools {
   position: absolute;
@@ -2104,6 +2109,21 @@ body {
   margin-inline: auto;
   padding-inline: var(--page-pad, 1.25rem);
   pointer-events: none;
+}
+
+/* 宽屏：和小东西排一行，在它们左边（那一列宽 26rem），不压路边的牌子 */
+@media (min-width: 1024px) {
+  .walk__tools {
+    top: -0.375rem;
+    padding-right: calc(var(--page-pad, 1.25rem) + 27.5rem);
+  }
+}
+
+/* 小笔记本上名字离得近，再低一点，不碰到它 */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .walk__tools {
+    top: 0.5rem;
+  }
 }
 
 /* 横着拿的手机：天空矮，挪到小东西左边 */
@@ -2445,6 +2465,12 @@ body {
     position: static;
     height: auto;
   }
+
+  /* 小一号，几行字在按键上面就排完，不绕着「跳」折来折去 */
+  .walk-card[data-intro] > [aria-live] > p.text-body {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
 }
 
 /* 窄一点的手机，正文多折一行 */
@@ -2481,6 +2507,76 @@ body {
   /* 图让出一点，日期和「去看看」才排得进一行 */
   .walk-card > div:first-child {
     width: 4rem;
+  }
+}
+
+/* 矮手机：提示浮在天上，不占高度 */
+@media (pointer: coarse) and (max-width: 639px) and (max-height: 700px) and (orientation: portrait) {
+  .home-play > .walk-help {
+    position: absolute;
+    top: 0.25rem;
+    left: 50%;
+    margin: 0;
+    padding: 0.625rem 1.25rem 0.75rem;
+    transform: translateX(-50%);
+  }
+}
+
+/* 又窄又矮的手机：按键和边距再收一点，对话框整个落在第一屏里 */
+@media (pointer: coarse) and (max-width: 345px) and (max-height: 640px) and (orientation: portrait) {
+  .walk-card.walk-card[data-intro] > div:first-child {
+    width: 4rem;
+  }
+
+  .walk-card.walk-card[data-intro] > [aria-live] > p.text-body {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .home-dock > div {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .walk-card.walk-card {
+    --keys: 7rem;
+  }
+
+  .walk-card > .walk-card__body {
+    height: 5.6em;
+    -webkit-line-clamp: 4;
+  }
+
+  .walk-card .walk-key.walk-key {
+    height: 2.875rem;
+    min-height: 0;
+  }
+
+  .walk-card .walk-pad > .px-btn {
+    min-height: 2.75rem;
+  }
+
+  .walk {
+    --tall: calc(var(--floor) + var(--u) * 40);
+  }
+
+  .home-play > .walk__tools {
+    bottom: 1rem;
+    left: 5.5rem;
+  }
+
+  /* 夹在录音机和 ◀ 中间，字小一号才不压到按键 */
+  .home-play .walk__tools .walk__tool {
+    gap: 0.25rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* 矮手机上「手册」「跳过对话」放在正文下面：正文收成四行，不被它们盖住 */
+@media (pointer: coarse) and (min-width: 346px) and (max-width: 639px) and (max-height: 700px) {
+  .walk-card > .walk-card__body {
+    height: 6em;
+    -webkit-line-clamp: 4;
   }
 }
 

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { GameTimelineChapters } from '@/components/GameTimelineChapters'
-import { chapterClock, gameChapters } from '@/lib/game-chapters'
+import { chapterClock, gameChapters, jumpLabel } from '@/lib/game-chapters'
 import { seriesDisplayName } from '@/lib/series'
 import { recordedSec, gameSessionSpans } from '@/lib/game-time'
 import { notFound } from 'next/navigation'
@@ -141,7 +141,9 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
   })
 
   if (reviewedTimeline) {
-    segments = gameSessionSpans(reviewedTimeline).map(r => ({
+    const chapters = gameChapters(reviewedTimeline)
+    segments = gameSessionSpans(reviewedTimeline).map((r, i) => ({
+      jump: chapters[i].jump ? { url: chapters[i].jump.url, label: jumpLabel(chapters[i].jump, chapters[i].at) } : undefined,
       at:chapterClock(r.startSec),atSec:r.startSec,endSec:r.endSec,
       name:r.span.game ? (ds.games.get(r.span.game)?.name ?? '未命名游戏') : r.span.kind==='break' ? (r.span.note ?? '聊天与休息') : (r.span.note && r.span.note !== '未归类片段' ? `未归类片段（${r.span.note}）` : '未归类片段'),
       label:`P${r.span.page} ${r.span.at}`,gameId:r.span.game ?? null,color:gameColor(r.span.game ?? null),dim:!r.span.game,

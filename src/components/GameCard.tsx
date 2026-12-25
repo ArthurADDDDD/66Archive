@@ -13,7 +13,7 @@ const CARD_SIZES = '(min-width: 1024px) 23vw, 45vw'
 
 /** 缺封面时的底色跟着首次年份的时期走。 */
 const ERAS = [
-  { maxYear: 2015, color: eraTone.video },
+  { maxYear: 2014, color: eraTone.video },
   { maxYear: 2023, color: eraTone.live },
   { maxYear: 9999, color: eraTone.douyin },
 ] as const
