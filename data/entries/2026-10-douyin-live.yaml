@@ -251,6 +251,7 @@
   platform: douyin
   duration_min: 224
   games:
+    - maplestory
     - maplestory-classic
     - daodao-wizard
   tags:

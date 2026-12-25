@@ -548,6 +548,7 @@
   platform: douyin
   duration_min: 176
   games:
+    - maplestory
     - maplestory-classic
   confidence: medium
   cover: "http://i2.hdslb.com/bfs/storyff/_00001gwvmxijunpub1zkhfg7qtyl2cb_firsti.jpg"
