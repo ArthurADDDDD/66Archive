@@ -8,8 +8,9 @@ import type { Rect } from './walk-art'
 import { playWalkSound } from './walk-sound'
 
 /**
- * 最后一幕里自己会发生的事。平时每个人忙自己的（见 hill-acts），隔一会儿凑到一起演一小段：
+ * 最后一幕里自己会发生的事。平时每个人忙自己的（见 hill-acts），隔几秒凑到一起演一小段：
  * - 朵朵凑过来「妈妈，拿拿！」，她递一颗果子过去
+ * - 炮炮看着一直跳的壮壮，来一句「我说实话真没办法」（他的口头禅，维护者点的）。这一幕都不配原声
  * - 天上掉一颗鱼丸，小涡跑过去叼回来（鱼丸是斗鱼送的礼物；小涡是她家的猫）
  * - 壮壮拿逗猫棒逗小涡；她走过去摸摸它
  * - 朵朵一指小涡，小涡「喵」，她跟着「喵～」，朵朵乐得蹦一下（BV12Z6cBwETG 2026-01 前后直播里的一幕，画的，不放原话）
@@ -18,13 +19,14 @@ import { playWalkSound } from './walk-sound'
  * 只在这一幕看得见的时候演；系统设了减少动画就只换姿势、说话，不跑不蹦。
  */
 export type HillLine = { who: SpriteName; id: string }
-type Scene = 'gimme' | 'ball' | 'tease' | 'pat' | 'meow'
+type Scene = 'gimme' | 'honest' | 'ball' | 'tease' | 'pat' | 'meow'
 
-/** 秒：第一段什么时候开始、两段之间歇多久、什么时候提醒刷牙 */
-const FIRST = 3.5
-const REST = [5, 8] as const
+/** 秒：第一段什么时候开始（天上的照片拼好之前没人往下看）、两段之间歇多久、什么时候提醒刷牙 */
+const FIRST = 6
+const REST = [3, 5] as const
 const BRUSH = 38
-const ORDER: readonly Scene[] = ['gimme', 'ball', 'tease', 'meow', 'pat', 'ball']
+/** 朵朵的「拿拿」隔两三段就来一回：排得太稀，来看一会儿的人就以为她不会说 */
+const ORDER: readonly Scene[] = ['gimme', 'honest', 'ball', 'gimme', 'meow', 'tease', 'gimme', 'honest', 'pat', 'ball']
 /** 鱼丸落在离正中几格，轮着来；都在一家人前面的草地上 */
 export const BALL_SPOTS = [46, -62] as const
 /** 小涡站的地方，和它跑到前面那排要往下几格 */
@@ -94,6 +96,24 @@ export function useHillPlay(outline: string) {
       return ms
     }
 
+    /** 石头从壮壮身上掉出来，弹两下，滚到旁边；响几回就够了，后面的不出声 */
+    const drop = () => {
+      const stone = find('[data-stone]')
+      if (!stone || quiet()) return
+      const move = (x: number, y: number) => `translate(calc(var(--u) * ${x}), calc(var(--u) * ${y}))`
+      stone.animate([
+        { opacity: 1, transform: move(0, -9), easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)', offset: 0 },
+        { opacity: 1, transform: move(4, 0), easing: 'cubic-bezier(0.2, 0.7, 0.4, 1)', offset: 0.12 },
+        { opacity: 1, transform: move(8, -6), easing: 'cubic-bezier(0.6, 0, 0.8, 0.3)', offset: 0.22 },
+        { opacity: 1, transform: move(12, 0), easing: 'steps(6)', offset: 0.32 },
+        { opacity: 1, transform: move(17, 0), offset: 0.5 },
+        { opacity: 1, transform: move(17, 0), easing: 'steps(3)', offset: 0.88 },
+        { opacity: 0, transform: move(17, 0), offset: 1 },
+      ], { duration: 2600 })
+      const times = Number(stone.dataset.times ?? 0) + 1
+      stone.dataset.times = String(times)
+      if (times <= 3 && !document.hidden) after(300, () => playWalkSound(times === 1 ? 'coin' : 'land'))
+    }
     /** 每个人手上那件事演到第几回；被叫去演别的，这个数一变，原来那件就停了 */
     const turn: Partial<Record<SpriteName, number>> = {}
     const round: Partial<Record<SpriteName, number>> = {}
@@ -110,6 +130,7 @@ export function useHillPlay(outline: string) {
         if (beat.pose) pose(who, beat.pose)
         if (beat.hands) hands(who, beat.hands)
         if (beat.hop) jump(who, beat.hop)
+        if (beat.drop) drop()
         after(beat.ms, () => act(beats, at + 1))
       }
       const start = () => {
@@ -170,6 +191,16 @@ export function useHillPlay(outline: string) {
     after(near + 4900, () => { hands('duoduo'); walk('duoduo', 0) })
     done(near + 5300)
   }), [gather, love, stage])
+
+  /** 炮炮放下鸭货，扭头看看还在跳的壮壮 */
+  const honest = useCallback(() => gather(['paopao'], (done) => {
+    const { after, pose, jump } = stage
+    pose('paopao', 'right0')
+    after(700, () => { setLine({ who: 'paopao', id: 'home-hill-honest' }); playWalkSound('talk') })
+    after(1900, () => { pose('paopao', 'blink'); jump('paopao', 3) })
+    after(2100, () => pose('paopao', 'right0'))
+    done(3900)
+  }), [gather, stage])
 
   /** 壮壮甩逗猫棒，小涡左扑一下右扑一下 */
   const tease = useCallback(() => gather(['zhuang', 'xiaowo'], (done) => {
@@ -259,6 +290,7 @@ export function useHillPlay(outline: string) {
         next = seconds + REST[0] + Math.random() * (REST[1] - REST[0])
         const scene = ORDER[played++ % ORDER.length]
         if (scene === 'gimme') gimme()
+        else if (scene === 'honest') honest()
         else if (scene === 'meow') meow()
         else if (quiet()) return
         else if (scene === 'tease') tease()
@@ -274,7 +306,7 @@ export function useHillPlay(outline: string) {
       waits.clear()
       busy.current = false
     }
-  }, [fetchBall, gather, gimme, meow, pat, stage, tease])
+  }, [fetchBall, gather, gimme, honest, meow, pat, stage, tease])
 
-  return { root, line, heart, meow }
+  return { root, line, heart, meow, gimme }
 }

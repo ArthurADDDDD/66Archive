@@ -13,6 +13,7 @@ import { playWalkSound } from '@/lib/walk-sound'
 import type { Wearer } from '@/lib/zakum-field'
 import { useSiteTexts } from './LiveContentProvider'
 import { PixelArt } from './PixelArt'
+import { WalkFindIcon } from './WalkFindIcon'
 import { WalkPhotoWall } from './WalkPhotoWall'
 import { WalkPal } from './WalkPal'
 import { WalkAura, WalkGear } from './WalkZakum'
@@ -55,7 +56,9 @@ export function NightHill({ slimes, pal, helmets, swap, docked, onLeave, onDown 
     window.addEventListener('keydown', down)
     return () => window.removeEventListener('keydown', down)
   }, [cheer, docked])
-  const { root: hillRef, line, heart, meow } = useHillPlay(OUTLINE)
+  const { root: hillRef, line, heart, meow, gimme } = useHillPlay(OUTLINE)
+  /** 点朵朵：一次要「拿拿」，一次指小涡 */
+  const asked = useRef(false)
   // 到了最后一幕就能往下滑回网页：滚轮、手指、↓ 都行
   useEffect(() => {
     const hill = hillRef.current
@@ -130,8 +133,9 @@ export function NightHill({ slimes, pal, helmets, swap, docked, onLeave, onDown 
             className="hill__thing hill__person"
             style={at(x)}
             onClick={(event) => {
-              // 点朵朵或者小涡：她指一下，它叫一声；正跑着去叼鱼丸就不打断它
-              if ((who === 'duoduo' || who === 'xiaowo') && meow()) return
+              // 点小涡：朵朵指一下，它叫一声；正跑着去叼鱼丸就不打断它
+              if (who === 'xiaowo' && meow()) return
+              if (who === 'duoduo' && (asked.current ? meow() : gimme())) { asked.current = !asked.current; return }
               if (event.currentTarget.dataset.front) return
               poke(event, 'jump')
               hop(groupRef.current?.querySelector(`[data-aura="${who}"]`))
@@ -152,6 +156,7 @@ export function NightHill({ slimes, pal, helmets, swap, docked, onLeave, onDown 
         ))}
         <PixelArt art={DUCK_BOX} className="hill__thing hill__duck" style={at(-67)} />
         <i data-ball aria-hidden className="hill__ball"><PixelArt art={FISHBALL} /></i>
+        <i data-stone aria-hidden className="hill__stone" style={at(31)}><WalkFindIcon name="clinic" size="calc(var(--u) * 6)" /></i>
         {slimes.map((color, i) => (
           <button key={i} type="button" tabIndex={-1} aria-hidden data-hop className="hill__thing hill__thing--front" style={at(-58 + ((i * 29 + 6) % 112))} onClick={(event) => poke(event, 'slime')}>
             <PixelArt art={{ w: 12, h: 10, rects: slimeSmall(color) }} />

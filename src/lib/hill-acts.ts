@@ -2,12 +2,12 @@ import type { SpriteFrame, SpriteName } from './pixel-art'
 import type { Rect, WalkArt } from './walk-art'
 
 /**
- * 最后一幕里每个人手上的事：炮炮啃鸭货，她啃甘蔗，壮壮吃面，小涡洗脸，朵朵东看西看。
- * 甘蔗是她 2018.02.22 直播里啃过的；鸭货是维护者说炮炮爱吃的；壮壮那碗面只是「在吃东西」，没有哪一场的出处。
+ * 最后一幕里每个人手上的事：炮炮啃鸭货，她啃甘蔗，壮壮一直跳、把结石抖下来，小涡洗脸，朵朵东看西看。
+ * 甘蔗是她 2018.02.22 直播里啃过的；鸭货是维护者说炮炮爱吃的；壮壮跳是《结石记》里大夫那句「把你的结石全部跳出来」，维护者要他在这儿一直跳。
  *
  * 坐标按小人自己那张画布算（含一格描边），可以画到身子外头去。
  */
-export type Beat = { ms: number; pose?: SpriteFrame; hands?: readonly Rect[]; hop?: number }
+export type Beat = { ms: number; pose?: SpriteFrame; hands?: readonly Rect[]; hop?: number; /** 掉一颗石头 */ drop?: true }
 
 const SKIN = '#ffdcc4'
 const CREAM = '#fff6e6'
@@ -36,12 +36,8 @@ const nibble = (long: number): Rect[] => [
   ...Array.from({ length: Math.ceil(long / 2) }, (_, i): Rect => [7 + i * 2, 7 - i, 2, 2, i % 3 === 2 ? CANE_NODE : CANE]), [7, 7, 1, 1, CANE_FLESH], [9, 8, 2, 1, SKIN], [11, 7, 2, 1, SKIN],
 ]
 
-/** 一碗面，冒着热气 */
-const bowl = (puff: 0 | 1): Rect[] => [
-  [3, 9, 8, 1, CREAM], [4, 10, 6, 1, '#7fb0e6'], [4, 11, 6, 1, CREAM], [5, 12, 4, 1, '#c9d4ff'], [4, 9, 6, 1, '#ffe3a3'], [2, 10, 2, 2, SKIN], [10, 10, 2, 2, SKIN],
-  [puff ? 4 : 5, puff ? 3 : 5, 1, 2, '#dfe6ff'], [puff ? 9 : 8, puff ? 5 : 3, 1, 2, '#dfe6ff'],
-]
-const slurp = (tail: 0 | 1): Rect[] => [...bowl(tail), [6, 7, 1, 2 + tail, '#ffe3a3'], [8, 7, 1, 3 - tail, '#ffe3a3'], [9, 6, 5, 1, '#c98d55'], [9, 7, 3, 1, '#c98d55'], [11, 7, 1, 3, SKIN]]
+/** 壮壮：跳几下，落地那一下石头掉出来，松一口气，接着跳 */
+const bounce = (times: number): Beat[] => Array.from({ length: times }, (): Beat[] => [{ ms: 430, pose: 'jump', hop: 9 }, { ms: 190, pose: 'stand' }]).flat()
 
 /** 小涡抬爪子洗脸 */
 const paw = (up: 0 | 1): Rect[] => [[4, 6 - up, 2, 4, '#a3978a'], [4, 6 - up, 2, 1, '#eadfce']]
@@ -62,10 +58,7 @@ export const SOLO: Readonly<Partial<Record<SpriteName, readonly (readonly Beat[]
       .concat({ ms: 800, pose: 'stand', hands: stick(9) }),
     [{ ms: 1400, pose: 'left0', hands: [] }, ...BLINK, { ms: 1200, pose: 'right0' }],
   ],
-  zhuang: [
-    [0, 1].flatMap((): Beat[] => [...chews(2, bowl), ...chews(3, slurp), ...chews(2, (side) => [...bowl(side), ...chew(side)])]).concat({ ms: 700, pose: 'blink', hands: bowl(0) }),
-    [{ ms: 100, hands: [] }, ...LOOK, ...BLINK],
-  ],
+  zhuang: [3, 5, 4].map((times): Beat[] => [...bounce(times), { ms: 700, pose: 'blink', drop: true }, { ms: 900, pose: 'right0' }, { ms: 300, pose: 'stand' }]),
   duoduo: [
     LOOK,
     [{ ms: 300, pose: 'right1' }, { ms: 300, pose: 'right2' }, { ms: 300, pose: 'left1' }, { ms: 300, pose: 'left2' }, { ms: 500, pose: 'stand', hop: 4 }, { ms: 900, pose: 'stand', hop: 6 }],

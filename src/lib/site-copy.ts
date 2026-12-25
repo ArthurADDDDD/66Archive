@@ -572,6 +572,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'home-hill-meow-her', group: '首页 · 时光机', label: '夜空 · 她跟着学的猫叫', text: '喵～' },
     { id: 'home-trip-replay', group: '首页 · 时光机', label: '隧道里的屏幕放完变雪花，当中那个按钮', text: '重新播放' },
     { id: 'home-hill-gimme', group: '首页 · 时光机', label: '夜空 · 朵朵伸手要', text: '妈妈，拿拿！' },
+    { id: 'home-hill-honest', group: '首页 · 时光机', label: '夜空 · 炮炮看着一直跳的壮壮，说', text: '我说实话真没办法' },
     { id: 'home-hill-brush', group: '首页 · 时光机', label: '夜空 · 待久了，她头顶冒出来的一句', text: '睡觉之前记得刷牙。' },
     { id: 'home-tv-title', group: '首页 · 老电视', label: '标题', text: '这么多个日夜' },
     { id: 'home-tv-line', group: '首页 · 老电视', label: '标题下面的一句', text: '从 2010 年的第一支视频到现在，剪成了九分多钟。' },

@@ -3283,6 +3283,15 @@ body {
   pointer-events: none;
 }
 
+/* 壮壮抖下来的石头：落在他脚边 */
+.hill__stone {
+  position: absolute;
+  bottom: calc(var(--u) * -3);
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* 掉下来的时候后面拖一小截亮的 */
 .hill__ball[data-flying]::before,
 .hill__ball[data-flying]::after {
