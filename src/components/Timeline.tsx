@@ -609,7 +609,7 @@ export function Timeline({
                 条
               </span>}
               {(filters.platforms.length > 0 || filters.types.length > 0 || filters.games.length > 0 || filters.onlyAlive) && (
-                <button onClick={() => set(EMPTY_FILTERS)} className="py-2 text-live underline underline-offset-4 sm:py-0">清除筛选</button>
+                <button onClick={() => set({ ...EMPTY_FILTERS, q: filters.q })} className="py-2 text-live underline underline-offset-4 sm:py-0">清除筛选</button>
               )}
             </div>
           </div>

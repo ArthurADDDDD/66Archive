@@ -143,6 +143,13 @@ assert.equal(matchesSearch(yearOnly, parseSearchQuery('2016年')!), true, '只�
 assert.equal(matchesSearch(yearOnly, parseSearchQuery('2016年4月')!), false, '只知道年份的照片不应被具体月份搜到')
 assert.equal(matchesSearch(yearOnly, parseSearchQuery('2016')!), true, '旧规则下年份文字就在被搜文本里，「2016」照样能搜到')
 
+// 游戏厅的搜索框也走同一套规则：没有日期，空格、标点、全半角都不影响。
+const zelda = buildTextSearchIndex(['塞尔达传说：王国之泪', 'Tears of the Kingdom'], null)
+for (const q of ['塞尔达 王国之泪', '王国之泪', 'tearsofthekingdom', 'ＴＥＡＲＳ']) {
+  assert.equal(matchesSearch(zelda, parseSearchQuery(q)!), true, `游戏应当被「${q}」搜到`)
+}
+assert.equal(matchesSearch(zelda, parseSearchQuery('塞尔达 旷野之息')!), false, '有一个词对不上就不该命中')
+
 // 别名裁剪：被显示名或更长别名覆盖的不带。
 assert.deepEqual(searchAliasesFor('黑神话：悟空', ['Black Myth: Wukong', '黑神话悟空']), ['Black Myth: Wukong'])
 assert.deepEqual(searchAliasesFor('燕云十六声', ['Where Winds Meet', '燕云', '燕云十六声手机端']), ['Where Winds Meet', '燕云十六声手机端'])

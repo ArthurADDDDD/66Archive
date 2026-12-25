@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { GENRES, genreLabel } from '@/lib/genres'
 import { LIBRARY_COLUMNS, libraryTimeView, type LibraryColumns, type LibraryGame } from '@/lib/games'
 import { footageApproxLabel } from '@/lib/game-time-view'
+import { buildTextSearchIndex, matchesSearch, parseSearchQuery } from '@/lib/archive-search'
 import { UNCLASSIFIED_GENRE, filterGamesByGenres } from '@/lib/game-list-filter'
 import { actColorForDate } from '@/lib/narrative'
 import { ResponsiveCover } from './ResponsiveCover'
@@ -95,14 +96,21 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
     }
   }, [games])
 
+  // 和录播室「搜索全部记录」同一套规则：空格、标点、全半角都不影响，「GTA6」「塞尔达 王国之泪」都搜得到。
+  const searchIndex = useMemo(
+    () => new Map(games.map((g) => [g, buildTextSearchIndex([g.name, ...g.aliases], null)])),
+    [games],
+  )
+
   const filtered = useMemo(() => {
-    const needle = q.trim().toLowerCase()
+    const query = parseSearchQuery(q)
     // 多选取并集：属于任一所选类型即显示，「视觉小说 + 橙光」= 两类合起来。
     let list = filterGamesByGenres(games, selectedGenres)
-    if (needle) {
-      list = list.filter(
-        (g) => g.name.toLowerCase().includes(needle) || g.aliases.some((a) => a.toLowerCase().includes(needle)),
-      )
+    if (query) {
+      list = list.filter((g) => {
+        const index = searchIndex.get(g)
+        return index ? matchesSearch(index, query) : false
+      })
     }
     const sorted = [...list]
     const byName = (a: LibraryGame, b: LibraryGame) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id)
@@ -114,7 +122,7 @@ export function GamesLibrary({ columns }: { columns: LibraryColumns }) {
     else if (sort === 'oldest') sorted.sort((a, b) => byFirstDate(a, b) || byLastDate(a, b) || byName(a, b))
     else sorted.sort((a, b) => byLastDate(a, b) || byFirstDate(a, b) || byName(a, b))
     return sorted
-  }, [games, q, sort, selectedGenres])
+  }, [games, q, searchIndex, sort, selectedGenres])
 
   useEffect(() => {
     const isZeroSearch = q.trim().length > 0 && filtered.length === 0

@@ -36,6 +36,8 @@ export function SubmissionForm({
   kind,
   allowPhotos = false,
   initialBody = '',
+  draft,
+  onDraft,
   nameLabel,
   namePlaceholder,
   bodyLabel,
@@ -58,6 +60,9 @@ export function SubmissionForm({
    * 组件按 `initialBody` 重挂载（调用方给 key），所以这里只做初始值即可。
    */
   initialBody?: string
+  /** 上次写到一半的内容。来意收起或换一个时表单会卸载，草稿由调用方留着，回来接着写。 */
+  draft?: { name?: string; body?: string }
+  onDraft?: (draft: { name: string; body: string }) => void
   nameLabel: string
   namePlaceholder: string
   bodyLabel: string
@@ -73,8 +78,8 @@ export function SubmissionForm({
   // configAttempt 只用来让下面的 useEffect 在点「重试」时重新跑一遍，值本身不重要。
   const [configFailed, setConfigFailed] = useState(false)
   const [configAttempt, setConfigAttempt] = useState(0)
-  const [name, setName] = useState('')
-  const [body, setBody] = useState(initialBody)
+  const [name, setName] = useState(draft?.name ?? '')
+  const [body, setBody] = useState(draft?.body ?? initialBody)
   const [token, setToken] = useState<string | null>(null)
   const [status, setStatus] = useState<Status>('idle')
   const [error, setError] = useState<string | null>(null)
@@ -185,6 +190,7 @@ export function SubmissionForm({
       setStatus('success')
       setName('')
       setBody(initialBody)
+      onDraft?.({ name: '', body: initialBody })
       setPhotos([])
     } catch (submitError) {
       // **不清空输入。** 提交失败时把用户刚写的一段话抹掉是最让人恼火的事，
@@ -248,7 +254,7 @@ export function SubmissionForm({
           type="text"
           value={name}
           maxLength={limits.nameMax}
-          onChange={(event) => setName(event.target.value)}
+          onChange={(event) => { setName(event.target.value); onDraft?.({ name: event.target.value, body }) }}
           placeholder={namePlaceholder}
           className="mt-2 min-h-11 w-full rounded-lg border border-line bg-base/60 px-3 text-control text-ink outline-none placeholder:text-faint focus:border-live"
         />
@@ -259,7 +265,7 @@ export function SubmissionForm({
         <textarea
           value={body}
           maxLength={limits.bodyMax}
-          onChange={(event) => setBody(event.target.value)}
+          onChange={(event) => { setBody(event.target.value); onDraft?.({ name, body: event.target.value }) }}
           rows={5}
           placeholder={bodyPlaceholder}
           className="mt-2 w-full resize-y rounded-lg border border-line bg-base/60 px-3 py-2 text-control leading-relaxed text-ink outline-none placeholder:text-faint focus:border-live"

@@ -15,6 +15,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } f
 export function SearchField({
   value,
   onChange,
+  onSubmit,
   placeholder,
   mobilePlaceholder,
   ariaLabel,
@@ -25,6 +26,8 @@ export function SearchField({
 }: {
   value: string
   onChange: (v: string) => void
+  /** 打完按回车（手机键盘上的「搜索」）才触发；边打边筛的页面不用传。 */
+  onSubmit?: (v: string) => void
   placeholder: string
   /** 移动端弹层的占位符；不传则用通用的「搜索」，不照搬桌面那句带计数的提示 */
   mobilePlaceholder?: string
@@ -157,6 +160,11 @@ export function SearchField({
             value={value}
             onChange={(e) => onChange(e.target.value)}
             onKeyDown={(event) => {
+              // 拼音选字时的回车是在确认候选词，不算提交。
+              if (event.key === 'Enter' && !event.nativeEvent.isComposing && event.keyCode !== 229) {
+                onSubmit?.(value)
+                return
+              }
               if (event.key !== 'Tab') return
               // 弹层挂在 body 末尾，Tab 仍应从搜索按钮所在位置继续。
               setOpen(false)
@@ -165,6 +173,7 @@ export function SearchField({
             }}
             placeholder={mobilePlaceholder ?? '搜索'}
             aria-label={ariaLabel}
+            enterKeyHint="search"
             className="w-full bg-transparent px-2.5 py-2.5 text-sm text-ink placeholder:text-faint focus:outline-none"
           />
         </div>,

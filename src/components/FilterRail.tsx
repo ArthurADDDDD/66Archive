@@ -210,7 +210,7 @@ export function FilterRail({ filters, set, platformCounts, gameCounts, gameAlias
           <span className="font-mono text-[0.9375rem] font-semibold text-ink">{matched.toLocaleString()}</span> / {total.toLocaleString()} 条
         </div>
         {dirty && (
-          <button onClick={() => set(EMPTY_FILTERS)} className="ui-press mt-2 rounded-sm text-live underline underline-offset-4">
+          <button onClick={() => set({ ...EMPTY_FILTERS, q: filters.q })} className="ui-press mt-2 rounded-sm text-live underline underline-offset-4">
             清除筛选
           </button>
         )}

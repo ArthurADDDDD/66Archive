@@ -42,7 +42,7 @@ type Along = { stops: readonly WalkStop[]; places: readonly number[]; reach: num
 export const WalkBackdrop = memo(function WalkBackdrop({ stops, places, ground, things, flag, out, dark, reach, t }: Along & { ground: Ground; things: readonly Thing[]; flag: boolean; out: Readonly<Record<number, true>>; dark: boolean; t: Words }) {
   return (
     <>
-      {stops.flatMap((item, i) => PIECES.filter((piece) => piece.stop === item.id && places[i] + piece.spot < reach).map((piece) => <PixelArt key={piece.spot} art={piece.art} data-far={dim(places[i] + piece.spot)} className="walk__thing" style={{ left: cells(places[i] + piece.spot), ...up(baseOf(ground, places[i] + piece.spot, piece.art.w) + (piece.lift ?? 0)) }} />))}
+      {stops.flatMap((item, i) => PIECES.filter((piece) => piece.stop === item.id && places[i] + piece.spot < reach).map((piece) => <PixelArt key={`${piece.stop}:${piece.spot}`} art={piece.art} data-far={dim(places[i] + piece.spot)} className="walk__thing" style={{ left: cells(places[i] + piece.spot), ...up(baseOf(ground, places[i] + piece.spot, piece.art.w) + (piece.lift ?? 0)) }} />))}
       {stops.flatMap((item, i) => (item.id === FLAG.stop && places[i] < reach ? [places[i] + FLAG.spot] : [])).map((x) => <PixelArt key={x} art={FLAG.art} data-far={dim(x)} className="walk__thing walk__flag" data-up={flag ? '' : undefined} style={{ left: cells(x), '--low': FLAG.low, '--high': FLAG.high } as CSSProperties} />)}
       {things.map((thing, i) => thing.x < reach && (
         <PixelArt

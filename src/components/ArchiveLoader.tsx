@@ -51,7 +51,7 @@ function ArchiveVersion({ nav, manifest }: { nav: ArchiveNav; manifest: ArchiveM
   }, [ready, store, years])
 
   const need = useMemo(() => ({
-    year: (year: number) => { store.ensureYear(year).catch(() => {}) },
+    year: (year: number) => { store.requestYear(year).catch(() => {}) },
     all: () => { store.ensureAll({ concurrency: 6 }).catch(() => {}) },
   }), [store])
 

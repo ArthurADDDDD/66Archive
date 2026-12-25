@@ -91,6 +91,8 @@ function IntentFromQuery({ onIntent }: { onIntent: (id: string) => void }) {
 
 export function CorrectionSubmission() {
   const [openId, setOpenId] = useState<string | null>(null)
+  // 写到一半误点了收起、或去看了眼别的来意，回来字还在。昵称三种来意共用。
+  const [drafts, setDrafts] = useState<{ name: string; bodies: Record<string, string> }>({ name: '', bodies: {} })
   const scrollOnOpen = useRef(false)
   const articleRef = useRef<HTMLElement>(null)
   const t = useSiteTexts()
@@ -162,6 +164,8 @@ export function CorrectionSubmission() {
             kind="correction"
             allowPhotos={active.photos === true}
             initialBody={t(active.template)}
+            draft={{ name: drafts.name, body: drafts.bodies[active.id] }}
+            onDraft={({ name, body }) => setDrafts((current) => ({ name, bodies: { ...current.bodies, [active.id]: body } }))}
             className="mt-5"
             nameLabel={t('contact-form-name-label')}
             namePlaceholder={t('contact-form-name-placeholder')}

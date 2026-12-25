@@ -45,7 +45,8 @@ export function footageRangeNumbers(v: GameTimeView): string | null {
   const low = hours(v.associatedMinutes)
   const high = hours(v.upperMinutes)
   if (v.associatedMinutes === 0 && v.upperMinutes === 0) return v.upperOpen ? null : '0'
-  if (high === low && !v.upperOpen) return `${low}`
+  // 上下限取整后相同就只写一个数：「25+」，不写成「25–25+」
+  if (high === low) return `${low}${v.upperOpen ? '+' : ''}`
   return `${low}–${high}${v.upperOpen ? '+' : ''}`
 }
 

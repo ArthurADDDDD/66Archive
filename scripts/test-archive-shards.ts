@@ -206,6 +206,33 @@ test('after the first screen, a total failure keeps what is shown and flags it',
   assert.ok(!store.getSnapshot().backgroundFailed)
 })
 
+test('a page that re-requests its year on every failure backs off instead of hammering, then recovers', async () => {
+  let broken = true
+  const s = server({
+    [refOf(oldest).url]: () => (broken ? new Response('x', { status: 503 }) : json(archiveShard(oldest))),
+    [manifest.wholeUrl]: () => new Response('x', { status: 503 }),
+  })
+  const waits: number[] = []
+  const store = createArchiveShardStore({
+    manifest,
+    fetcher: s.fetcher,
+    retryDelayMs: (failures) => { waits.push(failures); return 20 },
+  })
+  await store.start({ year: latest, all: false })
+  // 页面的做法：每来一份新快照就重画一次，还没到手就再要一次。
+  const ask = () => { if (!store.getSnapshot().loadedYears.has(oldest)) store.requestYear(oldest).catch(() => {}) }
+  store.subscribe(() => setTimeout(ask, 0))
+  const before = s.calls.length
+  ask()
+  await new Promise((resolve) => setTimeout(resolve, 110))
+  const attempts = s.calls.length - before
+  assert.ok(attempts >= 4 && attempts <= 14, `expected a handful of paced attempts, got ${attempts}`)
+  assert.deepEqual(waits.slice(0, 2), [1, 2], 'the wait grows with consecutive failures')
+  broken = false
+  await new Promise((resolve) => setTimeout(resolve, 80))
+  assert.ok(store.getSnapshot().loadedYears.has(oldest), 'recovers by itself once the server is back')
+})
+
 test('matching boot prefetch is consumed without a second request; mismatched boot is ignored', async () => {
   const ref = refOf(latest)
   const s = server()

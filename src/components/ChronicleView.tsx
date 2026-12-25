@@ -121,12 +121,14 @@ export function ChronicleView({
           <SiteNav active="chronicle" />
           <SearchField
             value={storySearch}
-            onChange={(value) => {
-              setStorySearch(value)
-              if (!value.trim()) return
-              router.push(`/archive/?q=${encodeURIComponent(value)}`)
+            onChange={setStorySearch}
+            // 打完按回车再去录播室：边打边跳的话，拼音刚敲下第一个字母就被带走了。
+            onSubmit={(value) => {
+              const query = value.trim()
+              if (query) router.push(`/archive/?q=${encodeURIComponent(query)}`)
             }}
             placeholder="搜标题、游戏、日期…"
+            mobilePlaceholder="搜标题、游戏、日期，按回车"
             ariaLabel="搜索全部记录"
             iconClassName="ml-auto sm:hidden"
             inputClassName="hidden"

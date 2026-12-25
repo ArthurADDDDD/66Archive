@@ -42,7 +42,15 @@ export function createArchiveShardStore({
   fetcher = fetch,
   holder,
   timeoutMs = ARCHIVE_TIMEOUT_MS,
-}: { manifest: ArchiveManifest; fetcher?: typeof fetch; holder?: ArchiveBootHolder; timeoutMs?: number }) {
+  retryDelayMs = (failures) => Math.min(2_000 * 2 ** (failures - 1), 30_000),
+}: {
+  manifest: ArchiveManifest
+  fetcher?: typeof fetch
+  holder?: ArchiveBootHolder
+  timeoutMs?: number
+  /** 同一年连续失败 n 次之后，自动重取前要等多久。 */
+  retryDelayMs?: (failures: number) => number
+}) {
   const refs = new Map<number, ArchiveShardRef>(manifest.shards.map((ref) => [ref.year, ref]))
   const loaded = new Map<number, Loaded>()
   let order: number[] = []
@@ -51,6 +59,8 @@ export function createArchiveShardStore({
   let status: ArchiveStoreSnapshot['status'] = 'loading'
   let backgroundFailed = false
   const pending = new Map<number, Promise<void>>()
+  const requested = new Map<number, Promise<void>>()
+  const failures = new Map<number, number>()
   let wholePromise: Promise<void> | null = null
   let started: Promise<void> | null = null
   const listeners = new Set<() => void>()
@@ -191,6 +201,34 @@ export function createArchiveShardStore({
     return promise
   }
 
+  /**
+   * 页面正在看这一年时用的入口：第一次立刻取，失败过的按次数退避后再取。
+   * 每次失败都会发一份新快照，页面随之重画并再要一次；没有这层间隔，断网或接口报错时
+   * 就成了「失败 → 重画 → 立刻再取」的死循环，几秒钟能发出几千个请求。
+   */
+  function requestYear(year: number): Promise<void> {
+    const waiting = requested.get(year)
+    if (waiting) return waiting
+    const count = failures.get(year) ?? 0
+    const promise = (async () => {
+      if (count > 0) await new Promise<void>((resolve) => setTimeout(resolve, retryDelayMs(count)))
+      try {
+        await ensureYear(year)
+        failures.delete(year)
+        // 还有别的年份没到齐时，「有一部分没载入成功」的提示要留着。
+        if (backgroundFailed && build().complete) {
+          backgroundFailed = false
+          emit()
+        }
+      } catch (error) {
+        failures.set(year, count + 1)
+        throw error
+      }
+    })().finally(() => requested.delete(year))
+    requested.set(year, promise)
+    return promise
+  }
+
   async function ensureAll(options: { concurrency?: number; nearYear?: number } = {}): Promise<void> {
     const { concurrency = 2, nearYear } = options
     const queue = manifest.shards.map((ref) => ref.year).filter((year) => !loaded.has(year))
@@ -243,6 +281,7 @@ export function createArchiveShardStore({
       return () => listeners.delete(listener)
     },
     ensureYear,
+    requestYear,
     ensureAll,
     /** 首屏：`all` 为真（深链带搜索词）直接取整份，否则只取这一年。成功即 `ready`。 */
     start,

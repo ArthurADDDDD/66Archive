@@ -122,7 +122,7 @@ function StorySectionBlock({
   return (
     <section
       id={`story-year-${section.year}`}
-      className={`story-floor relative grid grid-cols-1 gap-x-[clamp(2rem,5vw,6rem)] gap-y-5 lg:grid-cols-[minmax(10rem,0.24fr)_minmax(0,1fr)] ${p.pad}`}
+      className={`story-floor relative scroll-mt-20 grid grid-cols-1 gap-x-[clamp(2rem,5vw,6rem)] gap-y-5 lg:grid-cols-[minmax(10rem,0.24fr)_minmax(0,1fr)] ${p.pad}`}
       style={{ '--level': accent } as CSSProperties}
       aria-label={`${section.label} 年`}
     >

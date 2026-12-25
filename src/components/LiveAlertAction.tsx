@@ -24,7 +24,7 @@ export function LiveAlertAction({action}:{action:'confirm'|'unsubscribe'}) {
     try{
       const response=await fetch(`${ORIGIN}/api/live-alerts/${action}`,{method:'POST',credentials:'omit',signal:request.signal,
         headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token.current})})
-      if(response.status===400){setError('链接无效或已过期。请回到首页重新申请订阅。');return}
+      if(response.status===400){setError(action==='confirm'?'链接无效或已过期。请回到首页重新申请订阅。':'链接无效或已过期，可能已经退订过了。如果还在收到提醒，请从最近一封邮件里重新打开退订链接。');return}
       if(!response.ok)throw new Error('unavailable')
       const data:unknown=await response.json(),expected=action==='confirm'?'confirmed':'unsubscribed'
       if(!data||typeof data!=='object'||!('status'in data)||data.status!==expected)throw new Error('invalid')
