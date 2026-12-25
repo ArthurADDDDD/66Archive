@@ -64,6 +64,10 @@ export const WalkBackdrop = memo(function WalkBackdrop({ stops, places, ground, 
 })
 
 /** 路边碰得动的一样东西。`low`：放在地上的艾瑞克；`hint`：旁边挂一块「按 E」 */
+/** 演过、说过一遍的，远远地先冒三个点 */
+export const DOTS = '…'
+export const WalkDots = () => <span className="walk__dots"><i /><i /><i /></span>
+
 export const WalkRoadProp = memo(function WalkRoadProp({ prop, look, low, hint, t }: { prop: PlacedProp; look: number; low: boolean; hint: string | null; t: Words }) {
   const roams = ROAMS.has(prop.id)
   return (
@@ -72,7 +76,7 @@ export const WalkRoadProp = memo(function WalkRoadProp({ prop, look, low, hint, 
       {(prop.signs ?? []).map((sign, n) => sign.plate && sign.y < 0 && (sign.look === undefined || sign.look === look) && <i key={`${n}-post`} aria-hidden className="walk__post" style={{ left: cells(sign.x), top: cells(sign.y) }} />)}
       {(prop.signs ?? []).map((sign, n) => (sign.look === undefined || sign.look === look) && look >= (sign.from ?? 0) && <span key={n} aria-hidden className={`walk__sign ${sign.plate ? 'walk__sign--plate' : ''} ${sign.left ? 'walk__sign--left' : ''} ${sign.tag ? 'walk__sign--tag' : ''} ${sign.small ? 'walk__sign--small' : ''} ${sign.cover ? 'walk__sign--cover' : ''}`} style={{ left: cells(sign.x), top: cells(sign.y), color: sign.color }}>{t(sign.text)}</span>)}
       {prop.name && <span aria-hidden className="walk__name">{t(prop.name)}</span>}
-      {hint && <span className="walk__tap"><b>{t(hint)}</b><kbd>E</kbd></span>}
+      {hint && (hint === DOTS ? <WalkDots /> : hint === 'home-walk-again-show' ? <span data-again className="walk__tap walk__again"><b>{t(hint)}</b><kbd>V</kbd></span> : <span className={`walk__tap ${hint === 'home-walk-again-ride' ? 'walk__again' : ''}`}><b>{t(hint)}</b><kbd>E</kbd></span>)}
       {prop.names?.map((one) => <span key={one.text} aria-hidden className="walk__name" style={{ left: cells(one.x) }}>{t(one.text)}</span>)}
     </span>
   )

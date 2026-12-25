@@ -756,6 +756,74 @@ body {
   background: rgb(22 31 66);
 }
 
+/* 演过、说过一遍的，按 V 再来：不闪不催，看得见就行 */
+.walk__again {
+  color: rgb(var(--c-ink));
+  background: rgb(48 60 116);
+  animation: none;
+}
+
+.walk__again kbd {
+  color: rgb(22 31 66);
+  background: rgb(var(--facade-video));
+}
+
+/* 还没走到跟前：三个点，一格一格亮过去 */
+.walk__dots {
+  position: absolute;
+  bottom: calc(100% + var(--u) * 4);
+  left: 50%;
+  display: flex;
+  gap: var(--u);
+  padding: calc(var(--u) * 1.5) calc(var(--u) * 2);
+  background: rgb(48 60 116);
+  transform: translateX(-50%);
+}
+
+.walk__dots::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: calc(var(--u) * 2);
+  height: var(--u);
+  margin-left: calc(var(--u) * -1);
+  background: inherit;
+}
+
+.walk__dots i {
+  width: var(--u);
+  height: var(--u);
+  background: rgb(var(--c-ink));
+  animation: walk-dots 1.8s steps(1) infinite;
+}
+
+.walk__dots i:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.walk__dots i:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+@keyframes walk-dots {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* 手机上没有 V、E，点它自己：够大，看着就是个能按的东西 */
+@media (pointer: coarse) {
+  .walk__again {
+    padding: 0.75rem 0.875rem;
+    box-shadow: 0 3px 0 rgb(22 31 66);
+  }
+}
+
 /* 大夫说完了：告诉她跳三下，跳一下亮一格 */
 .walk__shake {
   flex-direction: column;
@@ -910,15 +978,15 @@ body {
 }
 
 /* 头顶的字让到头盔、艾瑞克上面 */
-[data-top='helmet'] > :is(.walk__say, .walk__tap, .walk__rank) {
+[data-top='helmet'] > :is(.walk__say, .walk__tap, .walk__dots, .walk__rank) {
   margin-bottom: calc(var(--u) * 6);
 }
 
-[data-top='pal'] > :is(.walk__say, .walk__tap, .walk__rank) {
+[data-top='pal'] > :is(.walk__say, .walk__tap, .walk__dots, .walk__rank) {
   margin-bottom: calc(var(--u) * 7);
 }
 
-[data-top='both'] > :is(.walk__say, .walk__tap, .walk__rank) {
+[data-top='both'] > :is(.walk__say, .walk__tap, .walk__dots, .walk__rank) {
   margin-bottom: calc(var(--u) * 11);
 }
 
@@ -4024,6 +4092,7 @@ body {
 
   .walk__say span,
   .walk__tap,
+  .walk__dots i,
   .walk-help__go,
   .walk__bag [data-got='true'],
   .walk__person--you .walk__body::before,

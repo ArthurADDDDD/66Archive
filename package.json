@@ -29,7 +29,7 @@
     "test:today-history": "tsx scripts/test-today-history.ts",
     "test:analytics": "tsx scripts/test-site-analytics.ts",
     "test:site-texts": "tsx scripts/test-site-texts.ts",
-    "test:home-walk": "tsx scripts/test-first-screen.ts && tsx scripts/test-walk-leap.ts && tsx scripts/test-walk-turns.ts && tsx scripts/test-walk-road.ts && tsx scripts/test-walk-angling.ts && tsx scripts/test-zakum-fight.ts && tsx scripts/test-walk-pace.ts && tsx scripts/test-walk-progress.ts && tsx scripts/test-hill-name.ts && tsx scripts/test-walk-swing.ts && tsx scripts/test-maple-crowd.ts",
+    "test:home-walk": "tsx scripts/test-first-screen.ts && tsx scripts/test-walk-encore.ts && tsx scripts/test-walk-leap.ts && tsx scripts/test-walk-turns.ts && tsx scripts/test-walk-road.ts && tsx scripts/test-walk-angling.ts && tsx scripts/test-zakum-fight.ts && tsx scripts/test-walk-pace.ts && tsx scripts/test-walk-progress.ts && tsx scripts/test-hill-name.ts && tsx scripts/test-walk-swing.ts && tsx scripts/test-maple-crowd.ts",
     "test:site-config": "tsx scripts/test-site-config.ts",
     "test:entry-day-link": "tsx scripts/test-entry-day-link.ts",
     "test:lazy-calibration": "tsx scripts/test-lazy-calibration-chunk.ts",
