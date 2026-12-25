@@ -2,7 +2,7 @@ import { BANNER } from './walk-builder'
 import { DIVING, DIVING_LEDGES, DIVING_POOL, KIT, PLOT, TOWN, TOWN_BOARD, TOWN_FLAG, TOWN_LEDGES } from './dazhou-town'
 import type { WalkArt } from './walk-art'
 import { PIER } from './walk-boat'
-import { BLOOMS, FLAMINGO, HOUSE, LETTERBOX, SWING } from './walk-isle'
+import { BLOOMS, FLAMINGO, HOUSE, LETTERBOX, SWING, SWING_AT } from './walk-isle'
 import { CAIRN, GIRDER, GIRDER_AT } from './walk-pot'
 import { CLOTHS } from './walk-dunes'
 import { topsOf } from './walk-tops'
@@ -45,7 +45,7 @@ export const PIECES: readonly { stop: string; spot: number; art: WalkArt; lift?:
   { stop: 'animal-crossing', spot: 58, art: LETTERBOX },
   { stop: 'animal-crossing', spot: 112, art: BLOOMS },
   { stop: 'animal-crossing', spot: 86, art: FLAMINGO },
-  { stop: 'animal-crossing', spot: 184, art: SWING },
+  { ...SWING_AT, art: SWING },
 ]
 /** 城墙、城门、大殿、木塔、跳水台都能上去 */
 export const TOWN_STEPS = [...TOWN_LEDGES.map((one) => ({ ...one, from: one.from + HERO, to: one.to + HERO })), ...[...DIVING_LEDGES, ...topsOf(DIVING).filter(({ top }) => top > 30).map((one) => ({ ...one, id: 'dive-crate' }))].map((one) => ({ ...one, from: one.from + DIVE_AT, to: one.to + DIVE_AT }))]

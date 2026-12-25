@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { isAutomatedBrowser } from '@/lib/site-analytics'
 
 type PresenceCounts = {
   global: number
@@ -29,6 +30,8 @@ export function PresenceIndicator({ pageKey, mode, className = '' }: PresenceInd
   const [counts, setCounts] = useState<PresenceCounts | null>(null)
 
   useEffect(() => {
+    // 跑检查用的自动浏览器不算「正在这里」的人
+    if (isAutomatedBrowser()) return
     let cancelled = false
 
     async function heartbeat() {

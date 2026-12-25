@@ -34,10 +34,13 @@ export const LETTERBOX: WalkArt = {
 /** 火烈鸟：单脚立着 */
 export const FLAMINGO: WalkArt = { w: 12, h: 20, rects: [[7, 1, 4, 3, '#ff5f9a'], [10, 2, 2, 2, '#241d33'], [9, 2, 1, 1, '#ffffff'], [6, 3, 2, 6, '#ff5f9a'], [1, 8, 8, 5, '#ff5f9a'], [0, 9, 2, 2, '#ff8fb8'], [3, 9, 4, 2, '#ff8fb8'], [5, 13, 1, 7, '#c23a6a'], [4, 19, 3, 1, '#c23a6a'], [6, 15, 2, 1, '#c23a6a']] }
 
-/** 秋千椅，两拍来回荡 */
+/** 秋千椅：架子是死的，椅子没人坐的时候两拍来回荡；坐上去怎么荡见 walk-swing */
 const FRAME: readonly Rect[] = [[0, 2, 2, 26, '#c9a06a'], [28, 2, 2, 26, '#c9a06a'], [0, 0, 30, 3, '#dcb784'], [0, 0, 30, 1, '#ecd0a4']]
 const seat = (dx: number): Rect[] => [[6 + dx, 3, 1, 14, '#a9854f'], [23 + dx, 3, 1, 14, '#a9854f'], [5 + dx, 10, 20, 2, '#e6c596'], [5 + dx, 17, 20, 3, '#e6c596'], [5 + dx, 19, 20, 1, '#a9854f']]
-export const SWING: WalkArt = { w: 30, h: 28, rects: FRAME, flicker: [seat(0), seat(2)] }
+export const SWING_SEAT: readonly Rect[] = seat(0)
+export const SWING: WalkArt = { w: 30, h: 28, rects: FRAME }
+export const SWING_IDLE: WalkArt = { w: 30, h: 28, rects: [], flicker: [seat(0), seat(2)] }
+export const SWING_AT = { stop: 'animal-crossing', spot: 184 } as const
 
 /** 梨树：晃一下掉三只梨 */
 const pear = (x: number, y: number): Rect[] => [[x + 1, y, 1, 1, '#7a5230'], [x, y + 1, 3, 1, '#b8d83e'], [x, y + 2, 3, 3, '#b8d83e'], [x + 2, y + 2, 1, 3, '#8fae2a']]

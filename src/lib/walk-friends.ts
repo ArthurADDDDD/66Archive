@@ -232,9 +232,9 @@ const CALL = ({ phone, ring = 0, talk }: { phone: boolean; ring?: -1 | 0 | 1; ta
     flicker: [SCREEN(0), SCREEN(1)],
   }
 }
-/** 她学奶奶、学妈妈打电话那两句，都是她自己的声音，BV1LiBQBPEmY 0:41、1:15 */
-export const CALL_VOICES = [{ src: '/audio/voice-granny.mp3', ms: 2540 }, { src: '/audio/voice-granny-mom.mp3', ms: 2560 }] as const
-export const GRANNY_CALL: readonly WalkArt[] = [CALL({ phone: false }), CALL({ phone: true, ring: -1 }), CALL({ phone: true, ring: 1 }), CALL({ phone: true, ring: -1 }), CALL({ phone: true, ring: 1 }), CALL({ phone: true, talk: 'granny' }), CALL({ phone: true, talk: 'mom' }), CALL({ phone: false })]
+/** 她学奶奶、学妈妈打电话那几句，都是她自己的声音，BV1LiBQBPEmY 0:41、1:15；妈妈的话连着说到 1:21.7 才停，分成两截写 */
+export const CALL_VOICES = [{ src: '/audio/voice-granny.mp3', ms: 2540 }, { src: '/audio/voice-granny-mom-1.mp3', ms: 3200 }, { src: '/audio/voice-granny-mom-2.mp3', ms: 3120 }] as const
+export const GRANNY_CALL: readonly WalkArt[] = [CALL({ phone: false }), CALL({ phone: true, ring: -1 }), CALL({ phone: true, ring: 1 }), CALL({ phone: true, ring: -1 }), CALL({ phone: true, ring: 1 }), CALL({ phone: true, talk: 'granny' }), CALL({ phone: true, talk: 'mom' }), CALL({ phone: true, talk: 'mom' }), CALL({ phone: false })]
 
 /** 朵朵和小涡扔来扔去的毛线球 */
 export const YARN: WalkArt = { w: 6, h: 6, rects: [[1, 0, 4, 6, '#ff8fb0'], [0, 1, 6, 4, '#ff8fb0'], [1, 1, 2, 1, '#ffd0de'], [3, 2, 2, 1, '#d9607f'], [1, 3, 3, 1, '#d9607f'], [3, 4, 2, 1, '#ffd0de']] }

@@ -75,7 +75,7 @@ const lastReported = new Map<string, number>()
  * 请求（那属于服务端的限流与聚合口径要解决的问题），但能把「跑个脚本抓一遍全站」
  * 这类最常见的噪音挡在统计之外。
  */
-function isAutomatedBrowser(): boolean {
+export function isAutomatedBrowser(): boolean {
   return typeof navigator !== 'undefined' && navigator.webdriver === true
 }
 

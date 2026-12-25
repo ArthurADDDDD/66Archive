@@ -8,6 +8,7 @@ import type { WalkStop } from '@/lib/home-walk'
 import type { TripStop } from '@/lib/tunnel'
 import { drawSprite, SKINS, spriteSize, type SkinName, type SpriteFrame, type SpriteName } from '@/lib/pixel-art'
 import { WALK_ART } from '@/lib/walk-art'
+import { SWING, SWING_AT } from '@/lib/walk-isle'
 import { createTurns } from '@/lib/walk-turns'
 import { ESCORTS, FAMILY, findColor, hasVoice, isFind, LINES, MEETS, NAMES, QUIZ, SKIN_BOX, STONE_DOCTOR, STONE_JUMPS, STONE_STOP, STONE_WALL, VOICE_FILES, ZAKUM_TUNE, type WalkFind, type WalkLine } from '@/lib/walk-play'
 import { BACK_DOOR, BYE_DOOR, DOOR_DONE, DOORS, DOORWAY, FANS } from '@/lib/walk-doors'
@@ -31,6 +32,7 @@ import { DROPS, FIELD, type Wearer } from '@/lib/zakum-field'
 import { animateOver } from '@/lib/old-browser'
 import { useSiteTexts } from './LiveContentProvider'
 import { WalkKey, WalkPad } from './WalkPad'
+import { swingOf, WalkSwingSeat, WalkSwingSet } from './WalkSwing'
 import { PixelArt } from './PixelArt'
 import { WalkFindIcon } from './WalkFindIcon'
 import { WalkPal } from './WalkPal'
@@ -93,6 +95,8 @@ const DROP = 60
 
 /** 斗鱼开播那一站：走到这儿，标题「女流」后面蹦出「66」 */
 const OPENING = 'door-156277'
+/** 跳进车里要多久；他那个位子离他还有几格的时候起跳 */
+const [VAULT_MS, PICKUP] = [320, 14]
 /** 停在书桌跟前时 `asking` 的值 */
 const DESK = 'desk'
 
@@ -100,8 +104,13 @@ const DESK = 'desk'
 const PACE = 42
 /** 离《结石记》那一站几格以内，跳一下能抖着壮壮：从他等着的地方，到大夫、救护车后面 */
 const inPain = (cells: number) => cells > -16 && cells < STONE_WALL + 30
-/** 壮壮疼着，跟不上快的：她走慢一点，也不翻二段跳 */
+/** 壮壮疼着，跟不上快的：她走慢一点，也不翻二段跳；头顶那块提醒亮多久 */
 const GENTLE = 0.85
+const REMIND_MS = 4200
+/** 开车的那句提醒亮多久；说过了记在「听过的」里，用这个名字 */
+const [DRIVE_TIP_MS, DRIVE_TIP] = [6000, 'seen:drive-tip'] as const
+/** 离秋千几格以内能坐上去；荡几下就算会了 */
+const [SWING_NEAR, SWING_LEARNT] = [23, 4]
 /** 顶着过不去的地方不放，隔这么久算又顶了一下 */
 const SHOVE_MS = 620
 const BARE: readonly Wearer[] = []
@@ -233,6 +242,8 @@ type Walk = {
   use: () => void
   /** 点了她的车：走过去上车；已经在车上就下来 */
   ride: () => void
+  /** 点了秋千：走过去坐上；已经坐着就下来 */
+  swing: () => void
   fall: () => void
   /** 三个人的手在扎昆场子里的哪儿 */
   hands: () => readonly Hand[]
@@ -266,7 +277,7 @@ type Walk = {
   /** 走到最后一幕了：从此都算解锁 */
   finish: () => void
 }
-const IDLE: Walk = { to: () => {}, toX: () => {}, step: () => {}, drive: () => {}, stop: () => {}, jump: () => {}, act: () => {}, sink: () => false, tune: () => {}, run: () => {}, carry: () => false, fetch: () => {}, use: () => {}, ride: () => {}, fall: () => {}, hands: () => [], spoils: () => {}, recoil: () => {}, survey: () => {}, settle: () => {}, hold: () => {}, grounded: () => true, refresh: () => {}, reach: () => {}, hopOne: () => {}, jolt: () => {}, where: () => 0, dive: () => {}, finish: () => {}, leave: () => {} }
+const IDLE: Walk = { to: () => {}, toX: () => {}, step: () => {}, drive: () => {}, stop: () => {}, jump: () => {}, act: () => {}, sink: () => false, tune: () => {}, run: () => {}, carry: () => false, fetch: () => {}, use: () => {}, ride: () => {}, swing: () => {}, fall: () => {}, hands: () => [], spoils: () => {}, recoil: () => {}, survey: () => {}, settle: () => {}, hold: () => {}, grounded: () => true, refresh: () => {}, reach: () => {}, hopOne: () => {}, jolt: () => {}, where: () => 0, dive: () => {}, finish: () => {}, leave: () => {} }
 
 export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   stops: readonly WalkStop[]
@@ -344,6 +355,14 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const [shaken, setShaken] = useState(0)
   /** 在《结石记》那一段路上：从哪头走过来都算 */
   const [ailing, setAiling] = useState(false)
+  /** 提醒她慢点儿：壮壮刚跟上来说一次，之后每次想跑、想二段跳再说一次；0 是没在提醒 */
+  const [careful, setCareful] = useState(0)
+  useEffect(() => {
+    // 有人在说话就先等着，说完了再亮
+    if (careful === 0 || saying) return
+    const timer = window.setTimeout(() => setCareful(0), REMIND_MS)
+    return () => window.clearTimeout(timer)
+  }, [careful, saying])
   const [trophy, setTrophy] = useState<'none' | 'given' | 'kept'>('none')
   const [found, setFound] = useState<readonly WalkFind[]>([])
   /** 已经跳出过东西，知道跳了会有惊喜；再走一遍也不用重新教 */
@@ -358,6 +377,17 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const [besideCar, setBesideCar] = useState(false)
   const [driving, setDriving] = useState(false)
   const [drove, setDrove] = useState(false)
+  /** 头一回上车：告诉她坐在车里会错过东西，只说一次 */
+  const [passing, setPassing] = useState(false)
+  useEffect(() => {
+    if (!passing || saying) return
+    const timer = window.setTimeout(() => setPassing(false), DRIVE_TIP_MS)
+    return () => window.clearTimeout(timer)
+  }, [passing, saying])
+  /** 坐在秋千上：刚坐下、荡得够高能飞了；`swung` 是学会了几样（荡、飞） */
+  const [swinging, setSwinging] = useState<'low' | 'high' | null>(null)
+  const [besideSwing, setBesideSwing] = useState(false)
+  const [swung, setSwung] = useState(0)
   /** 动过手了，头顶那块「攻击」就不用再挂着 */
   const [struck, setStruck] = useState(false)
   /** 打完以后谁戴上了头盔；没打完是空的 */
@@ -412,6 +442,11 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const exitAt = end + EXIT
   const farWidth = Math.round(exitAt * 0.4) + 620
   const boxAt = useMemo(() => skinBoxAt(stops, places), [places, stops])
+  /** 动森那架秋千的正中在第几格 */
+  const swingAt = useMemo(() => {
+    const i = stops.findIndex((stop) => stop.id === SWING_AT.stop)
+    return i < 0 ? null : places[i] + SWING_AT.spot + SWING.w / 2
+  }, [places, stops])
   const things = useMemo(() => scenery(stops, places), [stops, places])
   const ground = useMemo(() => groundAlong(stops, places), [stops, places])
   /** `base`：他脚下那块地多高 */
@@ -875,8 +910,12 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       shoved = performance.now()
       barredRef.current(wall.key)
     }
+    /** 她还想快：提醒一下，壮壮跟着哆嗦一下 */
+    const remind = () => { setCareful((n) => n + 1); playWalkSound('hit'); walkRef.current.jolt('zhuangGrey') }
     const caring = () => sickAt !== undefined && keepRef.current.stone !== 'out' && inPain(x - sickAt) && guides.some((one) => one.phase !== 'before')
     const greeted = new Set<string>()
+    /** 开车经过、人还没上来，先欠着的话 */
+    const owed = new Set<string>()
     const greeting: number[] = []
     let cars = [...world.querySelectorAll<HTMLElement>('[data-drives]')]
     const named = (node: HTMLElement | null | undefined) => {
@@ -948,7 +987,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const pose = () => {
       if (root.dataset.facing !== facing) root.dataset.facing = facing
       const step = (offset: number, way = 0): SpriteFrame => (walking ? `${facing}${STRIDE[(beat + offset) % 4]}` : way ? `${way > 0 ? 'right' : 'left'}${STRIDE[(beat + offset) % 4]}` : 'stand')
-      paint('nvliu', worn ?? 'nvliu', aboard ? 'right0' : seated ? `${facing}0` : leap.airborne ? 'jump' : step(0))
+      paint('nvliu', worn ?? 'nvliu', aboard ? 'right0' : seated ? `${facing}0` : rock.on() ? (rock.high() ? 'jump' : 'stand') : leap.airborne ? 'jump' : step(0))
       for (const cabin of cabs) { cabin.toggleAttribute('data-moving', aboard && walking > 0); cabin.toggleAttribute('data-bump', aboard && walking > 0 && beat % 2 === 0) }
       rolling?.toggleAttribute('data-bump', seated && walking > 0 && beat % 4 === 0)
       rolling?.toggleAttribute('data-fast', seated && walking > 0 && gear > 2.6)
@@ -1128,7 +1167,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       for (const who of ready && !crew.includes('duoduo') ? ['nvliu', 'duoduo'] : ['nvliu']) {
         const body = cast.get(who)?.querySelector<HTMLElement>('.walk__body')
         const high = aboard && who === 'nvliu' ? TAXI.sit : leap.y
-        if (body && !(seated && who === 'nvliu')) body.style.transform = high ? `translateY(${snap(-high * unit)}px)` : ''
+        if (body && !((seated || rock.on()) && who === 'nvliu')) body.style.transform = slide && who === 'nvliu' ? `translate(${snap(slide * unit)}px, ${snap(-high * unit)}px)` : high ? `translateY(${snap(-high * unit)}px)` : ''
       }
       rides.raise(leap.y)
       garageCar()
@@ -1155,6 +1194,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     /** 已经坐在车上的人，挨着她的在前；`called` 是正要上来的 */
     let crew: SpriteName[] = []
     const called = new Map<SpriteName, number>()
+    /** 谁什么时候跳上来的：坐稳了才开口 */
+    const boardedAt = new Map<SpriteName, number>()
+    const settled = (who: SpriteName) => crew.includes(who) && performance.now() - (boardedAt.get(who) ?? 0) >= (still ? 0 : VAULT_MS)
     let seated = false
     /** 正走过去要上车 */
     let boarding = false
@@ -1222,7 +1264,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         { transform: `translate(${dx * unit}px, ${dy * unit}px)`, easing: 'cubic-bezier(0.2, 0.7, 0.5, 1)' },
         { transform: `translate(${dx * 0.45 * unit}px, ${(Math.min(dy, 0) - up) * unit}px)`, offset: 0.55, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
         { transform: 'translate(0, 0)' },
-      ], { duration: 320 })
+      ], { duration: VAULT_MS })
     }
     /** 坐进有车顶的车：从车门那儿挪到座位上，不往上蹦，头不能从车顶穿出去；往下也只沉一格，不然车一颠脚就从车底露出来 */
     const settleIn = (node: HTMLElement | undefined, dx: number, dy: number) => {
@@ -1240,6 +1282,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       node.style.transition = 'none'
       node.dataset.riding = ''
       crew = [...crew, who]
+      boardedAt.set(who, performance.now())
+      // 车停着的时候没有下一帧：他坐稳了再看一眼有没有话要说
+      window.setTimeout(place, VAULT_MS + 20)
       cradle()
       if (crew.length > seats) {
         const was = carWidth(seats)
@@ -1265,6 +1310,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       footing = null
       root.removeAttribute('data-driving')
       setDriving(false)
+      setPassing(false)
       glide()
     }
     const alight = () => {
@@ -1302,11 +1348,51 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       raise()
       pose()
       vault(cast.get('nvliu'), 0, body.high + sitOf(HEAD) - from)
+      if (!heard.has(DRIVE_TIP) && keepRef.current.found.length < finds.length) { heard.add(DRIVE_TIP); setPassing(true) }
       mates.filter((mate) => mate.joined).forEach((mate) => call(mate.who))
       glide()
       place()
       touchRef.current(RIDE.id)
       playWalkSound('honk')
+    }
+    /** 秋千：正坐着、正走过去要坐。飞出去的时候，画面里的她比路上的她多出 `slide` 格，几下就追平；`boost` 是比走路快几倍 */
+    const rock = swingOf(root, still, quietly(setSwinging), () => pose())
+    let sitting = false
+    let bySwing = false
+    let [slide, boost] = [0, 1]
+    const sitDown = () => {
+      sitting = false
+      stop()
+      cancelAnimationFrame(flying)
+      flying = 0
+      Object.assign(leap, standing(), { y: ground(x) })
+      facing = 'right'
+      setStarted(true)
+      rock.sit(unit, ground(x))
+      pose()
+      playWalkSound('join')
+    }
+    const getDown = () => {
+      if (!rock.on()) return
+      rock.leave(0)
+      Object.assign(leap, standing(), { y: ground(x) })
+      raise()
+      pose()
+      playWalkSound('land')
+    }
+    const flingOff = (way: -1 | 1) => {
+      const { dx, up, vy, boost: fast } = rock.leave(way)
+      setSwung((n) => (fast > 1.5 ? SWING_LEARNT + 1 : n))
+      facing = way > 0 ? 'right' : 'left'
+      lean = way * 0.9
+      if (still) { Object.assign(leap, standing(), { y: ground(x) }); raise(); pose(); return }
+      slide = dx
+      boost = fast
+      Object.assign(leap, standing(), { y: ground(x) + up, vy, jumps: 1, pressed: true, airborne: true })
+      playWalkSound('again')
+      if (fast > 1.5) cast.get('nvliu')?.querySelector('.walk__figure')?.animate([{ transform: 'none' }, { transform: `rotate(${way * 360}deg)` }], { duration: 620, easing: 'steps(10)' })
+      raise()
+      soar()
     }
     let footing: LeapWorld | null = null
     /** 这会儿能站的、能顶的：顶碎了的不再挡着，车开走了台子跟着走 */
@@ -1557,6 +1643,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const plant = () => { cancelAnimationFrame(flying); flying = 0; Object.assign(leap, standing(), { y: ground(x) }); raise(); pose() }
     const fly = (now: number) => {
       const events = advance(leap, (now - flewAt) / 1000, x, solid())
+      slide = leap.airborne ? slide * Math.exp((flewAt - now) / 330) : 0
+      if (!leap.airborne) boost = 1
       flewAt = now
       raise()
       for (const event of events) {
@@ -1573,7 +1661,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         else bump(event.id)
       }
       // 落在高处、从高处下来：跟着她的人也跟上来
-      if (events.some((event) => event.kind === 'land') && roof !== leap.perch) place()
+      if (events.some((event) => event.kind === 'land') && (roof !== leap.perch || sitting)) place()
       flying = leap.airborne ? requestAnimationFrame(fly) : 0
     }
     /** 坐在车上的几个人 */
@@ -1727,7 +1815,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         const node = cast.get(mate.who)
         const waiting = cast.get(`wait:${mate.who}`)
         const gap = 5 + behind + mate.w / 2
-        if (node && waiting && !mate.joined && x >= mate.at + mate.join) {
+        // 开着车来接：等他那个位子开到他跟前，他原地一跳就坐进去，不从车头前面飞过来
+        const near = seated ? mate.at + mate.spot + backOf(crew.length) - PICKUP : mate.at + mate.join
+        if (node && waiting && !mate.joined && x >= near) {
           mate.joined = true
           mate.m = x - gap
           node.style.transition = 'none'
@@ -1738,7 +1828,15 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           node.style.transition = still ? 'none' : `transform ${HOP_MS}ms linear`
           playWalkSound('join')
           named(node)
-          if (seated) { mate.m = mate.at + mate.spot; mate.high = mate.lift + mate.base; if (mate.who === 'zhuang') setRank(BROTHER_RANK); call(mate.who); continue }
+          if (seated) {
+            // 一下子开过头了（刷新回来、减少动态）：从车边上来，不从老远飞过来
+            mate.m = Math.max(mate.at + mate.spot, x - backOf(crew.length) - PICKUP)
+            mate.high = mate.lift + mate.base
+            node.style.transition = 'none'
+            if (mate.who === 'zhuang') setRank(BROTHER_RANK)
+            climb(mate.who)
+            continue
+          }
           hop(node, 9)
           if (mate.who === 'zhuang') setRank(BROTHER_RANK)
           mate.settling = window.setTimeout(() => { node.style.transition = 'none' }, still ? 0 : HOP_MS)
@@ -1768,7 +1866,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           standing.style.visibility = phase === 'with' ? 'hidden' : 'visible'
           standing.style.transform = `translate(calc(var(--u) * ${one.m}), calc(var(--u) * ${-ground(one.m)}))`
         }
-        if (one.phase === 'before' && (one.joins || x - one.m >= MEET_GAP - 1)) show('with')
+        if (one.phase === 'before' && (one.joins || x - one.m >= MEET_GAP - 1)) { show('with'); if (caring()) setCareful((n) => n + 1) }
         if (one.phase !== 'with') continue
         // 一起坐在出租车后座上
         if (aboard) {
@@ -1821,6 +1919,13 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         if (boarding && (Math.abs(x - carAt) < 1 || (still && beside))) board()
         if (atDoor !== (!seated && beside)) { atDoor = !atDoor; setBesideCar(atDoor) }
       }
+      if (swingAt !== null) {
+        // 拖着路走开了：从椅子上下来
+        if (rock.on() && Math.abs(x - swingAt) > 1.5) getDown()
+        if (sitting && Math.abs(x - swingAt) < 1 && !leap.airborne) sitDown()
+        const beside = !seated && !aboard && Math.abs(x - swingAt) < SWING_NEAR
+        if (beside !== bySwing) { bySwing = beside; setBesideSwing(beside) }
+      }
       if (fetching && palGap() < 13) { fetching = false; walkRef.current.carry() }
       if (closeBy !== palGap() < HUG) { closeBy = !closeBy; setNear(closeBy) }
       for (const one of cars) if (one.dataset.gone === undefined && x > Number(one.dataset.at) - 14) one.dataset.gone = ''
@@ -1846,7 +1951,10 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       for (const gate of gates) {
         // 大夫不管她怎么过来的都得开口：他不说，石头就抖不出来
         // 扎昆那三句也是：不听完拿不到武器（减少动态效果时一步就跨到它跟前，会越过说话的地方）
-        const late = x > gate.x + 40 && !(gate.key === STONE_DOCTOR && keepRef.current.stone === 'in') && !(gate.key === ZAKUM_TUNE && x <= fieldAt + FIELD.to)
+        // 说话的人是半路上车的：等他坐稳了再开口
+        const rider = seated && mates.some((mate) => mate.who === LINES[gate.key]?.[0]?.who && !settled(mate.who))
+        if (rider) { if (x >= gate.x - 4 && x < gate.x + 40) owed.add(gate.key); continue }
+        const late = x > gate.x + 40 && !owed.has(gate.key) && !(gate.key === STONE_DOCTOR && keepRef.current.stone === 'in') && !(gate.key === ZAKUM_TUNE && x <= fieldAt + FIELD.to)
         if (heard.has(gate.key) || x < gate.x - 4 || late || (gate.key === ZAKUM_TUNE && keepRef.current.helmets)) continue
         heard.add(gate.key)
         listenRef.current(gate.key)
@@ -1874,6 +1982,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       // 正被换下页面（点去看录像了）：这会儿量出来全是零，照着摆她就退回起点了
       if (!scroller.isConnected || !scroller.clientWidth) return
       unit = parseFloat(getComputedStyle(root).getPropertyValue('--u')) || 4
+      if (rock.on()) rock.fit(unit)
       view = scroller.clientWidth
       // 窄屏上她一直靠左站，把右边留给前面的东西；最后一段挪到正中，跟着的人和前面的书桌才都在画面里
       const late = view - unit * 66 - Math.min(unit * 76, window.innerWidth * 0.24)
@@ -1901,7 +2010,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         gear = Math.min(RIDE.pace, (Math.sign(lean) === -held ? RIDE.from : gear) + RIDE.rev * dt, Math.max(1.1, left / 30))
       }
       const gentle = caring()
-      if (held) position += held * PACE * (gentle ? GENTLE : Math.max(powerRef.current === 'star' ? RUSH : 1, seated ? gear : running ? DASH : 1)) * dt
+      if (held) position += held * PACE * (gentle ? GENTLE : Math.max(powerRef.current === 'star' ? RUSH : 1, seated ? gear : running ? DASH : 1) * boost) * dt
       else if (goal !== null) {
         const gap = goal - position
         const speed = gentle ? PACE * GENTLE : Math.max(PACE * (seated ? RIDE.from : 1), (Math.abs(gap) - FAR) * 1.8)
@@ -1947,7 +2056,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const toX = (cells: number) => {
       if (locked || thumb) return
       // 改主意去别的地方了：不再是去抱他、去上车
-      fetching = boarding = false
+      fetching = boarding = sitting = false
+      getDown()
       const edge = limit()
       const to = Math.max(START, Math.min(edge, cells))
       if (listening) { onward = cells; return }
@@ -1975,7 +2085,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       // 按着走，松手停；手指和方向键一样
       drive: (direction) => {
         fetching = false
-        if (direction) boarding = false
+        if (direction) boarding = sitting = false
+        if (direction && rock.on()) flingOff(direction)
         window.clearTimeout(easing)
         thumbRef.current = direction
         if (thumb === direction) return
@@ -2031,6 +2142,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         zakumRef.current?.attack(true)
       },
       sink: () => {
+        if (rock.on()) { getDown(); return true }
         if (locked || listening || seated || !sink(leap)) return false
         slipped = true
         soar()
@@ -2040,6 +2152,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       run: (on) => {
         if (running === on) return
         running = on
+        if (on && caring() && !aboard) remind()
         // 步子跟着快起来
         if (walking) { window.clearInterval(walking); walking = 0; stride() }
       },
@@ -2068,10 +2181,19 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       },
       use: () => {
         if (seated) { alight(); return }
+        if (rock.on()) { getDown(); return }
         if (locked || listening) return
+        if (bySwing && swingAt !== null && (palRef.current.held || Math.abs(x - swingAt) < palGap())) { walkRef.current.swing(); return }
         // 手里抱着他站在车跟前，是带他上车；两样都够得着，挑近的
         if (garage && atDoor && (palRef.current.held || Math.abs(x - carAt) < palGap() + 20)) walkRef.current.ride()
         else walkRef.current.carry()
+      },
+      swing: () => {
+        if (rock.on()) { getDown(); return }
+        if (swingAt === null || seated || aboard || locked || listening) return
+        toX(swingAt)
+        if (Math.abs(x - swingAt) < 1 && !leap.airborne) sitDown()
+        else { sitting = true; if (still) place() }
       },
       ride: () => {
         if (seated) { alight(); return }
@@ -2103,7 +2225,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         if (locked) return
         // 边开车、边走边听的时候，按一下也不听了
         skipRef.current()
-        if (caring() && leap.airborne) return
+        if (rock.on()) { rock.pump(facing === 'right' ? 1 : -1); setSwung((n) => (n < SWING_LEARNT ? n + 1 : n)); return }
+        if (caring() && leap.airborne) { if (!aboard) remind(); return }
         if (seated) {
           playWalkSound('honk')
           joltRef.current()
@@ -2302,6 +2425,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       called.forEach((timer) => window.clearTimeout(timer))
       dives = []
       rides.reset()
+      rock.stop()
       window.clearInterval(walking)
       window.clearInterval(blink)
       calm()
@@ -2323,7 +2447,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       window.removeEventListener('touchend', wakeWalkSound)
       window.clearTimeout(easing)
     }
-  }, [air, boxAt, end, escorts, ground, exitAt, family, gates, lake, last, meets, places, pool, props, stops, t, veiled])
+  }, [air, boxAt, end, escorts, ground, exitAt, family, finds, gates, lake, last, meets, places, pool, props, stops, swingAt, t, veiled])
 
   // 出发了才去取那几句原声，和后面招牌上用到的几个生僻字（像素字的第二份切片，一百多 KB，首屏用不着）。
   useEffect(() => {
@@ -2536,6 +2660,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const thing = (event.target as HTMLElement).closest<HTMLElement>('[data-stop]')
     const prop = placed.find((one) => one.id === (event.target as HTMLElement).closest<HTMLElement>('[data-prop]')?.dataset.prop)
     if (prop?.id === RIDE.id) { walkRef.current.ride(); return }
+    if ((event.target as HTMLElement).closest('[data-swing-set]')) { walkRef.current.swing(); return }
     if (prop) { if (prop.id !== PAL) touch(prop.id); else if (!walkRef.current.carry()) walkRef.current.fetch(); return }
     const fan = (event.target as HTMLElement).closest('[data-fan]')
     if (fan) { cheer(fan); playWalkSound('jump'); return }
@@ -2607,9 +2732,10 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const shaking = stone === 'due' && !saying && ailing
   /** 她头顶那块提示：只在第一站说一次，也不说跳了会怎样，留给人自己去发现 */
   const hidden = stop && scene === stop.id && !asking && !talking && stop.id !== STONE_STOP && isFind(stop.art) && !found.includes(stop.art)
+  const gentle = careful > 0 && !shaking && !saying && !driving && ailing && stone !== 'out'
   const hint = shaking ? 'home-walk-shake' : hidden && at === 0 && !taught ? 'home-walk-hop' : null
   const urge = armed && !struck
-  const hand = hearing ? t('home-walk-skip') : armed ? t('home-walk-attack') : driving ? t('home-walk-honk') : rod === 'cast' ? t('home-walk-cast') : rod === 'pull' ? t('home-walk-pull') : rod === 'wait' ? t('home-walk-wait') : t('home-walk-jump')
+  const hand = hearing ? t('home-walk-skip') : armed ? t('home-walk-attack') : driving ? t('home-walk-honk') : swinging ? t('home-walk-swing') : rod === 'cast' ? t('home-walk-cast') : rod === 'pull' ? t('home-walk-pull') : rod === 'wait' ? t('home-walk-wait') : t('home-walk-jump')
   const action = asking || drawer ? t('home-walk-drawer') : hand
   /** `lift`：坐在高处的人，名字还是写在地上 */
   const person = (key: string, who: SpriteName, className: string, style?: CSSProperties, lift = 0) => {
@@ -2619,8 +2745,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const saysNow = saying?.who === who
     /** 头上戴着、背着什么：说的话、称号要让到它们上面去 */
     const [hat, back] = [close && !bare && key === who && (helmets?.some((one) => one === who) ?? false), key === 'nvliu' && pal.held]
-    const urged = mine && !saysNow && !saying && (urge || (driving && !drove && !hint && !armed) || (!fished && (rod === 'cast' || rod === 'pull')) || hint !== null)
-    const titled = mine && Boolean(rank ?? skin.name) && !saying && !hint && !urge && (!driving || drove)
+    const urged = mine && !saysNow && !saying && (urge || (driving && (!drove || passing) && !hint && !armed) || swinging !== null || (!fished && (rod === 'cast' || rod === 'pull')) || hint !== null || gentle)
+    const titled = mine && Boolean(rank ?? skin.name) && !saying && !hint && !gentle && !urge && (!driving || (drove && !passing)) && !swinging
     return (
       <div
         key={key}
@@ -2644,9 +2770,23 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           {started && who !== 'nvliu' && !key.startsWith('wait:') && <WalkFloat />}
           <Bubble saying={saying} who={who} />
           {urge && who === 'nvliu' && !saying && <span className="walk__tap"><b>{t('home-walk-attack')}</b><kbd>{t('home-walk-key-space')}</kbd></span>}
-          {who === 'nvliu' && driving && !drove && !saying && !hint && !armed && <span className="walk__tap"><b>{t('home-walk-alight')}</b><kbd>E</kbd></span>}
+          {who === 'nvliu' && driving && passing && !saying && !hint && !armed && (
+            <span className="walk__tap walk__passing">
+              <b>{t('home-walk-passing')}</b>
+              <small>{t('home-walk-passing-why')} <kbd>E</kbd></small>
+            </span>
+          )}
+          {who === 'nvliu' && swinging === 'low' && swung < SWING_LEARNT && <span className="walk__tap"><b>{t('home-walk-swing')}</b><kbd>{t('home-walk-key-space')}</kbd></span>}
+          {who === 'nvliu' && swinging === 'high' && swung <= SWING_LEARNT && <span className="walk__tap"><b>{t('home-walk-fling')}</b><i>▶</i></span>}
+          {who === 'nvliu' && driving && !drove && !passing && !saying && !hint && !armed && <span className="walk__tap"><b>{t('home-walk-alight')}</b><kbd>E</kbd></span>}
           {who === 'nvliu' && !fished && !saying && (rod === 'cast' || rod === 'pull') && <span className="walk__tap"><b>{hand}</b><kbd>{t('home-walk-key-space')}</kbd></span>}
-          {hint && who === 'nvliu' && !saying && (
+          {gentle && who === 'nvliu' && (
+            <span key={careful} className="walk__tap walk__gentle">
+              <b>{t('home-walk-gentle')}</b>
+              <small>{t('home-walk-gentle-why')}</small>
+            </span>
+          )}
+          {hint && !gentle && who === 'nvliu' && !saying && (
             <span className="walk__tap walk__shake">
               <b>{t(hint)}</b>
               {shaking && (shaken > 0 || nudged) && <span className="walk__shake-count">{Array.from({ length: STONE_JUMPS }, (_, i) => <i key={i} data-on={i < shaken || undefined} />)}</span>}
@@ -2657,6 +2797,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           {/* 结石是从壮壮身上掉出来的，不是从诊室里 */}
           {who === 'zhuangGrey' && popped?.name === 'clinic' && <span key={popped.id} className="walk__pop"><WalkFindIcon name={popped.name} size="calc(var(--u) * 9)" /></span>}
         </div>
+        {/* 画在她身后，但要排在后面：别处拿这个人的第一张画布当她的小人 */}
+        {key === 'nvliu' && <WalkSwingSeat />}
         <span className="walk__name">{who === 'nvliu' ? streamerName : name ? t(name) : null}</span>
       </div>
     )
@@ -2718,6 +2860,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
             <WalkTerrain stops={stops} places={places} reach={reach} />
             {close && <WalkZakum ref={zakumRef} left={end + FIELD_AT} rack={end + RACK_AT} armed={armed} worn={helmets} name={t('home-walk-name-zakum')} loot={[t('home-walk-name-helmet'), t('home-walk-name-helmet-small')]} arms={[t('home-walk-name-bow'), t('home-walk-name-claw')]} hands={hands} onStrike={recoil} onDown={spoils} />}
             <WalkBackdrop stops={stops} places={places} ground={ground} things={things} flag={flag} out={out} dark={doors[BYE_DOOR] === DOOR_DONE} reach={reach} t={t} />
+            {swingAt !== null && swingAt < reach && <WalkSwingSet left={`calc(var(--u) * ${swingAt - SWING.w / 2})`} bottom={`calc(var(--u) * ${FLOOR + baseOf(ground, swingAt - SWING.w / 2, SWING.w)})`} hint={besideSwing && !swinging && swung <= SWING_LEARNT ? t('home-walk-sit') : null} />}
             {placed.map((prop) => prop.x < reach && (
               <WalkRoadProp key={prop.id} prop={prop} look={looks[prop.id] ?? 0} low={prop.id === PAL && pal.x !== null} hint={prop.id === PAL && near && pal.x === null ? 'home-walk-carry' : prop.id === RIDE.id && besideCar && !drove ? 'home-walk-board' : null} t={t} />
             ))}
@@ -2822,7 +2965,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
             setTalking(false)
             talkingRef.current = false
             // 路上的东西摆回原样，捡到的、走过的都留着（见 unlock）
-            if (again) { setShaken(0); setNudged(false); setAt(-1); setStarted(false); setRank(null); setStruck(false); setFlag(false); setOut({}); setOpened([]); setPower(null); setNear(false); looksRef.current = {}; setLooks({}); toldRef.current = {} }
+            if (again) { setShaken(0); setNudged(false); setCareful(0); setAt(-1); setStarted(false); setRank(null); setStruck(false); setFlag(false); setOut({}); setOpened([]); setPower(null); setNear(false); looksRef.current = {}; setLooks({}); toldRef.current = {} }
             walkRef.current.leave(again)
           }}
         />

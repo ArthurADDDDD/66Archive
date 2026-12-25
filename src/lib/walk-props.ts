@@ -273,8 +273,8 @@ export const PROPS: readonly WalkProp[] = [
   },
   {
     id: 'granny-call', stop: 'duoduo-lail', spot: 98, looks: GRANNY_CALL, near: -13, sound: 'talk', names: [{ text: 'home-walk-name-granny', x: 29 }, { text: 'home-walk-name-mom', x: 88 }],
-    plays: [[400, 'talk'], [160], [160, 'talk'], [160], [420, 'dress', 'paopao', CALL_VOICES[0].src], [2800, undefined, 'paopao', CALL_VOICES[1].src], [2700, 'land']],
-    signs: [{ text: 'home-walk-call-1', x: 29, y: 2, color: '#fff6e6', tag: true, look: 5 }, { text: 'home-walk-call-2', x: 77, y: 4, color: '#ffe39a', tag: true, look: 6 }],
+    plays: [[400, 'talk'], [160], [160, 'talk'], [160], [420, 'dress', 'paopao', CALL_VOICES[0].src], [2800, undefined, 'paopao', CALL_VOICES[1].src], [CALL_VOICES[1].ms + 60, undefined, undefined, CALL_VOICES[2].src], [CALL_VOICES[2].ms + 500, 'land']],
+    signs: [{ text: 'home-walk-call-1', x: 29, y: 2, color: '#fff6e6', tag: true, look: 5 }, { text: 'home-walk-call-2', x: 77, y: 4, color: '#ffe39a', tag: true, look: 6 }, { text: 'home-walk-call-3', x: 77, y: -4, color: '#ffe39a', tag: true, look: 7 }],
   },
   // 2017.04.22《寻找霹雳侠》：画架上一道题，头上四个答案，顶哪个算选哪个（出处见 walk-friends）
   {

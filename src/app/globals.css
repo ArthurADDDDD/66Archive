@@ -554,7 +554,7 @@ body {
   pointer-events: auto;
 }
 
-.walk__world > :is(button, [data-prop], [data-slime], [data-skins], [data-desk], [data-fan]) {
+.walk__world > :is(button, [data-prop], [data-slime], [data-skins], [data-desk], [data-fan], [data-swing-set]) {
   pointer-events: auto;
 }
 
@@ -604,6 +604,8 @@ body {
 /* 《我的世界》头顶那种名牌 */
 .walk__sign--tag {
   padding: 0 calc(var(--u) * 1);
+  line-height: 1.15;
+  white-space: pre;
   background: #1b2142;
 }
 
@@ -740,8 +742,45 @@ body {
 }
 
 @media (max-width: 639px) {
-  .walk__shake {
+  :is(.walk__shake, .walk__gentle) {
     margin-left: 0.5rem;
+  }
+}
+
+/* 头一回上车的提醒，两行 */
+.walk__passing {
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+}
+
+.walk__passing small {
+  font-size: 0.875rem;
+}
+
+.walk__tap > i {
+  font-style: normal;
+}
+
+/* 壮壮疼着跟在后面：提醒她慢点儿。一出来先左右晃两下，像在摆手 */
+.walk__gentle {
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  background: #ff8a6b;
+  animation: walk-gentle 0.48s steps(1);
+}
+
+.walk__gentle small {
+  font-size: 0.875rem;
+}
+
+@keyframes walk-gentle {
+  0%,
+  50% {
+    transform: translateX(calc(-50% - 4px));
+  }
+  25%,
+  75% {
+    transform: translateX(calc(-50% + 4px));
   }
 }
 
@@ -1175,6 +1214,28 @@ body {
 
 .walk__person:not([data-soaked]) .walk__float {
   display: none;
+}
+
+/* 动森的秋千：她坐着的那把画在她身后，路上那把没人坐的先收起来 */
+.walk__swing {
+  position: absolute;
+  left: 50%;
+  z-index: -1;
+  width: calc(var(--u) * 60);
+  height: calc(var(--u) * 40);
+  max-width: none;
+  image-rendering: pixelated;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.home-play:not([data-swinging]) .walk__swing,
+.home-play[data-swinging] .walk__swing-idle {
+  visibility: hidden;
+}
+
+.home-play[data-swinging] .walk__person--you .walk__figure {
+  transform-origin: 50% 72%;
 }
 
 /* 抡大锤：人坐在罐子里，露出上半身；锤子四拍抡一圈 */
