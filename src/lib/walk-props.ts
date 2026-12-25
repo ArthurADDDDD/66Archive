@@ -258,7 +258,7 @@ export const PROPS: readonly WalkProp[] = [
   },
   {
     id: 'floating', stop: 'dq-builders', spot: 192, lift: 29, looks: FLOATING, bonk: true, stays: true, sound: 'hit',
-    says: { 1: [{ who: 'nvliu', text: 'home-walk-say-newton-1' }], 2: [{ who: 'nvliu', text: 'home-walk-say-newton-2' }] },
+    says: { 1: [{ who: 'nvliu', text: 'home-walk-say-float' }], 2: [{ who: 'nvliu', text: 'home-walk-say-newton-2' }] },
   },
   {
     id: 'inn', stop: 'dq-builders', spot: 314, looks: HOUSE, greets: 1, stays: true, halts: true, sound: 'crumble', ranks: { 4: 'home-walk-rank-wreck' },
