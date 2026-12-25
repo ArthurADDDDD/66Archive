@@ -76,7 +76,6 @@ export function EntryMonthRail({
         positionLabel="按年月查找条目"
         onMissingTarget={onMissingTarget}
         targetVersion={entries.length}
-        height="clamp(26rem,72vh,54rem)"
         magnify={{ radius: 0.115, scale: 2.25 }}
       />
       {phone && (

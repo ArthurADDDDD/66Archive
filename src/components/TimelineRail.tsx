@@ -69,7 +69,6 @@ export function TimelineRail({
   showFrom = 'xl',
   /** 右下角有回到顶部这类浮动按钮时抬高轨道底边，两个浮层不叠在一起。 */
   reserveBottom = false,
-  height = 'clamp(28rem,76vh,58rem)',
   /** 悬停放大的作用半径（占轨道全长的比例）与最大倍率 */
   magnify = { radius: 0.1, scale: 2.15 },
 }: {
@@ -86,7 +85,6 @@ export function TimelineRail({
   targetVersion?: string | number
   showFrom?: 'md' | 'xl'
   reserveBottom?: boolean
-  height?: string
   magnify?: { radius: number; scale: number }
 }) {
   const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false)
@@ -266,15 +264,15 @@ export function TimelineRail({
 
   return createPortal(
     <aside
-      className={`pointer-events-none fixed right-0 top-0 z-30 hidden items-center ${
-        reserveBottom ? 'bottom-[6.5rem]' : 'bottom-0'
+      // 上下各留一成，中间八成都是它；底下有浮着的播放条时再往上让一点
+      className={`pointer-events-none fixed right-0 top-[10vh] z-30 hidden ${
+        reserveBottom ? 'bottom-[max(10vh,6.5rem)]' : 'bottom-[10vh]'
       } ${showFrom === 'md' ? 'md:flex' : 'xl:flex'}`}
       aria-label={ariaLabel}
     >
       <div
         ref={railRef}
-        className={`timeline-rail pointer-events-auto relative w-[var(--timeline-rail-w)] cursor-grab select-none active:cursor-grabbing ${dragPct != null ? 'is-dragging' : ''}`}
-        style={{ height }}
+        className={`timeline-rail pointer-events-auto relative h-full w-[var(--timeline-rail-w)] cursor-grab select-none active:cursor-grabbing ${dragPct != null ? 'is-dragging' : ''}`}
         role="slider"
         tabIndex={0}
         aria-label={positionLabel}
@@ -300,7 +298,6 @@ export function TimelineRail({
           if (!draggingRef.current) setHoverPct(null)
         }}
       >
-        <span aria-hidden className="timeline-rail__edge absolute inset-y-0 right-0 w-full" />
         {marks.map((mark, index) => {
           const top = marks.length > 1 ? (index / (marks.length - 1)) * 100 : 0
           return (

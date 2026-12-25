@@ -103,7 +103,6 @@ export function ChronicleRail({
       marks={marks}
       ariaLabel="大事件快速时间轴"
       positionLabel="大事件阅读位置"
-      height="clamp(28rem,76vh,58rem)"
       onMissingTarget={(id) => {
         const era = eraById.get(id)
         if (era) onJumpToEra(era, id)

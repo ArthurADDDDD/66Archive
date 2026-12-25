@@ -122,7 +122,7 @@ export default async function HomePage() {
         <TimelineProgress />
 
         <div className="home-sky relative flex flex-col lg:min-h-[max(100svh,36rem)]">
-          <header className="ui-slide-down relative z-20 site-header-container flex items-center justify-between px-page py-5">
+          <header className="home-head ui-slide-down relative z-20 site-header-container flex items-center justify-between px-page py-5">
             <SiteNav active="home" />
             <div className="relative hidden lg:block">
               {/* 回来的人会看到「接着上次」；第一次来的人什么都不会看到，首屏保持干净。 */}

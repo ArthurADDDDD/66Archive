@@ -935,7 +935,6 @@ function GalleryYearRail({
       positionLabel="画廊浏览位置"
       showFrom="md"
       reserveBottom
-      height="clamp(20rem,60vh,44rem)"
       magnify={{ radius: 0.14, scale: 2.4 }}
     />
   )

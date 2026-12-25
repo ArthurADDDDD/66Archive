@@ -23,7 +23,6 @@ export function HomeSectionRail({ sections }: { sections: HomeSectionRailItem[] 
       marks={marks}
       ariaLabel="首页章节"
       positionLabel="首页阅读位置"
-      height="clamp(14rem,40vh,26rem)"
       magnify={{ radius: 0.115, scale: 2.25 }}
     />
   )
