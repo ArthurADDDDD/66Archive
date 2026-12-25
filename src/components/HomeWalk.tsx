@@ -35,6 +35,7 @@ import { animateOver } from '@/lib/old-browser'
 import { useSiteTexts } from './LiveContentProvider'
 import { WalkKey, WalkPad } from './WalkPad'
 import { swingOf, WalkSwingSeat, WalkSwingSet } from './WalkSwing'
+import { useReturning, WalkReturn } from './WalkReturn'
 import { WalkTools } from './WalkTools'
 import { crowdOf, MapleAlliance, MapleCrowd, MaplePhoto, photoOf } from './MapleCrowd'
 import { ALLIANCE_AT, crowdRoad, MAPLE_IDS, PHOTO_AT, PHOTO_DONE } from '@/lib/maple-crowd'
@@ -310,6 +311,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   intro: ReactNode
 }) {
   const t = useSiteTexts()
+  // 要赶在下面读进度、存进度之前看一眼：这个人是不是来过
+  const [returning, stay] = useReturning()
   /** 先拼成一个字符串：文案没变，路就不用重铺 */
   const ownWords = JSON.stringify(given.map(({ words }) => [words.title ? t(words.title) : null, words.body ? t(words.body) : null]))
   const stops = useMemo(() => {
@@ -3063,7 +3066,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   return (
     <div ref={rootRef} className="home-play" data-stone={stone}>
       {/* 出发前告诉人怎么玩：放在天空正中，离路面远一点；动了就收起来 */}
-      {!started && (
+      {returning && <WalkReturn onStay={stay} />}
+      {!returning && !started && (
         <div className="walk-help">
           <p className="walk-help__keys"><kbd>←</kbd><kbd>→</kbd><span>{t('home-walk-key-move')}</span><i /><kbd>{t('home-walk-key-space')}</kbd><span>{t('home-walk-jump')}</span><i /><kbd>Shift</kbd><span>{t('home-walk-key-run')}</span></p>
           <p className="walk-help__go walk-help__mouse">{t('home-walk-start')}</p>

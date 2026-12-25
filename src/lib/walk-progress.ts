@@ -1,10 +1,14 @@
 /**
  * 首页那条路走到哪了：刷新、点「去看看」去翻一场录像，回来都还站在原地，捡到的东西也还在。
- * 只记在这个标签页里；关掉再开是从头走，想在半路重来就这样。
- * 走完过一次的人不一样：到过最后一幕就记在这台机器上，以后从哪儿开始走，坎不拦、剧情不拦、捡到的东西都还在。
+ * 这台机器上也记一份，关掉改天再来接着走；想从头来，进来时选「重新开始」（见 WalkReturn）。
+ * 走完过一次的人不一样：到过最后一幕以后从头上站，坎不拦、剧情不拦、捡到的东西都还在。
  */
 const KEY = '66archive:walk:v2'
 const DONE = '66archive:walk:done:v1'
+/** 还没走完的人：关掉标签页以后接着走用的 */
+const KEPT = '66archive:walk:kept:v1'
+/** 这一遍的秒表，见 walk-clock */
+const PLAY = '66archive:walk:play:v1'
 
 /** 在最后一幕的夜空底下，见 `trip` */
 export const HILL = 'hill'
@@ -90,7 +94,7 @@ export function parseWalkProgress(raw: string | null): WalkProgress | null {
 
 export function loadWalkProgress(): WalkProgress | null {
   try {
-    return parseWalkProgress(window.sessionStorage.getItem(KEY)) ?? parseWalkProgress(window.localStorage.getItem(DONE))
+    return parseWalkProgress(window.sessionStorage.getItem(KEY)) ?? parseWalkProgress(window.localStorage.getItem(DONE)) ?? parseWalkProgress(window.localStorage.getItem(KEPT))
   } catch {
     return null
   }
@@ -100,12 +104,30 @@ export function loadWalkProgress(): WalkProgress | null {
 export const fromTheTop = (progress: WalkProgress): WalkProgress => ({ ...progress, x: 0, y: undefined, car: undefined, trip: undefined, looks: undefined })
 
 /** 页面刚打开、游戏还没醒过来的那一小会儿：路上有人在半道等着，就先别画起点那几个人，免得闪一下又跳走（见 globals.css 的 data-walk） */
-export const BACK_SCRIPT = `try{var w=JSON.parse(sessionStorage.getItem('${KEY}'));if(w&&w.x>31)document.documentElement.dataset.walk='back'}catch(e){}`
+export const BACK_SCRIPT = `try{var w=JSON.parse(sessionStorage.getItem('${KEY}')||(!localStorage.getItem('${DONE}')&&localStorage.getItem('${KEPT}')));if(w&&w.x>31)document.documentElement.dataset.walk='back'}catch(e){}`
+
+/** 清掉以后到刷新之前，离开页面时那一下不能又存回去 */
+let forgotten = false
+
+/** 走过的路、捡到的东西、走完过的记号全忘掉。调用的人接着要刷新页面 */
+export function forgetWalk() {
+  forgotten = true
+  try {
+    for (const key of [KEY, PLAY]) window.sessionStorage.removeItem(key)
+    for (const key of [DONE, KEPT]) window.localStorage.removeItem(key)
+  } catch {
+    // 连 storage 都碰不了，本来也没存下什么
+  }
+}
 
 export function saveWalkProgress(progress: WalkProgress) {
+  if (forgotten) return
   try {
     window.sessionStorage.setItem(KEY, JSON.stringify(progress))
-    if (progress.done) window.localStorage.setItem(DONE, JSON.stringify(fromTheTop(progress)))
+    if (progress.done) {
+      window.localStorage.setItem(DONE, JSON.stringify(fromTheTop(progress)))
+      window.localStorage.removeItem(KEPT)
+    } else window.localStorage.setItem(KEPT, JSON.stringify(progress))
   } catch {
     // 存不下就只是回来时从头走
   }

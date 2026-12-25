@@ -3018,6 +3018,22 @@ body {
   pointer-events: none;
 }
 
+/* 来过的人：同一块牌子上换成「继续 / 重新开始」，这时候要接手指 */
+.walk-help.walk-return {
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.walk-return__go {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.walk-return .px-btn {
+  font-size: 1.125rem;
+}
+
 .walk-help__keys {
   display: flex;
   align-items: center;

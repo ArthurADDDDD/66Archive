@@ -76,6 +76,13 @@ export function markEgg(id: EggId): void {
   for (const tell of watchers) tell()
 }
 
+/** 从头来过：手册清空 */
+export function forgetEggs(): void {
+  found = NONE
+  try { window.localStorage.removeItem(KEY) } catch { /* 本来就没存下 */ }
+  for (const tell of watchers) tell()
+}
+
 export function watchEggs(tell: () => void): () => void {
   watchers.add(tell)
   return () => { watchers.delete(tell) }
