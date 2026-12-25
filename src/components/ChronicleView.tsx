@@ -132,10 +132,11 @@ export function ChronicleView({
             inputClassName="hidden"
           />
           {/* 和游戏 / 节目 / 数据各页一致：这条入口固定贴在页头最右端，去录播室看完整档案。 */}
+          {/* 1360 以下放不下这一条链接（导航里本来就有「录播室」），不然页头比屏幕宽。 */}
           <ChronicleEraCompact era={era} onChange={(next) => changeEra(next)} visible={tabsOffscreen} />
           <a
             href="/archive/"
-            className="ui-press ml-auto hidden shrink-0 rounded-sm text-meta text-live tnum xl:block"
+            className="ui-press ml-auto hidden shrink-0 rounded-sm text-meta text-live tnum min-[1360px]:block"
           >
             去录播室搜一场 →
           </a>

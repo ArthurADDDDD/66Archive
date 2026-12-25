@@ -478,7 +478,7 @@ export function Timeline({
       />
 
       <header className="ui-slide-down border-b border-line bg-base">
-        <div className="site-header-container flex flex-wrap items-center gap-2 px-page py-3 sm:flex-nowrap sm:gap-3">
+        <div className="site-header-container flex flex-wrap items-center gap-2 px-page py-3 max-[389px]:gap-1.5 sm:flex-nowrap sm:gap-3">
           <div className="contents max-[359px]:flex max-[359px]:w-full"><SiteNav active="archive" /></div>
           {/* 手机端 SearchField 已经塌成一个 44px 圆形图标——原本的 order-3 w-full
               会让 sticky header 白白多出一整行，行里只有那一个小圆圈。 */}
@@ -499,7 +499,7 @@ export function Timeline({
             onClick={openSheet}
             aria-haspopup="dialog"
             aria-label={dirtyCount > 0 ? `筛选记录，已启用 ${dirtyCount} 项` : '筛选记录'}
-            className="ui-press relative flex h-11 shrink-0 items-center rounded-md border border-line bg-surface px-3 text-meta text-muted hover:border-live/60 hover:text-ink sm:h-auto sm:py-2"
+            className="ui-press relative flex h-11 shrink-0 items-center rounded-md border border-line bg-surface px-3 text-meta text-muted hover:border-live/60 hover:text-ink max-[389px]:px-2 sm:h-auto sm:py-2"
           >
             筛选{dirtyCount > 0 && <span className="ml-1.5 tnum text-live max-sm:absolute max-sm:-right-1.5 max-sm:-top-1.5 max-sm:ml-0 max-sm:min-w-[1.125rem] max-sm:rounded-sm max-sm:border max-sm:border-live max-sm:bg-base max-sm:px-0.5 max-sm:text-center max-sm:text-[0.6875rem] max-sm:leading-4">{dirtyCount}</span>}
           </button>

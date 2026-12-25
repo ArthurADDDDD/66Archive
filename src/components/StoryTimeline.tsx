@@ -127,7 +127,7 @@ function StorySectionBlock({
       aria-label={`${section.label} 年`}
     >
       <PixelIcon name="chronicle" className="story-floor__flag" />
-      <div className="flex items-end justify-between gap-4 lg:sticky lg:top-24 lg:block lg:self-start">
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 lg:sticky lg:top-24 lg:block lg:self-start">
         <p className={`whitespace-nowrap font-sign leading-[0.9] tnum ${p.year}`}>
           {/* 一段年份（2007 — 2009）在宽屏左栏里放不下一行，会压到右边的标题：拆成两行 */}
           {section.label.split(' — ').map((part, i, all) => <span key={part} className="lg:block">{part}{i < all.length - 1 && ' — '}</span>)}

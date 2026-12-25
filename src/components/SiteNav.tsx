@@ -193,7 +193,7 @@ export function SiteNav({
         aria-controls={menuId}
         aria-haspopup="menu"
         aria-busy={Boolean(pendingItem)}
-        className="px-key ml-auto flex h-10 min-w-0 shrink items-center gap-3 px-3 font-sign text-[1.125rem] leading-none text-ink lg:hidden"
+        className="px-key ml-auto flex h-10 min-w-0 shrink items-center gap-3 px-3 max-[389px]:gap-2 max-[389px]:px-2 font-sign text-[1.125rem] leading-none text-ink lg:hidden"
       >
         <span className="truncate" aria-live="polite">{pendingItem ? `${pendingItem.label}打开中` : current.label}</span>
         <span aria-hidden className="grid w-3.5 shrink-0 gap-[3px]">
