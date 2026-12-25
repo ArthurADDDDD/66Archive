@@ -616,8 +616,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     }
     const before = looksRef.current[id] ?? 0
     const look = nextLook(prop, before)
-    const shut = prop.shelf ? Object.fromEntries(PROPS.filter((one) => one.shelf === prop.shelf).map((one) => [one.id, 0])) : {}
-    looksRef.current = { ...looksRef.current, ...shut, [id]: look }
+    looksRef.current = { ...looksRef.current, [id]: look }
     setLooks(looksRef.current)
     // 过了这一关就记着，下次回来不用再过
     if (prop.bars && gone(prop, looksRef.current)) heardRef.current.add(id)

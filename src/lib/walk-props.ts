@@ -83,11 +83,8 @@ const phone = (up: boolean): WalkArt => ({
   ],
 })
 
-/** 书：竖着立在地上，封面各一样 */
-const book = (cover: string, dark: string, mark: readonly Rect[]): WalkArt => ({ w: 11, h: 14, rects: [[0, 0, 10, 14, dark], [2, 0, 8, 13, cover], [10, 1, 1, 12, '#fff6e6'], [2, 13, 9, 1, '#fff6e6'], ...mark] })
-
-/** 抽出来的那一本：往上抬两格，下面空着 */
-const lift = (art: WalkArt): WalkArt => ({ ...art, rects: [[1, art.h - 1, art.w - 1, 1, '#1b2142'], ...art.rects.map(([x, y, w, h, color]) => [x, y - 2, w, h, color] as Rect)] })
+/** 书：竖着立在地上，封面朝外，书名由网页写在封面上；底下一小幅画各一样 */
+const book = (w: number, h: number, cover: string, dark: string, mark: readonly Rect[]): WalkArt => ({ w, h, rects: [[0, 0, w - 1, h, dark], [2, 0, w - 3, h - 1, cover], [w - 1, 1, 1, h - 2, '#fff6e6'], [2, h - 1, w - 2, 1, '#fff6e6'], [3, 1, w - 5, 1, dark], ...mark] })
 
 /** 一捆甘蔗：啃一口矮一截 */
 function cane(bites: number): WalkArt {
@@ -128,8 +125,8 @@ export type WalkProp = {
   spot: number
   lift?: number
   looks: readonly WalkArt[]
-  /** 写在它身上的字，SITE_COPY.texts 的 id。`look`：只有这个样子时才写；`from`：从这个样子起一直写着；`left`：`x` 是字的左边，不是正中；`tag`：头顶的名牌 */
-  signs?: readonly { text: string; x: number; y: number; color: string; look?: number; from?: number; left?: true; plate?: true; tag?: true; small?: true }[]
+  /** 写在它身上的字，SITE_COPY.texts 的 id。`look`：只有这个样子时才写；`from`：从这个样子起一直写着；`left`：`x` 是字的左边，不是正中；`tag`：头顶的名牌；`cover`：书名，照换行一行一行写 */
+  signs?: readonly { text: string; x: number; y: number; color: string; look?: number; from?: number; left?: true; plate?: true; tag?: true; small?: true; cover?: true }[]
   /** 只有这几截站得住人（在它自己的第几格、离它底下几格）；不写就顺着轮廓找 */
   tops?: readonly Top[]
   /** 走过去它自己先动几下 */
@@ -148,8 +145,6 @@ export type WalkProp = {
   later?: readonly WalkLine[]
   /** 一站一站往前走的时候，在它跟前停一下；按着不放就直接走过去 */
   halts?: true
-  /** 同一层书架：打开一本，别的就合上 */
-  shelf?: string
   /** 挡在路当中：没换到最后一个样子就过不去，往前顶一下算碰它一下 */
   bars?: true
   /** 换到最后一个样子就是吃完了，不再理人 */
@@ -320,9 +315,22 @@ export const PROPS: readonly WalkProp[] = [
     signs: [{ text: 'home-walk-nasdaq', x: 29, y: -6, color: '#fff6e6', plate: true }, { text: 'home-walk-nasdaq-code', x: 29, y: 30.5, color: '#a9b9ee' }],
   },
   // 「我推荐你读……」：BV12Y411F7WZ，同一条推荐被水友刷了四千遍
-  { id: 'book-solitude', stop: 'dazhou-mc', spot: 358, looks: [book('#5fae7d', '#3a7a55', [[4, 4, 2, 2, '#ffc22e'], [7, 4, 2, 2, '#ffc22e'], [6, 5, 1, 3, '#241d33'], [4, 7, 1, 1, '#ffc22e'], [8, 7, 1, 1, '#ffc22e']]), lift(book('#5fae7d', '#3a7a55', [[4, 4, 2, 2, '#ffc22e'], [7, 4, 2, 2, '#ffc22e'], [6, 5, 1, 3, '#241d33'], [4, 7, 1, 1, '#ffc22e'], [8, 7, 1, 1, '#ffc22e']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-1', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
-  { id: 'book-city', stop: 'dazhou-mc', spot: 371, looks: [book('#3f8fc4', '#26648f', [[3, 7, 2, 4, '#fff6e6'], [5, 4, 2, 7, '#c9f0ff'], [7, 6, 2, 5, '#fff6e6']]), lift(book('#3f8fc4', '#26648f', [[3, 7, 2, 4, '#fff6e6'], [5, 4, 2, 7, '#c9f0ff'], [7, 6, 2, 5, '#fff6e6']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-2', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
-  { id: 'book-death-life', stop: 'dazhou-mc', spot: 384, looks: [book('#e0483e', '#a8323c', [[4, 3, 4, 1, '#fff6e6'], [4, 5, 4, 1, '#fff6e6'], [5, 7, 2, 4, '#241d33'], [4, 11, 4, 1, '#241d33']]), lift(book('#e0483e', '#a8323c', [[4, 3, 4, 1, '#fff6e6'], [4, 5, 4, 1, '#fff6e6'], [5, 7, 2, 4, '#241d33'], [4, 11, 4, 1, '#241d33']]))], sound: 'dress', shelf: 'books', signs: [{ text: 'home-walk-book-3', x: 6, y: -14, color: '#fff6e6', plate: true, look: 1 }] },
+  // 书名直接写在封面上，不用一本一本点开
+  {
+    id: 'book-solitude', stop: 'dazhou-mc', spot: 358, sound: 'dress',
+    looks: [book(19, 28, '#4f9a6c', '#2f6a49', [[6, 20, 3, 2, '#ffc22e'], [11, 20, 3, 2, '#ffc22e'], [7, 22, 2, 2, '#ffc22e'], [11, 22, 2, 2, '#ffc22e'], [9, 20, 2, 5, '#241d33']])],
+    signs: [{ text: 'home-walk-cover-1', x: 10, y: 4, color: '#fff6e6', cover: true }],
+  },
+  {
+    id: 'book-city', stop: 'dazhou-mc', spot: 379, sound: 'dress',
+    looks: [book(23, 28, '#3a7fb5', '#235a85', [[5, 22, 3, 5, '#c9f0ff'], [8, 19, 3, 8, '#fff6e6'], [11, 23, 3, 4, '#c9f0ff'], [14, 18, 4, 9, '#fff6e6'], [18, 21, 2, 6, '#c9f0ff'], [15, 20, 1, 1, '#235a85'], [15, 23, 1, 1, '#235a85'], [9, 22, 1, 1, '#235a85']])],
+    signs: [{ text: 'home-walk-cover-2', x: 12, y: 4, color: '#fff6e6', cover: true }],
+  },
+  {
+    id: 'book-death-life', stop: 'dazhou-mc', spot: 404, sound: 'dress',
+    looks: [book(29, 34, '#cf4238', '#932b26', [[4, 28, 22, 4, '#241d33'], [6, 30, 3, 1, '#ffc22e'], [12, 30, 3, 1, '#ffc22e'], [18, 30, 3, 1, '#ffc22e'], [23, 26, 1, 3, '#fff6e6'], [22, 26, 3, 1, '#ffe39a']])],
+    signs: [{ text: 'home-walk-cover-3', x: 15, y: 4, color: '#fff6e6', cover: true }],
+  },
   // 2018.08.25 大周最终回，大家坐成一排拍的合影：BV1hW411D7qV P1 1:02:58 起
   { id: 'group', stop: 'shishizi', spot: 182, looks: GROUP, greets: 1, sound: 'join' },
   // 《结石记》里打车去医院那一段，怎么开、谁说什么见 walk-taxi
@@ -359,6 +367,7 @@ export const PROPS: readonly WalkProp[] = [
   // 2018.02.22 那场直播 1:30:18 起，她啃了一根甘蔗。挡在路当中，跳一下、顶一下都算啃一口，三口啃完才过得去；不给称号（维护者觉得「甘蔗精」不好听）
   {
     id: 'cane', stop: 'zhushi-ji', spot: 644 + TAXI.road, looks: [cane(0), cane(1), cane(2), cane(3)], sound: 'land', eaten: true, bars: true,
+    signs: [-8, 5, 16].map((y, look) => ({ text: 'home-walk-cane', x: 11, y, look, color: '#fff6e6', tag: true as const })),
   },
   // 领证前一年半，两个人一起玩过《双人成行》（2021-03-29～30，条目 2021-03-29-live-01）：分屏两边各一个，最后走到一块儿。
   // 牌子上的字是本站第三幕的标题，拿游戏名开的玩笑；没查到她自己说过，别写成她的话

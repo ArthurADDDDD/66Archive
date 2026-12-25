@@ -607,6 +607,14 @@ body {
   background: #1b2142;
 }
 
+/* 印在书封面上的书名：一行一行居中 */
+.walk__sign--cover {
+  width: max-content;
+  line-height: 1.18;
+  text-align: center;
+  white-space: pre-line;
+}
+
 .walk__sign--small {
   font-size: calc(var(--u) * 4);
 }

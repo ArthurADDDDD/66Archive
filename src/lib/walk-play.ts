@@ -45,7 +45,7 @@ export const MEETS: readonly { who: SpriteName; stop: string; spot: number; appe
 ]
 
 /** 有些站后面的路要长一点，给路边的东西（walk-props）腾地方。单位是格。带着疼得走不动的壮壮，到大夫跟前要三四秒。 */
-export const EXTRA_ROAD: Record<string, number> = { 'journey-video-2013': 148, 'door-156277': 146, 'xinling-first': 84, 'dazhou-formed': 132, 'dq-builders': 310, 'dazhou-revival-2016': 140, 'brother-first': 112, 'cat-fishing': 462, 'dazhou-mc': 340, 'getting-over-it': 108, 'zhushi-ji': 602 + TAXI.road, shishizi: 300, 'animal-crossing': 140, 'kemu-2': 244, licence: 500, 'double-mode': 36, 'back-again': 44, 'duoduo-lail': 150 }
+export const EXTRA_ROAD: Record<string, number> = { 'journey-video-2013': 148, 'door-156277': 146, 'xinling-first': 84, 'dazhou-formed': 132, 'dq-builders': 310, 'dazhou-revival-2016': 140, 'brother-first': 112, 'cat-fishing': 462, 'dazhou-mc': 372, 'getting-over-it': 108, 'zhushi-ji': 602 + TAXI.road, shishizi: 300, 'animal-crossing': 140, 'kemu-2': 244, licence: 500, 'double-mode': 36, 'back-again': 44, 'duoduo-lail': 150 }
 
 /**
  * 加长的那段路上摆什么（`spot` 相对那一站）。《结石记》里先打车（见 walk-taxi），到了又跑了两家：先去急诊，碎石机坏了，再转去碎石中心，大夫在第二家。
@@ -88,7 +88,7 @@ export const ROADSIDE: Record<string, readonly { art: WalkArtName; spot: number;
     { art: 'grass', spot: 148 },
     { art: 'lamp', spot: 232 },
     { art: 'grass', spot: 302 },
-    { art: 'grass', spot: 416 },
+    { art: 'grass', spot: 446 },
   ],
   shishizi: [
     { art: 'lamp', spot: 42 },
