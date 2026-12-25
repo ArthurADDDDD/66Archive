@@ -2267,6 +2267,14 @@ body {
   color: rgb(var(--facade-video));
 }
 
+.egg-book__full {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1rem;
+  line-height: 1.6;
+  color: rgb(22 31 66);
+  background: #ffcf4d;
+}
+
 .egg-book h3 {
   margin: 1.25rem 0 0.75rem;
   font-family: theme('fontFamily.sign');
@@ -3550,9 +3558,17 @@ body {
   display: flex;
 }
 
+/* 顶上一条是导航，手机上底下还有太阳、倒计时和月亮那一排：名字都让开 */
+@media (max-width: 639px) {
+  .hill__sky {
+    top: 10.5rem;
+  }
+}
+
 /* 往上让一点，别压着杏树和塔尖 */
 @media (min-width: 640px) and (min-height: 521px) {
   .hill__sky {
+    top: 4.75rem;
     bottom: calc(var(--hill) + var(--u) * 52);
   }
 }
@@ -3560,7 +3576,7 @@ body {
 /* 矮手机：上头让开月亮，底下让开城 */
 @media (max-width: 639px) and (max-height: 760px) {
   .hill__sky {
-    top: 5.75rem;
+    top: 9.25rem;
     bottom: calc(var(--hill) + var(--u) * 54);
   }
 }
@@ -3643,6 +3659,200 @@ body {
     bottom: 1.75rem;
     left: max(0.75rem, 50% - 22rem);
     transform: none;
+  }
+}
+
+/* 左上角的太阳：越老越大越红，天色跟着变一点。`--sun-x`、`--sun-y` 是它的正中 */
+.hill {
+  --sun-x: 4.25rem;
+  --sun-y: 7.5rem;
+  transition: background-color 2s steps(8);
+}
+
+.hill[data-age='red'] {
+  background-color: #35306b;
+}
+
+.hill[data-age='last'] {
+  background-color: #452e60;
+}
+
+.hill__sun {
+  position: absolute;
+  top: calc(var(--sun-y) - var(--u) * 44);
+  left: calc(var(--sun-x) - var(--u) * 44);
+  width: calc(var(--u) * 88);
+  max-width: none;
+  height: calc(var(--u) * 88);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.hill__star {
+  position: absolute;
+  top: calc(var(--sun-y) - var(--u) * 12);
+  left: calc(var(--sun-x) - var(--u) * 12);
+  z-index: 3;
+  width: calc(var(--u) * 24);
+  height: calc(var(--u) * 24);
+  border-radius: 50%;
+}
+
+/* 倒计时只有数字：手机上在太阳右边，电脑上在太阳底下 */
+.hill__count {
+  position: absolute;
+  top: var(--sun-y);
+  left: calc(var(--sun-x) + var(--u) * 27);
+  z-index: 3;
+  font-family: theme('fontFamily.sign');
+  font-size: 2.75rem;
+  line-height: 1;
+  color: #fff6e6;
+  text-shadow: 3px 3px 0 #18204f, 3px 0 0 #18204f, 0 3px 0 #18204f, -3px 0 0 #18204f, 0 -3px 0 #18204f;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.hill__count span {
+  display: block;
+}
+
+.hill__count[data-held] {
+  opacity: 0.5;
+}
+
+.hill__count[data-last] {
+  color: #ffb877;
+}
+
+.hill__count[data-last] span {
+  animation: hill-count 420ms steps(5);
+}
+
+@keyframes hill-count {
+  from {
+    transform: scale(1.45);
+  }
+}
+
+/* 横着拿的手机，天矮 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hill {
+    --sun-y: 4.75rem;
+  }
+}
+
+@media (min-width: 640px) and (min-height: 521px) {
+  .hill {
+    --sun-x: 5.75rem;
+    --sun-y: 29%;
+  }
+
+  .hill__count {
+    top: calc(var(--sun-y) + var(--u) * 24);
+    left: var(--sun-x);
+    font-size: 3.75rem;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* 冲击波：盖住整个屏幕，连导航一起；不接手指，底下的按钮照样点得到 */
+html[data-nova] .home-head nav {
+  overflow: visible;
+}
+
+.hill__nova {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+  pointer-events: none;
+}
+
+.hill__nova canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* 全黑，再像眼皮一样上下打开 */
+.hill__nova::before,
+.hill__nova::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 51%;
+  background: #0b0e1f;
+  visibility: hidden;
+}
+
+.hill__nova::before {
+  top: 0;
+  transform-origin: top;
+}
+
+.hill__nova::after {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
+.hill__nova[data-blast='dark']::before,
+.hill__nova[data-blast='dark']::after,
+.hill__nova[data-blast='wake']::before,
+.hill__nova[data-blast='wake']::after {
+  visibility: visible;
+}
+
+.hill__nova[data-blast='dark'] canvas,
+.hill__nova[data-blast='wake'] canvas {
+  visibility: hidden;
+}
+
+.hill__nova[data-blast='wake']::before,
+.hill__nova[data-blast='wake']::after {
+  animation: hill-wake 1500ms steps(8) both;
+}
+
+@keyframes hill-wake {
+  30% {
+    transform: scaleY(0.78);
+  }
+  50% {
+    transform: scaleY(0.96);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+/* 减少动画：不炸、不眨眼，慢慢暗下去再亮回来 */
+@media (prefers-reduced-motion: reduce) {
+  .hill__count[data-last] span {
+    animation: none;
+  }
+
+  .hill__nova[data-blast='burst'] {
+    background: #0b0e1f;
+    animation: hill-dim 3000ms both;
+  }
+
+  .hill__nova[data-blast='wake']::before,
+  .hill__nova[data-blast='wake']::after {
+    animation: hill-dim 1500ms reverse both;
+  }
+}
+
+@keyframes hill-dim {
+  from {
+    opacity: 0;
   }
 }
 
@@ -3749,31 +3959,21 @@ body {
 
 .hill__moon {
   position: absolute;
-  top: 2.75rem;
-  right: 12%;
+  /* 导航底下，再给它头上那只史莱姆留出一格 */
+  top: calc(4.25rem + var(--u) * 8);
+  right: 6%;
 }
 
-/* 别压到照片拼的字：矮手机往上收，宽屏往右让 */
-@media (max-width: 639px) and (max-height: 680px) {
+/* 矮手机：小一圈，别压到照片拼的字 */
+@media (max-width: 639px) and (max-height: 760px) {
   .hill__moon {
-    top: 1.875rem;
+    --u: 2.25px;
   }
 }
 
 @media (min-width: 640px) {
   .hill__moon {
     right: 1%;
-  }
-}
-
-/* 留在页面里以后，右上角是导航里那个链接：月亮往下让一点 */
-@media (min-width: 1024px) {
-  .hill__moon {
-    transition: top 300ms steps(4);
-  }
-
-  .trip[data-docked] .hill__moon {
-    top: 5.5rem;
   }
 }
 
@@ -4685,6 +4885,39 @@ body {
   0% { transform: translateY(100%); opacity: 1; }
   70% { opacity: 1; }
   90%, 100% { transform: translateY(-150%); opacity: 0; }
+}
+
+/* 被按坏了：歪在那儿，冒两股灰烟 */
+.boombox[data-broken] svg {
+  transform: rotate(9deg);
+  animation: bb-broken 480ms steps(6);
+}
+
+.boombox[data-broken] .bb-frame-a {
+  opacity: 0;
+}
+
+.boombox[data-broken] i {
+  height: calc(var(--bb) * 4);
+  background: rgb(var(--c-muted));
+  clip-path: none;
+  animation: bb-note 1900ms steps(8) infinite;
+}
+
+.boombox[data-broken] i + i {
+  background: rgb(var(--c-faint));
+  animation-delay: 800ms;
+}
+
+.dock-say--broken {
+  padding: 0.75rem;
+}
+
+@keyframes bb-broken {
+  0% { transform: none; }
+  20% { transform: translateX(-4px) rotate(-6deg); }
+  40% { transform: translateX(4px) rotate(6deg); }
+  60% { transform: translateX(-3px) rotate(3deg); }
 }
 
 /* 旁边翻出来的「声音设定」。 */

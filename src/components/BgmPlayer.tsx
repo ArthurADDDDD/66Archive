@@ -3,10 +3,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent } from 'react'
 import { usePathname } from 'next/navigation'
 import { BGM_OFF_KEY, BGM_ON_KEY, BGM_VOLUME, BGM_YIELD_EVENT, bgmYielded, fightPlaying, nextTrack, pickTrack, type BgmTrack } from '@/lib/bgm'
+import { markEgg } from '@/lib/egg-book'
 import { trackSiteEvent } from '@/lib/site-analytics'
 import { battleMuted, muteBattle, playWalkSound, setWalkSound, walkSoundOn, WALK_SOUND_EVENT } from '@/lib/walk-sound'
 import { Boombox } from './Boombox'
 import { SiteText } from './SiteText'
+
+/** 连着开关这么多下就按坏了；两下之间隔太久不算连着；坏多久自己好（毫秒） */
+const [TOO_MANY, STREAK_MS, MEND_MS] = [7, 1300, 20_000]
 
 function watchSound(onChange: () => void) {
   window.addEventListener(WALK_SOUND_EVENT, onChange)
@@ -38,6 +42,11 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
   /** 「换一首」平时收着：桌面端 hover / 键盘 focus 时露出，触屏上点一下主键才露出 */
   const [revealed, setRevealed] = useState(false)
   const revealTimerRef = useRef<number | null>(null)
+  /** 被按坏了：冒烟、不出声，过一会儿自己好 */
+  const [broken, setBroken] = useState(false)
+  const streakRef = useRef({ times: 0, at: 0 })
+  const mendRef = useRef<number | null>(null)
+  useEffect(() => () => { if (mendRef.current !== null) window.clearTimeout(mendRef.current) }, [])
   /** 用户意愿：音乐「应该」是开着的吗（和实际有没有在响分开） */
   const wantsRef = useRef(false)
   /** 只有真正收到过用户手势，回到页面时才允许自动续播。 */
@@ -337,8 +346,33 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
     }, 3500)
   }
 
+  /** 又按了一下开关；坏着的、刚好按坏的，返回 true，这一下就不算开关了 */
+  function wearOut(): boolean {
+    if (broken) { playWalkSound('land'); return true }
+    const now = performance.now()
+    const streak = streakRef.current
+    streakRef.current = { times: now - streak.at < STREAK_MS ? streak.times + 1 : 1, at: now }
+    if (streakRef.current.times < TOO_MANY) return false
+    streakRef.current = { times: 0, at: 0 }
+    wantsRef.current = false
+    if (fightRef.current) muteBattle(true)
+    audioRef.current?.pause()
+    setPlaying(false)
+    try {
+      window.localStorage.setItem(BGM_OFF_KEY, '1')
+      window.localStorage.removeItem(BGM_ON_KEY)
+    } catch {
+      // 记不住就只管这一次
+    }
+    playWalkSound('crumble')
+    setBroken(true)
+    markEgg('radio')
+    mendRef.current = window.setTimeout(() => setBroken(false), MEND_MS)
+    return true
+  }
+
   function skip() {
-    if (!track) return
+    if (!track || broken) return
     activatedRef.current = true
     wantsRef.current = true
     beforeRef.current = { wants: true, on: '1', off: null }
@@ -431,7 +465,7 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
           data-bgm-control
           onClick={(event) => {
             revealForTouch(event)
-            toggle()
+            if (!wearOut()) toggle()
           }}
           aria-pressed={playing}
           aria-busy={loading}
@@ -439,8 +473,9 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
           className="sound-dock__box"
         >
           <span className="sr-only">{loading ? '正在加载背景音乐' : playing ? '暂停背景音乐' : '播放背景音乐'}</span>
-          <Boombox playing={playing} loading={loading} />
+          <Boombox playing={playing && !broken} loading={loading && !broken} broken={broken} />
         </button>
+        {broken && <span role="status" className="dock-say dock-say--broken"><SiteText id="site-sound-broken" /></span>}
 
         {/* 老游戏的「声音设定」：两行，音乐换歌，音效开关 */}
         <div className="sound-dock__panel" onClick={revealForTouch}>

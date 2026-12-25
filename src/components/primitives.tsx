@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { oldSiteUrl } from '@/config/site'
 import { SiteText } from './SiteText'
+import { FooterMaker } from './FooterMaker'
 import { LiveAlertFooterLink } from './LiveAlertFooterLink'
 
 /**
@@ -175,6 +176,7 @@ export function SiteFooter() {
         <div className="max-w-[46rem] space-y-1 text-meta text-faint">
           <p><SiteText id="site-footer-disclaimer" /></p>
           <p><SiteText id="site-footer-takedown" /></p>
+          <p><FooterMaker /></p>
         </div>
         <div className="grid grid-cols-2 gap-x-8 self-start sm:flex sm:flex-wrap sm:gap-x-7 lg:-mt-2.5">
           <LiveAlertFooterLink />

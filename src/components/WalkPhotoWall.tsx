@@ -28,12 +28,14 @@ const EMPTY = new URLSearchParams()
  * 指针或手指划过会放大、浮出那一天的卡片，点一下打开。
  * 电脑拼「女流66」，手机拼「66」。画不了就直接写出名字。
  */
-export function WalkPhotoWall({ hillRef, slimesRef, seen, onBuilt }: {
+export function WalkPhotoWall({ hillRef, slimesRef, seen, round, onBuilt }: {
   hillRef: RefObject<HTMLElement | null>
   /** 盖在整个山坡前面的那张画布 */
   slimesRef: RefObject<HTMLCanvasElement | null>
   /** 刷新回来的：已经看过一遍，头几秒不用再空着 */
   seen: boolean
+  /** 第几轮：太阳炸过一次就加一，名字跟着从头垒 */
+  round: number
   /** 名字拼好了（或者画不了、直接写出来了） */
   onBuilt: () => void
 }) {
@@ -94,6 +96,17 @@ export function WalkPhotoWall({ hillRef, slimesRef, seen, onBuilt }: {
     slimes?.getContext('2d')?.clearRect(0, 0, slimes.width, slimes.height)
     built()
   }, [built, failed, slimesRef])
+
+  const shownRound = useRef(round)
+  useEffect(() => {
+    if (shownRound.current === round) return
+    shownRound.current = round
+    if (failed) { built(); return }
+    doneRef.current = false
+    // 画的那一份记着演到哪了，也换新的
+    painterRef.current = null
+    handleRef.current?.replay()
+  }, [built, failed, round])
 
   const open = useCallback((href: string) => openMosaicLink(href, (to) => router.push(to)), [router])
   return (

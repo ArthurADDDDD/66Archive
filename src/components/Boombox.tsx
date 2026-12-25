@@ -41,9 +41,9 @@ const rect = ([x, y, width, height]: Cell, className: string) => (
   <rect key={`${className}-${x}-${y}`} x={x} y={y} width={width} height={height} className={className} />
 )
 
-export function Boombox({ playing, loading }: { playing: boolean; loading: boolean }) {
+export function Boombox({ playing, loading, broken = false }: { playing: boolean; loading: boolean; /** 被按坏了：歪着、冒烟 */ broken?: boolean }) {
   return (
-    <span className="boombox" data-playing={playing} data-loading={loading} aria-hidden="true">
+    <span className="boombox" data-playing={playing} data-loading={loading} data-broken={broken || undefined} aria-hidden="true">
       <svg viewBox="0 0 24 14" shapeRendering="crispEdges">
         {runs().map(({ kind, cell }) => rect(cell, `bb-${kind}`))}
         <g className="bb-frame-a">{[...REELS[0].map((c) => rect(c, 'bb-reel')), ...CONES[0].map((c) => rect(c, 'bb-cone'))]}</g>

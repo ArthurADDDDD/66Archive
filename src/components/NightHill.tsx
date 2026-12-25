@@ -7,12 +7,15 @@ import { CITY, CITY_LIGHTS, LANTERNS } from '@/lib/hill-city'
 import { CLOUDS, FULL_MOON, METEORS } from '@/lib/hill-sky'
 import { DUCK_BOX } from '@/lib/hill-acts'
 import { helmetRack, ZAKUM_EYES, ZAKUM_HEAD } from '@/lib/hill-trophy'
+import { ageOf } from '@/lib/hill-sun'
+import { useHillLoop } from '@/lib/use-hill-loop'
 import { HANDS, useHillPlay } from '@/lib/use-hill-play'
 import { markEgg } from '@/lib/egg-book'
 import { drawSprite, spriteSize, type SpriteName } from '@/lib/pixel-art'
 import { slimeKing, slimeSmall, type SlimeColor } from '@/lib/walk-slimes'
 import { playWalkSound } from '@/lib/walk-sound'
 import type { Wearer } from '@/lib/zakum-field'
+import { SunCount, SunDisc, SunNova } from './HillSun'
 import { useSiteTexts } from './LiveContentProvider'
 import { PixelArt } from './PixelArt'
 import { WalkFindIcon } from './WalkFindIcon'
@@ -67,7 +70,9 @@ export function NightHill({ slimes, pal, trophies, docked, onWear, onLeave, onDo
     window.addEventListener('keydown', down)
     return () => window.removeEventListener('keydown', down)
   }, [cheer, docked])
-  const { root: hillRef, line, heart, meow, gimme, ask, onBuilt } = useHillPlay(OUTLINE)
+  const { root: hillRef, line, heart, meow, gimme, ask, onBuilt, gaze, restart } = useHillPlay(OUTLINE)
+  const { left, blast, held, round, poke: hurry } = useHillLoop(hillRef, { onLast: gaze, onDark: restart })
+  useEffect(() => { if (round === 3) markEgg('loop') }, [round])
   /** 点朵朵：一次要「拿拿」，一次指小涡 */
   const asked = useRef(false)
   // 到了最后一幕就能往下滑回网页：滚轮、手指、↓ 都行
@@ -107,12 +112,13 @@ export function NightHill({ slimes, pal, trophies, docked, onWear, onLeave, onDo
   const poke = (event: { currentTarget: Element }, sound: 'jump' | 'slime') => { playWalkSound(sound); hop(event.currentTarget) }
   return (
     // 山坡上这些东西点一下会动，但不接焦点：不然点过之后再按键盘，浏览器会给它圈一个大白框
-    <div ref={hillRef} className="hill" data-trophies={trophies.length > 0 || undefined} onMouseDown={(event) => { if (event.target instanceof Element && event.target.closest('button[tabindex="-1"]')) event.preventDefault() }}>
+    <div ref={hillRef} className="hill" data-age={ageOf(left)} data-blast={blast ?? undefined} data-trophies={trophies.length > 0 || undefined} onMouseDown={(event) => { if (event.target instanceof Element && event.target.closest('button[tabindex="-1"]')) event.preventDefault() }}>
       <svg aria-hidden className="hill__stars" shapeRendering="crispEdges" viewBox="0 0 240 100" preserveAspectRatio="xMidYMin slice">
         {Array.from({ length: 46 }, (_, i) => <rect key={i} x={(i * 53) % 240} y={(i * 29 + (i % 5) * 7) % 96} width="1" height="1" fill={i % 4 ? '#8ea0e6' : '#ffe3a3'} className={i % 3 ? undefined : 'hill__twinkle'} style={i % 3 ? undefined : { animationDuration: `${2.3 + (i % 5) * 0.9}s`, animationDelay: `-${i % 7}s` }} />)}
       </svg>
       <Sky />
-      <WalkPhotoWall hillRef={hillRef} slimesRef={slimesRef} seen={seen} onBuilt={onBuilt} />
+      <SunDisc left={left} blast={blast} />
+      <WalkPhotoWall hillRef={hillRef} slimesRef={slimesRef} seen={seen} round={round} onBuilt={onBuilt} />
       <Moon />
       <svg aria-hidden className="hill__far" shapeRendering="crispEdges" viewBox="0 0 480 34">{BACK_HILLS}</svg>
       <City />
@@ -175,6 +181,8 @@ export function NightHill({ slimes, pal, trophies, docked, onWear, onLeave, onDo
           </button>
         ))}
       </div>
+      <SunCount left={left} blast={blast} held={held} onPoke={hurry} />
+      {blast && <SunNova blast={blast} />}
       <div className="hill__foot">
         <div className="hill__keys">
           <button type="button" className="px-btn" onClick={() => onLeave(true)}>{t('home-trip-again')}</button>
