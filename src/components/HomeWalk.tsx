@@ -1420,8 +1420,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       if (still || !body) return
       animateOver(body, [{ transform: `translate(${dx * unit}px, ${dy * unit * 0.2}px)` }, { transform: 'translate(0, 0)' }], { duration: 260, easing: 'steps(4)' })
     }
-    /** 一个人上车：车往后长出一个位子，他跳进去 */
-    const climb = (who: SpriteName) => {
+    /** 一个人上车：车往后长出一个位子，他跳进去。`seatNow`：开着车从他身边过，直接坐好，不在车外面站那一下 */
+    const climb = (who: SpriteName, seatNow = false) => {
       called.delete(who)
       const [node, mate] = [cast.get(who), mates.find((one) => one.who === who)]
       if (!seated || !node || !mate || crew.includes(who) || crew.length >= SEATS) return
@@ -1438,11 +1438,11 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         const was = carWidth(seats)
         seats = crew.length
         if (seats === SEATS) markEgg('limo')
-        for (const car of [rolling, parked]) if (!still) car?.querySelector(`[data-size="${seats}"]`)?.animate([{ transform: `scale(${was / carWidth(seats)}, 1)` }, { transform: 'scale(1.04, 0.94)', offset: 0.7 }, { transform: 'scale(1, 1)' }], { duration: 260, easing: 'steps(6)' })
+        for (const car of [rolling, parked]) if (!still && !seatNow) car?.querySelector(`[data-size="${seats}"]`)?.animate([{ transform: `scale(${was / carWidth(seats)}, 1)` }, { transform: 'scale(1.04, 0.94)', offset: 0.7 }, { transform: 'scale(1, 1)' }], { duration: 260, easing: 'steps(6)' })
         glide()
       }
       garageCar()
-      vault(node, m - mate.m, mate.high - high)
+      if (!seatNow) vault(node, m - mate.m, mate.high - high)
       paint(who, who, `${facing}0`)
       playWalkSound('join')
       window.setTimeout(() => { if (seated && !still && rolling) animateOver(rolling, [{ transform: 'none' }, { transform: `translateY(${unit}px)` }, { transform: 'none' }], { duration: 160, easing: 'steps(2)' }) }, 300)
@@ -2057,7 +2057,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
             mate.high = mate.lift + mate.base
             node.style.transition = 'none'
             if (mate.who === 'zhuang') setRank(BROTHER_RANK)
-            climb(mate.who)
+            climb(mate.who, true)
             continue
           }
           hop(node, 9)
@@ -2486,7 +2486,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         // 边开车、边走边听的时候，按一下也不听了
         skipRef.current()
         if (rock.on()) { rock.pump(facing === 'right' ? 1 : -1); setSwung((n) => (n < SWING_LEARNT ? n + 1 : n)); return }
-        if (caring() && !aboard) { remind(); return }
+        // 大夫叫她跳的时候照跳（碎石中心那三下），只是不翻二段跳
+        if (caring() && !aboard && (keepRef.current.stone !== 'due' || leap.airborne)) { remind(); return }
         if (seated) {
           playWalkSound('honk')
           joltRef.current()
