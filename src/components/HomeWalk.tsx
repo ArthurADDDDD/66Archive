@@ -121,6 +121,8 @@ const REMIND_MS = 4200
 const [DRIVE_TIP_MS, DRIVE_TIP] = [6000, 'seen:drive-tip'] as const
 /** 「跳过对话」打了勾，记在这台浏览器里 */
 const HASTE_KEY = 'chronicle-66-walk-haste'
+/** 手机竖着拿：「跳」夹在 ◀ ▶ 中间（见 WalkPad），「跳过对话」那个勾收起来了。和 globals.css 里的条件一致 */
+const PHONE = '(pointer: coarse) and (max-width: 639px) and (orientation: portrait)'
 /** 头顶亮出这几个称号，就是找到了手册上的哪一个 */
 const RANK_EGGS: Readonly<Record<string, EggId>> = { 'home-walk-rank-pick': 'ore', 'home-walk-rank-wreck': 'wreck', 'home-walk-rank-licence': 'cartop', 'home-walk-rank-empress': 'empress' }
 /** 离秋千几格以内能坐上去；荡几下就算会了 */
@@ -428,8 +430,23 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     // 正说着的也不听了
     if (on) skipRef.current()
   }, [])
+  const [phone, setPhone] = useState(false)
+  /** 手指玩的：跳过这一句是点画面上的人，「跳」就只管跳 */
+  const [finger, setFinger] = useState(false)
   useEffect(() => {
-    try { if (window.localStorage.getItem(HASTE_KEY) === '1') { hasteRef.current = true; setHaste(true) } } catch { /* 读不到就照常说话 */ }
+    const query = window.matchMedia(PHONE)
+    // 手机上看不见那个勾，存着的也不算数，不然关不掉
+    const apply = () => {
+      let kept = false
+      try { kept = window.localStorage.getItem(HASTE_KEY) === '1' } catch { /* 读不到就照常说话 */ }
+      hasteRef.current = !query.matches && kept
+      setHaste(hasteRef.current)
+      setPhone(query.matches)
+      setFinger(window.matchMedia('(pointer: coarse)').matches)
+    }
+    apply()
+    query.addEventListener('change', apply)
+    return () => query.removeEventListener('change', apply)
   }, [])
   /** 到了冒险岛：脚下的名字换成游戏里的 ID；进了冰封雪域：下雪 */
   const [mapled, setMapled] = useState(false)
@@ -2890,7 +2907,11 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const onClick = (event: MouseEvent<HTMLDivElement>) => {
     const moved = dragRef.current?.moved
     dragRef.current = null
-    if (moved || talking || rootRef.current?.dataset.listening !== undefined) return
+    if (moved) return
+    // 手指点一下正在说话的人（点画面哪儿都算，人太小）：这一句不听了
+    if (finger && rootRef.current?.dataset.listening !== undefined) { skipRef.current(); return }
+    if (finger && (event.target as HTMLElement).closest('[data-prop], [data-stop]') && skipRef.current()) return
+    if (talking || rootRef.current?.dataset.listening !== undefined) return
     // 点那块「再来一遍」的提示：手机上没有 V
     const chip = rootRef.current?.querySelector('[data-again]')?.getBoundingClientRect()
     if (chip && event.clientX >= chip.left - 8 && event.clientX <= chip.right + 8 && event.clientY >= chip.top - 8 && event.clientY <= chip.bottom + 14) { walkRef.current.redo(); return }
@@ -2982,6 +3003,9 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const urge = armed && !struck
   const hand = hearing ? t('home-walk-skip') : armed ? t('home-walk-attack') : driving ? t('home-walk-honk') : swinging ? t('home-walk-swing') : rod === 'cast' ? t('home-walk-cast') : rod === 'pull' ? t('home-walk-pull') : rod === 'wait' ? t('home-walk-wait') : t('home-walk-jump')
   const action = asking || drawer ? t('home-walk-drawer') : hand
+  const quiet = finger && hearing
+  const ignore = () => {}
+  const actKey = <WalkKey label={quiet && !asking && !drawer ? t('home-walk-jump') : action} asked={asking !== null && !talking} onPress={quiet ? ignore : jumpOn} onRelease={jumpOff} onAnswer={dive} />
   /** `lift`：坐在高处的人，名字还是写在地上 */
   const person = (key: string, who: SpriteName, className: string, style?: CSSProperties, lift = 0) => {
     const size = spriteSize(who)
@@ -3191,8 +3215,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
             <div className="walk-card__keys col-span-2 flex items-center justify-end gap-2 lg:absolute lg:bottom-4 lg:right-4">
               {stop && open(stop, 'mr-auto max-sm:hidden sm:ml-14 lg:ml-0 lg:mr-3')}
               {/* 手指用的一套；鼠标用的在下面，两套只显示一套（见 .walk-keys） */}
-              <WalkKey label={action} asked={asking !== null && !talking} onPress={jumpOn} onRelease={jumpOff} onAnswer={dive} />
-              <WalkPad idle={tripping || trophy === 'given'} haste={haste} onHaste={hurryUp} onSteer={steer} onStep={stepOnce} onRise={riseOn} onFall={jumpOff} />
+              {!phone && actKey}
+              <WalkPad idle={tripping || trophy === 'given'} middle={phone && actKey} onSteer={steer} onStep={stepOnce} onRise={riseOn} onFall={jumpOff} />
               <button type="button" className="walk-mouse px-btn px-btn--quiet w-11 px-0 disabled:opacity-40 max-[359px]:hidden" disabled={at < 0 || talking} aria-label={t('home-walk-prev')} data-act="prev" onClick={press}>◀</button>
               <button type="button" className={`walk-mouse px-btn min-w-[3.75rem] px-3 ${hint || armed ? '' : 'px-btn--quiet'}`} data-act="jump" onPointerDown={(event) => { if (event.button === 0) jumpOn() }} onPointerUp={jumpOff} onPointerLeave={jumpOff} onPointerCancel={jumpOff} onClick={press}>{hand}</button>
               <button type="button" className="walk-mouse px-btn walk__next aria-disabled:opacity-40" aria-disabled={talking} data-act="next" onClick={press}>{asking || drawer ? t('home-walk-drawer') : `${t('home-walk-next')} ▶`}</button>

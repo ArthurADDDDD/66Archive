@@ -2635,34 +2635,36 @@ body {
   }
 }
 
-.walk-pad__skip {
-  display: none;
-}
-
-/* 手机竖着拿：「跳过」在 ◀ ▶ 中间，「手册」和录音机、按键排一行。天上和正文上面都不压东西，拇指也不用往上够 */
+/* 手机竖着拿：只留一排 ◀ 跳 ▶，拇指不用往上够；正文在它上面占满一行。手册在右上角（见 .home-book） */
 @media (pointer: coarse) and (max-width: 639px) and (orientation: portrait) {
   .walk-card.walk-card {
-    --pad-key: clamp(2.75rem, 11.8vw, 3.25rem);
-    --pad-mid: 2.5rem;
-    --pad: calc(var(--pad-key) * 2 + var(--pad-mid) + 18px);
+    --pad-key: clamp(3rem, 16vw, 4rem);
+    --pad: calc(var(--pad-key) * 3 + 18px);
   }
 
   .walk-pad {
     gap: 9px;
   }
 
-  .walk-pad > .walk-pad__skip {
-    display: inline-flex;
-    width: var(--pad-mid);
-    font-size: 0.875rem;
-    white-space: nowrap;
+  .walk-pad > .walk-key.walk-key {
+    width: var(--pad-key);
+  }
+
+  .walk-pad > .walk-key.walk-key:active {
+    transform: translateY(4px);
   }
 
   .walk-card > .walk-card__body {
-    width: calc(100% - var(--pad) - 0.5rem);
+    width: 100%;
+    height: 4.5em;
+    -webkit-line-clamp: 3;
   }
 
-  /* 「跳过」在按键里，手册在右上角（见 .home-book），路上面这一排就不要了 */
+  .walk-card[data-intro]::before {
+    shape-outside: inset(calc(100% - 4rem) 0 0 0);
+  }
+
+  /* 路上面这一排不要了 */
   .home-play > .walk__tools {
     display: none;
   }

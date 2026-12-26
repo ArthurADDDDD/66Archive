@@ -442,7 +442,6 @@ export const SITE_COPY: SiteCopy = {
     { id: 'home-book-full', group: '首页 · 彩蛋手册', label: '除了隐藏的全找齐了，最上面冒出来的一句', text: '都找齐啦！想知道隐藏成就是什么，就去网站最底下，把我的名字「哈密瓜逮捕可达鸭」连点 5 下。' },
     { id: 'home-book-count', group: '首页 · 彩蛋手册', label: '标题旁边的进度', vars: ['n', 'total'], text: '找到 {n} / {total}' },
     { id: 'home-walk-haste', group: '首页 · 顶部', label: '那条路 · 打勾以后，路上的人不再拦着说话', text: '跳过对话' },
-    { id: 'home-walk-haste-key', group: '首页 · 顶部', label: '手机上两个箭头中间的小键（跳过对话的开关）', text: '跳过' },
     { id: 'home-egg-letter', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '读信时间\n跳到心灵砒霜那块招牌顶上站一下' },
     { id: 'home-egg-eric', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '带上艾瑞克\n156277 门边的狗狗，抱起来，一路带到最后的夜空' },
     { id: 'home-egg-ore', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '交出你手上的钻石镐\n女流杯旁边悬着的矿石，从底下顶三下' },
