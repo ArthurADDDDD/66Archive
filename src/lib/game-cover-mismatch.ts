@@ -4,6 +4,8 @@
  *
  * 只能看图登记，推不出来：entries 里 games 的先后不代表主次，标题写着这款、封面拍的却是另一款的也有。
  * 只登记能认出是别的游戏（或节目）的；拍的是她本人、桌面，或认不准的，照旧用。
+ * 跳过后要用的图：从同一场录像里这款游戏的时段截一帧，存成 /images/covers/game-<id>.jpg，
+ * 跑 `npm run covers:optimize`，再把地址写进 games.yaml 的 cover。
  * 2026-12-26 看过当时全部 131 款「只有同场封面」的游戏。
  */
 const NOT_THIS_GAME: Record<string, readonly string[]> = {

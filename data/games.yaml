@@ -297,6 +297,7 @@
       - casual
   - id: benzuo-dao-yao-kankan-ni-neng-huo-jitian
     name: 本座倒要看看你能活几天
+    cover: /images/covers/game-benzuo-dao-yao-kankan-ni-neng-huo-jitian.jpg # 2015-09-09-live-02 录像截图
     genres:
       - chengguang
 
@@ -432,6 +433,7 @@
 
   - id: catan
     name: 卡坦岛
+    cover: /images/covers/game-catan.jpg # 2017-12-11-live-01 录像截图
     aliases:
       - Catan
       - The Settlers of Catan
@@ -470,6 +472,7 @@
 
   - id: chongfan-diguo
     name: 重返帝国
+    cover: /images/covers/game-chongfan-diguo.jpg # 2022-06-13-live-01 录像截图
     aliases:
       - Return to Empire
     genres:
@@ -614,6 +617,7 @@
 
   - id: cursed-to-golf
     name: 诅咒高尔夫
+    cover: /images/covers/game-cursed-to-golf.jpg # 2022-08-20-live-01 录像截图
     aliases:
       - Cursed to Golf
     genres:
@@ -847,6 +851,7 @@
 
   - id: dorfromantik
     name: 筑梦颂
+    cover: /images/covers/game-dorfromantik.jpg # 2022-05-03-live-01 录像截图
     aliases:
       - Dorfromantik
     genres:
@@ -939,6 +944,7 @@
 
   - id: eggy-party
     name: 蛋仔派对
+    cover: /images/covers/game-eggy-party.jpg # 2023-04-08-live-01 录像截图
     aliases:
       - Eggy Party
     genres:
@@ -983,6 +989,7 @@
 
   - id: ershiyi-shiji-shengming-kexue
     name: 二十一世纪是生命科学的世纪
+    cover: /images/covers/game-ershiyi-shiji-shengming-kexue.jpg # 2015-09-09-live-02 录像截图
     genres:
       - chengguang
 
@@ -1141,6 +1148,7 @@
 
   - id: flow
     name: 浮游世界
+    cover: /images/covers/game-flow.jpg # 2015-02-04-live-01 录像截图
     aliases:
       - flOw
     genres:
@@ -1180,6 +1188,7 @@
 
   - id: four-souls
     name: 以撒的结合：四魂
+    cover: /images/covers/game-four-souls.jpg # 2022-07-15-live-01 录像截图
     aliases:
       - 'The Binding of Isaac: Four Souls'
       - 以撒四魂
@@ -1188,6 +1197,7 @@
 
   - id: free-basketball
     name: 自由篮球
+    cover: /images/covers/game-free-basketball.jpg # 2020-12-18-live-01 录像截图
     aliases:
       - FreeStyle
     genres:
@@ -1401,6 +1411,7 @@
 
   - id: haak
     name: 勇敢的哈克
+    cover: /images/covers/game-haak.jpg # 2022-08-25-live-01 录像截图
     aliases:
       - HAAK
     genres:
@@ -1504,6 +1515,7 @@
       - action
   - id: honkai-star-rail
     name: 崩坏：星穹铁道
+    cover: /images/covers/game-honkai-star-rail.jpg # 2023-04-26-live-01 录像截图
     aliases:
       - 'Honkai: Star Rail'
       - 星穹铁道
@@ -1693,6 +1705,7 @@
 
   - id: isoland-3
     name: 迷失岛3：宇宙的尘埃
+    cover: /images/covers/game-isoland-3.jpg # 2020-03-04-live-01 录像截图
     aliases:
       - 迷失岛3
       - 'Isoland 3: Dust of the Universe'
@@ -1987,6 +2000,7 @@
 
   - id: luori-shanqiu
     name: 落日山丘
+    cover: /images/covers/game-luori-shanqiu.jpg # 2021-10-27-live-01 录像截图
     aliases:
       - Sunset Hills
     genres:
@@ -2141,6 +2155,7 @@
 
   - id: mom-hid-my-game
     name: 妈妈把我的游戏藏起来了
+    cover: /images/covers/game-mom-hid-my-game.jpg # 2018-03-31-live-01 录像截图
     aliases:
       - Mom Hid My Game
     genres:
@@ -2280,6 +2295,7 @@
       - shooter
   - id: nintendo-switch-sports
     name: Nintendo Switch 运动
+    cover: /images/covers/game-nintendo-switch-sports.jpg # 2022-05-02-live-01 录像截图
     aliases:
       - Nintendo Switch Sports
       - Switch运动
@@ -2305,6 +2321,7 @@
       - soulslike
   - id: nizhan
     name: 逆战
+    cover: /images/covers/game-nizhan.jpg # 2022-12-26-live-01 录像截图
     aliases:
       - AssaultFire
     genres:
@@ -2713,6 +2730,7 @@
 
   - id: reigns-her-majesty
     name: 王权：女王陛下
+    cover: /images/covers/game-reigns-her-majesty.jpg # 2017-12-09-live-01 录像截图
     aliases: ["Reigns: Her Majesty", "Reigns Her Majesty", 女王陛下, 王权女王陛下]
     genres:
       - card
@@ -2736,6 +2754,7 @@
 
   - id: rento
     name: RENTO
+    cover: /images/covers/game-rento.jpg # 2019-05-08-live-01 录像截图
     genres:
       - card
 
@@ -2839,6 +2858,7 @@
 
   - id: rise-of-kingdoms
     name: 万国觉醒
+    cover: /images/covers/game-rise-of-kingdoms.jpg # 2020-09-26-live-01 录像截图
     aliases:
       - Rise of Kingdoms
     genres:
@@ -3037,6 +3057,7 @@
 
   - id: shiming-zhanchang
     name: 使命战场
+    cover: /images/covers/game-shiming-zhanchang.jpg # 2021-01-08-live-01 录像截图
     aliases: []
     note: "2021-01-08 条目标题原文；疑为使命召唤手游/战区，具体版本待上线后用户核实"
     genres:
@@ -3051,6 +3072,7 @@
 
   - id: shot-aground
     name: Shot Aground
+    cover: /images/covers/game-shot-aground.jpg # 2015-02-04-live-01 录像截图
     note: "Rene Rother 的两周原型作（v0.11），2015-02-04 直播中试玩"
     genres:
       - shooter
@@ -3114,6 +3136,7 @@
 
   - id: spelunky-2
     name: 洞穴探险2
+    cover: /images/covers/game-spelunky-2.jpg # 2021-10-27-live-01 录像截图
     aliases:
       - Spelunky 2
     genres:
@@ -3339,6 +3362,7 @@
 
   - id: taoyuan-shenchu
     name: 桃源深处有人家
+    cover: /images/covers/game-taoyuan-shenchu.jpg # 2023-04-28-live-01 录像截图
     genres:
       - simulation
       - casual
@@ -3506,6 +3530,7 @@
 
   - id: tongshenbang
     name: 通神榜
+    cover: /images/covers/game-tongshenbang.jpg # 2023-02-16-live-01 录像截图
     aliases:
       - Taoist of Legend
     genres:
@@ -3555,6 +3580,7 @@
 
   - id: trombone-champ
     name: 长号冠军
+    cover: /images/covers/game-trombone-champ.jpg # 2022-10-08-live-01 录像截图
     aliases:
       - Trombone Champ
     genres:
@@ -3992,6 +4018,7 @@
 
   - id: yu-gi-oh-duel-links
     name: 游戏王：决斗链接
+    cover: /images/covers/game-yu-gi-oh-duel-links.jpg # 2021-01-15-live-01 录像截图
     aliases:
       - 游戏王
       - Yu-Gi-Oh! Duel Links
@@ -4056,6 +4083,7 @@
 
   - id: zuiqiang-woniu
     name: 最强蜗牛
+    cover: /images/covers/game-zuiqiang-woniu.jpg # 2020-06-23-live-01 录像截图
     genres:
       - simulation
       - casual
@@ -4447,6 +4475,7 @@
 
   - id: bleach-soul-resonance
     name: 境界：灵压对决
+    cover: /images/covers/game-bleach-soul-resonance.jpg # 2019-08-29-live-01 录像截图
     aliases:
       - BLEACH Soul Resonance
       - BLEACH 境·界-灵压对决
@@ -4554,6 +4583,7 @@
 
   - id: crossout
     name: 创世战车
+    cover: /images/covers/game-crossout.jpg # 2017-07-12-live-01 录像截图
     aliases:
       - Crossout
     genres:
@@ -5230,6 +5260,7 @@
 
   - id: ring-fit-adventure
     name: 健身环大冒险
+    cover: /images/covers/game-ring-fit-adventure.jpg # 2019-10-18-live-01 录像截图
     aliases:
       - Ring Fit Adventure
     genres:
@@ -5244,6 +5275,7 @@
 
   - id: ruina
     name: 废都物语
+    cover: /images/covers/game-ruina.jpg # 2018-03-20-live-01 录像截图
     aliases:
       - Ruina
     genres:
@@ -5462,6 +5494,7 @@
 
   - id: world-of-warcraft
     name: 魔兽世界
+    cover: /images/covers/game-world-of-warcraft.jpg # 2020-11-27-live-01 录像截图
     aliases:
       - World of Warcraft
       - WoW
@@ -5497,6 +5530,7 @@
       - chengguang
   - id: dont-cut-your-hand
     name: Don't Cut Your Hand
+    cover: /images/covers/game-dont-cut-your-hand.jpg # 2017-10-11-live-01 录像截图
     aliases:
       - Don t cut your hand
     genres:
@@ -5505,6 +5539,7 @@
 
   - id: tiny-toon-busters-hidden-treasure
     name: "Tiny Toon Adventures: Buster's Hidden Treasure"
+    cover: /images/covers/game-tiny-toon-busters-hidden-treasure.jpg # 2017-11-22-live-01 录像截图
     aliases:
       - 兔宝宝历险记
     genres:
@@ -5518,6 +5553,7 @@
 
   - id: mr-blackface
     name: 黑脸先生
+    cover: /images/covers/game-mr-blackface.jpg # 2018-03-31-live-01 录像截图
     aliases:
       - Chuchel
     genres:
@@ -5533,6 +5569,7 @@
 
   - id: the-lives
     name: 众生
+    cover: /images/covers/game-the-lives.jpg # 2018-04-13-live-01 录像截图
     aliases:
       - The Lives
     genres:
@@ -5552,6 +5589,7 @@
 
   - id: comedy-night
     name: Comedy Night
+    cover: /images/covers/game-comedy-night.jpg # 2017-09-01-live-01 录像截图
     aliases:
       - 喜剧之夜
     genres:
@@ -5567,6 +5605,7 @@
 
   - id: one-hand-clapping
     name: One Hand Clapping
+    cover: /images/covers/game-one-hand-clapping.jpg # 2018-08-09-live-01 录像截图
     genres:
       - rhythm
       - adventure
@@ -5574,6 +5613,7 @@
 
   - id: 39-days-to-mars
     name: 39 Days to Mars
+    cover: /images/covers/game-39-days-to-mars.jpg # 2018-09-17-live-01 录像截图
     aliases:
       - 39天到火星
     genres:
@@ -5582,6 +5622,7 @@
 
   - id: old-school-musical
     name: Old School Musical
+    cover: /images/covers/game-old-school-musical.jpg # 2018-10-08-live-01 录像截图
     genres:
       - rhythm
 
@@ -5594,22 +5635,26 @@
 
   - id: vacation-simulator
     name: Vacation Simulator
+    cover: /images/covers/game-vacation-simulator.jpg # 2019-04-10-live-01 录像截图
     genres:
       - simulation
 
   - id: derail-valley
     name: Derail Valley
+    cover: /images/covers/game-derail-valley.jpg # 2019-04-10-live-01 录像截图
     genres:
       - simulation
 
   - id: feel-the-snow
     name: Feel The Snow
+    cover: /images/covers/game-feel-the-snow.jpg # 2019-12-20-live-01 录像截图
     genres:
       - survival
       - sandbox
 
   - id: reading-people
     name: 察言观色
+    cover: /images/covers/game-reading-people.jpg # 2020-04-02-live-01 录像截图
     note: "按 2020-04-02 回放标题独立登记；与已登记的《察言观色三部曲》分开。"
     genres:
       - puzzle
@@ -5624,6 +5669,7 @@
 
   - id: grounded
     name: Grounded
+    cover: /images/covers/game-grounded.jpg # 2020-08-11-live-01 录像截图
     genres:
       - survival
       - sandbox
@@ -5631,6 +5677,7 @@
 
   - id: art-of-rally
     name: art of rally
+    cover: /images/covers/game-art-of-rally.jpg # 2020-10-06-live-01 录像截图
     genres:
       - racing
 
@@ -5655,6 +5702,7 @@
 
   - id: circus-charlie
     name: Circus Charlie
+    cover: /images/covers/game-circus-charlie.jpg # 2020-10-20-live-01 录像截图
     aliases:
       - 马戏团
     genres:
@@ -5671,6 +5719,7 @@
 
   - id: sackboy-big-adventure
     name: 麻布仔大冒险
+    cover: /images/covers/game-sackboy-big-adventure.jpg # 2020-11-13-live-01 录像截图
     aliases:
       - "Sackboy: A Big Adventure"
     genres:
@@ -5679,11 +5728,13 @@
 
   - id: yimeng-jianghu
     name: 一梦江湖
+    cover: /images/covers/game-yimeng-jianghu.jpg # 2021-02-08-live-01 录像截图
     genres:
       - mmorpg
 
   - id: sudoku
     name: 数独
+    cover: /images/covers/game-sudoku.jpg # 2021-08-04-live-01 录像截图
     genres:
       - puzzle
 
@@ -5702,6 +5753,7 @@
 
   - id: dont-scream
     name: DON'T SCREAM
+    cover: /images/covers/game-dont-scream.jpg # 2023-11-08-live-01 录像截图
     genres:
       - horror
 
@@ -5964,6 +6016,7 @@
 
   - id: melatonin
     name: "褪黑素"
+    cover: /images/covers/game-melatonin.jpg # 2023-02-19-live-01 录像截图
     aliases:
       - "Melatonin"
     genres:
@@ -6086,6 +6139,7 @@
 
   - id: hex-shards-of-fate
     name: 集换英雄HEX
+    cover: /images/covers/game-hex-shards-of-fate.jpg # 2016-11-23-live-01 录像截图
     aliases:
       - "HEX: Shards of Fate"
       - HEX
@@ -6094,6 +6148,7 @@
 
   - id: snow-bros
     name: 雪人兄弟
+    cover: /images/covers/game-snow-bros.jpg # 2016-11-08-live-01 录像截图
     aliases:
       - Snow Bros.
     genres:
@@ -6331,6 +6386,7 @@
 
   - id: yasuhati
     name: 不要停！八分音符酱
+    cover: /images/covers/game-yasuhati.jpg # 2017-02-20-live-01 录像截图
     aliases:
       - 八分音符酱
       - Yasuhati
