@@ -646,3 +646,37 @@
       label: 弹幕版
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-26-live-01
+  type: live
+  date: "2026-12-26"
+  title: "不知不觉玩燕云已两年"
+  platform: douyin
+  duration_min: 182
+  games:
+    - where-winds-meet
+  confidence: medium
+  cover: "http://i2.hdslb.com/bfs/storyff/_000032l63l12t7ott2wuxyl1bi3mksb_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1cES7zZEYD"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: 纯净版
+    - url: "https://www.bilibili.com/video/BV11gS7zAEXZ"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: 弹幕版
+    - url: "https://www.bilibili.com/video/BV11dSJzgEmf"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+      label: 弹幕版
+    - url: "https://www.bilibili.com/video/BV1BbSJzZE8m"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+      label: 弹幕版
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
