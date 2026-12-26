@@ -912,7 +912,7 @@ body {
   top: calc(100% + var(--u) * (1 + var(--rise, 0)));
   left: 50%;
   /* 几个人挨着站，名字上下错开（第几行由 HomeWalk 排） */
-  transform: translate(-50%, calc(var(--row, 0) * 1.35em));
+  transform: translate(calc(-50% + var(--nudge, 0px)), calc(var(--row, 0) * 1.35em));
   font-family: theme('fontFamily.sign');
   font-size: 12px;
   line-height: 1;
@@ -1110,7 +1110,7 @@ body {
 .walk__name--boss {
   top: auto;
   bottom: calc(var(--u) * 1.5);
-  transform: translate(-100%, calc(var(--row, 0) * 1.35em));
+  transform: translate(calc(-100% + var(--nudge, 0px)), calc(var(--row, 0) * 1.35em));
 }
 
 .walk__gear {

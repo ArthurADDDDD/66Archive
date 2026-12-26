@@ -114,8 +114,10 @@ const DESK = 'desk'
 const PACE = 42
 /** 离《结石记》那一站几格以内，跳一下能抖着壮壮：从他等着的地方，到大夫、救护车后面 */
 const inPain = (cells: number) => cells > -16 && cells < STONE_WALL + 30
-/** 壮壮疼着，跟不上快的：她走慢一点，也不翻二段跳；头顶那块提醒亮多久 */
+/** 壮壮疼着，跟不上快的：她走慢一点，也不跳；头顶那块提醒亮多久 */
 const GENTLE = 0.85
+/** 名字最多往旁边让多少像素，再多就看不出是谁的了 */
+const NUDGE = 16
 const REMIND_MS = 4200
 /** 开车的那句提醒亮多久；说过了记在「听过的」里，用这个名字 */
 const [DRIVE_TIP_MS, DRIVE_TIP] = [6000, 'seen:drive-tip'] as const
@@ -431,7 +433,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     if (on) skipRef.current()
   }, [])
   const [phone, setPhone] = useState(false)
-  /** 手指玩的：跳过这一句是点画面上的人，「跳」就只管跳 */
+  /** 手指玩的：点画面上的人也能跳过这一句 */
   const [finger, setFinger] = useState(false)
   useEffect(() => {
     const query = window.matchMedia(PHONE)
@@ -1130,21 +1132,33 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     let romping = 0
     let toss: Animation | null = null
     /**
-     * 名字挤在一起就上下错开：她的永远在第一行，别人从左到右排，碰上了就往下挪一行。
+     * 名字挤在一起：她的永远在第一行原位，别人从左到右排。差一点的左右让一让；让 `NUDGE` 像素还不够才往下挪一行。
      * 走着的时候隔一会儿排一次，停下来再排一次；只量位置，不动别的。
      */
     let plating = 0
     const plates = () => {
       const labels = [...root.querySelectorAll<HTMLElement>('.walk .walk__name')].flatMap((node) => {
         const box = node.getBoundingClientRect()
-        return box.width && box.right > 0 && box.left < window.innerWidth && getComputedStyle(node).visibility === 'visible' ? [{ node, from: box.left - 3, to: box.right + 3, hers: node.closest('.walk__person--you') ? 0 : 1 }] : []
+        if (!box.width || box.right <= 0 || box.left >= window.innerWidth || getComputedStyle(node).visibility !== 'visible') return []
+        // 量到的位置带着上次让开的那一点，先减掉
+        const left = box.left - Number(node.dataset.nudge ?? 0)
+        return [{ node, from: left - 2, to: left + box.width + 2, hers: node.closest('.walk__person--you') ? 0 : 1 }]
       }).sort((a, b) => a.hers - b.hers || a.from - b.from)
       const rows: { from: number; to: number }[][] = [[], [], []]
       for (const { node, from, to } of labels) {
-        const free = rows.findIndex((row) => row.every((one) => to < one.from || from > one.to))
-        const row = free < 0 ? rows.length - 1 : free
-        rows[row].push({ from, to })
+        const clear = (row: { from: number; to: number }[], by: number) => row.every((one) => to + by <= one.from || from + by >= one.to)
+        let row = -1
+        let nudge = 0
+        for (let i = 0; row < 0 && i < rows.length; i += 1) {
+          // 往左、往右各要让多少才不碰，挑让得少的
+          const found = [0, ...rows[i].flatMap((one) => [Math.floor(one.from - to), Math.ceil(one.to - from)])]
+            .filter((by) => Math.abs(by) <= NUDGE && clear(rows[i], by)).sort((a, b) => Math.abs(a) - Math.abs(b))[0]
+          if (found !== undefined) [row, nudge] = [i, found]
+        }
+        if (row < 0) row = rows.length - 1
+        rows[row].push({ from: from + nudge, to: to + nudge })
         if ((node.dataset.row ?? '0') !== String(row)) { node.dataset.row = String(row); node.style.setProperty('--row', String(row)) }
+        if ((node.dataset.nudge ?? '0') !== String(nudge)) { node.dataset.nudge = String(nudge); node.style.setProperty('--nudge', `${nudge}px`) }
       }
       root.toggleAttribute('data-rows', rows[1].length > 0)
     }
@@ -2472,7 +2486,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
         // 边开车、边走边听的时候，按一下也不听了
         skipRef.current()
         if (rock.on()) { rock.pump(facing === 'right' ? 1 : -1); setSwung((n) => (n < SWING_LEARNT ? n + 1 : n)); return }
-        if (caring() && leap.airborne) { if (!aboard) remind(); return }
+        if (caring() && !aboard) { remind(); return }
         if (seated) {
           playWalkSound('honk')
           joltRef.current()
@@ -3003,9 +3017,19 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const urge = armed && !struck
   const hand = hearing ? t('home-walk-skip') : armed ? t('home-walk-attack') : driving ? t('home-walk-honk') : swinging ? t('home-walk-swing') : rod === 'cast' ? t('home-walk-cast') : rod === 'pull' ? t('home-walk-pull') : rod === 'wait' ? t('home-walk-wait') : t('home-walk-jump')
   const action = asking || drawer ? t('home-walk-drawer') : hand
-  const quiet = finger && hearing
-  const ignore = () => {}
-  const actKey = <WalkKey label={quiet && !asking && !drawer ? t('home-walk-jump') : action} asked={asking !== null && !talking} onPress={quiet ? ignore : jumpOn} onRelease={jumpOff} onAnswer={dive} />
+  /**
+   * 手指的那一个键是合起来用的：平时跳；有人说话时是「跳过」（见 `hand`）；走到能动手的东西跟前，
+   * 就换成那件事。走到抽屉跟前本来就是这样（`asking`）。手上正忙着别的（打、开车、荡、钓）时不换。
+   */
+  const handy = !hearing && !talking && !armed && !driving && !swinging && !rod
+  const nearby: [string, () => void] | null = !handy ? null
+    : besideCab ? [t('home-walk-hail-key'), () => walkRef.current.hail()]
+      : besideCar ? [t('home-walk-board'), () => walkRef.current.ride()]
+        : besideSwing ? [t('home-walk-sit'), () => walkRef.current.swing()]
+          : near && !pal.held ? [t('home-walk-carry'), () => { walkRef.current.carry() }]
+            : null
+  const answer = asking !== null && !talking ? dive : nearby?.[1]
+  const actKey = <WalkKey label={asking || drawer ? action : nearby?.[0] ?? action} asked={answer !== undefined} onPress={jumpOn} onRelease={jumpOff} onAnswer={() => answer?.()} />
   /** `lift`：坐在高处的人，名字还是写在地上 */
   const person = (key: string, who: SpriteName, className: string, style?: CSSProperties, lift = 0) => {
     const size = spriteSize(who)
@@ -3054,8 +3078,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           {who === 'nvliu' && !fished && !saying && (rod === 'cast' || rod === 'pull') && <span className="walk__tap"><b>{hand}</b><kbd>{t('home-walk-key-space')}</kbd></span>}
           {gentle && who === 'nvliu' && (
             <span key={careful} className="walk__tap walk__gentle">
-              <b>{t('home-walk-gentle')}</b>
-              <small>{t('home-walk-gentle-why')}</small>
+              <b>{t('home-walk-easy')}</b>
             </span>
           )}
           {hint && !gentle && who === 'nvliu' && !saying && (
