@@ -26,6 +26,8 @@ export function EntryClue({
   className?: string
 }) {
   const [open, setOpen] = useState(false)
+  // 收起会卸载表单，写到一半的字由这里留着，再展开接着写。
+  const [draft, setDraft] = useState<{ name: string; body: string }>()
   const t = useSiteTexts()
   // 有能看的录像时只可能是「录像不全」；否则按有没有来源分「没找到」和「都失效了」。
   const variant = entry.aliveCount > 0 && entry.missingFootage ? 'partial' : entry.sourceCount === 0 ? 'none' : 'dead'
@@ -63,6 +65,8 @@ export function EntryClue({
           <SubmissionForm
             kind="correction"
             initialBody={template}
+            draft={draft}
+            onDraft={setDraft}
             nameLabel={t('contact-form-name-label')}
             namePlaceholder={t('contact-form-name-placeholder')}
             bodyLabel={t('entry-clue-body-label')}

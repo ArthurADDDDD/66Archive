@@ -237,6 +237,7 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
             {/* 一个能打开的链接都没有：被分享出去的恰恰是这一页，问「谁见过这场」就在这里。 */}
             {(!sources.some((source) => source.status === 'alive') || entry.missing_footage) && (
               <EntryClue
+                key={entry.id}
                 entry={{
                   id: entry.id,
                   date: entry.date,

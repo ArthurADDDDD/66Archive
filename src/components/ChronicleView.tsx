@@ -1,7 +1,7 @@
 'use client'
 
 import { decodeHashTarget } from '@/lib/hash-target'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import type { StorySection } from '@/lib/story-years'
 import { SiteNav } from './SiteNav'
@@ -22,6 +22,24 @@ import { eraTone } from '@/config/site'
  * 不再是同一页面里的客户端模式切换（历史行为见 git 历史）。
  */
 const ARCHIVE_PARAMS = ['y', 'm', 'q', 'p', 't', 'g', 'alive'] as const
+
+/** 点进别的页面前记在这条历史记录上的位置：哪张卡、当时离视口顶多远。按返回时落回去。 */
+type ReturnMark = { id: string; top: number }
+const readReturnMark = (): ReturnMark | null => (window.history.state as { chronicle?: ReturnMark } | null)?.chronicle ?? null
+const saveReturnMark = (chronicle: ReturnMark | null) => window.history.replaceState({ ...window.history.state, chronicle }, '')
+/** 让那张卡回到记下的高度；卡片不在页面上就是 false。 */
+function returnTo(mark: ReturnMark): boolean {
+  const node = document.getElementById(mark.id)
+  if (node) window.scrollBy({ top: node.getBoundingClientRect().top - mark.top, behavior: 'instant' as ScrollBehavior })
+  return node !== null
+}
+
+function rememberPosition(event: MouseEvent<HTMLElement>) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  const link = (event.target as Element).closest('a[href^="/"]')
+  const card = link?.closest('[id^="story-beat-"]')
+  if (link && card && link.getAttribute('target') !== '_blank') saveReturnMark({ id: card.id, top: card.getBoundingClientRect().top })
+}
 
 /** `#story-year-2019` / `#story-beat-xxx` 落在哪个时代；认不出就是 null。 */
 function eraOfHash(hash: string, sections: StorySection[]): ChronicleEraId | null {
@@ -45,6 +63,8 @@ export function ChronicleView({
   const [era, setEra] = useState<ChronicleEraId>(DEFAULT_CHRONICLE_ERA)
   // 切时代之后要落到哪里：null = 这一段的开头（分段按钮处）；右侧轨道跨时代跳转、或带 # 的链接直接打开时是那张卡的 id。
   const pendingTarget = useRef<string | null>(null)
+  // 从详情页按返回回来时要恢复的位置；优先于上面的目标。
+  const pendingReturn = useRef<ReturnMark | null>(null)
   // 正文顶部的大分段按钮看不见时，页头里的紧凑分段才出现。
   const [tabsOffscreen, setTabsOffscreen] = useState(false)
   useEffect(() => {
@@ -68,10 +88,19 @@ export function ChronicleView({
     const fromQuery = p.get('era')
     const hash = decodeHashTarget(window.location.hash)
     const initial = isChronicleEra(fromQuery) ? fromQuery : eraOfHash(hash, storySections)
+    const mark = readReturnMark()
     if (initial && initial !== DEFAULT_CHRONICLE_ERA) {
+      pendingReturn.current = mark
       // 目标交给下面切时代的那个 effect 去落、去写地址；自己滚的话会被它当成「回到这一段开头」盖掉。
       pendingTarget.current = hash || null
       setEra(initial)
+    } else if (mark) {
+      // 默认时代不用切，下面那个 effect 不会跑，在这里落。
+      window.setTimeout(() => returnTo(mark), 0)
+      window.setTimeout(() => {
+        returnTo(mark)
+        saveReturnMark(null)
+      }, 400)
     }
   }, [router, storySections])
 
@@ -110,7 +139,10 @@ export function ChronicleView({
     if (!mounted) return
     const targetId = pendingTarget.current
     pendingTarget.current = null
+    const mark = pendingReturn.current
+    pendingReturn.current = null
     const land = () => {
+      if (mark && returnTo(mark)) return null
       const target = (targetId && document.getElementById(targetId)) || document.getElementById('chronicle-era-tabs')
       target?.scrollIntoView({ block: 'start', behavior: 'instant' as ScrollBehavior })
       return target
@@ -119,7 +151,7 @@ export function ChronicleView({
       const url = new URL(window.location.href)
       if (era === DEFAULT_CHRONICLE_ERA) url.searchParams.delete('era')
       else url.searchParams.set('era', era)
-      url.hash = targetId ?? ''
+      url.hash = mark ? '' : targetId ?? ''
       if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
     }
     const first = window.setTimeout(() => {
@@ -131,6 +163,7 @@ export function ChronicleView({
     const settle = window.setTimeout(() => {
       land()
       writeUrl()
+      if (mark) saveReturnMark(null)
     }, 400)
     return () => {
       window.clearTimeout(first)
@@ -171,7 +204,7 @@ export function ChronicleView({
         </div>
       </header>
       {/* mounted 后再亮出滚动显现，避免 SSR 闪现 */}
-      <div className={mounted ? '' : 'no-reveal'}>
+      <div className={mounted ? '' : 'no-reveal'} onClickCapture={rememberPosition}>
         <StoryTimeline
           sections={storySections}
           latestYear={latestYear}

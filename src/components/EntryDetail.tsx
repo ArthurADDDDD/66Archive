@@ -248,7 +248,7 @@ function AvailableEntryDetailBody({ entry }: { entry: TimelineEntry }) {
         )}
 
         {/* 没有一个能打开的链接：这一格就是最该问「谁见过这场」的地方。 */}
-        {(entry.aliveCount === 0 || entry.missingFootage) && <EntryClue entry={entry} className="mt-4" />}
+        {(entry.aliveCount === 0 || entry.missingFootage) && <EntryClue key={entry.id} entry={entry} className="mt-4" />}
 
         <InlineTagCalibration entryId={entry.id} games={entry.games} tags={entry.tags} />
       </div>
@@ -438,7 +438,7 @@ function EntryCover({
       )}
       {destination && (
         <span className="absolute bottom-3 right-3 rounded-control bg-base px-2.5 py-1 text-meta text-ink">
-          打开主来源 ↗
+          打开当前来源 ↗
         </span>
       )}
     </>
