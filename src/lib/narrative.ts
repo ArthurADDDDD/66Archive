@@ -1,3 +1,4 @@
+import { coverShowsOtherGame } from './game-cover-mismatch'
 import type { Dataset, TimelineEntry } from './data'
 import { summarizeGameTime, type GameTimeSummary } from './game-time'
 import { visibleGameIds } from './games'
@@ -2119,11 +2120,10 @@ export function getGameProfile(ds: Dataset, timeline: TimelineEntry[], gameId: s
 
   const time = summarizeGameTime(gameId, matches, ds.timelines)
   const timeView = toGameTimeView(time)
-  // 封面只从「整场就是这一款」的场次里挑：一场播了几款时，封面常常是另一款的画面。
-  // 没有这样的场次，只认排在第一位的那些场；再没有就用 games.yaml 登记的封面，或者出文字卡。
+  // 封面先从「整场就是这一款」的场次里挑；没有才用同场的，但跳过看过图、拍的是另一款的。
   const covered = matches.filter((e) => e.cover)
   const solo = covered.filter((e) => visibleGameIds(e.games.map((g) => g.id)).length <= 1)
-  const coverEntries = solo.length > 0 ? solo : covered.filter((e) => visibleGameIds(e.games.map((g) => g.id))[0] === gameId)
+  const coverEntries = solo.length > 0 ? solo : covered.filter((e) => !coverShowsOtherGame(gameId, e.id))
   const latestCover = coverEntries[0]?.cover ?? null
   const registeredCover = registered?.cover ?? null
   const name = curated?.name ?? registered?.name ?? gameId
