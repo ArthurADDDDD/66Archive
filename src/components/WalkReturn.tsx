@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { forgetEggs, foundEggs } from '@/lib/egg-book'
-import { forgetWalk, loadWalkProgress } from '@/lib/walk-progress'
+import { forgetWalk, loadWalkProgress, reachedChapter } from '@/lib/walk-progress'
 import { START } from '@/lib/walk-road'
 import { useSiteTexts } from './LiveContentProvider'
+import { ChapterButtons } from './WalkChapters'
 
 /** 打开页面以后只问一次：去翻一场录像再回来的不再问，刷新、改天再来的问 */
 let asked = false
@@ -26,6 +27,9 @@ export function WalkReturn({ onStay }: { onStay: () => void }) {
   const t = useSiteTexts()
   const ref = useRef<HTMLDivElement>(null)
   const [sure, setSure] = useState(false)
+  const [picking, setPicking] = useState(false)
+  /** 只走过第一章的没得选 */
+  const [chapters] = useState(() => reachedChapter() > 1)
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
       if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', ' '].includes(event.key) || document.querySelector('dialog[open]')) return
@@ -53,7 +57,7 @@ export function WalkReturn({ onStay }: { onStay: () => void }) {
     <div ref={ref} className="walk-help walk-return" role="group" aria-label={t('home-walk-return')}>
       <p>{sure ? t('home-walk-restart-ask') : t('home-walk-return')}</p>
       <div className="walk-return__go">
-        {sure ? (
+        {picking ? <ChapterButtons onBack={() => setPicking(false)} /> : sure ? (
           <>
             <button key="yes" type="button" className="px-btn" onClick={restart}>{t('home-walk-restart-yes')}</button>
             <button key="no" type="button" className="px-btn px-btn--quiet" onClick={() => setSure(false)}>{t('home-walk-restart-no')}</button>
@@ -61,6 +65,7 @@ export function WalkReturn({ onStay }: { onStay: () => void }) {
         ) : (
           <>
             <button key="go" type="button" className="px-btn" onClick={onStay}>{t('home-walk-resume')}</button>
+            {chapters && <button key="chapters" type="button" className="px-btn px-btn--quiet" onClick={() => setPicking(true)}>{t('home-walk-chapters')}</button>}
             <button key="again" type="button" className="px-btn px-btn--quiet" onClick={() => setSure(true)}>{t('home-walk-restart')}</button>
           </>
         )}

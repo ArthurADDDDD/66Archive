@@ -107,6 +107,39 @@ export const fromTheTop = (progress: WalkProgress): WalkProgress => ({ ...progre
  * 刷新前人在时光机里的（`trip`），先把第一屏铺成那一幕的底色（data-resume），时光机装好了自己揭开 */
 export const BACK_SCRIPT = `try{var w=JSON.parse(sessionStorage.getItem('${KEY}')||(!localStorage.getItem('${DONE}')&&localStorage.getItem('${KEPT}')));var d=document.documentElement.dataset;if(w&&w.x>31)d.walk='back';if(w&&typeof w.trip==='string')d.resume=w.trip==='${HILL}'?'hill':'trip'}catch(e){}`
 
+/** 走到过第几章：1 那条路、2 时光机、3 最后的夜空。进门和后两章里「选章节」只给去过的 */
+const REACHED = '66archive:walk:chapter:v1'
+export type Chapter = 1 | 2 | 3
+
+export function reachedChapter(): Chapter {
+  const kept = loadWalkProgress()
+  let stored = 0
+  try {
+    stored = Number(window.localStorage.getItem(REACHED))
+  } catch {
+    // 读不到就只看存下的进度
+  }
+  if (stored >= 3 || kept?.done || kept?.trip === HILL) return 3
+  return stored >= 2 || kept?.trip !== undefined ? 2 : 1
+}
+
+/** 跳到某一章：改好存的位置再刷新；刷新之前离开页面那一下不能把现在站的地方盖回去 */
+export function gotoChapter(chapter: Chapter) {
+  const reached = reachedChapter()
+  const kept = loadWalkProgress() ?? { x: 0, read: [], heard: [], found: [], trophy: false, stone: 'in' as const }
+  // 后两章要从书桌那儿回路上：`x` 给得足够远，开场时自己收到路的尽头
+  const next = chapter === 1 ? fromTheTop(kept) : { ...kept, x: ROAD_END, y: undefined, car: undefined, trip: chapter === 2 ? '' : HILL }
+  saveWalkProgress(next)
+  try {
+    window.localStorage.setItem(REACHED, String(reached))
+  } catch {
+    // 记不下就只是下回少一个可选的
+  }
+  forgotten = true
+  window.location.reload()
+}
+const ROAD_END = 1e6
+
 /** 清掉以后到刷新之前，离开页面时那一下不能又存回去 */
 let forgotten = false
 
@@ -115,7 +148,7 @@ export function forgetWalk() {
   forgotten = true
   try {
     for (const key of [KEY, PLAY]) window.sessionStorage.removeItem(key)
-    for (const key of [DONE, KEPT]) window.localStorage.removeItem(key)
+    for (const key of [DONE, KEPT, REACHED]) window.localStorage.removeItem(key)
   } catch {
     // 连 storage 都碰不了，本来也没存下什么
   }
@@ -124,6 +157,10 @@ export function forgetWalk() {
 export function saveWalkProgress(progress: WalkProgress) {
   if (forgotten) return
   try {
+    if (progress.trip !== undefined) {
+      const chapter = progress.trip === HILL ? 3 : 2
+      if (chapter > Number(window.localStorage.getItem(REACHED))) window.localStorage.setItem(REACHED, String(chapter))
+    }
     window.sessionStorage.setItem(KEY, JSON.stringify(progress))
     if (progress.done) {
       window.localStorage.setItem(DONE, JSON.stringify(fromTheTop(progress)))

@@ -7,6 +7,7 @@ import { HILL } from '@/lib/walk-progress'
 import type { SlimeColor } from '@/lib/walk-slimes'
 import { hushWalkVoice, playWalkSound } from '@/lib/walk-sound'
 import { useSiteTexts } from './LiveContentProvider'
+import { ChapterSwitch } from './WalkChapters'
 import { NightHill } from './NightHill'
 import { preloadMosaic } from './mosaic/data'
 
@@ -369,6 +370,7 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
       </div>
       {ready && near !== 0 && !met && <p className="trip__hint" style={{ '--side': near } as CSSProperties}>{t('home-trip-slime')}</p>}
       {ready && swap}
+      {ready && <ChapterSwitch className="px-btn px-btn--quiet trip__chapters" />}
       <div ref={footRef} className="trip__foot">
         <Steer way={-1} tunnel={tunnelRef} disabled={!ready || at === 0} onUse={() => setSteered(true)} className="px-btn px-btn--quiet">◀ {t('home-trip-back')}</Steer>
         <button type="button" className="px-btn px-btn--quiet" onClick={onLeave}>{t('home-trip-leave')}</button>

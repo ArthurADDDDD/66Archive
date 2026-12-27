@@ -17,6 +17,7 @@ import { playWalkSound } from '@/lib/walk-sound'
 import type { Wearer } from '@/lib/zakum-field'
 import { SunCount, SunDisc, SunNova } from './HillSun'
 import { useSiteTexts } from './LiveContentProvider'
+import { ChapterSwitch } from './WalkChapters'
 import { PixelArt } from './PixelArt'
 import { WalkFindIcon } from './WalkFindIcon'
 import { WalkPhotoWall } from './WalkPhotoWall'
@@ -186,6 +187,7 @@ export function NightHill({ slimes, pal, trophies, docked, onWear, onLeave, onDo
       <div className="hill__foot">
         <div className="hill__keys">
           <button type="button" className="px-btn" onClick={() => onLeave(true)}>{t('home-trip-again')}</button>
+          <ChapterSwitch className="px-btn px-btn--quiet" />
         </div>
         <button type="button" className="hill__down" aria-label={t('home-trip-down')} onClick={onDown}>▼</button>
       </div>
