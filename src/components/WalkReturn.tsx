@@ -56,7 +56,7 @@ export function WalkReturn({ onStay }: { onStay: () => void }) {
   return (
     <div ref={ref} className="walk-help walk-return" role="group" aria-label={t('home-walk-return')}>
       <p>{sure ? t('home-walk-restart-ask') : t('home-walk-return')}</p>
-      <div className="walk-return__go">
+      <div className="walk-return__go" data-picking={picking || undefined}>
         {picking ? <ChapterButtons onBack={() => setPicking(false)} /> : sure ? (
           <>
             <button key="yes" type="button" className="px-btn" onClick={restart}>{t('home-walk-restart-yes')}</button>

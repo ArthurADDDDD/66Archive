@@ -3161,6 +3161,12 @@ html[data-resume='hill'] body::after {
     padding-inline: 0.625rem;
     font-size: 0.9375rem;
   }
+
+  /* 选章节：一行一个 */
+  .walk-return__go[data-picking] {
+    flex-direction: column;
+    min-width: 13rem;
+  }
 }
 
 /* 时光机和夜空里点开的选章节 */
