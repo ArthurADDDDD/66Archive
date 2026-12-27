@@ -3131,13 +3131,17 @@ html[data-resume='hill'] body::after {
 }
 
 /* 来过的人：同一块牌子上换成「继续 / 重新开始」，这时候要接手指 */
+/* 三个按钮比路上那块提示宽：不跟它那几档定宽走，按自己的内容撑开，实在放不下就换行 */
 .walk-help.walk-return {
+  width: max-content;
+  max-width: calc(100vw - 1rem);
   white-space: nowrap;
   pointer-events: auto;
 }
 
 .walk-return__go {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
 }
@@ -3348,6 +3352,15 @@ html[data-resume='hill'] body::after {
 @media (min-width: 3000px) and (min-height: 1600px) {
   .walk-help {
     font-size: 3rem;
+  }
+}
+
+/* 宽屏：名字和订阅之间放不下这块牌子，会压住「66」。放到路上方那片天空正中 */
+@media (min-width: 1024px) {
+  .walk-help.walk-return {
+    top: 2.5rem;
+    bottom: auto;
+    left: 50%;
   }
 }
 

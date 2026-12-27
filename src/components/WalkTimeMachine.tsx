@@ -16,6 +16,8 @@ const WAITING: readonly SlimeColor[] = ['green', 'coral']
 
 /** 比这还短就算点一下 */
 const TAP_MS = 180
+/** 到了夜空，手停下这么久以后落进页面 */
+const SETTLE_MS = 600
 const NONE: readonly Wearer[] = []
 
 const quiet = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -100,14 +102,10 @@ export function WalkTimeMachine({ stops, from, onSpot, pal, helmets, bare, onBar
   const worn = off ? NONE : helmets
   const dropped = off ? helmets : NONE
   const swap = helmets.length > 0 ? <button type="button" className="px-btn px-btn--quiet trip__helmet" aria-pressed={!off} onClick={(event) => { if (event.detail > 0) event.currentTarget.blur(); playWalkSound('dress'); setShed(false); onBare(!off) }}>{t(off ? 'home-trip-helmet-on' : 'home-trip-helmet-off')}</button> : null
-  /**
-   * 从山坡往下滑：这一幕从弹层换成页面自己的第一屏（同一个 dialog，不重画），再往下滚。
-   * 之后上上下下都是普通滚动，滑回来还是这片夜空；要回路上就按底下的按钮。
-   */
-  const descend = useCallback(() => {
+  /** 这一幕从弹层换成页面自己的第一屏（同一个 dialog，不重画）：导航和左下角的收音机这才露出来 */
+  const land = useCallback(() => {
     const dialog = dialogRef.current
-    const stage = document.getElementById('home-top')
-    if (!dialog || !stage) { onLeave(false); return }
+    if (!dialog || !document.getElementById('home-top')) return false
     if (dialog.dataset.docked === undefined) {
       document.body.style.overflow = ''
       window.scrollTo({ top: 0, behavior: 'instant' })
@@ -118,8 +116,27 @@ export function WalkTimeMachine({ stops, from, onSpot, pal, helmets, bare, onBar
       window.scrollTo({ top: 0, behavior: 'instant' })
       setDocked(true)
     }
+    return true
+  }, [])
+  // 飞到夜空就落进页面。刚才是拿滚轮、手指飞过来的：等手停下来再落，不然那股劲会把页面接着滚下去
+  useEffect(() => {
+    if (!arrived || docked) return
+    let timer = window.setTimeout(land, SETTLE_MS)
+    const wait = () => { window.clearTimeout(timer); timer = window.setTimeout(land, SETTLE_MS) }
+    window.addEventListener('wheel', wait, { passive: true })
+    window.addEventListener('touchmove', wait, { passive: true })
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('wheel', wait)
+      window.removeEventListener('touchmove', wait)
+    }
+  }, [arrived, docked, land])
+  /** 从山坡往下滑回网页。之后上上下下都是普通滚动，滑回来还是这片夜空；要回路上就按底下的按钮 */
+  const descend = useCallback(() => {
+    const stage = document.getElementById('home-top')
+    if (!stage || !land()) { onLeave(false); return }
     window.scrollTo({ top: window.scrollY + stage.getBoundingClientRect().bottom, behavior: quiet() ? 'instant' : 'smooth' })
-  }, [onLeave])
+  }, [land, onLeave])
   // 转屏、改窗口大小以后重新对齐
   useEffect(() => {
     const dialog = dialogRef.current
