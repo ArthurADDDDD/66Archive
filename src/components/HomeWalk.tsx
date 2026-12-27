@@ -39,6 +39,7 @@ import { useReturning, WalkReturn } from './WalkReturn'
 import { WalkTools } from './WalkTools'
 import { crowdOf, MapleAlliance, MapleCrowd, MaplePhoto, photoOf } from './MapleCrowd'
 import { ALLIANCE_AT, crowdRoad, MAPLE_IDS, PHOTO_AT, PHOTO_DONE } from '@/lib/maple-crowd'
+import { STAGE } from '@/lib/maple-art'
 import { markEgg, type EggId } from '@/lib/egg-book'
 import { PixelArt } from './PixelArt'
 import { WalkFindIcon } from './WalkFindIcon'
@@ -123,6 +124,10 @@ const REMIND_MS = 4200
 const [DRIVE_TIP_MS, DRIVE_TIP] = [6000, 'seen:drive-tip'] as const
 /** 「跳过对话」打了勾，记在这台浏览器里 */
 const HASTE_KEY = 'chronicle-66-walk-haste'
+const PHOTO_HER = -15
+/** 合影时各人离台子正中几格：朵朵在最中间，她和炮炮一左一右，壮壮和小涡站外侧 */
+const PHOTO_SPOTS: Partial<Record<SpriteName, number>> = { duoduo: 0, nvliu: PHOTO_HER, paopao: 15, zhuang: -31, xiaowo: 31 }
+const LINE_UP_MS = 900
 /** 手机竖着拿：「跳」夹在 ◀ ▶ 中间（见 WalkPad），「跳过对话」那个勾收起来了。和 globals.css 里的条件一致 */
 const PHONE = '(pointer: coarse) and (max-width: 639px) and (orientation: portrait)'
 /** 头顶亮出这几个称号，就是找到了手册上的哪一个 */
@@ -1120,7 +1125,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const pose = () => {
       if (root.dataset.facing !== facing) root.dataset.facing = facing
       const step = (offset: number, way = 0): SpriteFrame => (walking ? `${facing}${STRIDE[(beat + offset) % 4]}` : way ? `${way > 0 ? 'right' : 'left'}${STRIDE[(beat + offset) % 4]}` : 'stand')
-      paint('nvliu', worn ?? 'nvliu', aboard ? 'right0' : seated ? `${facing}0` : rock.on() ? (rock.high() ? 'jump' : 'stand') : leap.airborne ? 'jump' : step(0))
+      paint('nvliu', worn ?? 'nvliu', aboard ? 'right0' : seated ? `${facing}0` : rock.on() ? (rock.high() ? 'jump' : 'stand') : leap.airborne ? 'jump' : step(0, lineup && lineup.t < 1 ? Math.sign(lineup.her[1] - lineup.her[0]) : 0))
       for (const cabin of cabs) { cabin.toggleAttribute('data-moving', aboard && walking > 0); cabin.toggleAttribute('data-bump', aboard && walking > 0 && beat % 2 === 0) }
       rolling?.toggleAttribute('data-bump', seated && walking > 0 && beat % 4 === 0)
       rolling?.toggleAttribute('data-fast', seated && walking > 0 && gear > 2.6)
@@ -1203,6 +1208,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     // 炮炮紧跟着她：手机上身后只看得全一个人，要说话的得是看得见的那个
     const line = () => { const all = [...mates].reverse(); return [...all.filter((one) => one.who === 'paopao'), ...all.filter((one) => one.who !== 'paopao')] }
     const tidy = () => {
+      // 正摆着合影的队形
+      if (lineup) return
       untidy()
       if (locked || fare) return
       const spread = spreadOf()
@@ -1547,14 +1554,47 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     const crowd = maple ? crowdOf(root, maple.homes, ground, maple.low, maple.high, still) : null
     // 整个首屏翻过去了、进了时光机，后头那五百个雪人就歇着
     const photo = photoOf(root, still, () => stage?.dataset.away !== undefined || tripRef.current !== undefined || document.hidden)
-    /** 三二一，照一张 */
-    const shoot = (done: () => void) => photo.shoot(() => {
+    /**
+     * 合影的站位：一家人走到台子正中间排好，`t` 是走到几成了。她一挪步就散开，照常跟着走。
+     * `cast` 里每个人记从第几格走到第几格。
+     */
+    let lineup: { t: number; her: [number, number]; mates: Map<string, [number, number]> } | null = null
+    const lineUp = (then: () => void) => {
+      const centre = photoAt + STAGE.w / 2
+      lineup = {
+        t: 0,
+        her: [x, centre + PHOTO_HER],
+        mates: new Map(mates.filter((mate) => mate.joined).map((mate) => [mate.who, [mate.m, centre + (PHOTO_SPOTS[mate.who] ?? 0)]])),
+      }
+      const mine = lineup
+      window.clearInterval(tidying)
+      tidying = 0
+      // 镜头对准台子正中：手机上她平时靠左站，不挪的话半个台子在画面外头
+      const [from, to, start] = [room || Math.max(0, x * unit - scrollOf(x)), view / 2 + PHOTO_HER * unit, performance.now()]
+      const slide = (now: number) => {
+        if (lineup !== mine) return
+        mine.t = still ? 1 : Math.min(1, (now - start) / LINE_UP_MS)
+        const here = mine.her[0] + (mine.her[1] - mine.her[0]) * mine.t
+        room = from + (to - from) * mine.t
+        beat = Math.floor(now / STRIDE_MS)
+        scroller.scrollLeft = scrollOf(here)
+        pinned = here
+        place()
+        pinned = null
+        pose()
+        if (mine.t < 1) requestAnimationFrame(slide)
+        else then()
+      }
+      slide(start)
+    }
+    /** 站好，三二一，照一张 */
+    const shoot = (done: () => void) => lineUp(() => photo.shoot(() => {
       markEgg('photo')
       crowd?.cheer()
       for (const who of ['nvliu', ...mates.filter((mate) => mate.joined).map((mate) => mate.who)] as const) walkRef.current.hopOne(who)
       listenRef.current(PHOTO_DONE)
       done()
-    })
+    }))
     if (keepRef.current.helmets?.length) markEgg('raid')
     const photoAt = end + PHOTO_AT
     let footing: LeapWorld | null = null
@@ -2026,6 +2066,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       if (x > (places[last - 1] ?? 0)) tell.close(true)
       // 走得比铺得快：后面那段马上接上
       if (x + view / unit + MARGIN > reachRef.current) setReach((now) => Math.max(now, x + PAVE))
+      // 照完相她一走开，队形就散了，镜头回去
+      if (lineup && lineup.t >= 1 && Math.abs(x - lineup.her[1]) > 1) { lineup = null; glide() }
       const follow = (one: { m: number; moved: boolean }, gap: number, far = Infinity) => {
         // 正在各就各位，由 tidy 一步步挪
         const to = tidying ? one.m : Math.min(far, Math.max(x - gap, Math.min(x + gap, one.m)))
@@ -2074,7 +2116,13 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           if (node) node.style.transform = `translate(${snap(screen(mate.m))}px, ${-2 * unit}px)`
           continue
         }
-        follow(mate, gap)
+        const spot = lineup?.mates.get(mate.who)
+        if (lineup && spot) {
+          const at = spot[0] + (spot[1] - spot[0]) * lineup.t
+          mate.way = lineup.t < 1 && Math.abs(spot[1] - at) > 0.5 ? Math.sign(spot[1] - at) : 0
+          mate.moved = false
+          mate.m = at
+        } else follow(mate, gap)
         settleAt(mate, node, snap(screen(mate.m)))
         behind += mate.w - 1 + spread
       }

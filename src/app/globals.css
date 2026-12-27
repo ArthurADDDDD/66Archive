@@ -1328,7 +1328,7 @@ body {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: calc(var(--u) * 128);
+  width: calc(var(--u) * 150);
   height: calc(var(--u) * 74);
   max-width: none;
   image-rendering: pixelated;
@@ -1336,14 +1336,22 @@ body {
 
 .walk__photo > b {
   position: absolute;
-  bottom: calc(var(--u) * 58);
+  bottom: calc(var(--u) * 59);
   left: 50%;
+  min-width: calc(var(--u) * 18);
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+  background: rgb(var(--facade-video));
   font-family: theme('fontFamily.sign');
-  font-size: calc(var(--u) * 12);
+  font-size: calc(var(--u) * 10);
   font-weight: inherit;
   line-height: 1;
-  color: rgb(var(--facade-video));
+  text-align: center;
+  color: #241d33;
   transform: translateX(-50%);
+}
+
+.walk__photo > b:empty {
+  display: none;
 }
 
 /* 冰封雪域的雪 */

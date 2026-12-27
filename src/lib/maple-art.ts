@@ -150,13 +150,13 @@ export const ZAKUM_GATE: WalkArt = {
 export const POST: WalkArt = { w: 18, h: 14, rects: [[8, 0, 3, 14, '#7a5230'], [8, 0, 1, 14, '#a9713f'], [6, 12, 7, 2, '#5a4a4a']] }
 
 /** 合影的台子：两层木板，加上地上一排；`rows` 是每排几个人、脚离地几格、两边空几格。底下那排中间留给她一家人 */
-export const STAGE = { w: 128, h: 62, rows: [{ n: 8, up: 40, inset: 16 }, { n: 9, up: 22, inset: 8 }, { n: 10, up: 0, inset: 2 }] } as const
+export const STAGE = { w: 150, h: 62, rows: [{ n: 9, up: 40, inset: 16 }, { n: 10, up: 22, inset: 8 }, { n: 8, up: 0, inset: 0 }] } as const
 export const TIERS: WalkArt = {
   w: STAGE.w, h: STAGE.h,
   rects: [
     ...[40, 22].flatMap((up, i): Rect[] => { const [y, inset] = [STAGE.h - up, i === 0 ? 14 : 6]; return [[inset, y, STAGE.w - inset * 2, 3, '#c98d55'], [inset, y, STAGE.w - inset * 2, 1, '#ecd0a4'], [inset, y + 3, STAGE.w - inset * 2, 1, '#7a5230']] }),
-    ...[20, 62, 104].flatMap((x): Rect[] => [[x, STAGE.h - 40, 3, 40, '#8a5a34'], [x, STAGE.h - 40, 1, 40, '#a9713f']]),
-    ...[[3, 22], [120, 40]].flatMap(([x, tall]): Rect[] => [[x, STAGE.h - tall - 4, 1, tall + 4, '#a9713f'], [x + 5, STAGE.h - tall - 4, 1, tall + 4, '#a9713f'], ...Array.from({ length: Math.floor(tall / 5) }, (_, i): Rect => [x, STAGE.h - 4 - i * 5, 6, 1, '#c98d55'])]),
+    ...[20, 73, 127].flatMap((x): Rect[] => [[x, STAGE.h - 40, 3, 40, '#8a5a34'], [x, STAGE.h - 40, 1, 40, '#a9713f']]),
+    ...[[3, 22], [142, 40]].flatMap(([x, tall]): Rect[] => [[x, STAGE.h - tall - 4, 1, tall + 4, '#a9713f'], [x + 5, STAGE.h - tall - 4, 1, tall + 4, '#a9713f'], ...Array.from({ length: Math.floor(tall / 5) }, (_, i): Rect => [x, STAGE.h - 4 - i * 5, 6, 1, '#c98d55'])]),
   ],
 }
 
