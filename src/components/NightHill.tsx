@@ -304,7 +304,7 @@ function Apricot() {
 }
 
 /** 离正中几格 */
-const at = (cells: number): CSSProperties => ({ left: `calc(50% + var(--u) * ${cells})` })
+const at = (cells: number): CSSProperties => ({ left: `calc(50% + var(--u) * ${cells})`, '--at': cells } as CSSProperties)
 
 /** 一级一级的山坡，480 格宽，居中放 */
 const slope = (height: (x: number) => number, bottom: number, step: number) => {

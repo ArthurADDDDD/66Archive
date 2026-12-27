@@ -1,12 +1,12 @@
 import type { SlimeColor } from './walk-slimes'
 
 /**
- * 最后一幕天上那个名字：史莱姆王一只一只往天上弹小史莱姆，把名字垒起来，再从左到右翻开，每只都变成几张照片。
+ * 最后一幕天上那个名字：史莱姆王一只一只往天上弹小史莱姆，把名字垒起来，再从左到右翻开，每只都变成一小片照片。
  *
  * 快慢：人是刚从隧道里出来的，先空一秒多看看人；然后一只、两只，越来越密；差最后一只的时候卡一下，补上了才翻照片。
  * 第一版开头空了六秒、一共二十来秒，维护者自己走一遍都没等到它出来（2026.12.25），所以现在十二秒左右就拼完。点一下天上的空处可以直接拼完。
  *
- * 字是一块一块砌的：一个字符一张照片，挨着的同一个字母是一块，一只史莱姆正好站满一块。笔画都是三格粗，四个字一样高。
+ * 字是一块一块砌的：挨着的同一个字母是一块，一只史莱姆正好站满一块；翻照片时每个字符再切小（见 `cutFor`），全部照片一次铺满。笔画都是三格粗，四个字一样高。
  * 这里只算时间和路线，不碰画布，构建脚本和测试也用它。
  */
 const SIX = [
@@ -74,7 +74,7 @@ const LETTERS: Readonly<Record<NameShape, readonly { until: number; color: Slime
   tall: [{ until: 9, color: 'lemon' }, { until: 99, color: 'coral' }],
 }
 
-/** 一块：外框，和里头真的有照片的那几格 */
+/** 一块：外框，和里头真的有字的那几格 */
 export type Brick = { col: number; row: number; w: number; h: number; cells: readonly (readonly [col: number, row: number])[] }
 /** 拆成一块一块，从左往右翻的先后排好；照片也按这个先后排：最左边 2010 年，最右边是现在 */
 export function bricksOf(shape: NameShape): readonly Brick[] {
@@ -176,15 +176,26 @@ export function planName(shape: NameShape, seen = false): NamePlan {
 }
 
 /**
- * 第 i 格装着哪些照片：全部素材按日期排好（`chrono` 里是图集序号），平均分给 `cells` 格，每格是一小段日子。
- * 图集序号小的先翻到（见 mosaic-build：每段最鲜亮的排在最前）。素材比格子还少时，几格共用一张。
+ * 照片比字上的格子多得多：每一格再切小，切到全部照片一次铺得下。
+ * 一格切成几份按三分之一往上试（8/3、3、10/3……）：笔画都是三格粗，切完每一笔还是一样粗，多出来的格子也不多。
  */
-export function share(chrono: readonly number[], cells: number, i: number): readonly number[] {
-  const from = Math.floor((i * chrono.length) / cells)
-  return chrono.slice(from, Math.max(from + 1, Math.floor(((i + 1) * chrono.length) / cells))).sort((a, b) => a - b)
+export function cutFor(shape: NameShape, photos: number): number {
+  let thirds = 3
+  while (tilesOf(shape, thirds / 3).length < photos) thirds += 1
+  return thirds / 3
 }
-/** 拼好以后，隔多久从左到右换一批（秒） */
-export const TURN_EVERY = 10
+/** 字上第 n 条格线，切小以后落在第几条小格线上 */
+export const edgeAt = (n: number, cut: number) => Math.round(n * cut)
+/** 切小以后的每一小格，和它属于第几块。先后跟着翻开的先后走，照片按日期往里放 */
+export function tilesOf(shape: NameShape, cut: number): readonly (readonly [col: number, row: number, brick: number])[] {
+  return bricksOf(shape).flatMap((one, brick) => one.cells.flatMap(([col, row]) => {
+    const tiles: [number, number, number][] = []
+    for (let x = edgeAt(col, cut); x < edgeAt(col + 1, cut); x++) for (let y = edgeAt(row, cut); y < edgeAt(row + 1, cut); y++) tiles.push([x, y, brick])
+    return tiles
+  }).sort((a, b) => a[0] - b[0] || a[1] - b[1]))
+}
+/** 第 i 小格放第几张（照片按日期排好）：一张不少；格子多出来几个，就有几张挨着放两回 */
+export const photoAt = (i: number, tiles: number, photos: number) => Math.floor((i * photos) / tiles)
 
 /**
  * 从 `from` 跳到 `to` 的路上，飞了 `k`（0～1）时在哪。先冲过头一点，再落下来站住。

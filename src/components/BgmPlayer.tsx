@@ -12,6 +12,9 @@ import { SiteText } from './SiteText'
 /** 连着开关这么多下就按坏了；两下之间隔太久不算连着；坏多久自己好（毫秒） */
 const [TOO_MANY, STREAK_MS, MEND_MS] = [7, 1300, 20_000]
 
+/** 停在页脚上面多远（像素） */
+const FOOTER_GAP = 20
+
 function watchSound(onChange: () => void) {
   window.addEventListener(WALK_SOUND_EVENT, onChange)
   return () => window.removeEventListener(WALK_SOUND_EVENT, onChange)
@@ -65,8 +68,8 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
   const dockRef = useRef<HTMLDivElement>(null)
 
   /**
-   * 音乐按钮平时固定在视口左下角；滚到页脚时，改为沿着页脚上沿一起上移，
-   * 而不是浮在页脚文字上。向上滚动离开页脚后自动回到原本的底部间距。
+   * 音乐按钮平时固定在视口左下角；滚到页脚时停在页脚上面，留出一截，
+   * 不压页脚的字、也不贴着它。向上滚动离开页脚后自动回到原本的底部间距。手机、电脑一样。
    *
    * 不改动播放器的播放状态，也不把它放进带入场 transform 的页面容器里：
    * 那会让 position: fixed 失去相对视口定位的能力。
@@ -91,11 +94,18 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
         observedFooter = footer
       }
 
-      // 手机上一直钉在同一个地方（首页第一屏正好落在对话框左下角的空当里）：
-      // 跟着滚动去改位置，手指一滑就会看见它追着跑。宽屏滚到页脚才往上让一让。
-      const wide = window.matchMedia('(min-width: 640px)').matches
-      const footerTop = footer?.getBoundingClientRect().top
-      dock.style.bottom = wide && footerTop !== undefined && window.innerHeight - footerTop > 28 ? `${Math.ceil(window.innerHeight - footerTop)}px` : ''
+      // 平时离屏幕底边多远写在样式里（--rest）；手机横着时它在顶上，没有这个数，不用让
+      const rest = parseFloat(getComputedStyle(dock).getPropertyValue('--rest'))
+      const line = footer ? footer.getBoundingClientRect().top - FOOTER_GAP : Infinity
+      if (!(line < window.innerHeight - rest)) {
+        if (dock.style.position) Object.assign(dock.style, { position: '', top: '', bottom: '' })
+        return
+      }
+      // 页脚上来了：放到页面上，停在页脚上面，跟着页面一起滚。不逐帧改位置，手指滑得再快也看不见它追着跑
+      const box = dock.getBoundingClientRect()
+      if (dock.style.position && Math.abs(box.bottom - line) < 1) return
+      Object.assign(dock.style, { position: 'absolute', top: '0px', bottom: 'auto' })
+      dock.style.top = `${Math.floor(line - box.height - dock.getBoundingClientRect().top)}px`
     }
 
     function schedulePosition() {

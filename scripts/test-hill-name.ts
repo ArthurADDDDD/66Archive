@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
-import { bricksOf, flipKey, leapAt, NAME, planName, share, type NameShape } from '../src/lib/hill-word'
+import { bricksOf, cutFor, edgeAt, flipKey, leapAt, NAME, photoAt, planName, tilesOf, type NameShape } from '../src/lib/hill-word'
 import { slimeBit, type BitPose } from '../src/lib/walk-slimes'
 
-/** 夜空里那个名字：史莱姆一只一只垒上去、再翻成照片，先后对不对；是不是每张照片都轮得到。见 hill-word */
+/** 夜空里那个名字：史莱姆一只一只垒上去、再翻成照片，先后对不对；是不是每张照片都在。见 hill-word */
 
 for (const shape of Object.keys(NAME) as NameShape[]) {
   const lines = NAME[shape]
@@ -74,26 +74,22 @@ for (const pose of ['tall', 'still', 'flat'] as BitPose[]) for (let w = 5; w <= 
   }
 }
 
-// 素材多少都一样：每张正好归一格，按日期从左到右；比格子还少时每格也有一张
+// 素材多少都一次铺得下：一张不少，按日期从左到右，多出来的格子不多；每一笔切完还是一样粗
 for (const shape of Object.keys(NAME) as NameShape[]) {
-  const cells = NAME[shape].join('').replace(/\./g, '').length
-  for (const n of [cells, cells + 1, 3432, 5001]) {
-    // 图集序号和日期先后是两回事，打乱了也要对
-    const chrono = Array.from({ length: n }, (_, i) => (i * 7919) % n).filter((one, i, all) => all.indexOf(one) === i)
-    const mine = Array.from({ length: cells }, (_, i) => share(chrono, cells, i))
-    const all = mine.flat()
-    assert.equal(all.length, chrono.length, `${shape} ${n} 张一张不少`)
-    assert.equal(new Set(all).size, chrono.length, `${shape} ${n} 张不重复`)
-    const when = new Map(chrono.map((one, i) => [one, i]))
-    let before = -1
-    for (const one of mine) {
-      const days = one.map((slot) => when.get(slot) ?? -1)
-      assert.ok(Math.min(...days) > before)
-      before = Math.max(...days)
-      assert.ok(one.every((slot, i) => i === 0 || slot > one[i - 1]), '图集序号小的先翻到')
-    }
+  const dots = NAME[shape].join('').replace(/\./g, '').length
+  for (const n of [dots, dots + 1, 3433, 5001]) {
+    const cut = cutFor(shape, n)
+    const tiles = tilesOf(shape, cut)
+    assert.ok(tiles.length >= n, `${shape} ${n} 张切成 ${tiles.length} 格`)
+    if (n > 3000) assert.ok(tiles.length <= n * 1.25, `${shape} ${n} 张多出来 ${tiles.length - n} 格`)
+    assert.equal(new Set(tiles.map(([x, y]) => y * 1000 + x)).size, tiles.length, '小格子不重')
+    assert.ok(tiles.every(([x, y]) => x < edgeAt(NAME[shape][0].length, cut) && y < edgeAt(NAME[shape].length, cut)), '不出框')
+    assert.ok(tiles.every((one, i) => i === 0 || one[2] >= tiles[i - 1][2]), '先后跟着翻开的先后')
+    const photos = tiles.map((_, i) => photoAt(i, tiles.length, n))
+    assert.equal(new Set(photos).size, n, `${shape} ${n} 张一张不少`)
+    assert.ok(photos.every((one, i) => i === 0 || (one >= photos[i - 1] && one <= photos[i - 1] + 1)), '按日期排')
+    for (let col = 0; col < 40; col++) assert.equal(edgeAt(col + 3, cut) - edgeAt(col, cut), Math.round(cut * 3), '三格粗的一笔')
   }
-  for (const n of [1, 7]) assert.ok(Array.from({ length: cells }, (_, i) => share(Array.from({ length: n }, (_, k) => k), cells, i)).every((one) => one.length === 1))
 }
 
 console.log('test-hill-name ok')

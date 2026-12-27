@@ -23,7 +23,8 @@ const NONE: readonly Wearer[] = []
 const quiet = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** 最后一幕留在页面里的时候摆在那条路（.home-play）里，往上补到页面顶端：导航、名字那一截也归这片夜空 */
-const dock = (dialog: HTMLElement) => dialog.style.setProperty('--dock', `${Math.round((dialog.parentElement ?? dialog).getBoundingClientRect().top + window.scrollY)}px`)
+/** 记在外面那层上：它自己也要按这个数定高（见 globals.css 的 `[data-docked]`） */
+const dock = (dialog: HTMLElement) => { const box = dialog.parentElement ?? dialog; box.style.setProperty('--dock', `${Math.round(box.getBoundingClientRect().top + window.scrollY)}px`) }
 const settle = (dialog: HTMLElement) => {
   dock(dialog)
   dialog.dataset.docked = ''
@@ -118,17 +119,16 @@ export function WalkTimeMachine({ stops, from, onSpot, pal, helmets, bare, onBar
     }
     return true
   }, [])
-  // 飞到夜空就落进页面。刚才是拿滚轮、手指飞过来的：等手停下来再落，不然那股劲会把页面接着滚下去
+  // 飞到夜空就落进页面。手机上马上落：隧道里的手指带不动页面，等它停反而一直看不见导航。
+  // 拿滚轮飞过来的要等手停下来，不然那股劲会把页面接着滚下去
   useEffect(() => {
     if (!arrived || docked) return
-    let timer = window.setTimeout(land, SETTLE_MS)
+    let timer = window.setTimeout(land, window.matchMedia('(pointer: coarse)').matches ? 0 : SETTLE_MS)
     const wait = () => { window.clearTimeout(timer); timer = window.setTimeout(land, SETTLE_MS) }
     window.addEventListener('wheel', wait, { passive: true })
-    window.addEventListener('touchmove', wait, { passive: true })
     return () => {
       window.clearTimeout(timer)
       window.removeEventListener('wheel', wait)
-      window.removeEventListener('touchmove', wait)
     }
   }, [arrived, docked, land])
   /** 从山坡往下滑回网页。之后上上下下都是普通滚动，滑回来还是这片夜空；要回路上就按底下的按钮 */

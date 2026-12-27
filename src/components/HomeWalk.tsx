@@ -3069,10 +3069,12 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   const action = asking || drawer ? t('home-walk-drawer') : hand
   /**
    * 手指的那一个键是合起来用的：平时跳；有人说话时是「跳过」（见 `hand`）；走到能动手的东西跟前，
-   * 就换成那件事。走到抽屉跟前本来就是这样（`asking`）。手上正忙着别的（打、开车、荡、钓）时不换。
+   * 就换成那件事。走到抽屉跟前本来就是这样（`asking`）。手上正忙着别的（打、荡、钓）时不换。
+   * 开着车时是「下车」：手机上没有 E，上车按的也是这个键。想按喇叭，拇指从 ◀ ▶ 往上滑。
    */
   const handy = !hearing && !talking && !armed && !driving && !swinging && !rod
-  const nearby: [string, () => void] | null = !handy ? null
+  const nearby: [string, () => void] | null = driving && !hearing && !talking && !armed ? [t('home-walk-alight'), () => walkRef.current.ride()]
+    : !handy ? null
     : besideCab ? [t('home-walk-hail-key'), () => walkRef.current.hail()]
       : besideCar ? [t('home-walk-board'), () => walkRef.current.ride()]
         : besideSwing ? [t('home-walk-sit'), () => walkRef.current.swing()]

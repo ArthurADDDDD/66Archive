@@ -3203,7 +3203,7 @@ html[data-resume='hill'] body::after {
 @media (max-width: 639px) {
   .trip > .trip__chapters {
     top: auto;
-    bottom: calc(8.5rem + env(safe-area-inset-bottom));
+    bottom: calc(9.375rem + env(safe-area-inset-bottom));
     padding-inline: 0.5rem;
     font-size: 0.75rem;
   }
@@ -3377,7 +3377,7 @@ html[data-resume='hill'] body::after {
 @media (pointer: coarse) {
   .walk-help__keys,
   .walk-help__mouse,
-  .walk__tap > kbd {
+  .walk__tap kbd {
     display: none;
   }
 
@@ -3465,6 +3465,14 @@ html[data-resume='hill'] body::after {
 
 .home-stage[data-docked] {
   overflow: visible;
+}
+
+/* 手机、平板上正好一屏：底下那条路连对话框常比屏幕高，跟着它，最下面的按键就被浏览器的工具栏切掉了 */
+@media (max-width: 1023px) {
+  .home-stage[data-docked] .home-play {
+    height: calc(100svh - var(--dock));
+    min-height: 0;
+  }
 }
 
 .home-stage[data-docked] .home-logo,
@@ -3803,7 +3811,7 @@ html[data-resume='hill'] body::after {
   align-content: end;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1300px) {
   .hill[data-trophies] {
     --hill: 8rem;
   }
@@ -3815,7 +3823,7 @@ html[data-resume='hill'] body::after {
   .hill__trophies {
     --t: 3px;
     bottom: 1.75rem;
-    left: calc(50% + 5rem);
+    left: calc(50% + 8rem);
     transform: none;
   }
 }
@@ -3914,7 +3922,7 @@ html[data-resume='hill'] body::after {
 /* 横着拿的手机，天矮 */
 @media (orientation: landscape) and (max-height: 520px) {
   .hill {
-    --sun-y: 4.75rem;
+    --sun-y: 7.25rem;
   }
 }
 
@@ -3929,6 +3937,24 @@ html[data-resume='hill'] body::after {
     left: var(--sun-x);
     font-size: 3.75rem;
     transform: translate(-50%, -50%);
+  }
+}
+
+/* 竖着的平板、折叠屏、窄窗口：两边没有空地，太阳和倒计时照手机那样排在名字上头 */
+@media (min-width: 640px) and (min-height: 521px) and (orientation: portrait), (min-width: 640px) and (max-width: 899px) and (min-height: 700px) {
+  .hill {
+    --sun-x: 6.5rem;
+    --sun-y: 9.25rem;
+  }
+
+  .hill__count {
+    top: var(--sun-y);
+    left: calc(var(--sun-x) + var(--u) * 27);
+    transform: translateY(-50%);
+  }
+
+  .hill__sky {
+    top: 15rem;
   }
 }
 
@@ -4366,6 +4392,11 @@ html[data-nova] .home-head nav {
 
 .hill__person[data-loud] {
   z-index: 4;
+}
+
+/* 窄屏上靠边的人说话，框别伸出屏幕 */
+.hill__person > .walk__say {
+  left: max(0px, calc(0.5rem - 50vw - var(--u) * var(--at)));
 }
 
 /* 手上拿的东西：比人大一圈，不挡点人。写全两级，才压得过 .walk__figure > canvas 的 relative（压不过就会把人顶到天上去） */
@@ -4858,6 +4889,7 @@ html[data-nova] .home-head nav {
   }
 
   div.sound-dock {
+    --rest: none;
     top: 1.375rem;
     bottom: auto;
     left: 12.5rem;
@@ -4961,8 +4993,9 @@ html[data-nova] .home-head nav {
 /* 左下角的录音机。 */
 .sound-dock {
   --bb: 2px;
+  --rest: 36px;
   position: fixed;
-  bottom: 36px;
+  bottom: var(--rest);
   left: 36px;
   z-index: 40;
   width: calc(var(--bb) * 24);
@@ -5219,7 +5252,7 @@ html[data-nova] .home-head nav {
 @media (min-width: 1280px) {
   .sound-dock {
     --bb: 3px;
-    bottom: 28px;
+    --rest: 28px;
     left: 18px;
   }
 }

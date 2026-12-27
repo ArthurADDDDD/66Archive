@@ -33,6 +33,8 @@ export interface MosaicLayout {
   cells: number[]
   /** 与 cells 同序的日期（2010-01-01 起的天数，非递减） */
   days: number[]
+  /** 只有 sky.json 有：字上的一格切成几份放照片（见 lib/hill-word 的 cutFor） */
+  cut?: number
 }
 
 export interface MosaicData {
@@ -50,8 +52,6 @@ export interface MosaicData {
   items: MosaicItem[]
   /** desktop 一行「女流66」、mobile 一个大大的「6」 */
   layouts: { desktop: MosaicLayout; mobile: MosaicLayout }
-  /** 只有 sky.json 有：全部方块按日期排好的序号，每一格轮着放哪几张由它分（见 lib/hill-word 的 share） */
-  chrono?: number[]
   /**
    * 全直播合集的切片（都在本站）：每行 cols 格；hd 是 avif 高清版，lite 是 webp 轻量版。
    * 预览卡的大图走图片代理，取不到或太慢时从这里裁出这一条的画面，不依赖任何外部服务。
@@ -70,7 +70,7 @@ export const MOSAIC_BASE = '/mosaic/'
  * 图集文件名带内容哈希，同一个名字内容永远不变，所以在这一页的生命周期里取一次就一直用。
  */
 const DATA_REUSE_MS = 2 * 60 * 1000
-/** 画廊的拼图；首页最后一幕天上的名字（同一批素材，一格轮着放好几张，见 lib/hill-word.ts） */
+/** 画廊的拼图；首页最后一幕天上的名字（同一批素材，见 lib/hill-word.ts） */
 export type MosaicFile = 'data.json' | 'sky.json'
 const dataJobs = new Map<MosaicFile, { at: number; promise: Promise<MosaicData | null> }>()
 const atlasJobs = new Map<string, Promise<Blob>>()

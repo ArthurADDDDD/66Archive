@@ -1,4 +1,4 @@
-import { leapAt, type Block, type NamePlan } from './hill-word'
+import { edgeAt, leapAt, type Block, type NamePlan } from './hill-word'
 import { slimeBit, type BitPose, type SlimeColor } from './walk-slimes'
 import { playWalkSound } from './walk-sound'
 
@@ -35,8 +35,8 @@ function makeBit(w: number, h: number, pose: BitPose, color: SlimeColor, blink: 
 /** 压一下、弹回来；脚底不动 */
 const squash = (node: HTMLElement | null, frames: readonly string[], duration: number) => { node?.animate(frames.map((transform) => ({ transform, transformOrigin: '50% 100%' })), { duration, easing: 'steps(3)' }) }
 
-/** `margin`：字形四周在版式里留了几格空 */
-export function paintName(plan: NamePlan, margin: { x: number; y: number }, { hill, sky, king, under, slimes }: Parts): NamePainter {
+/** `margin`：字形四周在版式里留了几格空；`cut`：一格切成几份放照片，底板的边要和照片对齐 */
+export function paintName(plan: NamePlan, margin: { x: number; y: number }, cut: number, { hill, sky, king, under, slimes }: Parts): NamePainter {
   const [back, front] = [under.getContext('2d'), slimes.getContext('2d')]
   let unit = 4
   /** 天空那一块、史莱姆王的头顶，在山坡里的位置（CSS 像素） */
@@ -80,9 +80,13 @@ export function paintName(plan: NamePlan, margin: { x: number; y: number }, { hi
     drawn = now
     back.clearRect(0, 0, under.width, under.height)
     const rim = Math.max(2, Math.round(unit))
+    const line = (start: number, n: number) => Math.round(start + (edgeAt(n, cut) / cut) * cell)
     for (const [shift, grow, color] of [[rim * 2, rim, SHADE], [0, rim, CREAM], [0, 0, BED]] as const) {
       back.fillStyle = color
-      for (const one of open) for (const [col, row] of one.cells) back.fillRect(x + col * cell - grow + shift, y + row * cell - grow + shift, cell + grow * 2, cell + grow * 2)
+      for (const one of open) for (const [col, row] of one.cells) {
+        const [px, py] = [line(x, col), line(y, row)]
+        back.fillRect(px - grow + shift, py - grow + shift, line(x, col + 1) - px + grow * 2, line(y, row + 1) - py + grow * 2)
+      }
     }
   }
 
