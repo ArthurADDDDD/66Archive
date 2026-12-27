@@ -1764,7 +1764,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
       footing = null
       const { perch } = leap
       if (leap.airborne || !perch?.id.startsWith('prop:')) return
-      const now = solid().ledges.filter((one) => one.id === perch.id && x >= one.from - 3 && x <= one.to + 3 && one.top >= perch.top - 2).sort((a, b) => b.top - a.top)[0]
+      // 一样东西可以有好几层能站：挑离脚下最近的那层，不然样子一换就从台面飞到招牌顶上
+      const now = solid().ledges.filter((one) => one.id === perch.id && x >= one.from - 3 && x <= one.to + 3 && one.top >= perch.top - 2).sort((a, b) => Math.abs(a.top - perch.top) - Math.abs(b.top - perch.top))[0]
       if (now) { leap.perch = now; leap.y = now.top; raise(); return }
       Object.assign(leap, { perch: null, airborne: true, vy: 0, jumps: 1 })
       soar()

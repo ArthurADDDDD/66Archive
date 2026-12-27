@@ -179,15 +179,24 @@ export const NASDAQ: readonly WalkArt[] = [
  * 壮壮的外号：她起的叫「安神豆腐脑」，他自己改成了「渣」（BV1LPgy6yEMZ 1:07），一叫叫了十年。
  * 一碗豆腐脑晃着晃着就散了，招牌跟着变，散了就不再复原。
  */
+/** 白帽子、白褂子，手里一把铜勺伸向碗里 */
+const TOFU_MAKER = (x: number, y: number): Rect[] => [
+  ...person('zhuang', x, y, { '#4fa3d8': '#fff6e6' }), ...EYES_AT(x, y, 3, 8),
+  [x + 2, y - 3, 8, 1, OUTLINE], [x + 1, y - 2, 10, 3, OUTLINE], [x + 2, y - 2, 8, 3, '#ffffff'], [x + 2, y, 8, 1, '#c9d2e6'],
+  [x - 4, y + 9, 5, 1, '#c98d55'], [x - 6, y + 9, 2, 2, '#e0a92e'],
+]
+const EYES_AT = (x: number, y: number, left: number, right: number): Rect[] => [[x + left, y + 5, 1, 1, '#241d33'], [x + right, y + 5, 1, 1, '#241d33']]
 const STALL = (bowl: number, crumbs: boolean): Rect[] => [
+  // 做豆腐的师傅站在台子后头，台面挡住他下半身
+  ...TOFU_MAKER(25, 15),
   [3, 9, 2, 20, '#7a5230'], [37, 9, 2, 20, '#7a5230'],
   [1, 0, 40, 10, '#7a5230'], [2, 1, 38, 8, '#241d33'],
   ...Array.from({ length: 7 }, (_, i): Rect => [i * 6, 10, 6, 3, i % 2 ? '#fff6e6' : '#5fae7d']),
   [0, 26, 42, 2, '#c98d55'], [1, 28, 40, 11, '#7a5230'], [3, 30, 17, 7, '#6b4526'], [22, 30, 17, 7, '#6b4526'],
-  [14 + bowl, 21, 13, 2, '#8fb4ff'], [15 + bowl, 23, 11, 2, '#6f8fd8'], [17 + bowl, 25, 7, 1, '#6f8fd8'],
+  [8 + bowl, 21, 13, 2, '#8fb4ff'], [9 + bowl, 23, 11, 2, '#6f8fd8'], [11 + bowl, 25, 7, 1, '#6f8fd8'],
   ...(crumbs
-    ? [[15, 20, 2, 1, OUTLINE], [18, 19, 2, 2, OUTLINE], [21, 20, 1, 1, OUTLINE], [23, 19, 2, 2, OUTLINE], [11, 25, 2, 1, OUTLINE], [27, 24, 1, 1, OUTLINE], [29, 25, 2, 1, OUTLINE], [25, 17, 1, 1, OUTLINE], [19, 16, 1, 1, OUTLINE]] as Rect[]
-    : [[16 + bowl, 18, 9, 3, OUTLINE], [17 + bowl, 17, 7, 1, '#ffffff'], [19 + bowl, 18, 3, 1, '#e0a92e']] as Rect[]),
+    ? [[9, 20, 2, 1, OUTLINE], [12, 19, 2, 2, OUTLINE], [15, 20, 1, 1, OUTLINE], [17, 19, 2, 2, OUTLINE], [5, 25, 2, 1, OUTLINE], [21, 24, 1, 1, OUTLINE], [23, 25, 2, 1, OUTLINE], [19, 17, 1, 1, OUTLINE], [13, 16, 1, 1, OUTLINE]] as Rect[]
+    : [[10 + bowl, 18, 9, 3, OUTLINE], [11 + bowl, 17, 7, 1, '#ffffff'], [13 + bowl, 18, 3, 1, '#e0a92e']] as Rect[]),
 ]
 export const TOFU: readonly WalkArt[] = [0, 1, -1, 1, 0].map((bowl, i, all) => ({ w: 42, h: 39, rects: STALL(bowl, i === all.length - 1) }))
 
