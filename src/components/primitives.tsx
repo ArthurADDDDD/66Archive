@@ -175,7 +175,6 @@ export function SiteFooter() {
       <div className="site-container grid gap-x-16 gap-y-6 px-page pb-24 pt-8 sm:pb-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:pt-10">
         <div className="max-w-[46rem] space-y-1 text-meta text-faint">
           <p><SiteText id="site-footer-disclaimer" /></p>
-          <p><SiteText id="site-footer-takedown" /></p>
           <p><FooterMaker /></p>
         </div>
         <div className="grid grid-cols-2 gap-x-8 self-start sm:flex sm:flex-wrap sm:gap-x-7 lg:-mt-2.5">

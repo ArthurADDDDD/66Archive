@@ -10,7 +10,7 @@ const EggBook = dynamic(() => import('./WalkTools').then((mod) => mod.EggBook), 
 /** 点几下；两下之间最多隔多久（毫秒） */
 const [TIMES, STREAK_MS] = [5, 1500]
 
-/** 页脚里维护者的名字：连点五下，翻开手册，把隐藏成就全揭开。平时就是一行字，不提示能点 */
+/** 页脚里写着谁在维护的那一句：连点五下，翻开手册，把隐藏成就全揭开。平时就是一行字，不提示能点 */
 export function FooterMaker() {
   const found = useSyncExternalStore(watchEggs, foundEggs, noEggs)
   const [open, setOpen] = useState(false)
@@ -30,7 +30,7 @@ export function FooterMaker() {
           setOpen(true)
         }}
       >
-        <SiteText id="site-footer-maker" />
+        <SiteText id="site-footer-takedown" />
       </button>
       {open && <EggBook found={found} secrets onClose={() => setOpen(false)} />}
     </>

@@ -312,8 +312,7 @@ export const SITE_COPY: SiteCopy = {
   texts: [
     { id: 'site-skip-link', group: '全站', label: '键盘用户按 Tab 才出现的「跳到正文」', text: '跳到正文' },
     { id: 'site-footer-disclaimer', group: '全站 · 页脚', label: '免责声明（第一行）', text: '粉丝自建的非官方档案，与女流本人及其所属机构无关 · 只索引，不搬运，所有播放回到原平台' },
-    { id: 'site-footer-takedown', group: '全站 · 页脚', label: '免责声明（第二行）', text: '如本人或版权方希望调整任何内容，请从这里联系，会尽快处理。' },
-    { id: 'site-footer-maker', group: '全站 · 页脚', label: '维护者的名字（连点五下会揭开隐藏成就）', text: '建站：哈密瓜逮捕可达鸭' },
+    { id: 'site-footer-takedown', group: '全站 · 页脚', label: '免责声明（第二行；连点五下会揭开隐藏成就）', text: '如本人或版权方希望调整任何内容，请从这里联系，会尽快处理。' },
     { id: 'site-sound-broken', group: '全站 · 声音', label: '小音箱被连着开关按坏了，冒出来的话', text: '被你按坏了……' },
     { id: 'site-footer-live-alert', group: '全站 · 页脚', label: '开播提醒入口', text: '开播时提醒我' },
     { id: 'site-footer-contact', group: '全站 · 页脚', label: '右侧链接', text: '资料纠错与联系 →' },
