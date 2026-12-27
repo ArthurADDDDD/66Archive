@@ -74,6 +74,8 @@ export function WalkTimeMachine({ stops, from, onSpot, pal, helmets, bare, onBar
       dialog.focus()
       document.body.style.overflow = 'hidden'
     }
+    // 装好了，揭开刷新时盖的那层底色（见 BACK_SCRIPT）
+    delete document.documentElement.dataset.resume
     hushWalkVoice()
     // 出口要用的照片先取回来
     preloadMosaic('sky.json')

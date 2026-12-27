@@ -397,6 +397,30 @@ body {
   }
 }
 
+/* 在时光机里刷新的：那一幕装好之前，第一屏（连导航）直接是它的底色，不露出起点那条路。往下滑过的照样看得见下面 */
+html[data-resume] body::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+  height: 100vh;
+  height: 100dvh;
+  background: #2b1d56;
+  animation: resume-off 1ms 8s forwards;
+}
+
+html[data-resume='hill'] body::after {
+  background: #26316f;
+}
+
+@keyframes resume-off {
+  to {
+    visibility: hidden;
+  }
+}
+
 /* 手机、平板上第一屏正好是名字、路和对话框，多出来的高度都给天空；开播来信在它下面，滑一下才到。
    --sky：导航加上名字一共多高 */
 @media (max-width: 1023px) {

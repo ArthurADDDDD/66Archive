@@ -103,8 +103,9 @@ export function loadWalkProgress(): WalkProgress | null {
 /** 改天再来从头上站：站在哪儿、车停在哪儿、在不在抽屉里、东西变成了什么样都不算，别的照旧 */
 export const fromTheTop = (progress: WalkProgress): WalkProgress => ({ ...progress, x: 0, y: undefined, car: undefined, trip: undefined, looks: undefined })
 
-/** 页面刚打开、游戏还没醒过来的那一小会儿：路上有人在半道等着，就先别画起点那几个人，免得闪一下又跳走（见 globals.css 的 data-walk） */
-export const BACK_SCRIPT = `try{var w=JSON.parse(sessionStorage.getItem('${KEY}')||(!localStorage.getItem('${DONE}')&&localStorage.getItem('${KEPT}')));if(w&&w.x>31)document.documentElement.dataset.walk='back'}catch(e){}`
+/** 页面刚打开、游戏还没醒过来的那一小会儿：路上有人在半道等着，就先别画起点那几个人，免得闪一下又跳走（见 globals.css 的 data-walk）。
+ * 刷新前人在时光机里的（`trip`），先把第一屏铺成那一幕的底色（data-resume），时光机装好了自己揭开 */
+export const BACK_SCRIPT = `try{var w=JSON.parse(sessionStorage.getItem('${KEY}')||(!localStorage.getItem('${DONE}')&&localStorage.getItem('${KEPT}')));var d=document.documentElement.dataset;if(w&&w.x>31)d.walk='back';if(w&&typeof w.trip==='string')d.resume=w.trip==='${HILL}'?'hill':'trip'}catch(e){}`
 
 /** 清掉以后到刷新之前，离开页面时那一下不能又存回去 */
 let forgotten = false
