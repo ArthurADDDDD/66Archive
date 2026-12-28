@@ -680,3 +680,35 @@
       label: 弹幕版
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-28-live-01
+  type: live
+  date: "2026-12-28"
+  title: "QQ经典农场 来我家偷菜"
+  platform: douyin
+  duration_min: 197
+  confidence: medium
+  cover: "http://i2.hdslb.com/bfs/storyff/_00003c1g2uqwxmav32rk3r9o7soqevb_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1pB2FzgEUq"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: 纯净版
+    - url: "https://www.bilibili.com/video/BV1pZ1fzqE99"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+      label: 弹幕版
+    - url: "https://www.bilibili.com/video/BV1pF2FzKEEn"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: 弹幕版
+    - url: "https://www.bilibili.com/video/BV1Gn2FzQEVB"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+      label: 弹幕版
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
