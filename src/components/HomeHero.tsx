@@ -57,7 +57,7 @@ export function HomeHero({ historyYears, stops, trip }: { historyYears: number; 
   )
 
   return (
-    <section id="home-top" className="home-stage w-full scroll-mt-4">
+    <section id="home-top" className="home-stage w-full scroll-mt-32">
       <div aria-hidden className="home-stars">
         {STARS.map(([left, top]) => <i key={`${left}-${top}`} style={{ left: `${left}%`, top: `${top}%` }} />)}
       </div>

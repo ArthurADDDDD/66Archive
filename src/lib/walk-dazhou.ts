@@ -50,10 +50,10 @@ export const PIECES: readonly { stop: string; spot: number; art: WalkArt; lift?:
   { stop: 'animal-crossing', spot: 112, art: BLOOMS },
   { stop: 'animal-crossing', spot: 86, art: FLAMINGO },
   { ...SWING_AT, art: SWING },
-  // 天空之城：一朵比一朵高的云，踩着能上塔顶；再往前就是雪地
-  { stop: 'maple-orbis', spot: 52, art: CLOUDS[0], lift: 12 },
+  // 天空之城：三朵云从右往左一朵比一朵高，最高的挨着塔，踩着就上了塔顶；再往前就是雪地
+  { stop: 'maple-orbis', spot: 122, art: CLOUDS[0], lift: 12 },
   { stop: 'maple-orbis', spot: 86, art: CLOUDS[1], lift: 25 },
-  { stop: 'maple-orbis', spot: 122, art: CLOUDS[2], lift: 38 },
+  { stop: 'maple-orbis', spot: 52, art: CLOUDS[2], lift: 38 },
   { stop: 'maple-orbis', spot: 206, art: PINE },
   { stop: 'maple-orbis', spot: 262, art: PINE },
   { stop: 'maple-orbis', spot: 288, art: PINE },

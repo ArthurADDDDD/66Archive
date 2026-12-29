@@ -54,6 +54,11 @@ assert.ok(bump.top <= 29 - HEAD + 0.01)
 assert.deepEqual(jump(1, undefined, box, 40).events, ['land:ground'])
 assert.deepEqual(jump(0.1, undefined, box, 7).events, ['bump:box', 'land:ground'], '平常按一下就够得着')
 
+// 两块挨着、都够得着：算头正对着的那一块，不看谁排在前面
+const pair: LeapWorld = { ledges: [], blocks: [{ id: 'a', from: 0, to: 14, bottom: 29 }, { id: 'b', from: 16, to: 30, bottom: 29 }], bouncy: [] }
+assert.deepEqual(jump(1, undefined, pair, 17).events, ['bump:b', 'land:ground'])
+assert.deepEqual(jump(1, undefined, pair, 13).events, ['bump:a', 'land:ground'])
+
 // 踩到软的会弹起来
 const soft = standing()
 press(soft)

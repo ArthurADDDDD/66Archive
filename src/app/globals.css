@@ -3101,6 +3101,14 @@ html[data-resume='hill'] body::after {
   }
 }
 
+/* 横着拿的手机：说明框占着上半边，挪到右下角空着的地方 */
+@media (orientation: landscape) and (max-height: 520px) {
+  .trip > .trip__chapters {
+    top: auto;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+}
+
 .walk-help__keys {
   display: flex;
   align-items: center;
@@ -3819,6 +3827,11 @@ html[data-resume='hill'] body::after {
 @media (orientation: landscape) and (max-height: 520px) {
   .hill {
     --sun-y: 7.25rem;
+  }
+
+  /* 城和树都挤到太阳这边来了：数字画在它们前头 */
+  .hill__count {
+    z-index: 6;
   }
 }
 

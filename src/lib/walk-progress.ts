@@ -135,8 +135,25 @@ export function gotoChapter(chapter: Chapter) {
   } catch {
     // 记不下就只是下回少一个可选的
   }
+  try {
+    window.sessionStorage.setItem(PICKED, '1')
+  } catch {
+    // 记不下就只是多问一句
+  }
   forgotten = true
   window.location.reload()
+}
+
+/** 这次刷新是不是刚选完章节；只认一次 */
+const PICKED = '66archive:walk:picked:v1'
+export function justPicked(): boolean {
+  try {
+    const picked = window.sessionStorage.getItem(PICKED) !== null
+    window.sessionStorage.removeItem(PICKED)
+    return picked
+  } catch {
+    return false
+  }
 }
 const ROAD_END = 1e6
 

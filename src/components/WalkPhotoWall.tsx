@@ -23,6 +23,8 @@ function roomy(layout: MosaicLayout, share: number): RoomyLayout {
   }
 }
 const EMPTY = new URLSearchParams()
+/** 手机上照片的卡片最高到这儿：再往上是站名和菜单按钮 */
+const UNDER_HEADER = 72
 
 /**
  * 出口夜空里她的名字：先由一群史莱姆垒出来，再翻成照片（先后见 lib/hill-word，画法见 lib/hill-name-paint）。
@@ -114,7 +116,7 @@ export function WalkPhotoWall({ hillRef, slimesRef, seen, round, onBuilt }: {
     <div ref={skyRef} className="hill__sky" onClick={() => { if (!doneRef.current) handleRef.current?.skip() }}>
       {!failed && <canvas ref={underRef} aria-hidden className="hill__plate" />}
       {failed && <p className="hill__name font-sign">{streamerName}</p>}
-      {data && !failed && <MosaicView data={data} query={EMPTY} label={streamerName} className="h-full w-full" cardTop={8} scene={scene} onHandle={(handle) => { handleRef.current = handle }} onPhase={(phase) => { if (phase === 'failed') setFailed(true); else if (phase === 'done') built() }} onNavigate={open} />}
+      {data && !failed && <MosaicView data={data} query={EMPTY} label={streamerName} className="h-full w-full" cardTop={shape === 'wide' ? 8 : UNDER_HEADER} scene={scene} onHandle={(handle) => { handleRef.current = handle }} onPhase={(phase) => { if (phase === 'failed') setFailed(true); else if (phase === 'done') built() }} onNavigate={open} />}
     </div>
   )
 }

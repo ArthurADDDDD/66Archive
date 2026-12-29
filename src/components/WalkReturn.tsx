@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import { forgetEggs, foundEggs } from '@/lib/egg-book'
-import { forgetWalk, loadWalkProgress, reachedChapter } from '@/lib/walk-progress'
+import { forgetWalk, justPicked, loadWalkProgress, reachedChapter } from '@/lib/walk-progress'
 import { START } from '@/lib/walk-road'
 import { useSiteTexts } from './LiveContentProvider'
 import { ChapterSwitch } from './WalkChapters'
@@ -17,6 +17,8 @@ export function useReturning(): boolean {
     if (asked) return
     asked = true
     const kept = loadWalkProgress()
+    // 刚在「选章节」里挑过的、刷新前人在时光机或夜空里的，都不用再问从哪儿开始
+    if (justPicked() || kept?.trip !== undefined) return
     if (foundEggs().length > 0 || (kept && (kept.done || kept.x > START + 1 || kept.found.length > 0))) queueMicrotask(() => setReturning(true))
   }, [])
   const stay = useCallback(() => setReturning(false), [])

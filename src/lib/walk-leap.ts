@@ -91,7 +91,10 @@ export function advance(leap: Leap, dt: number, x: number, world: LeapWorld): Le
     if (leap.vy > 0) {
       // 边往上跳边撞上坡：贴着坡面接着往上
       leap.y = Math.max(leap.y, floor)
-      const hit = world.blocks.find((block) => was + HEAD <= block.bottom && leap.y + HEAD > block.bottom && x > block.from - BROW && x < block.to + BROW)
+      // 两块挨着都够得着的时候，算头正对着的那一块
+      const hit = world.blocks
+        .filter((block) => was + HEAD <= block.bottom && leap.y + HEAD > block.bottom && x > block.from - BROW && x < block.to + BROW)
+        .sort((a, b) => a.bottom - b.bottom || Math.abs(x - (a.from + a.to) / 2) - Math.abs(x - (b.from + b.to) / 2))[0]
       if (!hit) continue
       leap.y = hit.bottom - HEAD
       leap.vy = -20
