@@ -8,7 +8,7 @@ import {
   type LiveNarrative,
   type LiveSiteCopy,
 } from './live-content'
-import { liveScenes, SPEAKERS } from './live-script'
+import { liveScenes, SPEAKERS, spotOf } from './live-script'
 import { getLiveStage, setLiveStage } from './live-stage'
 import { LIVE_EDIT_SOURCE, type LiveEditDraft, type LiveEditKey, type LiveEditSession } from './live-edit'
 
@@ -361,14 +361,16 @@ article[${PHOTO_ATTR}].i6-photo-unfeatured::after{content:"已移出精选 · �
   }
 
   const scenes = liveScenes()
-  /** 摆哪一场、停住哪一句。`text` 为空，或者换了一场，小游戏就重开；同一场里换一句只换停住的那句。 */
+  /** 摆哪一场、停住哪一句。`text` 不给，或者换了一场、换了站的地方，小游戏就重开；同一场里换一句只换停住的那句。`text` 是 null：停住的那句放下，别的不动。 */
   const setScene = (id: unknown, text: unknown) => {
     const scene = scenes.find((one) => one.id === id)
     if (!scene) { setLiveStage(null); return }
-    const line = typeof text === 'string' && scene.texts.includes(text) ? text : null
     const now = getLiveStage()
-    const same = line !== null && now?.title === scene.title && now.texts[0] === scene.texts[0]
-    setLiveStage({ n: same ? now.n : (now?.n ?? 0) + 1, title: scene.title, spot: scene.spot, texts: scene.texts, text: line, who: line ? SPEAKERS[line] ?? null : null })
+    if (text === null) { if (now) setLiveStage({ ...now, text: null, who: null }); return }
+    const line = typeof text === 'string' && scene.texts.includes(text) ? text : null
+    const spot = spotOf(scene, line)
+    const same = line !== null && now?.texts === scene.texts && JSON.stringify(now.spot) === JSON.stringify(spot)
+    setLiveStage({ n: same ? now.n : (now?.n ?? 0) + 1, title: scene.title, spot, texts: scene.texts, text: line, who: line ? SPEAKERS[line] ?? null : null })
     if (!same) document.getElementById('home-top')?.scrollIntoView({ block: 'start' })
     scheduleScan()
   }

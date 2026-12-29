@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { foundEggs } from './egg-book'
+import { getLiveStage } from './live-stage'
 import { trackWalkPlay } from './site-analytics'
 import { createWalkClock, playId, type WalkClock } from './walk-clock'
 
@@ -7,6 +8,8 @@ import { createWalkClock, playId, type WalkClock } from './walk-clock'
 export function useWalkClock(root: RefObject<HTMLElement | null>, busy: RefObject<boolean>): RefObject<WalkClock | null> {
   const clock = useRef<WalkClock | null>(null)
   useEffect(() => {
+    // 后台摆着场改字：不是在玩，不计时、不上报、不算一遍
+    if (getLiveStage()) return
     const none = { getItem: () => null, setItem: () => {} }
     // 有的浏览器设置下，连碰一下 storage 都会抛
     const box = (name: 'sessionStorage' | 'localStorage') => { try { return window[name] } catch { return none } }

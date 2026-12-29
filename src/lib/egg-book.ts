@@ -1,3 +1,5 @@
+import { getLiveStage } from './live-stage'
+
 /**
  * 彩蛋手册：路上、时光机里、最后一幕藏了哪些小东西，这台浏览器找到过哪几样。
  * 哪儿碰到了就在哪儿 `markEgg` 一笔；手册（WalkTools）自己来看。字在 SITE_COPY.texts 里，第一行是名字，第二行是怎么找。
@@ -80,6 +82,8 @@ export function foundEggs(): readonly EggId[] {
 export const noEggs = () => NONE
 
 export function markEgg(id: EggId): void {
+  // 后台摆着场改字的时候碰到的不算
+  if (getLiveStage()) return
   const had = foundEggs()
   if (had.includes(id)) return
   found = [...had, id]

@@ -767,6 +767,8 @@ export function startTunnel(canvas: HTMLCanvasElement, { stops, from, signs, rep
   }
   const refresh = () => { if (still) { report(); draw() } }
   const measure = () => {
+    // 整页被收起来了（后台手机上切到「改字」）：量出来全是零，照着画会没完没了。露出来还会再量一次
+    if (!canvas.clientWidth || !canvas.clientHeight) return
     w = canvas.clientWidth
     h = canvas.clientHeight
     ratio = Math.min(2, window.devicePixelRatio || 1)

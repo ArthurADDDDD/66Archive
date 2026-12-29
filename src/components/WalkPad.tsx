@@ -110,6 +110,7 @@ export function WalkKey({ label, asked, onPress, onRelease, onAnswer }: {
     <button
       type="button"
       className="px-btn walk-key"
+      data-long={[...label].length > 3 ? '' : undefined}
       data-act="act"
       onTouchStart={() => { askedRef.current = asked; if (!asked) onPress() }}
       onTouchEnd={end}

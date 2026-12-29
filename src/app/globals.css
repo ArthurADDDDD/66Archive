@@ -1137,6 +1137,9 @@ html[data-resume='hill'] body::after {
   line-height: 1;
   white-space: nowrap;
   color: rgb(var(--facade-video));
+  /* 路过木牌的时候，黄字压在白字上两边都认不出：垫一块底 */
+  padding: 3px 4px;
+  background: rgb(22 31 66);
   pointer-events: none;
 }
 
@@ -2576,6 +2579,12 @@ html[data-resume='hill'] body::after {
 
   .walk-pad > .walk-key.walk-key {
     width: var(--pad-key);
+  }
+
+  /* 四个字的（拉开抽屉）按平时的字号比键还宽 */
+  .walk-pad > .walk-key.walk-key[data-long] {
+    font-size: min(0.9375rem, 3.9vw);
+    letter-spacing: 0;
   }
 
   .walk-pad > .walk-key.walk-key:active {

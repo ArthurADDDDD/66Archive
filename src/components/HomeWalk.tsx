@@ -334,6 +334,8 @@ function Road({ stops: given, trip, endLabel, portrait, intro }: {
   const returning = useReturning() && !stage
   /** 重开时摆的是哪一场；同一场里换一句不重开 */
   const stagedRef = useRef(stage)
+  /** 摆场以后他自己走到哪儿了：改一个字整条路重铺，要接着站在那儿，不能拽回去 */
+  const strayedRef = useRef<WalkProgress | null>(null)
   /** 先拼成一个字符串：文案没变，路就不用重铺 */
   const ownWords = JSON.stringify(given.map(({ words }) => [words.title ? t(words.title) : null, words.body ? t(words.body) : null]))
   const stops = useMemo(() => {
@@ -998,7 +1000,7 @@ function Road({ stops: given, trip, endLabel, portrait, intro }: {
         ...('trip' in spot ? { trip: spot.trip } : 'hill' in spot ? { trip: HILL } : {}),
       }
     }
-    const saved = staged ? stagedAt() : loadWalkProgress()
+    const saved = staged ? strayedRef.current ?? stagedAt() : loadWalkProgress()
     /** Moga 在船上了 */
     let boated = saved?.moga === true
     /** 走完过一次 */
@@ -1008,7 +1010,7 @@ function Road({ stops: given, trip, endLabel, portrait, intro }: {
     if (x + PAVE / 2 > FIRST_SIGHT) setReach((now) => Math.max(now, x + PAVE))
     /** 变了就不变回去的那些各是什么样子；正演到一半的不算，回来从头演 */
     const settledLooks = () => Object.fromEntries(props.flatMap((prop) => { const look = looksRef.current[prop.id]; return prop.stays && look && (!prop.plays || look >= restOf(prop)) ? [[prop.id, look]] : [] }))
-    const keep = () => { if (!staged) saveWalkProgress({ x: aboard && cab ? cab.x + TAXI.seat + TAXI.far : x, looks: settledLooks(), ...(leap.perch && !seated && !aboard ? { y: leap.y } : {}), ...(carAt !== homeAt || seated ? { car: { at: carAt, way: carWay > 0 ? 1 : -1, seats, on: seated } } : {}), ...(tripRef.current !== undefined ? { trip: tripRef.current } : {}), read: [...read], heard: [...heard].filter((key) => !queuedRef.current.has(key)), found: [...keepRef.current.found], trophy: keepRef.current.trophy, stone: finished ? 'out' : keepRef.current.stone, pal: palRef.current, ...(boated ? { moga: true } : {}), ...(worn ? { skin: worn } : {}), ...(finished ? { zakum: DROPS.map(({ who }) => who) } : keepRef.current.helmets ?? rematch ? { zakum: [...(keepRef.current.helmets ?? rematch ?? [])] } : {}), ...(bareRef.current ? { bare: true } : {}), ...(finished ? { done: true } : {}) }) }
+    const keep = () => { const save = staged ? (now: WalkProgress) => { strayedRef.current = now } : saveWalkProgress; save({ x: aboard && cab ? cab.x + TAXI.seat + TAXI.far : x, looks: settledLooks(), ...(leap.perch && !seated && !aboard ? { y: leap.y } : {}), ...(carAt !== homeAt || seated ? { car: { at: carAt, way: carWay > 0 ? 1 : -1, seats, on: seated } } : {}), ...(tripRef.current !== undefined ? { trip: tripRef.current } : {}), read: [...read], heard: [...heard].filter((key) => !queuedRef.current.has(key)), found: [...keepRef.current.found], trophy: keepRef.current.trophy, stone: finished ? 'out' : keepRef.current.stone, pal: palRef.current, ...(boated ? { moga: true } : {}), ...(worn ? { skin: worn } : {}), ...(finished ? { zakum: DROPS.map(({ who }) => who) } : keepRef.current.helmets ?? rematch ? { zakum: [...(keepRef.current.helmets ?? rematch ?? [])] } : {}), ...(bareRef.current ? { bare: true } : {}), ...(finished ? { done: true } : {}) }) }
     /** 走完过一次：坎都开着，剧情都演完了，扎昆也打过了，捡到的一样不少 */
     const unlock = () => {
       for (const key of everything) heard.add(key)

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { STOPS, TRIP } from '../src/lib/home-walk'
 import { splitEditMark } from '../src/lib/live-edit'
-import { liveScenes, SCENE_SPOTS, SPEAKERS } from '../src/lib/live-script'
+import { readFileSync } from 'node:fs'
+import { FAR_LINES, liveScenes, SCENE_SPOTS, SCENE_TEXTS, SPEAKERS, spotOf } from '../src/lib/live-script'
 import { SITE_COPY } from '../src/lib/site-copy'
 
 // 后台「现场编辑」的小游戏剧本：登记的每一组都要有地方可跳，跳去的地方都要真的在
@@ -9,6 +10,18 @@ const groups = new Set(SITE_COPY.texts.map((item) => item.group).filter((group) 
 assert.deepEqual([...groups].filter((group) => !(group in SCENE_SPOTS)), [], '这些分组没写跳到哪儿（live-script.ts 的 SCENE_SPOTS）')
 assert.deepEqual(Object.keys(SCENE_SPOTS).filter((group) => !groups.has(group)), [], '这些场景一句话都没有')
 assert.deepEqual([...groups], Object.keys(SCENE_SPOTS), '后台按登记的先后列，要和路线一样')
+
+// 正式包会把登记里的分组摘掉，剧本得自己带着，而且和登记的一模一样
+const registered = Object.fromEntries([...groups].map((group) => [group, SITE_COPY.texts.filter((item) => item.group === group).map((item) => item.id)]))
+for (const [group, ids] of Object.entries(registered)) {
+  assert.deepEqual(SCENE_TEXTS[group], ids, `live-script.ts 的 SCENE_TEXTS 该改成：\n  '${group}': [${ids.map((id) => `'${id}'`).join(', ')}],\n`)
+}
+assert.deepEqual(Object.keys(SCENE_TEXTS), [...groups])
+assert.ok(!/from '\.\/site-copy'/.test(readFileSync(new URL('../src/lib/live-script.ts', import.meta.url), 'utf8')), '剧本不能再去读 site-copy：正式包里那边没有分组')
+for (const id of Object.keys(FAR_LINES)) {
+  const scene = liveScenes().find((one) => one.texts.includes(id))
+  assert.ok(scene && 'stop' in spotOf(scene, id), `${id} 不在路上的哪一场里`)
+}
 
 const stops = new Set(STOPS.map((stop) => stop.id))
 const memories = new Set(TRIP.map((stop) => stop.id))
