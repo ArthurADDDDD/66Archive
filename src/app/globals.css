@@ -3075,8 +3075,15 @@ html.terms-open {
   margin-top: 0.375rem;
 }
 
+/* 最窄的横屏排不下这两颗，它们会把标题挤没 */
+@media (max-width: 639px) and (max-height: 500px) and (orientation: landscape) {
+  .walk-card > .walk-return.walk-card__body {
+    display: none;
+  }
+}
+
 /* 手机上按键那一块比看得见的高，会盖住这两颗：排到它上面，整行都用得上 */
-@media (pointer: coarse) and (max-width: 639px) {
+@media (pointer: coarse) and (max-width: 639px) and (orientation: portrait) {
   .walk-card > .walk-return.walk-card__body {
     position: relative;
     z-index: 1;
@@ -5246,10 +5253,14 @@ html[data-nova] .home-head nav {
 }
 
 /* 歌单点开了，气泡先不说，别盖住里面的开关；
-   滚到页脚了，录音机停在它上面，气泡也收起来，别盖住页面最后那几颗按钮 */
-.sound-dock[data-open='true'] .dock-say,
-.sound-dock[style*='absolute'] .dock-say {
+   滚到页脚了，录音机停在它上面，气泡也收起来，别盖住页面最后那几颗按钮。录音机被按坏的那句照说 */
+.sound-dock[data-open='true'] .dock-say:not(.dock-say--broken),
+.sound-dock[style*='absolute'] .dock-say:not(.dock-say--broken) {
   display: none;
+}
+
+.sound-dock[data-open='true'] .dock-say--broken {
+  bottom: calc(100% + 66px);
 }
 
 /* 手机上往上开：横着开会盖住「跳」，想跳一下却切了歌 */
@@ -5257,6 +5268,11 @@ html[data-nova] .home-head nav {
   .sound-dock__panel {
     bottom: calc(100% + 24px);
     left: 0;
+  }
+
+  .sound-dock[data-open='true'] .dock-say--broken {
+    /* 手指停在录音机上时另有一条更重的 bottom，会把它塞到歌单后面 */
+    bottom: calc(100% + 180px) !important;
   }
 }
 
@@ -5269,13 +5285,13 @@ html[data-nova] .home-head nav {
 
 /* 手机横着时录音机在顶上，上面没有地方：气泡在它右边说 */
 @media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
-  .dock-say {
+  .sound-dock .dock-say.dock-say {
     top: -3px;
-    bottom: auto;
+    bottom: auto !important;
     left: calc(100% + 18px);
   }
 
-  .dock-say::after {
+  .sound-dock .dock-say.dock-say::after {
     top: 15px;
     right: calc(100% + 3px);
     left: auto;

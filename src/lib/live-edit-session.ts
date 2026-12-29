@@ -371,7 +371,8 @@ article[${PHOTO_ATTR}].i6-photo-unfeatured::after{content:"已移出精选 · �
     const spot = spotOf(scene, line)
     const same = line !== null && now?.texts === scene.texts && JSON.stringify(now.spot) === JSON.stringify(spot)
     setLiveStage({ n: same ? now.n : (now?.n ?? 0) + 1, title: scene.title, spot, texts: scene.texts, text: line, who: line ? SPEAKERS[line] ?? null : null })
-    if (!same) document.getElementById('home-top')?.scrollIntoView({ block: 'start' })
+    // 手机上改字时预览是藏着的，那时滚不动：再点「在画面里看」还是同一句，也要滚过去
+    document.getElementById('home-top')?.scrollIntoView({ block: 'start' })
     scheduleScan()
   }
 

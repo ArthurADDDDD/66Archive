@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { gotoChapter, reachedChapter, type Chapter } from '@/lib/walk-progress'
 import { useSiteTexts } from './LiveContentProvider'
 
@@ -18,14 +19,15 @@ export function ChapterButtons({ onBack }: { onBack: () => void }) {
   )
 }
 
-/** 时光机和夜空里的「选章节」：点开是盖在当中的一小块牌子 */
-export function ChapterSwitch({ className }: { className: string }) {
+/** 「选章节」：点开是盖在当中的一小块牌子。`onTop`：在对话框里的那颗，牌子要挂到页面最外层，不然路上的人会站到它前面 */
+export function ChapterSwitch({ className, onTop = false }: { className: string; onTop?: boolean }) {
   const t = useSiteTexts()
   const [open, setOpen] = useState(false)
+  const board = open && <div className="walk-chapters" role="group" aria-label={t('home-walk-chapters')}><div className="px-window"><ChapterButtons onBack={() => setOpen(false)} /></div></div>
   return (
     <>
       <button type="button" className={className} onClick={() => setOpen(true)}>{t('home-walk-chapters')}</button>
-      {open && <div className="walk-chapters" role="group" aria-label={t('home-walk-chapters')}><div className="px-window"><ChapterButtons onBack={() => setOpen(false)} /></div></div>}
+      {board && (onTop ? createPortal(board, document.body) : board)}
     </>
   )
 }

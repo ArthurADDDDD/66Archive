@@ -64,7 +64,7 @@ export function WalkReturn({ className = '' }: { className?: string }) {
         </>
       ) : (
         <>
-          {chapters && <ChapterSwitch className="px-btn px-btn--quiet" />}
+          {chapters && <ChapterSwitch onTop className="px-btn px-btn--quiet" />}
           <button key="again" type="button" className="px-btn px-btn--quiet" onClick={() => setSure(true)}>{t('home-walk-restart')}</button>
         </>
       )}

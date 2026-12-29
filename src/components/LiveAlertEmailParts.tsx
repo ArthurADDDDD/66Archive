@@ -23,6 +23,8 @@ export function LiveAlertConsent({ checked, disabled, onChange, className = '' }
 }) {
   const t = useSiteTexts()
   const terms = useRef<HTMLDialogElement>(null)
+  // 浮窗开着就后退、换页：浮窗跟着没了，不会再报「关上」，页面得自己松开
+  useEffect(() => () => document.documentElement.classList.remove('terms-open'), [])
   return (
     <div className={`flex flex-wrap items-center gap-x-3 text-[0.6875rem] leading-none text-faint ${className}`}>
       <label className="tap-area relative flex cursor-pointer items-center gap-1.5 py-1 hover:text-muted">
