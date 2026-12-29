@@ -34,14 +34,11 @@ import { eraTone } from '@/config/site'
 /**
  * 一条记录的详情页。
  *
- * 结构 = 这是哪一场（Hero，纯文字）→ 在哪儿看 + 这场里在打什么（观看台）→ 前后两场 → 相关的路。
- * 封面不再是 Hero 里一张静态图——它挂在观看台的来源面板顶部，跟着选中的来源换，
- * 点它就是打开那个来源，而不是一张只能看的装饰图。
- * 三个端的差别只在观看台那一段：
- * - 手机：单列，先来源+封面后时间轴（先决定去哪儿看，再挑时间点）；封面和其余内容
- *   共用同一层 px-page 安全边距，不再出血到屏幕边缘。
- * - 平板（md+）/桌面（lg+）：来源面板（含封面）吸附在右侧，时间轴在左，
- *   20 段的长列表也不用滚回去换来源。
+ * 结构 = 这是哪一场 + 在哪儿看 + 这场里在打什么（观看台）→ 前后两场 → 相关的路。
+ * 来这一页就是为了看录像：电脑上封面和「打开」按钮跟标题同一行起头，第一屏就看得见。
+ * - 手机、平板：单列，标题 → 封面和来源 → 纠错入口 → 时间轴（先决定去哪儿看，再挑时间点）。
+ * - 桌面（lg+）：左边标题、标签、时间轴，右边来源面板吸附着，20 段的长列表也不用滚回去换来源。
+ * 没有分段的场次，时间轴整块不出现。
  *
  * 页面外壳与 /series/[id]、/games/[id] 对齐（site-container + px-page + SiteFooter），
  * 不再用写死的 max-w 把正文钉在 740px、让顶栏和内容差出 190px 的左边界。
@@ -175,7 +172,7 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
         </Link>
       </header>
 
-      {/* 这是哪一场 */}
+      {/* 这是哪一场 + 在哪儿看 + 这场里在打什么 */}
       <section className="site-container px-page pb-10 pt-6 sm:pb-14 sm:pt-10">
         <Link
           href={backHref}
@@ -186,83 +183,6 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
         </Link>
 
         <div className="mt-4 lg:mt-0">
-          <div className="min-w-0">
-            <Eyebrow color={accent} dot>
-              {platform?.name ?? entry.platform} · {entry.type === 'live' ? '直播录像' : '视频'}
-            </Eyebrow>
-            <h1 className="measure-hero mt-4 text-h1 font-semibold text-ink">{entry.title}</h1>
-
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-meta text-muted tnum">
-              <span className="font-mono text-ink">{entry.date}</span>
-              {entry.time && <span>{entry.time} 开播</span>}
-              {entry.duration_min ? <span>{formatDuration(entry.duration_min)}</span> : null}
-              {entry.confidence !== 'high' && (
-                <span className="rounded-sm border border-line px-1.5 py-0.5 text-faint">
-                  {entry.confidence === 'low' ? '待考证' : '部分待核实'}
-                </span>
-              )}
-              <PresenceIndicator pageKey={`entry:${entry.id}`} mode="page" />
-            </div>
-
-
-            {(games.length > 0 || seriesDef || entry.tags.length > 0) && (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {games.map((g) =>
-                  g.known ? (
-                    <Chip key={g.id} href={`/games/${g.id}/`} color={gameColor(g.id)}>
-                      {g.name}
-                    </Chip>
-                  ) : (
-                    <Chip key={g.id} color={gameColor(g.id)}>
-                      {g.name}
-                    </Chip>
-                  ),
-                )}
-                {seriesDef && <Chip href={`/series/${seriesDef.id}/`}>{seriesDef.name}</Chip>}
-                {entry.tags.map((tag) => (
-                  <Chip key={tag} href={`/archive/?q=${encodeURIComponent(tag)}`}>
-                    {tag}
-                  </Chip>
-                ))}
-              </div>
-            )}
-
-            {sources.length === 0 && entry.no_public_replay && (
-              // 查过之后确实没有公开录像。说清楚这是结论而不是「还没录入」，
-              // 否则读者会以为档案漏了。
-              <p className="measure-note mt-5 text-meta leading-relaxed text-live">
-                <SiteText id="entry-detail-no-replay" />
-              </p>
-            )}
-            {/* 一个能打开的链接都没有：被分享出去的恰恰是这一页，问「谁见过这场」就在这里。 */}
-            {(!sources.some((source) => source.status === 'alive') || entry.missing_footage) && (
-              <EntryClue
-                key={entry.id}
-                entry={{
-                  id: entry.id,
-                  date: entry.date,
-                  title: entry.title,
-                  sourceCount: sources.length,
-                  aliveCount: sources.filter((source) => source.status === 'alive').length,
-                  missingFootage: entry.missing_footage,
-                }}
-                className="measure-body mt-5"
-              />
-            )}
-            {sourceGroup.length > 1 && (
-              <p className="measure-note mt-2 text-meta leading-relaxed text-faint">
-                <SiteText id="entry-same-session" vars={{ count: sourceGroup.length - 1 }} />
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {reviewedTimeline && <GameTimelineChapters chapters={gameChapters(reviewedTimeline)} names={Object.fromEntries([...ds.games].map(([id,g])=>[id,g.name]))} seriesNames={Object.fromEntries([...ds.series].map(([id,s])=>[id,seriesDisplayName(id,s.name)]))} reviewed={reviewedTimeline.reviewed} coverage={reviewedTimeline.coverage} entryId={entry.id} />}
-
-      {/* 在哪儿看 + 这场里在打什么 */}
-      <section className="slab-top bg-surface/40 py-14 sm:py-20">
-        <div className="site-container px-page">
           <EntryWatch
             entryId={entry.id}
             chapterBasis={reviewedTimeline?.basis}
@@ -274,22 +194,80 @@ export default async function EntryPage({ params }: { params: Promise<{ id: stri
             entryCover={entry.cover ?? null}
             entryTitle={entry.title}
             entryDate={entry.date}
-          />
-          {/*
-            校对入口以前只挂在录播室里展开的那一行（EntryDetailBody），
-            条目页——也就是被分享出去、被搜索引擎收到、从游戏厅点进来的那一个入口——
-            反而一个都没有。发现游戏标错的那一刻正好发生在这一页，却只能自己想到去
-            「联系我们」，绝大多数人不会绕这一趟。
+            intro={
+                <div className="min-w-0">
+                  <Eyebrow color={accent} dot>
+                    {platform?.name ?? entry.platform} · {entry.type === 'live' ? '直播录像' : '视频'}
+                  </Eyebrow>
+                  <h1 className="measure-hero mt-4 text-h1 font-semibold text-ink lg:text-[2.5rem] lg:leading-tight">{entry.title}</h1>
 
-            位置放在观看台**下面**：组件文案是「打开上面的录像看一眼」，
-            看过再判断才是这个功能想要的顺序。它不在挂载时请求任何接口，
-            展开才拉任务与词库，所以两千多张静态页不会因此多出一次请求。
-          */}
-          <div className="mt-10">
-            <InlineTagCalibration entryId={entry.id} games={games} tags={entry.tags} />
-          </div>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-meta text-muted tnum">
+                    <span className="font-mono text-ink">{entry.date}</span>
+                    {entry.time && <span>{entry.time} 开播</span>}
+                    {entry.duration_min ? <span>{formatDuration(entry.duration_min)}</span> : null}
+                    {entry.confidence === 'low' && <span className="rounded-sm border border-line px-1.5 py-0.5 text-faint">待考证</span>}
+                    <PresenceIndicator pageKey={`entry:${entry.id}`} mode="page" />
+                  </div>
+
+                  {(games.length > 0 || seriesDef || entry.tags.length > 0) && (
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {games.map((g) =>
+                        g.known ? (
+                          <Chip key={g.id} href={`/games/${g.id}/`} color={gameColor(g.id)}>
+                            {g.name}
+                          </Chip>
+                        ) : (
+                          <Chip key={g.id} color={gameColor(g.id)}>
+                            {g.name}
+                          </Chip>
+                        ),
+                      )}
+                      {seriesDef && <Chip href={`/series/${seriesDef.id}/`}>{seriesDef.name}</Chip>}
+                      {entry.tags.map((tag) => (
+                        <Chip key={tag} href={`/archive/?q=${encodeURIComponent(tag)}`}>
+                          {tag}
+                        </Chip>
+                      ))}
+                    </div>
+                  )}
+
+                  {sources.length === 0 && entry.no_public_replay && (
+                    // 查过之后确实没有公开录像。说清楚这是结论而不是「还没录入」，
+                    // 否则读者会以为档案漏了。
+                    <p className="measure-note mt-5 text-meta leading-relaxed text-live">
+                      <SiteText id="entry-detail-no-replay" />
+                    </p>
+                  )}
+                  {/* 一个能打开的链接都没有：被分享出去的恰恰是这一页，问「谁见过这场」就在这里。 */}
+                  {(!sources.some((source) => source.status === 'alive') || entry.missing_footage) && (
+                    <EntryClue
+                      key={entry.id}
+                      entry={{
+                        id: entry.id,
+                        date: entry.date,
+                        title: entry.title,
+                        sourceCount: sources.length,
+                        aliveCount: sources.filter((source) => source.status === 'alive').length,
+                        missingFootage: entry.missing_footage,
+                      }}
+                      className="measure-body mt-5"
+                    />
+                  )}
+                  {sourceGroup.length > 1 && (
+                    <p className="measure-note mt-2 text-meta leading-relaxed text-faint">
+                      <SiteText id="entry-same-session" vars={{ count: sourceGroup.length - 1 }} />
+                    </p>
+                  )}
+                </div>
+            }
+          >
+            {/* 发现标错的那一刻就在这一页，入口不能只留在录播室里。展开才请求接口，静态页不会多出一次请求。 */}
+            <InlineTagCalibration entryId={entry.id} games={games} tags={entry.tags} compact />
+          </EntryWatch>
         </div>
       </section>
+
+      {reviewedTimeline && <GameTimelineChapters chapters={gameChapters(reviewedTimeline)} names={Object.fromEntries([...ds.games].map(([id,g])=>[id,g.name]))} seriesNames={Object.fromEntries([...ds.series].map(([id,s])=>[id,seriesDisplayName(id,s.name)]))} reviewed={reviewedTimeline.reviewed} coverage={reviewedTimeline.coverage} entryId={entry.id} />}
 
       {/* 前后两场 */}
       <nav aria-label="相邻记录" className="slab-top" ><div className="site-container grid gap-x-6 gap-y-4 px-page py-12 sm:grid-cols-2 sm:py-16">

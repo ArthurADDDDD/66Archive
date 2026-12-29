@@ -1,7 +1,7 @@
 'use client'
 
 import { tint, tone } from '@/lib/tone'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { decodeHashTarget } from '@/lib/hash-target'
 import { buildJump } from '@/lib/game-time'
 import { labelPartRange, sourceStartHref } from '@/lib/source-links'
@@ -79,6 +79,8 @@ export function EntryWatch({
   entryTitle,
   entryDate,
   chapterBasis,
+  intro,
+  children,
 }: {
   /** 复制链接要用：`/e/<entryId>/#锚点` */
   entryId: string
@@ -86,7 +88,6 @@ export function EntryWatch({
   segments: WatchSegment[]
   totalSec: number
   accent: string
-  /** segments 为空时用来交代「已知涉及哪些游戏」，不留一句干巴巴的「暂无」 */
   gameNames: string[]
   /** 条目级封面兜底；来源自己的封面优先 */
   entryCover: string | null
@@ -94,6 +95,10 @@ export function EntryWatch({
   /** 没有任何封面时，字排版档案封面要写日期 */
   entryDate: string
   chapterBasis?: string
+  /** 标题、日期、标签：电脑上和封面并排，手机上在封面前面 */
+  intro?: ReactNode
+  /** 标签纠错：电脑上接在标签下面，手机上在来源后面（看过录像再判断） */
+  children?: ReactNode
 }) {
   const defaultIndex = Math.max(0, sources.findIndex((s) => s.status === 'alive'))
   const [sourceIndex, setSourceIndex] = useState(defaultIndex)
@@ -169,27 +174,17 @@ export function EntryWatch({
   }
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(20.5rem,34rem)] lg:items-start lg:gap-14">
-      {/* 时间轴：桌面在左（内容主体），手机在下（先选来源，再挑时间点） */}
-      <div className="order-2 min-w-0 lg:order-1">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(20.5rem,42%)] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-14">
+      <div className="min-w-0">{intro}</div>
+      {/* 时间轴：桌面在左（内容主体），手机在下（先选来源，再挑时间点）。没有分段就整块不出现 */}
+      <div className="order-3 min-w-0 lg:order-none lg:col-start-1">
+        {children}
+        {segments.length > 0 && <div className="mt-10">
         <SectionTitle
           title={t('entry-segments-title')}
-          hint={
-            segments.length === 0
-              ? undefined
-              : hasDuration
-                ? t('entry-segments-hint-bar')
-                : t('entry-segments-hint-even')
-          }
+          hint={hasDuration ? t('entry-segments-hint-bar') : t('entry-segments-hint-even')}
         />
 
-        {segments.length === 0 ? (
-          <p className="mt-4 text-body text-muted">
-            {t('entry-segments-empty')}
-            {gameNames.length > 0 && <> {t('entry-segments-games', { games: gameNames.join('、') })}</>}
-          </p>
-        ) : (
-          <>
             {/* 色带 = 索引。整条是一个指针目标，不切成一堆 2px 的小按钮。 */}
             <div className="mt-4">
               <div
@@ -309,12 +304,11 @@ export function EntryWatch({
                 )
               })}
             </ol>
-          </>
-        )}
+        </div>}
       </div>
 
-      {/* 来源面板：桌面吸附在右侧（列表再长也够得着），手机排在最上（先决定去哪儿看） */}
-      <aside className="order-1 lg:order-2 lg:sticky lg:top-6">
+      {/* 来源面板：桌面和标题同一行起头、吸附在右侧（列表再长也够得着），手机紧跟标题（先决定去哪儿看） */}
+      <aside className="order-2 min-w-0 lg:order-none lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <EntryCover
           source={source}
           entryCover={entryCover}

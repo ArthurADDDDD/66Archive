@@ -32,10 +32,13 @@ export function InlineTagCalibration({
   entryId,
   games,
   tags,
+  compact = false,
 }: {
   entryId: string
   games: GameTag[]
   tags: string[]
+  /** 录像页用：标签上面已经列过一遍，收起时只剩一行小字 */
+  compact?: boolean
 }) {
   const [open, setOpen] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -177,9 +180,9 @@ export function InlineTagCalibration({
   }
 
   return (
-    <section className="mt-4 border-t border-line pt-4" aria-label="内容标签校准">
+    <section className={compact ? '' : 'mt-4 border-t border-line pt-4'} aria-label="内容标签校准">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+        {!compact && <div>
           <p className="text-meta text-faint">{t('entry-calib-title')}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {currentLabels.length > 0 ? currentLabels.map((item) => (
@@ -189,21 +192,21 @@ export function InlineTagCalibration({
               </span>
             )) : <span className="text-control text-faint">{t('entry-calib-none')}</span>}
           </div>
-        </div>
+        </div>}
         <button
           type="button"
           data-analytics-event="calibration.open"
           onClick={revealVoting}
           aria-expanded={open}
-          className="ui-press min-h-10 rounded-control border border-live/35 bg-live/8 px-4 text-control text-live hover:bg-live/14"
+          className={compact ? 'ui-press tap-area relative rounded-sm text-meta text-faint underline underline-offset-4 hover:text-ink' : 'ui-press min-h-10 rounded-control border border-live/35 bg-live/8 px-4 text-control text-live hover:bg-live/14'}
         >
           {open ? '收起' : currentLabels.length > 0 ? t('entry-calib-open-fix') : t('entry-calib-open-new')}
         </button>
       </div>
 
       {/* 手机上这段说明收起时不占地方：一条记录点开，先看到的应该是录像，不是纠错须知。 */}
-      <p className={`mt-3 text-meta leading-relaxed text-faint ${open ? '' : 'hidden sm:block'}`}>
-        {t('entry-calib-intro')}
+      <p className={`mt-3 text-meta leading-relaxed text-faint ${open ? '' : compact ? 'hidden' : 'hidden sm:block'}`}>
+        {t('entry-calib-intro-look')}
       </p>
 
       {open && (
