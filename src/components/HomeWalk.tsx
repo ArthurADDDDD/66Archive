@@ -2031,7 +2031,8 @@ function Road({ stops: given, trip, endLabel, portrait, intro }: {
     const lays: { from: number; to: number }[] = []
     const place = () => {
       // 转屏那一瞬间浏览器会先把滚动位置截短，等量好新尺寸再说，不然她会退回去半站
-      if (scroller.clientWidth !== view) return
+      // 还没量过（开着的时候页面是收起来的，宽度是零）：等露出来量好了再摆
+      if (scroller.clientWidth !== view || !marks.length) return
       if (paved !== limit()) pave()
       const scrolled = Math.max(0, Math.min(scrollOf(paved), scroller.scrollLeft))
       rolled = scrolled

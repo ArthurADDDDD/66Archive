@@ -241,6 +241,7 @@ html.i6-editing [${ATTR}]{cursor:pointer}
 [${ATTR}~="publish"].i6-edit-hover{outline:2px dashed #f59e0b!important;background-color:rgba(245,158,11,.1)}
 [${ATTR}].i6-edit-selected{outline:2px solid #34d399!important;outline-offset:2px;background-color:rgba(52,211,153,.16)}
 [${ATTR}~="publish"].i6-edit-selected{outline:2px solid #f59e0b!important;background-color:rgba(245,158,11,.16)}
+html.i6-editing .walk__say[${ATTR}]{background-color:rgb(var(--c-ink))}
 [${ATTR}].i6-edit-flash{animation:i6-edit-flash 1.4s ease-out}
 html.i6-editing [${PHOTO_ATTR}]{cursor:pointer}
 html.i6-editing .walk__say{pointer-events:auto!important;z-index:40}
