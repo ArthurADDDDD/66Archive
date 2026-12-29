@@ -27,6 +27,8 @@ import { BLOCK, GIFTS, POWER_MS, RAINS, RUSH, type Power, type RainKind } from '
 import { advance, HEAD, press as leapUp, release, sink, standing, stepOff, tread, type LeapWorld, type Ledge } from '@/lib/walk-leap'
 import { createPace } from '@/lib/walk-pace'
 import { createSight, MARGIN } from '@/lib/walk-sight'
+import { setWalkBag } from '@/lib/walk-bag'
+import { WALK_HASTE_EVENT, walkHaste } from '@/lib/walk-haste'
 import { loadWalkProgress, saveWalkProgress, type WalkProgress } from '@/lib/walk-progress'
 import { yieldBgm } from '@/lib/bgm'
 import { type WalkSound, WALK_SOUND_EVENT, hushWalkVoice, loadWalkVoices, playBattle, playWalkSound, playWalkVoice, wakeWalkSound, walkSoundOn, warmBattle, warmWalkSound } from '@/lib/walk-sound'
@@ -36,7 +38,6 @@ import { useSiteTexts } from './LiveContentProvider'
 import { WalkKey, WalkPad } from './WalkPad'
 import { swingOf, WalkSwingSeat, WalkSwingSet } from './WalkSwing'
 import { useReturning, WalkReturn } from './WalkReturn'
-import { WalkTools } from './WalkTools'
 import { crowdOf, MapleAlliance, MapleCrowd, MaplePhoto, photoOf } from './MapleCrowd'
 import { ALLIANCE_AT, crowdRoad, MAPLE_IDS, PHOTO_AT, PHOTO_DONE } from '@/lib/maple-crowd'
 import { STAGE } from '@/lib/maple-art'
@@ -123,7 +124,6 @@ const REMIND_MS = 4200
 /** 开车的那句提醒亮多久；说过了记在「听过的」里，用这个名字 */
 const [DRIVE_TIP_MS, DRIVE_TIP] = [6000, 'seen:drive-tip'] as const
 /** 「跳过对话」打了勾，记在这台浏览器里 */
-const HASTE_KEY = 'chronicle-66-walk-haste'
 const PHOTO_HER = -15
 /** 合影时各人离台子正中几格：朵朵在最中间，她和炮炮一左一右，壮壮和小涡站外侧 */
 const PHOTO_SPOTS: Partial<Record<SpriteName, number>> = { duoduo: 0, nvliu: PHOTO_HER, paopao: 15, zhuang: -31, xiaowo: 31 }
@@ -321,7 +321,7 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
 }) {
   const t = useSiteTexts()
   // 要赶在下面读进度、存进度之前看一眼：这个人是不是来过
-  const [returning, stay] = useReturning()
+  const returning = useReturning()
   /** 先拼成一个字符串：文案没变，路就不用重铺 */
   const ownWords = JSON.stringify(given.map(({ words }) => [words.title ? t(words.title) : null, words.body ? t(words.body) : null]))
   const stops = useMemo(() => {
@@ -424,30 +424,27 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
     return () => window.clearTimeout(timer)
   }, [passing, saying])
   /** 跳过对话：路上的人不再拦着说话，要演的一下子就演完；点他还是会说 */
-  const [haste, setHaste] = useState(false)
   const hasteRef = useRef(false)
   /** 这一句是点出来的：跳过对话也照说 */
   const askedRef = useRef(false)
   /** 跳过对话时没演、直接摆成演完样子的那些：再点它，从头演一遍 */
   const skippedRef = useRef(new Set<string>())
-  const hurryUp = useCallback((on: boolean) => {
-    hasteRef.current = on
-    setHaste(on)
-    try { window.localStorage.setItem(HASTE_KEY, on ? '1' : '0') } catch { /* 存不了就只管这一次 */ }
-    // 正说着的也不听了
-    if (on) skipRef.current()
+  useEffect(() => {
+    hasteRef.current = walkHaste()
+    const change = (event: Event) => {
+      hasteRef.current = (event as CustomEvent<boolean>).detail
+      // 正说着的也不听了
+      if (hasteRef.current) skipRef.current()
+    }
+    window.addEventListener(WALK_HASTE_EVENT, change)
+    return () => window.removeEventListener(WALK_HASTE_EVENT, change)
   }, [])
   const [phone, setPhone] = useState(false)
   /** 手指玩的：点画面上的人也能跳过这一句 */
   const [finger, setFinger] = useState(false)
   useEffect(() => {
     const query = window.matchMedia(PHONE)
-    // 手机上看不见那个勾，存着的也不算数，不然关不掉
     const apply = () => {
-      let kept = false
-      try { kept = window.localStorage.getItem(HASTE_KEY) === '1' } catch { /* 读不到就照常说话 */ }
-      hasteRef.current = !query.matches && kept
-      setHaste(hasteRef.current)
       setPhone(query.matches)
       setFinger(window.matchMedia('(pointer: coarse)').matches)
     }
@@ -562,6 +559,8 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   ].sort((a, b) => a.x - b.x), [end, meets, places, stops])
   const far = useMemo(() => skyline(farWidth), [farWidth])
   const finds = useMemo(() => stops.flatMap((stop) => (isFind(stop.art) ? [stop.art] : [])), [stops])
+  /** 捡到的东西画在彩蛋手册的第一栏 */
+  useEffect(() => { setWalkBag({ all: finds, found }) }, [finds, found])
   const complete = finds.length > 0 && found.length === finds.length
 
   /** 正在说的这一句、正在演的这一小段，怎么跳过去；没有就是空的 */
@@ -3165,7 +3164,6 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
   return (
     <div ref={rootRef} className="home-play" data-stone={stone}>
       {/* 出发前告诉人怎么玩：放在天空正中，离路面远一点；动了就收起来 */}
-      {returning && <WalkReturn onStay={stay} />}
       {!returning && !started && (
         <div className="walk-help">
           <p className="walk-help__keys"><kbd>←</kbd><kbd>→</kbd><span>{t('home-walk-key-move')}</span><i /><kbd>{t('home-walk-key-space')}</kbd><span>{t('home-walk-jump')}</span><i /><kbd>Shift</kbd><span>{t('home-walk-key-run')}</span></p>
@@ -3173,17 +3171,6 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
           <p className="walk-help__go walk-help__touch">{t('home-walk-touch-go')}</p>
         </div>
       )}
-      {/* 捡到的东西：名字（宽屏是邮件框）下面一排 */}
-      {started && (
-        <div aria-hidden className="walk__bag">
-          <div className="home-content-container px-page">
-            <div className="walk__bag-row">
-              {finds.map((name) => <span key={name} data-got={found.includes(name)} onClick={(event) => { event.currentTarget.animate([{ transform: 'none' }, { transform: 'translateY(-6px)' }, { transform: 'none' }], { duration: 280, easing: 'steps(4)' }); playWalkSound('slime') }}><WalkFindIcon name={name} size="var(--find)" /></span>)}
-            </div>
-          </div>
-        </div>
-      )}
-      {started && <WalkTools haste={haste} onHaste={hurryUp} />}
       <div className="walk">
         <div aria-hidden className="walk__back">
           <svg ref={farRef} shapeRendering="crispEdges" className="walk__far" viewBox={`0 0 ${farWidth} 60`} style={{ width: `calc(var(--u) * ${farWidth})`, height: 'calc(var(--u) * 60)' }}>
@@ -3276,19 +3263,22 @@ export function HomeWalk({ stops: given, trip, endLabel, portrait, intro }: {
                 <>
                   <p className="flex flex-wrap items-baseline gap-x-3 font-sign text-[1.125rem] leading-snug" style={{ color: stop.color }}>
                     <span>{stop.date}</span>
+                    {returning && <span className="text-muted">{t('home-walk-return')}</span>}
                     {stop.kicker && <span className="text-muted max-sm:hidden">{stop.kicker}</span>}
                   </p>
                   <p className="mt-0.5 truncate text-h3 font-medium text-ink max-sm:line-clamp-2 max-sm:whitespace-normal">{stop.title}</p>
                   {open(stop, 'absolute -right-1 -top-2.5 sm:hidden')}
-                  {stop.body && <p className="mt-0.5 line-clamp-3 text-control leading-relaxed [text-wrap:wrap] lg:line-clamp-2 text-ink/85 max-sm:hidden"><Typed key={stop.id} text={stop.body} /></p>}
+                  {returning ? <WalkReturn className="max-sm:hidden" /> : stop.body && <p className="mt-0.5 line-clamp-3 text-control leading-relaxed [text-wrap:wrap] lg:line-clamp-2 text-ink/85 max-sm:hidden"><Typed key={stop.id} text={stop.body} /></p>}
                 </>
-              ) : intro}
+              ) : returning ? <><p className="font-sign text-[1.125rem] leading-snug text-muted">{t('home-walk-return')}</p><WalkReturn /></> : intro}
             </div>
             {/* 手机上正文放在图下面、按键左边；高度固定 */}
-            {stop && <p aria-hidden className="walk-card__body col-span-2 line-clamp-3 h-[4.5em] text-control text-ink/85 sm:hidden">{stop.body}</p>}
+            {stop && returning && <WalkReturn className="walk-card__body col-span-2 sm:hidden" />}
+            {stop && !returning && <p aria-hidden className="walk-card__body col-span-2 line-clamp-3 h-[4.5em] text-control text-ink/85 sm:hidden">{stop.body}</p>}
             {/* 宽屏上按钮贴着右下角，不另占一列：正文要能一直写到框边 */}
             <div className="walk-card__keys col-span-2 flex items-center justify-end gap-2 lg:absolute lg:bottom-4 lg:right-4">
               {stop && open(stop, 'mr-auto max-sm:hidden sm:ml-14 lg:ml-0 lg:mr-3')}
+              {!stop && !returning && !started && <p className="walk-card__go">{t('home-walk-touch-go')}</p>}
               {/* 手指用的一套；鼠标用的在下面，两套只显示一套（见 .walk-keys） */}
               {!phone && actKey}
               <WalkPad idle={tripping || trophy === 'given'} middle={phone && actKey} onSteer={steer} onStep={stepOnce} onRise={riseOn} onFall={jumpOff} />

@@ -7,6 +7,7 @@ import { markEgg } from '@/lib/egg-book'
 import { trackSiteEvent } from '@/lib/site-analytics'
 import { battleMuted, muteBattle, playWalkSound, setWalkSound, walkSoundOn, WALK_SOUND_EVENT } from '@/lib/walk-sound'
 import { Boombox } from './Boombox'
+import { setWalkHaste, WALK_HASTE_EVENT, walkHaste } from '@/lib/walk-haste'
 import { SiteText } from './SiteText'
 
 /** 连着开关这么多下就按坏了；两下之间隔太久不算连着；坏多久自己好（毫秒） */
@@ -18,6 +19,11 @@ const FOOTER_GAP = 20
 function watchSound(onChange: () => void) {
   window.addEventListener(WALK_SOUND_EVENT, onChange)
   return () => window.removeEventListener(WALK_SOUND_EVENT, onChange)
+}
+
+const watchHaste = (onChange: () => void) => {
+  window.addEventListener(WALK_HASTE_EVENT, onChange)
+  return () => window.removeEventListener(WALK_HASTE_EVENT, onChange)
 }
 
 /**
@@ -39,6 +45,7 @@ export function BgmPlayer() {
 function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const sound = useSyncExternalStore(watchSound, walkSoundOn, () => true)
+  const haste = useSyncExternalStore(watchHaste, walkHaste, () => false)
   const [track, setTrack] = useState<BgmTrack | null>(null)
   const [playing, setPlaying] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -516,6 +523,21 @@ function SiteBgmPlayer({ pathname }: { pathname: string | null }) {
             <span><SiteText id="site-sound-effects" /></span>
             <b>{sound ? <SiteText id="site-sound-on" /> : <SiteText id="site-sound-off" />}</b>
           </button>
+          {/* 只有首页那条路上有人说话 */}
+          {pathname === '/' && (
+            <button
+              type="button"
+              data-bgm-control
+              aria-pressed={haste}
+              onClick={(event) => {
+                revealForTouch(event)
+                setWalkHaste(!haste)
+              }}
+            >
+              <span><SiteText id="home-walk-haste" /></span>
+              <b>{haste ? <SiteText id="site-sound-on" /> : <SiteText id="site-sound-off" />}</b>
+            </button>
+          )}
         </div>
 
         {/* 「网站有新变化」由录音机说出来：UpdateNotice 用 portal 把气泡放进这里 */}

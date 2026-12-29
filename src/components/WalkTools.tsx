@@ -3,8 +3,10 @@
 import { memo, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { EGGS, foundAllPlain, foundEggs, noEggs, SECRETS, secretsShown, watchEggs, type EggPlace } from '@/lib/egg-book'
 import type { Rect, WalkArt } from '@/lib/walk-art'
+import { noBag, walkBag, watchWalkBag } from '@/lib/walk-bag'
 import { useSiteTexts } from './LiveContentProvider'
 import { PixelArt } from './PixelArt'
+import { WalkFindIcon } from './WalkFindIcon'
 
 const INK = '#17131f'
 /** 一颗蛋，11×13：没找到的是灰的，画个问号；找到了上色 */
@@ -57,20 +59,6 @@ export const EggBookButton = memo(function EggBookButton() {
   )
 })
 
-/** 路上面那一排小工具：彩蛋手册、跳过对话 */
-export const WalkTools = memo(function WalkTools({ haste, onHaste }: { haste: boolean; onHaste: (on: boolean) => void }) {
-  const t = useSiteTexts()
-  return (
-    <div className="walk__tools">
-      <EggBookButton />
-      <label className="walk__tool walk__tool--haste">
-        <input type="checkbox" checked={haste} onChange={(event) => { onHaste(event.currentTarget.checked); event.currentTarget.blur() }} />
-        <span>{t('home-walk-haste')}</span>
-      </label>
-    </div>
-  )
-})
-
 /** `secrets`：打开就翻到隐藏成就那一栏 */
 export function EggBook({ found, onClose, secrets = false }: { found: readonly string[]; onClose: () => void; secrets?: boolean }) {
   const t = useSiteTexts()
@@ -84,6 +72,7 @@ export function EggBook({ found, onClose, secrets = false }: { found: readonly s
     if (secrets && shelf.current) book.scrollTop = shelf.current.offsetTop - 80
   }, [secrets])
   const shown = secretsShown(found)
+  const bag = useSyncExternalStore(watchWalkBag, walkBag, noBag)
   return (
     <dialog ref={ref} tabIndex={-1} className="egg-book px-window" aria-label={t('home-book-title')} onClose={onClose} onClick={(event) => { if (event.target === event.currentTarget) ref.current?.close() }}>
       <div className="egg-book__page">
@@ -93,6 +82,12 @@ export function EggBook({ found, onClose, secrets = false }: { found: readonly s
           <button type="button" className="px-btn px-btn--quiet" onClick={() => ref.current?.close()}>{t('home-book-close')}</button>
         </header>
         {foundAllPlain(found) && !shown && <p className="egg-book__full">{t('home-book-full')}</p>}
+        {bag.all.length > 0 && (
+          <section>
+            <h3>{t('home-book-bag')} <small>{bag.found.length}/{bag.all.length}</small></h3>
+            <div aria-hidden className="egg-book__bag">{bag.all.map((name) => <span key={name} data-got={bag.found.includes(name)}><WalkFindIcon name={name} size="24px" /></span>)}</div>
+          </section>
+        )}
         {PLACES.map(({ place, title }) => <EggShelf key={place} title={title} eggs={EGGS.filter((one) => one.place === place && !SECRETS.includes(one.id))} found={found} />)}
         <div ref={shelf}><EggShelf title={SECRET_TITLE} eggs={EGGS.filter((one) => SECRETS.includes(one.id))} found={found} secret={!shown} open={shown} /></div>
       </div>
