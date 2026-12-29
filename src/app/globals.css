@@ -3032,6 +3032,23 @@ html[data-resume='hill'] body::after {
   pointer-events: none;
 }
 
+/* 订阅须知开着的时候，底下的页面不跟着滚 */
+html.terms-open {
+  overflow: hidden;
+}
+
+/* 页眉的空处不接点击：最后一幕的照片就在它底下 */
+.home-head,
+.home-head > div {
+  pointer-events: none;
+}
+
+.home-head > a,
+.home-head > button,
+.home-head > div > * {
+  pointer-events: auto;
+}
+
 /* 来过的人：对话框正文的位置换成两颗按钮，框不变高 */
 .walk-return {
   display: flex;
@@ -3048,6 +3065,35 @@ html[data-resume='hill'] body::after {
     width: max-content;
     max-width: 100%;
     height: auto;
+  }
+}
+
+.walk-return .px-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 379px) {
+  .walk-return {
+    gap: 0.5rem;
+  }
+
+  .walk-return .px-btn {
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .egg-book__head {
+    gap: 0.625rem;
+  }
+
+  .egg-book__head h2 {
+    font-size: 1.375rem;
+    white-space: nowrap;
+  }
+
+  .egg-book__head p {
+    font-size: 0.8125rem;
+    white-space: nowrap;
   }
 }
 
@@ -3178,7 +3224,7 @@ html[data-resume='hill'] body::after {
 }
 
 /* 名字和订阅之间不够宽：还放在路的半空，压低一点，不挡牌子 */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1439px) {
   .walk-help {
     bottom: auto;
     top: 0.25rem;
@@ -3582,6 +3628,7 @@ html[data-resume='hill'] body::after {
   bottom: calc(5.75rem + env(safe-area-inset-bottom));
   left: calc(50% + min(36vw, 17rem));
   translate: -50% 0;
+  white-space: nowrap;
 }
 
 .hill__keys {
@@ -4129,6 +4176,16 @@ html[data-nova] .home-head nav {
 @media (orientation: landscape) and (max-height: 520px) {
   .hill__city {
     left: calc(50% - var(--u) * 118);
+    pointer-events: none;
+  }
+
+  /* 只有画着房子的地方点得到城，空的地方留给后面的照片 */
+  .hill__city svg {
+    pointer-events: none;
+  }
+
+  .hill__city svg * {
+    pointer-events: visiblePainted;
   }
 }
 
@@ -4800,6 +4857,11 @@ html[data-nova] .home-head nav {
     align-content: space-between;
   }
 
+  .walk-return .px-btn {
+    min-height: 1.875rem;
+    padding-block: 0;
+  }
+
   .walk-card__keys > a {
     margin: 0;
   }
@@ -5167,9 +5229,21 @@ html[data-nova] .home-head nav {
   .sound-dock[data-open='true'] .dock-say {
     bottom: calc(100% + 134px);
   }
+
+  /* 滚到页脚了，录音机停在它上面：气泡先收起来，别盖住页面最后那颗按钮 */
+  .sound-dock[style*='absolute'] .dock-say {
+    display: none;
+  }
 }
 
-@media (min-width: 1280px) {
+/* 这个宽度上页边只比录音机宽一点：贴着边放，不压住对话框里的头像 */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .sound-dock {
+    left: 2px;
+  }
+}
+
+@media (min-width: 1440px) {
   .sound-dock {
     --bb: 3px;
     --rest: 28px;

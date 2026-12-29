@@ -13,6 +13,8 @@ export function GameTimelineChapters({chapters, names, seriesNames = {}, entryId
   entryId:string; chapters:GameChapter[]; names:Record<string,string>; seriesNames?:Record<string,string>; reviewed:string; coverage:string
 }) {
   const anchors = chapterAnchors(chapters.map(c=>({page:c.page,startSec:clockSeconds(c.at)})))
+  // 录像分了好几 P 时按钮上写明是哪一 P，不然每颗都像从头开始
+  const manyParts = chapters.some(c=>c.page > 1)
   return <section className="site-container px-page py-10 sm:py-14" aria-labelledby="game-chapters-title" data-testid="recording-game-chapters">
     <h2 id="game-chapters-title" className="scroll-mt-24 text-h3 font-semibold text-ink"><SiteText id="entry-game-chapters-title" /></h2>
     <p className="mt-2 max-w-3xl text-meta leading-relaxed text-muted"><SiteText id="entry-game-chapters-note" vars={{ platform: chapters[0]?.jump?.platform === 'bilibili' ? 'B站' : 'AcFun' }} /></p>
@@ -30,7 +32,7 @@ export function GameTimelineChapters({chapters, names, seriesNames = {}, entryId
         <div className="flex shrink-0 items-center gap-2">
         <ShareMomentButton entryId={entryId} anchor={anchors[i]} kind="segment" />
         {c.jump && <a href={c.jump.url} target="_blank" rel="noopener noreferrer" className="ui-press inline-flex min-h-11 shrink-0 items-center justify-center rounded-control border border-live/40 px-4 py-2 text-control text-live hover:bg-live/10" data-chapter-index={c.index}>
-          {jumpLabel(c.jump, c.at)} ↗
+          {jumpLabel(c.jump, c.jump.precision !== 'part' && manyParts ? `P${c.page} ${c.at}` : c.at)} ↗
         </a>}
         </div>
       </li>)}

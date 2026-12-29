@@ -29,7 +29,7 @@ export function LiveAlertConsent({ checked, disabled, onChange, className = '' }
         <input type="checkbox" required checked={checked} disabled={disabled} onChange={event => onChange(event.target.checked)} className="h-3.5 w-3.5 shrink-0 accent-live" />
         <span>{t('site-live-alert-agree')}</span>
       </label>
-      <button type="button" aria-haspopup="dialog" onClick={() => terms.current?.showModal()} className="tap-area relative rounded-sm py-1 underline underline-offset-4 hover:text-ink">
+      <button type="button" aria-haspopup="dialog" onClick={() => { terms.current?.showModal(); document.documentElement.classList.add('terms-open') }} className="tap-area relative rounded-sm py-1 underline underline-offset-4 hover:text-ink">
         {t('site-live-alert-terms')}
       </button>
       <dialog
@@ -37,6 +37,7 @@ export function LiveAlertConsent({ checked, disabled, onChange, className = '' }
         aria-label={t('site-live-alert-terms')}
         // 开在订阅弹窗里面的时候，关掉这一层不能连外面那层一起关
         onCancel={event => event.stopPropagation()}
+        onClose={() => document.documentElement.classList.remove('terms-open')}
         onClick={event => { event.stopPropagation(); if (event.target === event.currentTarget) terms.current?.close() }}
         className="px-window m-auto max-h-[calc(100dvh-3rem)] w-[min(26rem,calc(100vw-2.5rem))] overflow-y-auto p-0 text-left text-muted backdrop:bg-black/65"
       >

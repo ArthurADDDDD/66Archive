@@ -3296,7 +3296,7 @@ function Road({ stops: given, trip, endLabel, portrait, intro }: {
                 <>
                   <p className="flex flex-wrap items-baseline gap-x-3 font-sign text-[1.125rem] leading-snug" style={{ color: stop.color }}>
                     <span>{stop.date}</span>
-                    {returning && <span className="text-muted">{t('home-walk-return')}</span>}
+                    {returning && <span className="text-muted max-[379px]:hidden">{t('home-walk-return')}</span>}
                     {stop.kicker && <span className="text-muted max-sm:hidden">{stop.kicker}</span>}
                   </p>
                   <p className="mt-0.5 truncate text-h3 font-medium text-ink max-sm:line-clamp-2 max-sm:whitespace-normal">{stop.title}</p>

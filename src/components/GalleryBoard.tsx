@@ -659,7 +659,7 @@ export function GalleryBoard({
       <p
         role="status"
         aria-live="polite"
-        className={`pointer-events-none fixed inset-x-0 bottom-6 z-40 mx-auto w-fit max-w-[calc(100%-2rem)] bg-raised px-4 py-2.5 text-center text-meta text-ink shadow-hard transition-opacity duration-300 ${
+        className={`pointer-events-none fixed inset-x-0 bottom-24 z-40 mx-auto sm:bottom-6 w-fit max-w-[calc(100%-2rem)] bg-raised px-4 py-2.5 text-center text-meta text-ink shadow-hard transition-opacity duration-300 ${
           qualityToast ? 'opacity-100' : 'opacity-0'
         }`}
       >

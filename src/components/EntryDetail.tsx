@@ -339,6 +339,8 @@ function sourcePartHref(sourceUrl: string, page: number): string {
 function ReviewedChapters({ entry }: { entry: TimelineEntry }) {
   const chapters = entry.chapters ?? []
   const basisPlatform = detectPlatform(entry.chapterBasis ?? '')
+  // 录像分了好几 P 时按钮上写明是哪一 P，不然每颗都像从头开始
+  const manyParts = (entry.chapters ?? []).some((one) => one.page > 1)
   const anchors = chapterAnchors(chapters.map((chapter) => ({ page: chapter.page, startSec: clockSeconds(chapter.at) })))
   const platformName = basisPlatform ? PLATFORM_META[basisPlatform]?.name ?? basisPlatform : '录像'
 
@@ -372,7 +374,7 @@ function ReviewedChapters({ entry }: { entry: TimelineEntry }) {
           const jump = chapter.jumpUrl
           const jumpLabel = basisPlatform === 'acfun' || chapter.precision === 'part'
             ? <SiteText id="entry-detail-game-jump-part" vars={{ page: String(chapter.page) }} />
-            : <SiteText id="entry-detail-game-jump-time" vars={{ approx: chapter.precision === 'approx' ? '约' : '', at: chapter.at }} />
+            : <SiteText id="entry-detail-game-jump-time" vars={{ approx: chapter.precision === 'approx' ? '约' : '', at: manyParts ? `P${chapter.page} ${chapter.at}` : chapter.at }} />
 
           return (
             <li key={chapter.index} className="group/row flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
