@@ -32,6 +32,7 @@ import { SiteText } from './SiteText'
 
 const CONTENT_ORIGIN = (process.env.NEXT_PUBLIC_CONTENT_ORIGIN ?? '').replace(/\/$/, '')
 const REQUEST_TIMEOUT_MS = 4000
+const GALLERY_LABEL_WAIT_MS = 1500
 export const TOP_N = 10
 /**
  * 向接口多要一些：没有来源的记录要从榜单里滤掉（标题索引里带 `x`），
@@ -199,12 +200,13 @@ export function PopularContent({
         return
       }
       const candidates = rankPopularItems(data.items)
-      // 先按接口的前十画出来，索引到了再滤掉没有来源的记录、用后面的补位。
-      setItems(candidates.slice(0, TOP_N))
       setCountedSince(typeof data.countedSince === 'string' ? data.countedSince : null)
       setTotalOpens(typeof data.totalOpens === 'number' ? data.totalOpens : null)
-      setState('ready')
-      if (candidates.length === 0) return
+      if (candidates.length === 0) {
+        setState('ready')
+        return
+      }
+      // 标题没到齐之前一直是占位：先画出来的话，读者会看到一排内部编号闪一下再变成标题。
       // 标题索引只在真的有排行时才去取：没有榜单就没必要下载整本目录。
       const index = await fetchJson<{ items?: LabelIndex }>(labelIndexUrl)
       if (cancelled) return
@@ -212,7 +214,12 @@ export function PopularContent({
       if (index?.items) setLabels(indexed)
       const ranked = candidates.filter((item) => !indexed[item.targetKey]?.x).slice(0, TOP_N)
       setItems(ranked)
-      await fillRuntimeGalleryLabels(ranked, indexed, () => cancelled, setLabels)
+      // 新照片的标题最多等这么久：那次请求自己没有时限，不能让整张榜单陪它一直占位。
+      await Promise.race([
+        fillRuntimeGalleryLabels(ranked, indexed, () => cancelled, setLabels),
+        new Promise((resolve) => setTimeout(resolve, GALLERY_LABEL_WAIT_MS)),
+      ])
+      if (!cancelled) setState('ready')
     })()
     return () => {
       cancelled = true
