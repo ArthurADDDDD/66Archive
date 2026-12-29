@@ -16,6 +16,8 @@ import { slimeKing, slimeSmall, type SlimeColor } from '@/lib/walk-slimes'
 import { playWalkSound } from '@/lib/walk-sound'
 import type { Wearer } from '@/lib/zakum-field'
 import { SunCount, SunDisc, SunNova } from './HillSun'
+import { splitEditMark } from '@/lib/live-edit'
+import { useLiveStage } from '@/lib/live-stage'
 import { useSiteTexts } from './LiveContentProvider'
 import { ChapterSwitch } from './WalkChapters'
 import { PixelArt } from './PixelArt'
@@ -71,7 +73,10 @@ export function NightHill({ slimes, pal, trophies, docked, onWear, onLeave, onDo
     window.addEventListener('keydown', down)
     return () => window.removeEventListener('keydown', down)
   }, [cheer, docked])
-  const { root: hillRef, line, heart, meow, gimme, ask, onBuilt, gaze, restart } = useHillPlay(OUTLINE)
+  const { root: hillRef, line: spoken, heart, meow, gimme, ask, onBuilt, gaze, restart } = useHillPlay(OUTLINE)
+  const stage = useLiveStage()
+  /** 现场编辑点了哪句，哪句就停住不走 */
+  const line = stage?.text && stage.who ? { who: stage.who, id: stage.text } : spoken
   const { left, blast, held, round, poke: hurry } = useHillLoop(hillRef, { onLast: gaze, onDark: restart })
   useEffect(() => { if (round === 3) markEgg('loop') }, [round])
   /** 点朵朵：一次要「拿拿」，一次指小涡 */
@@ -170,7 +175,7 @@ export function NightHill({ slimes, pal, trophies, docked, onWear, onLeave, onDo
             </span>
             {who === 'xiaowo' && <PixelArt art={FISHBALL} className="hill__mouthful" />}
             {who === heart.who && heart.n > 0 && <PixelArt key={heart.n} art={HEART} className="hill__heart" />}
-            {line?.who === who && <span className="walk__say">{[...t(line.id)].map((char, i) => <span key={i} style={{ animationDelay: `${i * 70}ms` }}>{char}</span>)}</span>}
+            {line?.who === who && <span className="walk__say">{[...splitEditMark(t(line.id))[0]].map((char, i) => <span key={i} style={{ animationDelay: `${i * 70}ms` }}>{char}</span>)}{splitEditMark(t(line.id))[1]}</span>}
           </button>
         ))}
         <PixelArt art={DUCK_BOX} className="hill__thing hill__duck" style={at(-67)} />

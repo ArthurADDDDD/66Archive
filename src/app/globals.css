@@ -1976,6 +1976,24 @@ html[data-resume='hill'] body::after {
   box-shadow: 0 -3px 0 rgb(var(--c-ink)), 0 3px 0 rgb(var(--c-ink)), 3px 0 0 rgb(var(--c-ink)), -3px 0 0 rgb(var(--c-ink));
 }
 
+/* 后台「现场编辑」点中的那一句（见 LiveSceneLines）。访客没有 */
+.live-line {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 30;
+  max-width: min(20rem, calc(100% - 1rem));
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  white-space: pre-line;
+  color: rgb(var(--c-ink));
+  background: rgb(var(--c-raised));
+}
+
+.trip > .live-line {
+  top: 40%;
+}
+
 .walk__say::after {
   content: '';
   position: absolute;

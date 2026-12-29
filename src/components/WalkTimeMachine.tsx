@@ -6,6 +6,8 @@ import type { Wearer } from '@/lib/zakum-field'
 import { HILL } from '@/lib/walk-progress'
 import type { SlimeColor } from '@/lib/walk-slimes'
 import { hushWalkVoice, playWalkSound } from '@/lib/walk-sound'
+import { splitEditMark } from '@/lib/live-edit'
+import { LiveSceneLines } from './LiveSceneLines'
 import { useSiteTexts } from './LiveContentProvider'
 import { ChapterSwitch } from './WalkChapters'
 import { NightHill } from './NightHill'
@@ -152,6 +154,7 @@ export function WalkTimeMachine({ stops, from, onSpot, pal, helmets, bare, onBar
       {arrived
         ? <NightHill slimes={caught.length ? caught : WAITING} pal={pal} trophies={helmets} docked={docked} onWear={() => onBare(false)} onLeave={onLeave} onDown={descend} />
         : <Flight stops={stops} from={from} onSpot={onSpot} pal={pal} helmets={worn} dropped={dropped} swap={swap} onOutfit={undress} onCatch={take} onEnd={arrive} onLeave={() => onLeave(false)} />}
+      <LiveSceneLines />
     </dialog>
   )
 }
@@ -204,15 +207,16 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
   const hinted = useRef(false)
   const wornRef = useRef({ helmets, dropped })
   useEffect(() => { wornRef.current = { helmets, dropped }; tunnelRef.current?.wear(helmets, dropped) }, [helmets, dropped])
-  const pants = t('home-trip-sign-pants')
-  const fish = t('home-trip-sign-fish')
-  const note = t('home-trip-sign-note')
-  const replay = t('home-trip-replay')
+  // 这几样写在画布上，现场编辑的标记不能带进去
+  const [pants] = splitEditMark(t('home-trip-sign-pants'))
+  const [fish] = splitEditMark(t('home-trip-sign-fish'))
+  const [note] = splitEditMark(t('home-trip-sign-note'))
+  const [replay] = splitEditMark(t('home-trip-replay'))
   /** 大事件里没有卡片的、在这里要换个说法的几段，和屏幕上的字幕。先拼成一个字符串：文案没变就不重开隧道 */
   const words = JSON.stringify(ownWords(t))
   const stops = useMemo(() => {
     const own = JSON.parse(words) as Record<string, Partial<TripStop>>
-    return dated.map((stop) => ({ ...stop, ...own[stop.id] }))
+    return dated.map((stop) => ({ ...stop, ...own[stop.id], ...(own[stop.id]?.say ? { say: own[stop.id].say?.map((line) => splitEditMark(line)[0]) } : {}) }))
   }, [dated, words])
 
   useEffect(() => {
@@ -388,7 +392,7 @@ function Flight({ stops: dated, from, onSpot, pal, helmets, dropped, swap, onOut
       {ready && near !== 0 && !met && <p className="trip__hint" style={{ '--side': near } as CSSProperties}>{t('home-trip-slime')}</p>}
       {ready && swap}
       {ready && <ChapterSwitch className="px-btn px-btn--quiet trip__chapters" />}
-      <div ref={footRef} className="trip__foot">
+      <div ref={footRef} data-i6-play="" className="trip__foot">
         <Steer way={-1} tunnel={tunnelRef} disabled={!ready || at === 0} onUse={() => setSteered(true)} className="px-btn px-btn--quiet">◀ {t('home-trip-back')}</Steer>
         <button type="button" className="px-btn px-btn--quiet" onClick={onLeave}>{t('home-trip-leave')}</button>
         <Steer way={1} tunnel={tunnelRef} disabled={!ready} onUse={() => setSteered(true)} className={`px-btn ${ready && !steered ? 'trip__go' : ''}`}>{t('home-trip-forward')} ▶</Steer>

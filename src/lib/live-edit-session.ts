@@ -8,6 +8,8 @@ import {
   type LiveNarrative,
   type LiveSiteCopy,
 } from './live-content'
+import { liveScenes, SPEAKERS } from './live-script'
+import { getLiveStage, setLiveStage } from './live-stage'
 import { LIVE_EDIT_SOURCE, type LiveEditDraft, type LiveEditKey, type LiveEditSession } from './live-edit'
 
 /**
@@ -217,6 +219,7 @@ export function startLiveEditSession(
   let editing = true
   let elementKeys = new Map<Element, LiveEditKey[]>()
   let publishIndex = new Map<string, LiveEditKey[]>()
+  let frames = new Set<Element>()
   let selected = new Set<string>()
   let hovered: Element | null = null
   /** 后台暂存了「隐藏」/「移出精选」的照片 id，由后台推来（'gallery-marks'）。 */
@@ -240,6 +243,7 @@ html.i6-editing [${ATTR}]{cursor:pointer}
 [${ATTR}~="publish"].i6-edit-selected{outline:2px solid #f59e0b!important;background-color:rgba(245,158,11,.16)}
 [${ATTR}].i6-edit-flash{animation:i6-edit-flash 1.4s ease-out}
 html.i6-editing [${PHOTO_ATTR}]{cursor:pointer}
+html.i6-editing .walk__say{pointer-events:auto!important;z-index:40}
 [${PHOTO_ATTR}].i6-photo-hover{outline:2px solid #60a5fa!important;outline-offset:2px}
 [${PHOTO_ATTR}].i6-photo-selected{outline:3px solid #60a5fa!important;outline-offset:2px}
 [${PHOTO_ATTR}].i6-photo-hidden,[${PHOTO_ATTR}].i6-photo-unfeatured{opacity:.35;filter:grayscale(1)}
@@ -260,8 +264,12 @@ article[${PHOTO_ATTR}].i6-photo-unfeatured::after{content:"已移出精选 · �
 
   const textPreview = (element: Element) => normalize(element.textContent ?? '').slice(0, 80)
 
+  /** 只有读屏名字能改的大容器（时光机整个弹层之类）：点里面的空处不算点它，不然里面什么都点不到。它的名字在清单里改。 */
+  const isFrame = (element: Element) => element.matches('dialog, section, nav, main, article, aside, div, ul, ol, form, figure, fieldset')
+
   const scan = () => {
     scanTimer = null
+    const written = new Set<Element>()
     const next = new Map<Element, Map<string, LiveEditKey>>()
     const add = (element: Element, key: LiveEditKey) => {
       let entry = next.get(element)
@@ -281,7 +289,7 @@ article[${PHOTO_ATTR}].i6-photo-unfeatured::after{content:"已移出精选 · �
       MARKER.lastIndex = 0
       for (let match = MARKER.exec(value); match; match = MARKER.exec(value)) {
         const key = decode(match[1]!)
-        if (key) add(element, key)
+        if (key) { add(element, key); written.add(element) }
       }
     }
 
@@ -322,8 +330,9 @@ article[${PHOTO_ATTR}].i6-photo-unfeatured::after{content:"已移出精选 · �
           parent = parent.parentElement
         }
       }
-      for (const [element, text] of candidates) for (const key of publishIndex.get(text) ?? []) add(element, key)
+      for (const [element, text] of candidates) for (const key of publishIndex.get(text) ?? []) { add(element, key); written.add(element) }
     }
+    frames = new Set([...next.keys()].filter((element) => !written.has(element) && isFrame(element)))
 
     for (const element of elementKeys.keys()) {
       if (!next.has(element)) element.removeAttribute(ATTR)
@@ -350,6 +359,19 @@ article[${PHOTO_ATTR}].i6-photo-unfeatured::after{content:"已移出精选 · �
     }
   }
 
+  const scenes = liveScenes()
+  /** 摆哪一场、停住哪一句。`text` 为空，或者换了一场，小游戏就重开；同一场里换一句只换停住的那句。 */
+  const setScene = (id: unknown, text: unknown) => {
+    const scene = scenes.find((one) => one.id === id)
+    if (!scene) { setLiveStage(null); return }
+    const line = typeof text === 'string' && scene.texts.includes(text) ? text : null
+    const now = getLiveStage()
+    const same = line !== null && now?.title === scene.title && now.texts[0] === scene.texts[0]
+    setLiveStage({ n: same ? now.n : (now?.n ?? 0) + 1, title: scene.title, spot: scene.spot, texts: scene.texts, text: line, who: line ? SPEAKERS[line] ?? null : null })
+    if (!same) document.getElementById('home-top')?.scrollIntoView({ block: 'start' })
+    scheduleScan()
+  }
+
   const scheduleScan = () => {
     if (scanTimer !== null) return
     scanTimer = window.setTimeout(scan, 160)
@@ -360,6 +382,9 @@ article[${PHOTO_ATTR}].i6-photo-unfeatured::after{content:"已移出精选 · �
     if (path !== lastPath) {
       lastPath = path
       post({ type: 'location', path, title: document.title })
+      // 小游戏的剧本只在首页有；离开首页就收掉
+      if (path === '/') post({ type: 'script', scenes })
+      else { setLiveStage(null); post({ type: 'script', scenes: [] }) }
     }
     const seen = new Set<string>()
     const items: { key: LiveEditKey; text: string }[] = []
@@ -387,8 +412,10 @@ article[${PHOTO_ATTR}].i6-photo-unfeatured::after{content:"已移出精选 · �
 
   const editableFrom = (target: EventTarget | null): Element | null => {
     if (!editing || !(target instanceof Element)) return null
+    // 小游戏的方向键、跳、往前走照常按：拦下来的话，改字的时候就哪儿也去不了。上面的字在剧本里改。
+    if (target.closest('[data-i6-play] button')) return null
     const element = target.closest(`[${ATTR}]`)
-    return element && elementKeys.has(element) ? element : null
+    return element && elementKeys.has(element) && !frames.has(element) ? element : null
   }
 
   /** 文字优先：照片卡片里如果有可改的字，点字就是改字；点在别处才算选中照片。 */
@@ -514,6 +541,10 @@ article[${PHOTO_ATTR}].i6-photo-unfeatured::after{content:"已移出精选 · �
         if (!editing) setHover(null)
         break
       }
+      case 'stage': {
+        setScene(data.scene, data.text)
+        break
+      }
       case 'selected': {
         const list = Array.isArray(data.keys) ? data.keys.filter(isKey) : []
         selected = new Set(list.map(keyId))
@@ -566,6 +597,7 @@ article[${PHOTO_ATTR}].i6-photo-unfeatured::after{content:"已移出精选 · �
   return {
     apply,
     dispose: () => {
+      setLiveStage(null)
       observer.disconnect()
       if (scanTimer !== null) window.clearTimeout(scanTimer)
       window.removeEventListener('message', onMessage)

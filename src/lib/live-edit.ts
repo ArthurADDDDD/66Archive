@@ -16,6 +16,13 @@ import type { LiveContent, LiveNarrative, LiveSiteCopy } from './live-content'
 
 export const LIVE_EDIT_SOURCE = 'i6-live-edit'
 
+const MARKS = new RegExp('\\u2063[\\u200b\\u200c\\u200d\\u2060]+\\u2064', 'g')
+/**
+ * 编辑会话会在每句话末尾接一个不可见标记。要逐字拆开、数字数、画到画布上的地方，先把它摘下来：
+ * `[文字, 标记]`。标记原样放回节点里，那句话就仍然点得到。访客那边标记是空的。
+ */
+export const splitEditMark = (text: string): [plain: string, mark: string] => [text.replace(MARKS, ''), (text.match(MARKS) ?? []).join('')]
+
 /**
  * 一处可改文字的定位。
  *

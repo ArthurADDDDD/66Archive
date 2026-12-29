@@ -93,7 +93,7 @@ export function homeWalkStops(acts: readonly ResolvedAct[], colorOf: (beat: Pick
  * 标题取自大事件；`date` 和 `own` 是大事件里没有卡片的，字写在 SITE_COPY.texts。小时候那几段是后来在直播里讲起的，不写讲它的日期。
  * 第一幕已经有的站（壮壮第一次来、2024 年回来）这里不重复；抡大锤两边都有：路上能自己爬一遍，这里是当时的画面。
  */
-const TRIP: readonly { id: string; date?: string; undated?: true; own?: true }[] = [
+export const TRIP: readonly { id: string; date?: string; undated?: true; own?: true }[] = [
   { id: 'ocarina-remake-launch' },
   { id: 'postpartum' },
   { id: 'split-fiction-2025' },
