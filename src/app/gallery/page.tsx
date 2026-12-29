@@ -50,7 +50,7 @@ export default async function GalleryPage() {
             {collections.all.length > 0 && (
               <p className="text-body text-muted tnum">
                 <SiteText
-                  id="gallery-summary"
+                  id="gallery-summary-kinds"
                   vars={{ featured: collections.featured.length, all: collections.all.length, live: liveWall?.count ?? 0, from: years[0], to: years[years.length - 1] }}
                 />
               </p>

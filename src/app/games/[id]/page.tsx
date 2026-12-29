@@ -182,7 +182,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                   prefetch={false}
                   className="px-btn"
                 >
-                  <SiteText id="game-chronicle-cta" />
+                  <SiteText id="game-archive-cta" />
                 </Link>
                 {/* 场次列表降序，最后一条就是最早的一场；只有一场时没有「第一」可言 */}
                 {profile.entries.length > 1 && (

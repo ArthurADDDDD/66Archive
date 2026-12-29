@@ -160,6 +160,8 @@ export function Timeline({
   const appliedSearch = useRef<string | null>(null)
   /** 带着 ?y=&m= 的链接点进来：那个月的列表画出来以后直接送到眼前，不用自己往下找。 */
   const landOnMonth = useRef(false)
+  /** 刚换了筛选（或带着筛选、没指定年份点进来）：眼前这一段要是一条都没有，就带到最近的有结果的那年。 */
+  const seekResults = useRef(false)
 
   useEffect(() => {
     // Local controls already applied this state. Avoid replaying each keystroke.
@@ -176,6 +178,7 @@ export function Timeline({
     setTagSelection(restored.tagSelection)
     setGridExpandedId(null)
     setSheetOpen(false)
+    seekResults.current = !new URLSearchParams(search).has('y')
     if (initial && restored.month !== null && !restored.filters.q && isFreshArrival()) landOnMonth.current = true
   }, [search, monthsForYear, years])
 
@@ -200,6 +203,7 @@ export function Timeline({
     // 调用方都按当前 filters 算补丁、每次事件只调一次，所以直接在当前值上合并。
     const next = { ...filters, ...patch }
     setFilters(next)
+    seekResults.current = true
     writeUrl(next, activeYear, activeMonth)
   }, [activeMonth, activeYear, filters, writeUrl])
 
@@ -211,6 +215,7 @@ export function Timeline({
 
   const selectYear = useCallback((year: number) => {
     const nextFilters = filters.q ? { ...filters, q: '' } : filters
+    seekResults.current = false
     setActiveYear(year)
     setActiveMonth(null)
     setFilters(nextFilters)
@@ -248,11 +253,6 @@ export function Timeline({
       })
     })
   }, [selectMonth])
-
-  const selectEra = useCallback((era: Era) => {
-    const candidates = years.filter((year) => year >= era.from && year <= era.to)
-    if (candidates[0] !== undefined) selectYear(candidates[0])
-  }, [selectYear, years])
 
   const aliases = gameAliases ?? NO_ALIASES
   // 归一化后的字段每条只算一次；每敲一个字只解析一次查询，再逐条比对。
@@ -300,6 +300,31 @@ export function Timeline({
     return () => window.clearTimeout(timer)
   }, [activeMonth, activeYearPending])
 
+  // 点去别的页面前把位置记在这条历史记录上。返回时列表要等数据到齐才画得出来，浏览器自己恢复不了，由这里放回去。
+  useEffect(() => {
+    const remember = (event: globalThis.MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = event.target instanceof Element ? event.target.closest('a[href^="/"]') : null
+      if (!link || link.getAttribute('target') === '_blank') return
+      window.history.replaceState({ ...window.history.state, archiveY: Math.round(window.scrollY) }, '')
+    }
+    document.addEventListener('click', remember, true)
+    return () => document.removeEventListener('click', remember, true)
+  }, [])
+  useEffect(() => {
+    if (activeYearPending || resultsPending) return
+    const y = (window.history.state as { archiveY?: unknown } | null)?.archiveY
+    if (typeof y !== 'number') return
+    const back = () => window.scrollTo({ top: y, behavior: 'instant' })
+    const first = window.setTimeout(back, 0)
+    // 封面、月份卡片陆续撑开高度，稍后再校准一次
+    const settle = window.setTimeout(() => {
+      back()
+      window.history.replaceState({ ...window.history.state, archiveY: null }, '')
+    }, 400)
+    return () => { window.clearTimeout(first); window.clearTimeout(settle) }
+  }, [activeYearPending, resultsPending])
+
   const yearCounts = useMemo(() => {
     const counts = new Map<number, number>()
     for (const entry of filterOnly) {
@@ -308,6 +333,43 @@ export function Timeline({
     }
     return counts
   }, [filterOnly])
+
+  /** 筛选之后还有记录的年份，新的在前；没开筛选就是空的。 */
+  const matchedYears = useMemo(
+    () => dirtyFilters > 0 ? [...yearCounts.keys()].sort((a, b) => b - a) : [],
+    [dirtyFilters, yearCounts],
+  )
+
+  // 只在筛选刚变时带一次路；之后读者自己点到空的年份就留在那儿，由空白处的年份按钮指路。
+  useEffect(() => {
+    if (!seekResults.current) return
+    if (searching) { seekResults.current = false; return }
+    // 带着 ?g= 打开的第一轮，筛选还没读进来；数据没到齐也先等着
+    if (dirtyFilters === 0 || !complete) return
+    seekResults.current = false
+    const inYear = filterOnly.filter((entry) => Number(entry.date.slice(0, 4)) === activeYear)
+    if (inYear.length > 0) {
+      if (activeMonth === null || inYear.some((entry) => Number(entry.date.slice(5, 7)) === activeMonth)) return
+      // 结果要等数据到齐才知道，只能在这里改；每换一次筛选最多跑一回。
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActiveMonth(null)
+      writeUrl(filters, activeYear, null)
+      return
+    }
+    if (matchedYears.length === 0) return
+    const nearest = matchedYears.reduce((best, year) => Math.abs(year - activeYear) < Math.abs(best - activeYear) ? year : best)
+    setActiveYear(nearest)
+    setActiveMonth(null)
+    setExpanded(new Set())
+    writeUrl(filters, nearest, null)
+  }, [activeMonth, activeYear, complete, dirtyFilters, filterOnly, filters, matchedYears, searching, writeUrl])
+
+  const selectEra = useCallback((era: Era) => {
+    const candidates = years.filter((year) => year >= era.from && year <= era.to)
+    // 开着筛选时落到这个时期里有结果的那一年，而不是一律最后一年。
+    const target = candidates.find((year) => matchedYears.includes(year)) ?? candidates[0]
+    if (target !== undefined) selectYear(target)
+  }, [matchedYears, selectYear, years])
 
   const visible = useMemo(() => {
     if (searching) return filtered
@@ -661,6 +723,16 @@ export function Timeline({
             <div className="rounded-xl border border-dashed border-line py-20 text-center">
               <p className="text-body text-muted"><SiteText id="archive-empty" /></p>
               {searching && <p className="measure-note mx-auto mt-2 px-4 text-meta text-faint"><SiteText id="archive-empty-search-hint" /></p>}
+              {!searching && matchedYears.length > 0 && (
+                <div className="mt-4 px-4">
+                  <p className="text-meta text-faint"><SiteText id="archive-empty-other-years" /></p>
+                  <div className="mt-2 flex flex-wrap justify-center gap-2">
+                    {matchedYears.map((year) => (
+                      <button key={year} type="button" onClick={() => selectYear(year)} className="px-btn px-btn--quiet tnum">{year}</button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <button onClick={() => set(EMPTY_FILTERS)} className="mt-3 text-meta text-live underline underline-offset-4">清除搜索与筛选</button>
             </div>
           ) : (

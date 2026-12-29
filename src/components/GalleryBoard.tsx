@@ -10,6 +10,7 @@ import { bucketOf, galleryFullSource, type GalleryPhoto, type GalleryQuality, ga
 import { fetchGalleryLikes, toggleGalleryLike as toggleGalleryLikeApi } from '@/lib/gallery-likes-api'
 import { gallerySourceHref } from '@/lib/gallery-href'
 import { yearColor } from '@/lib/ui'
+import { useSwipe } from '@/lib/use-swipe'
 import { buildTextSearchIndex, matchesSearch, parseSearchQuery } from '@/lib/archive-search'
 import { SearchField } from './SearchField'
 import { TimelineRail, type TimelineRailMark } from './TimelineRail'
@@ -1480,6 +1481,7 @@ function Lightbox({
   onStep: (delta: number) => void
 }) {
   const closeRef = useRef<HTMLButtonElement>(null)
+  const swipe = useSwipe(onStep)
   /** 焦点收束的边界：Tab 只在这个节点内部循环。 */
   const dialogRef = useRef<HTMLDivElement>(null)
   const sourceHref = photo.source ? gallerySourceHref(photo.source) : null
@@ -1546,7 +1548,7 @@ function Lightbox({
   }, [onClose, onStep])
 
   return (
-    <div ref={dialogRef} className="fixed inset-0 z-50 flex flex-col" role="dialog" aria-modal="true" aria-label={photoAlt(photo)}>
+    <div ref={dialogRef} {...swipe} className="fixed inset-0 z-50 flex flex-col" role="dialog" aria-modal="true" aria-label={photoAlt(photo)}>
       <button aria-label="关闭" onClick={onClose} className="absolute inset-0 bg-base" />
 
       {/* 大图独占版面，说明只留一条底栏——竖图在侧栏式灯箱里会被挤得很小。

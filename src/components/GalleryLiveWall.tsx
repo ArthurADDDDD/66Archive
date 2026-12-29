@@ -5,6 +5,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
 import { yearColor } from '@/lib/ui'
+import { useSwipe } from '@/lib/use-swipe'
 import type { GalleryQuality } from '@/lib/gallery-photos'
 import { SiteText } from './SiteText'
 import { TimelineRail, type TimelineRailMark } from './TimelineRail'
@@ -685,7 +686,7 @@ function LiveLightbox({
   onCopy: () => void
   onClose: () => void
 }) {
-  const swipe = useRef<{ x: number; y: number } | null>(null)
+  const swipe = useSwipe(onStep)
   const dialogRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   // 打开时把焦点带进来，Tab 只在这一层里转，关掉再还回去（同照片墙的灯箱）。
@@ -725,18 +726,7 @@ function LiveLightbox({
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
-      onTouchStart={(event) => {
-        const touch = event.touches[0]
-        swipe.current = { x: touch.clientX, y: touch.clientY }
-      }}
-      onTouchEnd={(event) => {
-        const start = swipe.current
-        swipe.current = null
-        if (!start) return
-        const touch = event.changedTouches[0]
-        const dx = touch.clientX - start.x
-        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(touch.clientY - start.y)) onStep(dx < 0 ? 1 : -1)
-      }}
+      {...swipe}
     >
       <button
         ref={closeRef}

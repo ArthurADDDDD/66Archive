@@ -208,7 +208,11 @@ export function ChronicleView({
         <StoryTimeline
           sections={storySections}
           latestYear={latestYear}
-          onOpenArchive={(year) => router.push(`/archive/?y=${year}`)}
+          onOpenArchive={(year) => {
+            const section = document.getElementById(`story-year-${year}`)
+            if (section) saveReturnMark({ id: section.id, top: section.getBoundingClientRect().top })
+            router.push(`/archive/?y=${year}`)
+          }}
           era={era}
           onEraChange={(next) => changeEra(next)}
         />
