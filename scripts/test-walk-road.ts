@@ -8,10 +8,11 @@ import { SITE_COPY } from '../src/lib/site-copy'
 import { WALK_ART } from '../src/lib/walk-art'
 import { PIECES } from '../src/lib/walk-dazhou'
 import { FANS, BACK_DOOR } from '../src/lib/walk-doors'
-import { advance, press, standing, stepOff, tread, type Ledge, type LeapWorld } from '../src/lib/walk-leap'
+import { advance, press, release, standing, stepOff, tread, type Ledge, type LeapWorld } from '../src/lib/walk-leap'
 import { DEBUTS, ESCORTS, FAMILY, MEETS, SLIMES } from '../src/lib/walk-play'
 import { POT_REST, POT_ROAD } from '../src/lib/walk-pot'
 import * as road from '../src/lib/walk-road'
+import { RAINS } from '../src/lib/walk-secrets'
 import { slopesOf, waterOf } from '../src/lib/walk-terrain'
 
 const words = (id: string) => SITE_COPY.texts.find((one) => one.id === id)?.text ?? id
@@ -108,5 +109,61 @@ while (queue.length) {
 }
 const missing = ledges.filter((_, i) => !done.has(i))
 assert.deepEqual(missing.map((one) => `${one.id} 高 ${one.top}`), [], '有的顶跳不上去')
+
+/* 要站上去、要顶到的彩蛋，照真人的按法也拿得到：第二下之前得先松手，时机还得有富余 */
+const LET_GO = 0.12
+const ROOM_MS = 160
+const eggWorld: LeapWorld = { ...world, blocks: [...road.roadBlocks(props, box), ...road.hiddenBlocks(stops, places).map((one) => ({ id: one.id, from: one.x, to: one.x + 14, bottom: one.lift }))] }
+/** 从 `y` 这么高、第 `from` 格起跳，第二下在 `again` 秒（没有就只跳一下，按 `hold` 秒）：落在哪儿、顶到什么 */
+const reach = (y: number, from: number, way: number, hold: number, again?: number): string[] => {
+  const leap = { ...standing(), y }
+  press(leap)
+  const met: string[] = []
+  for (let x = from, time = 0; leap.airborne && time < 4; time += 1 / 60) {
+    if (leap.jumps === 1 && time >= hold) release(leap)
+    if (again !== undefined && leap.jumps === 1 && time >= again) press(leap)
+    x += (way * PACE) / 60
+    for (const event of advance(leap, 1 / 60, x, eggWorld)) {
+      if (event.kind === 'land') { if (event.ledge) met.push(`on:${ledges.indexOf(event.ledge)}`) } else met.push(event.id)
+    }
+  }
+  return met
+}
+/** 从一处起跳，各样东西最宽松的时候有多少毫秒的富余 */
+const easeFrom = (spots: readonly { x: number; y: number }[]) => {
+  const ease = new Map<string, number>()
+  for (const { x, y } of spots) for (const way of [-1, 0, 1]) {
+    const here = new Map<string, number>()
+    const add = (all: string[], ms: number) => { for (const one of new Set(all)) here.set(one, (here.get(one) ?? 0) + ms) }
+    for (let again = LET_GO + 0.08; again <= 0.8; again += 0.02) add(reach(y, x, way, again - LET_GO, again), 20)
+    for (const hold of [0.1, 0.2, 0.3, 0.4]) add(reach(y, x, way, hold), 100)
+    for (const [one, ms] of here) ease.set(one, Math.max(ms, ease.get(one) ?? 0))
+  }
+  return ease
+}
+/** 目标左右这么多格里，从地面起一步步能跳到的都算 */
+const NEAR = 110
+const spread = (from: number, to: number, y: (x: number) => number) => Array.from({ length: Math.floor((to - from) / 3) + 1 }, (_, i) => ({ x: from + i * 3, y: y(from + i * 3) }))
+const attainable = (middle: number): Set<string> => {
+  const met = new Set<string>()
+  const next = [easeFrom(spread(middle - NEAR, middle + NEAR, ground))]
+  while (next.length) for (const [one, ms] of next.pop()!) {
+    if (ms < ROOM_MS || met.has(one)) continue
+    met.add(one)
+    const ledge = one.startsWith('on:') ? ledges[Number(one.slice(3))] : null
+    if (ledge && Math.abs((ledge.from + ledge.to) / 2 - middle) < NEAR) next.push(easeFrom(spread(ledge.from - 2, ledge.to + 2, () => ledge.top)))
+  }
+  return met
+}
+const hard: string[] = []
+for (const [id, { from }] of Object.entries(RAINS)) {
+  const spots = ledges.flatMap((ledge, i) => (ledge.id === id && ledge.top >= from ? [i] : []))
+  // 有的要先把东西顶开、摆好了才有得站，这里只看一开始就在的
+  if (!spots.length) continue
+  const met = attainable((ledges[spots[0]].from + ledges[spots[0]].to) / 2)
+  if (!spots.some((i) => met.has(`on:${i}`))) hard.push(id)
+}
+for (const one of road.hiddenBlocks(stops, places)) if (!attainable(one.x + 7).has(one.id)) hard.push(one.id)
+assert.deepEqual(hard, [], '这几颗彩蛋要掐得很准才跳得到')
 
 console.log(`路：${stops.length} 站，${slopes.length} 段坡，${ledges.length} 个落脚的地方，上得去 ${done.size} 个；走一个来回掉下来 ${falls} 次`)

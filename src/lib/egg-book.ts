@@ -26,7 +26,7 @@ export const EGGS = [
   { id: 'balloon', place: 'road', text: 'home-egg-balloon' },
   { id: 'pear', place: 'road', text: 'home-egg-pear' },
   { id: 'swing', place: 'road', text: 'home-egg-swing' },
-  { id: 'big', place: 'road', text: 'home-egg-big' },
+  { id: 'big', place: 'road', text: 'home-egg-big-letters' },
   { id: 'cartop', place: 'road', text: 'home-egg-cartop' },
   { id: 'ramp', place: 'road', text: 'home-egg-ramp' },
   { id: 'limo', place: 'road', text: 'home-egg-limo' },

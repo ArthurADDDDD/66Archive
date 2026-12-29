@@ -465,7 +465,7 @@ export const SITE_COPY: SiteCopy = {
     { id: 'home-egg-balloon', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '铃钱\n动森岛上飘着的礼物，从底下顶一下' },
     { id: 'home-egg-pear', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '三只梨\n动森那棵梨树，在旁边跳一下' },
     { id: 'home-egg-swing', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '飞出去\n坐上动森的秋千，荡到最高，往前走' },
-    { id: 'home-egg-big', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '变大\n科目二那几面屏幕，站到顶上，再往上跳' },
+    { id: 'home-egg-big-letters', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '变大\n科目二再往前，写着信的那台大电脑，站到屏幕顶上，再往上跳' },
     { id: 'home-egg-cartop', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '回头带你兜风\n拿到驾照以后，站到自己的车顶上' },
     { id: 'home-egg-ramp', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '飞车\n开着车，全速冲上那块跳板' },
     { id: 'home-egg-limo', group: '首页 · 彩蛋手册', label: '彩蛋（第一行名字，第二行怎么找）', text: '加长版\n开车把一家人都接上，坐满四个' },

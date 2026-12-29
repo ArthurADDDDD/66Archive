@@ -75,7 +75,8 @@ export const ROADSIDE: Record<string, readonly { art: WalkArtName; spot: number;
   // 前半截是水（见 walk-boat）；上了岸路边空着，远处那座城从后面慢慢过去
   'cat-fishing': [
     { art: 'grass', spot: 236 },
-    { art: 'grass', spot: 412 },
+    { art: 'grass', spot: 398 },
+    { art: 'fishCrates', spot: 412 },
     { art: 'tree', spot: 458 },
     { art: 'grass', spot: 506 },
   ],
@@ -274,7 +275,7 @@ const COLORS: Record<string, string> = {
 }
 
 /** 每一站跳出来的东西，8×8。 */
-export const FINDS: Record<'plot' | 'licence' | 'pier' | 'cairn' | 'house' | 'clans' | 'orbis' | 'gate' | Exclude<WalkArtName, 'sign' | 'skinBox' | 'catBed' | 'star' | 'hospital' | 'ambulance' | 'stoneCenter' | 'waterDesk' | 'lamp' | 'lampDark' | 'tree' | 'grass' | 'timeDesk' | 'timeDeskOpen' | `slime${string}`>, readonly string[]> = {
+export const FINDS: Record<'plot' | 'licence' | 'pier' | 'cairn' | 'house' | 'clans' | 'orbis' | 'gate' | Exclude<WalkArtName, 'sign' | 'skinBox' | 'catBed' | 'fishCrates' | 'star' | 'hospital' | 'ambulance' | 'stoneCenter' | 'waterDesk' | 'lamp' | 'lampDark' | 'tree' | 'grass' | 'timeDesk' | 'timeDeskOpen' | `slime${string}`>, readonly string[]> = {
   // 一盘录好的带子
   desk: ['........', 'BBBBBBBB', 'BwwwwwwB', 'BwkwwkwB', 'BwwwwwwB', 'BBssssBB', 'BsssssSB', '........'],
   // 《风之旅人》的红围巾

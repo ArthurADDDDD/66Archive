@@ -620,6 +620,16 @@ export const WALK_ART = {
   },
   slimePlush: { w: 22, h: 16, rects: slimePlush() },
   slimeJar: { w: 18, h: 22, rects: slimeJar() },
+  /** 两只摞起来的鱼筐，踩着它够得着旁边那箱鱼丸 */
+  fishCrates: {
+    w: 20,
+    h: 18,
+    rects: [
+      ...[0, 9].flatMap((y): Rect[] => [[0, y, 20, 9, '#241d33'], [1, y + 1, 18, 7, '#2f6f9c'], [1, y + 1, 18, 1, '#6cc7e8'], [3, y + 4, 14, 1, '#1f4d70'], [3, y + 6, 14, 1, '#1f4d70'], [9, y + 2, 2, 6, '#3f8fc4']]),
+      // 上面那筐露着一条鱼
+      [4, 3, 6, 3, '#d4defc'], [10, 4, 1, 1, '#d4defc'], [11, 3, 1, 3, '#d4defc'], [5, 4, 1, 1, '#241d33'], [6, 5, 4, 1, '#8d9ce0'],
+    ],
+  },
   /** 路尽头的书桌：抽屉里通着时光隧道 */
   timeDesk: { w: 48, h: 34, rects: [...timeDesk(), ...drawerFront(16)] },
   timeDeskOpen: {
