@@ -72,7 +72,7 @@ export function HomeHero({ historyYears, stops, trip }: { historyYears: number; 
         <div className="relative order-last w-full bg-[rgb(var(--facade-ground))] px-page pb-10 pt-14 lg:order-none lg:max-w-[26rem] lg:bg-transparent lg:px-0 lg:pb-3 lg:pt-0">
           <PixelArt art={MAILBOX} className="home-mailbox lg:hidden" />
           {/* 开播提醒就地填写：不弹窗、不定时出现。浏览器通知只在弹窗里（页脚与直播面板可以打开）。 */}
-          <LiveAlertInlineForm target="live-alert-home" lead={alertLead} collapsible className="max-w-[28rem]" />
+          <LiveAlertInlineForm target="live-alert-home" lead={alertLead} overlay className="max-w-[28rem]" />
           <PresenceIndicator pageKey="home" mode="global" className="home-here mt-3" />
         </div>
       </div>

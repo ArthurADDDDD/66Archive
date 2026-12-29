@@ -11,28 +11,50 @@ import type { LiveAlertAvailability, LiveAlertSubmitError } from '@/lib/live-ale
  * 提交成功后的提示。口径（自愿勾选、非官方、隐私说明、需要邮件确认）只在这里写一份。
  */
 
-/** 同意勾选（默认不勾、必填）+ 非官方与隐私说明。withNotes 时再附「要去邮箱确认」「可能稍晚」两句。 */
-export function LiveAlertConsent({ checked, disabled, onChange, withNotes = false, className = '' }: {
+/**
+ * 同意勾选（默认不勾、必填），压成很小的一行；完整的条款收在「订阅须知」后面，点开是浮窗，页面不挪。
+ * 更长的隐私说明另开标签页。维护者 2026-12-29 定：条款不在原地展开。
+ */
+export function LiveAlertConsent({ checked, disabled, onChange, className = '' }: {
   checked: boolean
   disabled?: boolean
   onChange: (checked: boolean) => void
-  withNotes?: boolean
   className?: string
 }) {
   const t = useSiteTexts()
+  const terms = useRef<HTMLDialogElement>(null)
   return (
-    <div className={className}>
-      <label className="flex cursor-pointer items-start gap-2.5 text-meta leading-relaxed text-muted">
-        <input type="checkbox" required checked={checked} disabled={disabled} onChange={event => onChange(event.target.checked)} className="mt-[0.2rem] h-4 w-4 shrink-0 accent-live" />
-        <span>{t('site-live-alert-consent')}</span>
+    <div className={`flex flex-wrap items-center gap-x-3 text-[0.6875rem] leading-none text-faint ${className}`}>
+      <label className="tap-area relative flex cursor-pointer items-center gap-1.5 py-1 hover:text-muted">
+        <input type="checkbox" required checked={checked} disabled={disabled} onChange={event => onChange(event.target.checked)} className="h-3.5 w-3.5 shrink-0 accent-live" />
+        <span>{t('site-live-alert-agree')}</span>
       </label>
-      <p className="mt-1.5 pl-[1.625rem] text-meta leading-relaxed text-faint">
-        {withNotes && <>{t('site-live-alert-confirm-note')}</>}
-        <SiteText id="site-live-alert-privacy" vars={{
-          link: <Link href="/privacy/" target="_blank" rel="noopener noreferrer" className="text-live underline underline-offset-4"><SiteText id="site-live-alert-privacy-link" /></Link>,
-        }} />
-        {withNotes && <>{t('site-live-alert-delay-note')}</>}
-      </p>
+      <button type="button" aria-haspopup="dialog" onClick={() => terms.current?.showModal()} className="tap-area relative rounded-sm py-1 underline underline-offset-4 hover:text-ink">
+        {t('site-live-alert-terms')}
+      </button>
+      <dialog
+        ref={terms}
+        aria-label={t('site-live-alert-terms')}
+        // 开在订阅弹窗里面的时候，关掉这一层不能连外面那层一起关
+        onCancel={event => event.stopPropagation()}
+        onClick={event => { event.stopPropagation(); if (event.target === event.currentTarget) terms.current?.close() }}
+        className="px-window m-auto max-h-[calc(100dvh-3rem)] w-[min(26rem,calc(100vw-2.5rem))] overflow-y-auto p-0 text-left text-muted backdrop:bg-black/65"
+      >
+        <div className="space-y-3 p-5 text-control leading-relaxed">
+          <h2 className="text-h3 font-semibold text-ink">{t('site-live-alert-terms')}</h2>
+          <p>{t('site-live-alert-consent')}</p>
+          <p>{t('site-live-alert-confirm-note')}</p>
+          <p>{t('site-live-alert-delay-note')}</p>
+          <p>
+            <SiteText id="site-live-alert-privacy" vars={{
+              link: <Link href="/privacy/" target="_blank" rel="noopener noreferrer" className="text-live underline underline-offset-4"><SiteText id="site-live-alert-privacy-link" /></Link>,
+            }} />
+          </p>
+          <p className="pt-1 text-right">
+            <button type="button" onClick={() => terms.current?.close()} className="px-btn px-btn--quiet">{t('site-live-alert-terms-close')}</button>
+          </p>
+        </div>
+      </dialog>
     </div>
   )
 }

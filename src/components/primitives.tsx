@@ -180,7 +180,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 gap-x-8 self-start sm:flex sm:flex-wrap sm:gap-x-7 lg:-mt-2.5">
           <LiveAlertFooterLink />
           <Link prefetch={false} href="/updates/" className={link}><SiteText id="site-footer-updates" /></Link>
-          <Link prefetch={false} href="/privacy/" className={link}>隐私说明</Link>
+          <Link prefetch={false} href="/privacy/" target="_blank" rel="noopener" className={link}>隐私说明</Link>
           <Link prefetch={false} href="/contact/" className={link}><SiteText id="site-footer-contact" /></Link>
           <a href={oldSiteUrl} className={link}><SiteText id="site-footer-old" /></a>
         </div>
