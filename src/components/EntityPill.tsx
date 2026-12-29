@@ -20,7 +20,7 @@ export function EntityPill({
     >
       {color && <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-lamp" style={{ background: color }} />}
       {label}
-      {hint && <span className="font-mono text-meta text-faint tnum">{hint}</span>}
+      {hint && <span className="shrink-0 whitespace-nowrap font-mono text-meta text-faint tnum">{hint}</span>}
       <span aria-hidden className="font-mono text-meta text-faint/70 transition-transform group-hover:translate-x-0.5">→</span>
     </Link>
   )

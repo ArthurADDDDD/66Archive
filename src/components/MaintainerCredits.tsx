@@ -25,7 +25,7 @@ export function MaintainerCredits() {
         ))}
       </ul>
       <p className="mt-6 border-t border-line/70 pt-4 text-meta text-faint">
-        <SiteText id="contact-maintainers-note" />
+        <SiteText id="contact-maintainers-how" />
       </p>
     </div>
   )

@@ -72,7 +72,7 @@ export function EntryClue({
             bodyLabel={t('entry-clue-body-label')}
             bodyPlaceholder={template}
             successMessage={t('entry-clue-success')}
-            disabledMessage={t('contact-form-disabled')}
+            disabledMessage={t('contact-form-paused')}
             submitLabel={t('contact-form-submit')}
             againLabel={t('contact-form-again')}
           />

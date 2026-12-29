@@ -574,7 +574,7 @@ export function Timeline({
           <div className="contents max-[359px]:flex max-[359px]:w-full"><SiteNav active="archive" /></div>
           {/* 手机端 SearchField 已经塌成一个 44px 圆形图标——原本的 order-3 w-full
               会让 sticky header 白白多出一整行，行里只有那一个小圆圈。 */}
-          <div className="w-auto max-[359px]:ml-auto sm:ml-auto sm:w-full sm:max-w-[360px]">
+          <div className="archive-search w-auto max-[359px]:ml-auto sm:ml-auto sm:w-full sm:max-w-[360px]">
             <SearchField
               value={filters.q}
               onChange={(v) => set({ q: v })}

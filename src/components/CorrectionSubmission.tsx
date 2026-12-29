@@ -172,7 +172,7 @@ export function CorrectionSubmission() {
             bodyLabel={t(active.bodyLabel)}
             bodyPlaceholder={t(active.template)}
             successMessage={t('contact-form-success')}
-            disabledMessage={t('contact-form-disabled')}
+            disabledMessage={t('contact-form-paused')}
             submitLabel={t('contact-form-submit')}
             againLabel={t('contact-form-again')}
           />

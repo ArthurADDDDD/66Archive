@@ -372,7 +372,9 @@ function ReviewedChapters({ entry }: { entry: TimelineEntry }) {
               ? <SiteText id="entry-detail-game-unknown-hint" />
               : null
           const jump = chapter.jumpUrl
-          const jumpLabel = basisPlatform === 'acfun' || chapter.precision === 'part'
+          const jumpLabel = !manyParts && (basisPlatform === 'acfun' || chapter.precision === 'part')
+            ? <SiteText id="entry-detail-game-jump-open" />
+            : basisPlatform === 'acfun' || chapter.precision === 'part'
             ? <SiteText id="entry-detail-game-jump-part" vars={{ page: String(chapter.page) }} />
             : <SiteText id="entry-detail-game-jump-time" vars={{ approx: chapter.precision === 'approx' ? '约' : '', at: manyParts ? `P${chapter.page} ${chapter.at}` : chapter.at }} />
 

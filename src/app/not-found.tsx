@@ -19,7 +19,7 @@ import { ENTRY_DAY_DATE_ID, ENTRY_DAY_LINK_ID, ENTRY_DAY_LINK_SCRIPT } from '@/l
  */
 export default function NotFound() {
   return (
-    <main className="ui-page-in site-container min-h-screen px-page py-24 sm:py-32">
+    <main className="ui-page-in site-container min-h-screen px-page py-14 sm:py-32">
       <div aria-hidden className="lost-sign"><PixelArt name="doorDark" /></div>
       <p className="mt-10 font-sign text-h3 text-live tnum">404</p>
       <h1 className="measure-hero mt-2 text-h1"><SiteText id="site-404-title" /></h1>

@@ -32,8 +32,9 @@ export function chapterDuration(seconds: number): string {
   return minutes >= 60 ? `${Math.floor(minutes / 60)} 小时${minutes % 60 ? ` ${minutes % 60} 分钟` : ''}` : `${minutes} 分钟`
 }
 
-/** 「从 00:12:30 看」；只能定位到分 P 的写「从第 2 P 看」。 */
-export function jumpLabel(jump: GameJump, at: string): string {
+/** 「从 00:12:30 看」；只能定位到分 P 的写「从第 2 P 看」，整个录像只有一 P 又跳不到那一刻，就写「打开录像」。 */
+export function jumpLabel(jump: GameJump, at: string, manyParts: boolean): string {
+  if (!manyParts && (jump.platform === 'acfun' || jump.precision === 'part')) return '打开录像'
   return jump.platform === 'acfun' || jump.precision === 'part' ? `从第 ${jump.page} P 看` : `从${jump.precision === 'approx' ? '约 ' : ''}${at} 看`
 }
 

@@ -340,17 +340,12 @@ body {
   }
 }
 
-@media (min-width: 1024px) and (max-height: 735px) {
-  .home-moon,
-  .home-book {
-    top: -0.5rem;
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 658px) {
+/* 天空再矮，「提醒我」就顶上来了：月亮收小，整个留在它上面 */
+@media (min-width: 1024px) and (max-height: 767px) {
   .home-moon,
   .home-book {
     --u: 2px;
+    top: -0.5rem;
   }
 }
 
@@ -2525,6 +2520,13 @@ html[data-resume='hill'] body::after {
     grid-template-columns: auto minmax(0, 1fr) auto auto;
   }
 
+  /* 开场白在窄的横屏上要折四行，小一号才放得下 */
+  .walk-card.walk-card > [aria-live] > p.text-body {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    -webkit-line-clamp: none;
+  }
+
   .walk-card > .walk-card__keys.walk-card__keys {
     display: contents;
   }
@@ -3232,8 +3234,9 @@ html.terms-open {
   }
 }
 
-/* 名字和订阅之间不够宽：还放在路的半空，压低一点，不挡牌子 */
-@media (min-width: 1024px) and (max-width: 1439px) {
+/* 名字和订阅之间不够宽：还放在路的半空，压低一点，不挡牌子。
+   只到 1279：再宽的归下面几条，它们写的是 `bottom`，和这里的 `top` 一起生效会把框压扁 */
+@media (min-width: 1024px) and (max-width: 1279px) {
   .walk-help {
     bottom: auto;
     top: 0.25rem;
@@ -3824,6 +3827,13 @@ html.terms-open {
   }
 }
 
+/* 更窄的横屏：扎昆的头会伸到「再走一遍」上，整排再小一圈 */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 739px) {
+  .hill__trophies {
+    --t: 1.5px;
+  }
+}
+
 /* 左上角的太阳：越老越大越红，天色跟着变一点。`--sun-x`、`--sun-y` 是它的正中 */
 .hill {
   --sun-x: 4.25rem;
@@ -4383,8 +4393,9 @@ html[data-nova] .home-head nav {
   z-index: 3;
 }
 
+/* 说着话的站到落下来的史莱姆（4）前面，话才看得见 */
 .hill__person[data-loud] {
-  z-index: 4;
+  z-index: 5;
 }
 
 /* 窄屏上靠边的人说话，框别伸出屏幕 */
@@ -5242,6 +5253,43 @@ html[data-nova] .home-head nav {
   /* 滚到页脚了，录音机停在它上面：气泡先收起来，别盖住页面最后那颗按钮 */
   .sound-dock[style*='absolute'] .dock-say {
     display: none;
+  }
+}
+
+/* 手机横着时录音机在顶上，上面没有地方：气泡在它右边说；歌单也开在那儿，开着就先不说 */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .dock-say {
+    top: -3px;
+    bottom: auto;
+    left: calc(100% + 18px);
+  }
+
+  .dock-say::after {
+    top: 15px;
+    right: calc(100% + 3px);
+    left: auto;
+    transform: rotate(90deg);
+  }
+
+  .sound-dock[data-open='true'] .dock-say {
+    display: none;
+  }
+}
+
+/* 夜空底下按键多，窄手机上录音机再靠底一点，不压「再走一遍」 */
+@media (max-width: 379px) and (orientation: portrait) {
+  body:has(.hill) .sound-dock {
+    --rest: 10px;
+  }
+}
+
+/* 录播室的搜索框在小笔记本上只剩一截：点进去就往左展开，盖住几个导航字，打完再收回去 */
+@media (min-width: 1024px) and (max-width: 1151px) {
+  .archive-search input:focus {
+    position: relative;
+    z-index: 1;
+    width: 16rem;
+    margin-left: calc(100% - 16rem);
   }
 }
 

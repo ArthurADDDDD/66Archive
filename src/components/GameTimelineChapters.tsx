@@ -32,7 +32,7 @@ export function GameTimelineChapters({chapters, names, seriesNames = {}, entryId
         <div className="flex shrink-0 items-center gap-2">
         <ShareMomentButton entryId={entryId} anchor={anchors[i]} kind="segment" />
         {c.jump && <a href={c.jump.url} target="_blank" rel="noopener noreferrer" className="ui-press inline-flex min-h-11 shrink-0 items-center justify-center rounded-control border border-live/40 px-4 py-2 text-control text-live hover:bg-live/10" data-chapter-index={c.index}>
-          {jumpLabel(c.jump, c.jump.precision !== 'part' && manyParts ? `P${c.page} ${c.at}` : c.at)} ↗
+          {jumpLabel(c.jump, c.jump.precision !== 'part' && manyParts ? `P${c.page} ${c.at}` : c.at, manyParts)} ↗
         </a>}
         </div>
       </li>)}
