@@ -120,7 +120,7 @@ export default function LiveAlertDialog({ onClose, testCode, onTestCode }: { onC
           <button type="button" onClick={onClose} className="ui-press mt-4 min-h-11 w-full rounded-control border border-live/45 bg-live/10 px-5 text-control font-medium text-live hover:border-live/80 hover:bg-live/15">我去邮箱完成确认</button>
           {pushReady && <button type="button" onClick={() => chooseTab('push')} className="ui-press mt-2 min-h-11 w-full rounded-control border border-line px-5 text-control text-muted hover:border-live/50 hover:text-ink">改用浏览器通知</button>}
         </LiveAlertSentNotice> : <form onSubmit={submit}>
-          <div className="rounded-xl border border-live/35 bg-live/5 p-3.5 text-control leading-relaxed">
+          <div id={`${id}-hint`} className="rounded-xl border border-live/35 bg-live/5 p-3.5 text-control leading-relaxed">
             <p className="font-semibold text-ink">订阅需要邮件确认，填写邮箱还不算成功</p>
             <p className="mt-1.5 text-muted">提交后，请打开收到的邮件，进入确认页面并点击「确认订阅」，提醒才会开启。</p>
           </div>
@@ -129,14 +129,12 @@ export default function LiveAlertDialog({ onClose, testCode, onTestCode }: { onC
             pattern="[^\s@]+@[^\s@]+\.[^\s@]+" placeholder="you@example.com" value={email}
             onChange={event => setEmail(event.target.value)} disabled={submitting}
             aria-describedby={`${id}-hint`} className="mt-2 min-h-12 w-full rounded-xl border border-line bg-surface px-4 py-3 text-body text-ink placeholder:text-faint focus:border-live focus:outline-none focus:ring-2 focus:ring-live/20 disabled:opacity-60" />
-          <p id={`${id}-hint`} className="mt-2 text-meta leading-relaxed text-faint">将申请发送至该邮箱，之后还需要在邮件打开的网页上确认。</p>
           <LiveAlertConsent checked={consent} disabled={submitting} onChange={setConsent} className="mt-4" />
           <LiveAlertFormMessages availability={availability} error={error} showChecking className="mt-3" />
           <button type="submit" disabled={availability !== 'ready' || submitting || !consent}
             className="ui-press mt-4 min-h-12 w-full rounded-control bg-live px-5 py-3 text-control font-semibold text-on-light transition-opacity disabled:cursor-not-allowed disabled:opacity-40">
-            {submitting ? t('site-live-alert-submitting') : availability === 'unavailable' ? '订阅即将开放' : '发送确认邮件（还需确认）'}
+            {submitting ? t('site-live-alert-submitting') : availability === 'unavailable' ? '订阅即将开放' : '发送确认邮件'}
           </button>
-          <p className="mt-3 text-center text-meta leading-relaxed text-faint">{t('site-live-alert-delay-note')}</p>
         </form>}
       </div>
 

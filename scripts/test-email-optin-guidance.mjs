@@ -32,7 +32,10 @@ assert.match(parts, /role="status"/)
 assert.match(dialog, /<LiveAlertSentNotice email=\{form\.sentTo\}/)
 assert.match(inline, /<LiveAlertSentNotice/)
 assert.match(dialog, /我去邮箱完成确认/)
-assert.match(dialog, /发送确认邮件（还需确认）/)
+// 「还要去邮箱确认」在弹窗里只说一遍：输入框上面的方框，读屏时跟着输入框一起念
+assert.match(dialog, /<div id=\{`\$\{id\}-hint`\}[^\n]*\n\s*<p[^>]*>订阅需要邮件确认，填写邮箱还不算成功<\/p>/)
+assert.match(dialog, /aria-describedby=\{`\$\{id\}-hint`\}/)
+assert.match(dialog, /'发送确认邮件'/)
 assert.doesNotMatch(dialog, />知道了<\/button>/)
 
 // Retain explicit, unchecked marketing consent (both forms) and independent browser push.
