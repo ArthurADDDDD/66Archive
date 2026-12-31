@@ -753,3 +753,33 @@
       label: 弹幕版
   note: "依据录播来源与录像画面复核收录。"
   contributed_by: data-agent
+
+- id: 2026-12-31-live-01
+  type: live
+  date: "2026-12-31"
+  title: "2026年最后一天"
+  platform: douyin
+  duration_min: 203
+  games:
+    - mayday-airways
+    - stuck-on-me
+  confidence: medium
+  cover: "http://i0.hdslb.com/bfs/storyff/_00001xe1d1pr6hezt2bje8dysan024b_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1W124zJEQz"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: 纯净版
+    - url: "https://www.bilibili.com/video/BV1B524z6ERY"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: 弹幕版
+    - url: "https://www.bilibili.com/video/BV1qJ24zTETj"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+      label: 弹幕版
+  note: "依据录播来源复核收录。"
+  contributed_by: collection-review
