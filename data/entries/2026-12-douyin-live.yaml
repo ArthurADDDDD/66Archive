@@ -712,3 +712,44 @@
       label: 弹幕版
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
+
+- id: 2026-12-30-live-01
+  type: live
+  date: "2026-12-30"
+  title: "鱼都会闪身步了？"
+  platform: douyin
+  duration_min: 238
+  games:
+    - kill-that-fish
+    - all-passengers-buckle-up
+    - mayday-airways
+  confidence: medium
+  cover: "http://i1.hdslb.com/bfs/storyff/_00002vpgrkvmbd3o7215srh142yi5yb_firsti.jpg"
+  sources:
+    - url: "https://www.bilibili.com/video/BV1b322z5EhR"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: 纯净版
+    - url: "https://www.bilibili.com/video/BV1C621zvEjs"
+      kind: replay
+      account: bili-fan-clean-replay
+      status: alive
+      label: 弹幕版
+    - url: "https://www.bilibili.com/video/BV1yq21zqEoG"
+      kind: replay
+      account: bili-fan-heiji
+      status: alive
+      label: 弹幕版
+    - url: "https://www.bilibili.com/video/BV1i921zdE18"
+      kind: replay
+      account: bili-fan-bulanbot
+      status: alive
+      label: 弹幕版
+    - url: "https://www.bilibili.com/video/BV1o521zpENt"
+      kind: replay
+      account: bili-fan-bobi-replay
+      status: alive
+      label: 弹幕版
+  note: "依据录播来源与录像画面复核收录。"
+  contributed_by: data-agent

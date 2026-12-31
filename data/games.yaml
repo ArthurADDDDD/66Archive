@@ -6408,3 +6408,24 @@
     genres:
       - simulation
       - rpg
+
+  - id: kill-that-fish
+    name: 干掉那条鱼
+    genres:
+      - casual
+
+  - id: all-passengers-buckle-up
+    name: 胡闹航班
+    aliases:
+      - ALL PASSENGERS BUCKLE UP
+    genres:
+      - party
+      - simulation
+
+  - id: mayday-airways
+    name: 求救航空
+    aliases:
+      - Mayday Airways
+    genres:
+      - party
+      - simulation
