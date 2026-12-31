@@ -728,29 +728,36 @@
   sources:
     - url: "https://www.bilibili.com/video/BV1b322z5EhR"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
-      label: 纯净版
+      account: bili-fan-clean-replay
+      label: "纯净版"
     - url: "https://www.bilibili.com/video/BV1C621zvEjs"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
-      label: 弹幕版
+      account: bili-fan-clean-replay
+      label: "弹幕版"
     - url: "https://www.bilibili.com/video/BV1yq21zqEoG"
       kind: replay
-      account: bili-fan-heiji
       status: alive
-      label: 弹幕版
+      account: bili-fan-heiji
+      label: "弹幕版"
     - url: "https://www.bilibili.com/video/BV1i921zdE18"
       kind: replay
-      account: bili-fan-bulanbot
       status: alive
-      label: 弹幕版
+      account: bili-fan-bulanbot
+      label: "弹幕版"
     - url: "https://www.bilibili.com/video/BV1o521zpENt"
       kind: replay
-      account: bili-fan-bobi-replay
       status: alive
-      label: 弹幕版
+      account: bili-fan-bobi-replay
+      label: "弹幕版"
+    - url: "https://www.bilibili.com/video/BV1Uh21zrELR"
+      kind: replay
+      status: alive
+      account: bili-fan-kid-replay
+      cover: "http://i0.hdslb.com/bfs/archive/b8eb8fb1ec127e932da4ed80746d80bd86774df2.jpg"
+      parts: 4
+      label: "弹幕版"
   note: "依据录播来源与录像画面复核收录。"
   contributed_by: data-agent
 
