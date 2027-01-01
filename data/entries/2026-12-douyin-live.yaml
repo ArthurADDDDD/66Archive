@@ -775,18 +775,25 @@
   sources:
     - url: "https://www.bilibili.com/video/BV1W124zJEQz"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
-      label: 纯净版
+      account: bili-fan-clean-replay
+      label: "纯净版"
     - url: "https://www.bilibili.com/video/BV1B524z6ERY"
       kind: replay
-      account: bili-fan-clean-replay
       status: alive
-      label: 弹幕版
+      account: bili-fan-clean-replay
+      label: "弹幕版"
     - url: "https://www.bilibili.com/video/BV1qJ24zTETj"
       kind: replay
-      account: bili-fan-bulanbot
       status: alive
-      label: 弹幕版
+      account: bili-fan-bulanbot
+      label: "弹幕版"
+    - url: "https://www.bilibili.com/video/BV11G2YzKEtg"
+      kind: replay
+      status: alive
+      account: bili-fan-heiji
+      cover: "http://i0.hdslb.com/bfs/archive/82364bdeb85d38e0b7355eea50c9baa0c51c52ae.jpg"
+      parts: 5
+      label: "弹幕版"
   note: "依据录播来源复核收录。"
   contributed_by: collection-review
